@@ -1,0 +1,172 @@
+{
+  "markdown": "![Image](https://api.rikijepang.com/storage/riki-online/banner/images/1743408196-frame-2608423.png)\n\n‹›\n\n- [**JLPT N3**![JLPT N3](https://api.rikijepang.com/storage/riki-online/level/logo/1743403427-image.png)](https://rikijepang.com/#)\n\nRegular\n\n\n- GRATIS 1x Try Out JLPT\n\n- Bank Soal N3\n\n\nRp350.000\n\n\nRp129.000\n\n\nDaftar untuk konsultasi\n\nRincian kursus\n\n\nIntensif\n\n\n- GRATIS 2x Try Out JLPT\n\n- Bank Soal N3\n\n- Video Pembahasan Soal N3\n\n- Video Toturial Interview. Tokutei Ginou secara Eksklusif\n\n\nRp750.000\n\n\nRp449.000!\n\n\nDaftar untuk konsultasi\n\nRincian kursus\n\n\nEksklusif\n\n\n- GRATIS 2x Try Out JLPT\n\n- Bank Soal N3\n\n- 12 Sesi Kelas Zoom\n\n- Video Pembahasan Soal N3\n\n- Video Toturial Interview. Tokutei Ginou secara Eksklusif\n\n\nRp1.300.000\n\n\nRp999.000\\*\n\n\nDaftar untuk konsultasi\n\nRincian kursus\n\n\n![](https://rikijepang.com/_nuxt/img/ban.a4ced81.png)\n\n[Belajar gratis di YouTube](https://www.youtube.com/@riki.bahasajepang) [Belajar seru dan mudah di TikTok](https://www.tiktok.com/@riki_bahasajepang?is_from_webapp=1&sender_device=pc) [Flashcard gratis untuk Tokutei Ginou](https://rikijepang.com/flashcard/) [JLPT Tryout](https://rikijepang.com/jlpt)\n\n![Contact Icon](https://rikijepang.com/_nuxt/img/whatsapp.09e31cf.png)\n\n![WhatsApp](<Base64-Image-Removed>)0857.977.33331",
+  "screenshot": "https://storage.googleapis.com/firecrawl-scrape-media/screenshot-9b9b1248-24cd-48de-a827-40ce3b02bd01.png?GoogleAccessId=scrape-bucket-accessor%40firecrawl.iam.gserviceaccount.com&Expires=1780584808&Signature=J4KnXunQBBMPfh318bBu2tohhbvL%2FQlBaTGCjvSLYF9BS0knFWETVLeyQteGP51d6zSPL3YIGdbO%2BgJNM5%2Fg0ESTK4aYPf9zSaDZgmalELe8rG78A5mDF9d%2FGwBw7M8Zugcz4LDZtPyGX7TB5lQ%2FDNQ6C%2BGQD%2B4I%2FikNTOgUlBD9SQiCOqwFYs44gUg8V8v4zW8nii8aWKKKrNUmke%2FmbgDvvvogb6pnPne5xjGjwipEYtLCGyIpz8Whpjx3wHYM6wnKisQN9O4MTfMH5nas4SZCmJAc9nem8geIi4HRPOHYOTvpZIYZOgGiw74AwzsZZCRi4qnL3VgJZ6uNb6ZDRQ%3D%3D",
+  "branding": {
+    "colorScheme": "light",
+    "fonts": [
+      {
+        "family": "Nunito",
+        "role": "body"
+      }
+    ],
+    "colors": {
+      "primary": "#3AC6C6",
+      "secondary": "#007BFF",
+      "accent": "#65E2E1",
+      "background": "#FFFFFF",
+      "textPrimary": "#000000",
+      "link": "#FD5673"
+    },
+    "typography": {
+      "fontFamilies": {
+        "primary": "Nunito",
+        "heading": "Nunito"
+      },
+      "fontStacks": {
+        "heading": [
+          "Nunito",
+          "serif"
+        ],
+        "body": [
+          "Nunito",
+          "serif"
+        ],
+        "paragraph": [
+          "Nunito",
+          "serif"
+        ]
+      },
+      "fontSizes": {
+        "h1": "14px",
+        "h2": "35px",
+        "body": "14px"
+      }
+    },
+    "spacing": {
+      "baseUnit": 4,
+      "borderRadius": "8px"
+    },
+    "components": {
+      "buttonPrimary": {
+        "background": "#65E2E1",
+        "textColor": "#FFFFFF",
+        "borderColor": "#FFFFFF",
+        "borderRadius": "12px",
+        "borderRadiusCorners": {
+          "topLeft": "12px",
+          "topRight": "12px",
+          "bottomRight": "12px",
+          "bottomLeft": "12px"
+        },
+        "shadow": "none"
+      },
+      "buttonSecondary": {
+        "background": "#3AC6C6",
+        "textColor": "#FFFFFF",
+        "borderColor": "#3AC6C6",
+        "borderRadius": "8px",
+        "borderRadiusCorners": {
+          "topLeft": "8px",
+          "topRight": "8px",
+          "bottomRight": "8px",
+          "bottomLeft": "8px"
+        },
+        "shadow": "none"
+      }
+    },
+    "images": {
+      "logo": "https://rikijepang.com/_nuxt/img/logo.629de7a.png",
+      "favicon": "https://rikijepang.com/favicon.ico",
+      "ogImage": "https://api.rikijepang.com/logo/simple.png",
+      "logoHref": "/",
+      "logoAlt": "Hình ảnh thuộc Riki Nihongo"
+    },
+    "__llm_logo_reasoning": {
+      "selectedIndex": 0,
+      "reasoning": "Selected #0 because it is located in the header, is visible, and links to the homepage, matching the brand 'Riki Jepang'.",
+      "confidence": 0.9,
+      "source": "llm"
+    },
+    "__llm_button_reasoning": {
+      "primary": {
+        "index": 1,
+        "text": "Rincian kursus",
+        "reasoning": "Button #1 with text 'Rincian kursus' has a vibrant green background (#65E2E1), making it stand out as the primary call-to-action."
+      },
+      "secondary": {
+        "index": 2,
+        "text": "Masuk",
+        "reasoning": "Button #2 with text 'Masuk' has a different vibrant color (#3AC6C6) and serves as a secondary action, likely for existing users to log in."
+      },
+      "confidence": 0.95
+    },
+    "personality": {
+      "tone": "modern",
+      "energy": "medium",
+      "targetAudience": "Individuals interested in Japanese language courses"
+    },
+    "designSystem": {
+      "framework": "custom",
+      "componentLibrary": ""
+    },
+    "confidence": {
+      "buttons": 0.95,
+      "colors": 0.9,
+      "overall": 0.925
+    },
+    "__llm_metadata": {
+      "logoSelection": {
+        "llmCalled": true,
+        "llmSucceeded": true,
+        "finalSource": "llm",
+        "rawLogoSelection": {
+          "selectedLogoIndex": 0,
+          "selectedLogoReasoning": "Selected #0 because it is located in the header, is visible, and links to the homepage, matching the brand 'Riki Jepang'.",
+          "confidence": 0.9
+        }
+      },
+      "buttonClassification": {
+        "llmCalled": true,
+        "llmSucceeded": true
+      }
+    }
+  },
+  "metadata": {
+    "language": "id",
+    "twitter:description": "Situs web pembelajaran bahasa Jepang yang lengkap dengan kursus persiapan ujian JLPT dan JFT online, materi pembelajaran berkualitas, flashcard kosakata yang efektif, serta alat latihan ujian yang cerdas. Cocok untuk semua level – dari N5 hingga N1, mendukung belajar kapan saja dan di mana saja.",
+    "format-detection": "telephone=no",
+    "twitter:title": "Riki Jepang",
+    "ogImage": "https://api.rikijepang.com/logo/simple.png",
+    "title": "Riki Jepang",
+    "ogDescription": "Situs web pembelajaran bahasa Jepang yang lengkap dengan kursus persiapan ujian JLPT dan JFT online, materi pembelajaran berkualitas, flashcard kosakata yang efektif, serta alat latihan ujian yang cerdas. Cocok untuk semua level – dari N5 hingga N1, mendukung belajar kapan saja dan di mana saja.",
+    "description": "Situs web pembelajaran bahasa Jepang yang lengkap dengan kursus persiapan ujian JLPT dan JFT online, materi pembelajaran berkualitas, flashcard kosakata yang efektif, serta alat latihan ujian yang cerdas. Cocok untuk semua level – dari N5 hingga N1, mendukung belajar kapan saja dan di mana saja.",
+    "og:description": "Situs web pembelajaran bahasa Jepang yang lengkap dengan kursus persiapan ujian JLPT dan JFT online, materi pembelajaran berkualitas, flashcard kosakata yang efektif, serta alat latihan ujian yang cerdas. Cocok untuk semua level – dari N5 hingga N1, mendukung belajar kapan saja dan di mana saja.",
+    "viewport": "width=device-width, initial-scale=1",
+    "og:image": "https://api.rikijepang.com/logo/simple.png",
+    "favicon": "https://rikijepang.com/favicon.ico",
+    "scrapeId": "019e6f13-50f1-7703-abe7-b194987d1567",
+    "sourceURL": "https://rikijepang.com/",
+    "url": "https://rikijepang.com/",
+    "statusCode": 200,
+    "contentType": "text/html; charset=UTF-8",
+    "timezone": "America/New_York",
+    "proxyUsed": "basic",
+    "indexId": "db830242-12d2-422b-ae4a-8d0400aec8cf",
+    "creditsUsed": 1
+  },
+  "links": [
+    "https://rikijepang.com/#",
+    "https://www.youtube.com/@riki.bahasajepang",
+    "https://www.tiktok.com/@riki_bahasajepang?is_from_webapp=1&sender_device=pc",
+    "https://rikijepang.com/flashcard/",
+    "https://rikijepang.com/jlpt"
+  ],
+  "images": [
+    "https://rikijepang.com/_nuxt/img/whatsapp.09e31cf.png",
+    "https://rikijepang.com/_nuxt/img/ban.a4ced81.png",
+    "https://api.rikijepang.com/storage/riki-online/level/logo/1743403427-image.png",
+    "https://api.rikijepang.com/storage/riki-online/banner/images/1743408196-frame-2608423.png",
+    "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAK4SURBVHgBrVVdSJNRGH7es2EyMxQMg0BMCexGVCg0hBaUWDfabYEuELpL+6G6Su3KLorRXRA0grptXjUsSCFSDGZ2kxe5phCkSI1oa4n7Tuc9274+t7O10R749nPOd573nPd93ucQisC75Kur3rFGIckLiWY1xA8IiEnCewEKWilMh3oC0UIcZBrsn/c1wyUfK1IvSgEhgBRNmgKJ3IGzi0OjJORSyeQMCR+vObPgG8uP7UD/u6FxWDSB/4GQE6GjTybzAvDOLUl+VAAk6cqL7oDfDsA55yNKoM60oMbtQaunCd31Xdjr8mDz9xbexsKIxNfNAVgEFnVyTdx6xCXHpTST9yjSa4dGdBAnLhwcxMutN3j6JYgNFdAJvVEWCXCStGKE/GwiHzzQh0tN51EMTH5zZSovCCNZRfWCCIOmhY17GmzyeCqBSMKcDn7vasuIca56G2NCCjlgmuQUZHEv8gg3Pk4hvpMwErXXtqF9X1v+BMkTgiQ6TIu4qFmsqt3zKYqhxfG+DdX9opBynAvONfahxuVB2QGUtYhCC5xF42K31jTZxZz/HsYrpSAnNg1FZrBMo8iYmBOrv9Z1AbO4ffgyHq49g2/5upYs1+Onejg4wyQC7ge3+oxmnHIXpr/O4Hhdl/2fU8RqObW/FwvfwvCoIKcbetOn3VaNp06VCwladisrnlM/vbmThXKuFVO7WzH3lcpMUAIKimQVjP7DHfwvsLLufHqADz9WjPPKHYJpL1ocfp1rz3eP3NJ5Zb/hb841K4W9iFPCpM83Zgr2BogCoWOBiyWZXblwmp2Wqb6JJE2iUpB/bze7D7R/WxUIojiydwEj707W1x4p+y4zXZwW3rmTPDOej7SFY0KddRil0c/Bgs906VOxZRxIuDBgKbcgKTvsU0la0w1qYTZZDf9sZyBWiOMPBOYeWiuGYlsAAAAASUVORK5CYII="
+  ],
+  "summary": "The content promotes various JLPT N3 courses offered by Riki Jepang, highlighting three tiers of classes:\n\n1. **Regular Course**: Includes 1 free JLPT trial and a question bank for IDR 129,000 (original price IDR 350,000).\n2. **Intensive Course**: Features 2 free JLPT trials, a question bank, video explanations, and exclusive interview tutorials for IDR 449,000 (original price IDR 750,000).\n3. **Exclusive Course**: Offers 2 free JLPT trials, a question bank, 12 Zoom sessions, video explanations, and exclusive interview tutorials for IDR 999,000 (original price IDR 1,300,000).\n\nThe page also includes links to free learning resources on YouTube and TikTok and offers flashcards for Tokutei Ginou. For consultation, contact details via WhatsApp are provided."
+}
