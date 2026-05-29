@@ -11,6 +11,7 @@ const nunito = Nunito({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://imammgkacademy.com"),
   title: "imammgkacademy.com",
   description:
     "Situs web pembelajaran bahasa Jepang yang lengkap dengan kursus persiapan ujian JLPT dan JFT online, materi pembelajaran berkualitas, flashcard kosakata yang efektif, serta alat latihan ujian yang cerdas. Cocok untuk semua level – dari N5 hingga N1, mendukung belajar kapan saja dan di mana saja.",
@@ -20,12 +21,19 @@ export const metadata: Metadata = {
       "Situs web pembelajaran bahasa Jepang yang lengkap dengan kursus persiapan ujian JLPT dan JFT online, materi pembelajaran berkualitas, flashcard kosakata yang efektif, serta alat latihan ujian yang cerdas. Cocok untuk semua level – dari N5 hingga N1, mendukung belajar kapan saja dan di mana saja.",
     images: [
       {
-        url: "https://api.rikijepang.com/logo/simple.png",
-        width: 800,
-        height: 600,
-        alt: "Riki Jepang Logo",
+        url: "/logo.jpeg",
+        width: 1600,
+        height: 878,
+        alt: "imammgkacademy.com Logo",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "imammgkacademy.com",
+    description:
+      "Situs web pembelajaran bahasa Jepang yang lengkap dengan kursus persiapan ujian JLPT dan JFT online, materi pembelajaran berkualitas, flashcard kosakata yang efektif, serta alat latihan ujian yang cerdas.",
+    images: ["/logo.jpeg"],
   },
   icons: {
     icon: "/favicon.ico",
