@@ -27,6 +27,35 @@ body {
   overflow-x: hidden;
 }
 
+.kaigo-rich-text ruby {
+  ruby-position: over;
+}
+
+.kaigo-rich-text:has(rt) {
+  line-height: 2.25;
+}
+
+.kaigo-rich-text rt {
+  color: #f97316;
+  font-size: 0.62em;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.kaigo-furigana-off rt {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .kaigo-rich-text:has(rt) {
+    line-height: 2;
+  }
+
+  .kaigo-rich-text rt {
+    font-size: 0.56em;
+  }
+}
+
 @keyframes loading-mascot-bounce {
   0%, 100% {
     transform: translateY(0) rotate(-1deg);
@@ -65,4 +94,3 @@ body {
     animation-iteration-count: 1;
   }
 }
-

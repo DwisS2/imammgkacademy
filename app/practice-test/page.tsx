@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { jlptQuestions, jlptSections } from "@/lib/jlpt/questions";
 
 interface LeaderboardEntry {
   rank: number;
@@ -107,12 +108,12 @@ export default function PracticeTestPage() {
     ]
   };
 
-  // Sections configuration based on selected prepLevel
-  const sectionsList = [
-    { id: "Kosakata", label: "Kosakata" },
-    { id: "Tata bahasa", label: "Tata bahasa" },
-    { id: "Kanji", label: "Kanji" }
-  ];
+  // Sections configuration based on imported LearnToWork JLPT bank.
+  const sectionsList = prepLevel === "Pilih Level"
+    ? jlptSections
+    : jlptSections.filter((section) =>
+        jlptQuestions.some((question) => question.level === prepLevel && question.section === section.id)
+      );
 
   // Toggle sections checkbox selection
   const handleToggleSection = (section: string) => {
@@ -311,8 +312,11 @@ export default function PracticeTestPage() {
               <button
                 key={item.lvl}
                 onClick={() => {
+                  const availableSections = jlptSections.filter((section) =>
+                    jlptQuestions.some((question) => question.level === item.lvl && question.section === section.id)
+                  );
                   setPrepLevel(item.lvl);
-                  setPrepSections(sectionsList.map(s => s.id));
+                  setPrepSections(availableSections.map(s => s.id));
                   setIsModalOpen(true);
                 }}
                 className={`group relative p-6 bg-white border border-slate-100 rounded-2xl text-center flex flex-col items-center justify-between gap-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-xs active:scale-98 cursor-pointer ${item.activeColor}`}

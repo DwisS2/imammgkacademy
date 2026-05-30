@@ -5,10 +5,14 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "import:kaigo": "node scripts/import-kaigo-reference.mjs",
+    "import:learntowork": "node scripts/import-learntowork-reference.mjs",
     "start": "next start",
     "lint": "eslint"
   },
   "dependencies": {
+    "kuroshiro": "^1.2.0",
+    "kuroshiro-analyzer-kuromoji": "^1.1.0",
     "next": "16.2.6",
     "react": "19.2.4",
     "react-dom": "19.2.4"

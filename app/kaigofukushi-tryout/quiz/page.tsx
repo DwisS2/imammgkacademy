@@ -1,0 +1,444 @@
+"use client";
+
+import React, { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import {
+  addKaigoFurigana,
+  addKaigoFuriganaAsync,
+  formatTimer,
+  getQuestionsForConfig,
+  KAIGO_CONFIG_STORAGE_KEY,
+  KAIGO_FURIGANA_STORAGE_KEY,
+  KAIGO_HISTORY_STORAGE_KEY,
+} from "@/lib/kaigofukushi/helpers";
+import type { KaigoHistoryEntry, KaigoTryoutConfig } from "@/lib/kaigofukushi/types";
+
+type AnswerMap = Record<string, string | null>;
+
+export default function KaigofukushiQuizPage() {
+  const router = useRouter();
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [config, setConfig] = useState<KaigoTryoutConfig | null>(null);
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [answers, setAnswers] = useState<AnswerMap>({});
+  const [revealed, setRevealed] = useState<Record<string, boolean>>({});
+  const [timeLeft, setTimeLeft] = useState(0);
+  const [furiganaEnabled, setFuriganaEnabled] = useState(true);
+  const [furiganaHtml, setFuriganaHtml] = useState<Record<string, string>>({});
+
+  useEffect(() => {
+    if (localStorage.getItem("isLoggedIn") !== "true") {
+      router.push("/login");
+      return;
+    }
+
+    const savedConfig = localStorage.getItem(KAIGO_CONFIG_STORAGE_KEY);
+    const parsedConfig = savedConfig ? (JSON.parse(savedConfig) as KaigoTryoutConfig) : null;
+    const savedFurigana = localStorage.getItem(KAIGO_FURIGANA_STORAGE_KEY);
+
+    setConfig(parsedConfig);
+    setFuriganaEnabled(savedFurigana !== "false");
+    setIsAuthenticated(true);
+  }, [router]);
+
+  const questions = useMemo(() => getQuestionsForConfig(config), [config]);
+  const currentQuestion = questions[currentIndex];
+  const answeredCount = Object.keys(answers).filter((id) => answers[id]).length;
+  const currentRevealed = currentQuestion ? revealed[currentQuestion.id] : false;
+  const totalCorrect = questions.filter((question) => answers[question.id] === question.correctChoiceId).length;
+
+  useEffect(() => {
+    if (!furiganaEnabled || !currentQuestion) return;
+
+    let canceled = false;
+    const entries = [
+      [`${currentQuestion.id}:prompt`, currentQuestion.promptHtml],
+      [`${currentQuestion.id}:explanation`, currentQuestion.explanationHtml],
+      ...currentQuestion.choices.map((choice) => [`${currentQuestion.id}:choice:${choice.id}`, choice.html] as const),
+    ] as const;
+
+    setFuriganaHtml((current) => {
+      const next = { ...current };
+      for (const [key, html] of entries) {
+        if (!next[key]) {
+          next[key] = addKaigoFurigana(html);
+        }
+      }
+      return next;
+    });
+
+    Promise.all(entries.map(async ([key, html]) => [key, await addKaigoFuriganaAsync(html)] as const)).then(
+      (convertedEntries) => {
+        if (canceled) return;
+
+        setFuriganaHtml((current) => ({
+          ...current,
+          ...Object.fromEntries(convertedEntries),
+        }));
+      },
+    );
+
+    return () => {
+      canceled = true;
+    };
+  }, [currentQuestion, furiganaEnabled]);
+
+  useEffect(() => {
+    if (questions.length > 0 && timeLeft === 0) {
+      setTimeLeft(questions.length * 90);
+    }
+  }, [questions.length, timeLeft]);
+
+  useEffect(() => {
+    if (!isAuthenticated || timeLeft <= 0) return;
+
+    const timer = window.setInterval(() => {
+      setTimeLeft((current) => Math.max(0, current - 1));
+    }, 1000);
+
+    return () => window.clearInterval(timer);
+  }, [isAuthenticated, timeLeft]);
+
+  const toggleFurigana = () => {
+    setFuriganaEnabled((current) => {
+      const next = !current;
+      localStorage.setItem(KAIGO_FURIGANA_STORAGE_KEY, String(next));
+      return next;
+    });
+  };
+
+  const revealAnswer = (choiceId: string | null) => {
+    if (!currentQuestion || currentRevealed) return;
+
+    setAnswers((current) => ({
+      ...current,
+      [currentQuestion.id]: choiceId,
+    }));
+    setRevealed((current) => ({
+      ...current,
+      [currentQuestion.id]: true,
+    }));
+  };
+
+  const finishTryout = () => {
+    const correctAnswers = questions.filter((question) => answers[question.id] === question.correctChoiceId).length;
+    const answeredQuestions = questions.filter((question) => answers[question.id]).length;
+    const scorePercent = questions.length > 0 ? Math.round((correctAnswers / questions.length) * 100) : 0;
+    const entry: KaigoHistoryEntry = {
+      id: `${Date.now()}`,
+      title: config?.title || "Tryout Kaigofukushi",
+      totalQuestions: questions.length,
+      answeredQuestions,
+      correctAnswers,
+      scorePercent,
+      date: new Date().toLocaleString("id-ID", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+      }),
+    };
+
+    const savedHistory = localStorage.getItem(KAIGO_HISTORY_STORAGE_KEY);
+    const history = savedHistory ? (JSON.parse(savedHistory) as KaigoHistoryEntry[]) : [];
+    localStorage.setItem(KAIGO_HISTORY_STORAGE_KEY, JSON.stringify([entry, ...history].slice(0, 20)));
+    router.push("/kaigofukushi-tryout");
+  };
+
+  const goNext = () => {
+    if (currentIndex < questions.length - 1) {
+      setCurrentIndex((current) => current + 1);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    finishTryout();
+  };
+
+  if (!isAuthenticated || !currentQuestion) {
+    return (
+      <div className="min-h-screen bg-[#f5f7f8] flex items-center justify-center">
+        <span className="text-xs font-black uppercase tracking-widest text-slate-400">
+          Memuat tryout...
+        </span>
+      </div>
+    );
+  }
+
+  const selectedChoiceId = answers[currentQuestion.id];
+  const selectedChoice = currentQuestion.choices.find((choice) => choice.id === selectedChoiceId);
+  const correctChoice = currentQuestion.choices.find((choice) => choice.id === currentQuestion.correctChoiceId);
+  const isCorrect = selectedChoiceId === currentQuestion.correctChoiceId;
+  const renderJapaneseHtml = (key: string, html: string) => {
+    if (!furiganaEnabled) {
+      return html;
+    }
+
+    return furiganaHtml[key] || addKaigoFurigana(html);
+  };
+  const progress = Math.round(((currentIndex + 1) / questions.length) * 100);
+
+  return (
+    <div className={`min-h-screen bg-[#f5f7f8] font-sans text-slate-950 ${furiganaEnabled ? "" : "kaigo-furigana-off"}`}>
+      <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur-md">
+        <div className="mx-auto max-w-7xl px-3 sm:px-6">
+          <div className="flex flex-col gap-2 py-2.5 sm:gap-3 sm:py-3 lg:flex-row lg:items-center lg:justify-between">
+            <div className="min-w-0">
+              <div className="flex items-center gap-2 truncate text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-slate-400">
+                <Link href="/kaigofukushi-tryout" className="hover:text-[#F97316]">
+                  Tryout Kaigofukushi
+                </Link>
+                <span className="hidden sm:inline">/</span>
+                <span className="hidden truncate sm:inline">{config?.title || "Paket Soal"}</span>
+              </div>
+              <h1 className="mt-0.5 truncate text-sm sm:mt-1 sm:text-base font-black text-slate-950">
+                {currentQuestion.examRound} / No. {currentQuestion.number}
+              </h1>
+            </div>
+
+            <div className="grid grid-cols-4 gap-1.5 sm:flex sm:flex-wrap sm:items-center sm:gap-2">
+              <button
+                onClick={toggleFurigana}
+                className={`rounded-lg border px-2 py-2 text-[9px] sm:px-3 sm:text-[10px] font-black uppercase tracking-wider cursor-pointer ${
+                  furiganaEnabled
+                    ? "border-orange-200 bg-orange-50 text-[#F97316]"
+                    : "border-slate-200 bg-slate-100 text-slate-500"
+                }`}
+              >
+                Furigana {furiganaEnabled ? "ON" : "OFF"}
+              </button>
+              <StatusPill label="Waktu" value={formatTimer(timeLeft)} />
+              <StatusPill label="Benar" value={`${totalCorrect}/${answeredCount || 0}`} />
+              <StatusPill label="Soal" value={`${currentIndex + 1}/${questions.length}`} dark />
+            </div>
+          </div>
+          <div className="h-1 bg-slate-100">
+            <div className="h-full bg-[#F97316] transition-all" style={{ width: `${progress}%` }} />
+          </div>
+        </div>
+      </header>
+
+      <main className="mx-auto grid max-w-7xl grid-cols-1 gap-3 px-3 py-3 pb-24 sm:gap-5 sm:px-6 sm:py-6 sm:pb-28 lg:grid-cols-[260px_1fr]">
+        <aside className="lg:sticky lg:top-[92px] lg:self-start">
+          <div className="rounded-xl sm:rounded-2xl border border-slate-200 bg-white p-3 sm:p-4 shadow-sm">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-2 sm:pb-3">
+              <h2 className="text-[10px] sm:text-xs font-black uppercase tracking-widest text-slate-500">Navigasi Soal</h2>
+              <span className="text-xs font-black text-slate-900">{answeredCount}/{questions.length}</span>
+            </div>
+
+            <div className="mt-3 flex gap-1.5 overflow-x-auto pb-1 lg:grid lg:max-h-[calc(100vh-240px)] lg:grid-cols-5 lg:gap-2 lg:overflow-y-auto lg:overflow-x-hidden lg:pr-1">
+              {questions.map((question, index) => {
+                const isActive = index === currentIndex;
+                const isDone = revealed[question.id];
+                const isAnsweredCorrectly = answers[question.id] === question.correctChoiceId;
+
+                return (
+                  <button
+                    key={question.id}
+                    onClick={() => {
+                      setCurrentIndex(index);
+                      window.scrollTo({ top: 0, behavior: "smooth" });
+                    }}
+                    className={`h-8 w-8 shrink-0 rounded-lg border text-[11px] font-black transition-colors cursor-pointer lg:aspect-square lg:h-auto lg:w-auto ${
+                      isActive
+                        ? "border-[#F97316] bg-[#F97316] text-white"
+                        : isDone && isAnsweredCorrectly
+                        ? "border-emerald-200 bg-emerald-50 text-emerald-700"
+                        : isDone
+                        ? "border-red-200 bg-red-50 text-red-700"
+                        : "border-slate-200 bg-white text-slate-500 hover:bg-slate-50"
+                    }`}
+                  >
+                    {index + 1}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </aside>
+
+        <section className="space-y-3 sm:space-y-4">
+          <div className="overflow-hidden rounded-xl sm:rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <div className="flex items-start justify-between gap-3 border-b border-slate-200 bg-slate-50 px-4 py-3 sm:px-5 sm:py-4">
+              <div>
+                <p className="text-[10px] font-black uppercase tracking-widest text-[#F97316]">
+                  {currentQuestion.subjectName}
+                </p>
+                <p className="mt-0.5 text-[11px] sm:text-xs font-bold text-slate-500">
+                  Pilih satu jawaban yang paling tepat.
+                </p>
+              </div>
+              <span className="shrink-0 rounded-lg bg-white px-2.5 py-1.5 text-[11px] sm:text-xs font-black text-slate-700 ring-1 ring-slate-200">
+                問題 {currentQuestion.number}
+              </span>
+            </div>
+
+            <div className="px-4 py-4 sm:px-7 sm:py-8">
+              <div
+                className="kaigo-rich-text text-[17px] font-black leading-8 text-slate-950 sm:text-xl sm:leading-9"
+                dangerouslySetInnerHTML={{
+                  __html: renderJapaneseHtml(`${currentQuestion.id}:prompt`, currentQuestion.promptHtml),
+                }}
+              />
+            </div>
+          </div>
+
+          <div className="overflow-hidden rounded-xl sm:rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <div className="divide-y divide-slate-100">
+              {currentQuestion.choices.map((choice) => {
+                const selected = selectedChoiceId === choice.id;
+                const correct = currentRevealed && choice.id === currentQuestion.correctChoiceId;
+                const wrong = currentRevealed && selected && choice.id !== currentQuestion.correctChoiceId;
+
+                return (
+                  <button
+                    key={choice.id}
+                    onClick={() => revealAnswer(choice.id)}
+                    disabled={currentRevealed}
+                    className={`grid w-full grid-cols-[34px_1fr] sm:grid-cols-[42px_1fr] gap-2.5 sm:gap-3 px-4 py-3.5 sm:px-5 sm:py-4 text-left transition-colors disabled:cursor-default ${
+                      correct
+                        ? "bg-emerald-50"
+                        : wrong
+                        ? "bg-red-50"
+                        : selected
+                        ? "bg-orange-50"
+                        : "bg-white hover:bg-slate-50"
+                    } cursor-pointer`}
+                  >
+                    <span
+                      className={`flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-full border text-xs font-black ${
+                        correct
+                          ? "border-emerald-500 bg-emerald-500 text-white"
+                          : wrong
+                          ? "border-red-500 bg-red-500 text-white"
+                          : selected
+                          ? "border-[#F97316] bg-[#F97316] text-white"
+                          : "border-slate-300 bg-white text-slate-500"
+                      }`}
+                    >
+                      {choice.label}
+                    </span>
+                    <span
+                      className="kaigo-rich-text pt-0.5 text-[15px] sm:text-base font-bold leading-7 sm:leading-8 text-slate-800"
+                      dangerouslySetInnerHTML={{
+                        __html: renderJapaneseHtml(`${currentQuestion.id}:choice:${choice.id}`, choice.html),
+                      }}
+                    />
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {!currentRevealed && (
+            <button
+              onClick={() => revealAnswer(null)}
+              className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-[11px] sm:w-auto sm:px-5 sm:text-xs font-black uppercase tracking-wider text-slate-500 shadow-sm hover:bg-slate-50 cursor-pointer"
+            >
+              Lihat jawaban tanpa menjawab
+            </button>
+          )}
+
+          {currentRevealed && (
+            <div className="overflow-hidden rounded-xl sm:rounded-2xl border border-slate-200 bg-white shadow-sm">
+              <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 bg-slate-50 px-4 py-3 sm:px-5 sm:py-4">
+                <span
+                  className={`rounded-lg px-3 py-1.5 text-[10px] font-black uppercase tracking-widest ${
+                    selectedChoiceId === null
+                      ? "bg-slate-200 text-slate-600"
+                      : isCorrect
+                      ? "bg-emerald-100 text-emerald-700"
+                      : "bg-red-100 text-red-700"
+                  }`}
+                >
+                  {selectedChoiceId === null ? "Tidak dijawab" : isCorrect ? "Benar" : "Salah"}
+                </span>
+                <span className="text-[11px] sm:text-xs font-black text-slate-500">Jawaban benar: {correctChoice?.label}</span>
+              </div>
+
+              <div className="grid grid-cols-1 divide-y divide-slate-100 md:grid-cols-2 md:divide-x md:divide-y-0">
+                <AnswerPanel
+                  title="Jawaban Anda"
+                  html={
+                    selectedChoice
+                      ? renderJapaneseHtml(`${currentQuestion.id}:choice:${selectedChoice.id}`, selectedChoice.html)
+                      : "Tidak memilih jawaban."
+                  }
+                />
+                <AnswerPanel
+                  title="Jawaban Benar"
+                  html={
+                    correctChoice
+                      ? renderJapaneseHtml(`${currentQuestion.id}:choice:${correctChoice.id}`, correctChoice.html)
+                      : ""
+                  }
+                  accent
+                />
+              </div>
+
+              <div className="border-t border-slate-100 px-4 py-4 sm:px-5 sm:py-5">
+                <p className="text-[10px] font-black uppercase tracking-widest text-[#F97316]">Pembahasan</p>
+                <div
+                  className="kaigo-rich-text mt-2 text-[13px] sm:text-sm font-semibold leading-7 sm:leading-8 text-slate-700"
+                  dangerouslySetInnerHTML={{
+                    __html: renderJapaneseHtml(`${currentQuestion.id}:explanation`, currentQuestion.explanationHtml),
+                  }}
+                />
+              </div>
+            </div>
+          )}
+        </section>
+      </main>
+
+      <footer className="fixed bottom-0 left-0 right-0 z-40 border-t border-slate-200 bg-white/95 backdrop-blur-md">
+        <div className="mx-auto grid max-w-7xl grid-cols-2 items-center gap-2 px-3 py-2.5 sm:flex sm:justify-between sm:gap-3 sm:px-6 sm:py-3">
+          <button
+            onClick={() => {
+              setCurrentIndex((current) => Math.max(0, current - 1));
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
+            disabled={currentIndex === 0}
+            className="rounded-xl border border-slate-200 bg-white px-4 py-3 sm:py-2.5 text-xs font-black uppercase tracking-wider text-slate-600 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+          >
+            Kembali
+          </button>
+          <div className="hidden text-xs font-black text-slate-500 sm:block">
+            {currentQuestion.subjectName} / {currentIndex + 1} dari {questions.length}
+          </div>
+          <button
+            onClick={goNext}
+            disabled={!currentRevealed}
+            className="rounded-xl bg-[#F97316] px-4 sm:px-5 py-3 text-xs font-black uppercase tracking-wider text-white shadow-sm hover:bg-[#EA580C] disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed cursor-pointer"
+          >
+            {currentIndex < questions.length - 1 ? "Soal Berikutnya" : "Selesai"}
+          </button>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+function StatusPill({ label, value, dark = false }: { label: string; value: string; dark?: boolean }) {
+  return (
+    <div className={`min-w-0 rounded-lg px-2 py-2 sm:px-3 ${dark ? "bg-slate-950 text-white" : "bg-slate-100 text-slate-800"}`}>
+      <span className="hidden mr-2 text-[9px] font-black uppercase tracking-widest opacity-60 sm:inline">{label}</span>
+      <span className="block truncate text-center text-[10px] sm:inline sm:text-xs font-black tabular-nums">{value}</span>
+    </div>
+  );
+}
+
+function AnswerPanel({ title, html, accent = false }: { title: string; html: string; accent?: boolean }) {
+  return (
+    <div className={`px-4 py-4 sm:px-5 sm:py-5 ${accent ? "bg-emerald-50/50" : "bg-white"}`}>
+      <p className={`text-[10px] font-black uppercase tracking-widest ${accent ? "text-emerald-700" : "text-slate-400"}`}>
+        {title}
+      </p>
+      <div
+        className="kaigo-rich-text mt-2 text-[13px] sm:text-sm font-bold leading-7 sm:leading-8 text-slate-800"
+        dangerouslySetInnerHTML={{ __html: html }}
+      />
+    </div>
+  );
+}

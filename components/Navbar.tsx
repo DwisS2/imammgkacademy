@@ -73,7 +73,8 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
   const navLinks = [
     { label: "Tentang Kami", href: "/" },
     { label: "Kursus", href: "/#kursus" },
-    { label: "Latihan Ujian", href: "/practice-test" },
+    { label: "Latihan JLPT", href: "/practice-test" },
+    { label: "Tryout Kaigofukushi", href: "/kaigofukushi-tryout" },
   ];
 
   return (

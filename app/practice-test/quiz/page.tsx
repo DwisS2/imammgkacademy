@@ -1,16 +1,29 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { jlptQuestions } from "@/lib/jlpt/questions";
 
 interface Question {
-  id: number;
+  id: string;
+  level: string;
   text: string;
   options: string[];
   correctAnswer: string;
   explanation: string;
-  section: string; // "Kosakata", "Tata bahasa", "Kanji"
+  section: string;
+  course?: string;
+  sourceUrl?: string;
+  audioUrl?: string;
+  imageUrls?: string[];
+  source?: string;
+}
+
+const QUESTIONS_PER_SECTION = 5;
+
+function shuffleQuestions<T>(items: T[]): T[] {
+  return [...items].sort(() => Math.random() - 0.5);
 }
 
 export default function QuizPage() {
@@ -29,7 +42,7 @@ export default function QuizPage() {
   const [isTimeUp, setIsTimeUp] = useState(false);
 
   // Selected Answers: Map of question ID -> chosen option
-  const [selectedAnswers, setSelectedAnswers] = useState<Record<number, string>>({});
+  const [selectedAnswers, setSelectedAnswers] = useState<Record<string, string>>({});
   
   // Navigation
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
@@ -38,7 +51,7 @@ export default function QuizPage() {
   const [isWindowBlurred, setIsWindowBlurred] = useState(false);
 
   // 40 Authentic JLPT N3 Questions partitioned across sections
-  const questions: Question[] = [
+  const legacyQuestions = [
     // --- SECTION 1: KOSAKATA (Vocabulary - 20 Questions) ---
     {
       id: 1,
@@ -366,6 +379,16 @@ export default function QuizPage() {
     }
   ];
 
+  const questions: Question[] = useMemo(() => {
+    return sections.flatMap((section) => {
+      const sectionQuestions = jlptQuestions.filter(
+        (question) => question.level === level && question.section === section
+      );
+
+      return shuffleQuestions(sectionQuestions).slice(0, QUESTIONS_PER_SECTION);
+    });
+  }, [level, sections]);
+
   // Auth and state loading
   useEffect(() => {
     const isLoggedIn = localStorage.getItem("isLoggedIn");
@@ -536,7 +559,7 @@ export default function QuizPage() {
   };
 
   // Option selection
-  const handleSelectOption = (questionId: number, option: string) => {
+  const handleSelectOption = (questionId: string, option: string) => {
     setSelectedAnswers(prev => ({
       ...prev,
       [questionId]: option
@@ -547,6 +570,18 @@ export default function QuizPage() {
   const activeSection = sections[currentStepIndex] || "Kosakata";
   const currentQuestions = questions.filter(q => q.section === activeSection);
   const answeredCount = currentQuestions.filter(q => !!selectedAnswers[q.id]).length;
+  const progressPercent = currentQuestions.length > 0
+    ? Math.round((answeredCount / currentQuestions.length) * 100)
+    : 0;
+  const sectionTitles: Record<string, string> = {
+    Kosakata: "問題 １: 語彙 (Kosakata)",
+    Huruf: "問題 ２: 文字 (Huruf)",
+    "Tata bahasa": "問題 ３: 文法 (Tata Bahasa)",
+    Tantangan: "チャレンジ (Tantangan)",
+    "Pemahaman Mendengar": "聴解 (Pemahaman Mendengar)",
+    "Pemahaman Membaca": "読解 (Pemahaman Membaca)",
+  };
+  const sectionTitle = sectionTitles[activeSection] || activeSection;
 
   // Confirm Submit click handler
   const handleSubmitStep = () => {
@@ -579,7 +614,9 @@ export default function QuizPage() {
       }
     });
 
-    const scorePercentage = Math.round((correctCount / activeTestQuestions.length) * 100);
+    const scorePercentage = activeTestQuestions.length > 0
+      ? Math.round((correctCount / activeTestQuestions.length) * 100)
+      : 0;
     
     // Save to local quizHistory
     const savedHistory = localStorage.getItem("quizHistory");
@@ -698,7 +735,7 @@ export default function QuizPage() {
           <div className="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden relative">
             <div 
               className="bg-gradient-to-r from-[#F97316] to-[#F59E0B] h-full rounded-full transition-all duration-500"
-              style={{ width: `${Math.max(4, Math.round((answeredCount / currentQuestions.length) * 100))}%` }}
+              style={{ width: `${Math.max(4, progressPercent)}%` }}
             />
           </div>
 
@@ -830,9 +867,7 @@ export default function QuizPage() {
           {/* Section Japanese Title Card */}
           <div className="bg-white rounded-2xl p-5 border border-slate-100/60 shadow-xs flex flex-col gap-3">
             <h2 className="text-xl font-black text-slate-800 tracking-tight">
-              {activeSection === "Kosakata" && "問題 １: 語彙 (Kosakata)"}
-              {activeSection === "Tata bahasa" && "問題 ２: 文法 (Tata Bahasa)"}
-              {activeSection === "Kanji" && "問題 ３: 漢字 (Kanji & Cara Baca)"}
+              {sectionTitle}
             </h2>
             <p className="text-xs font-semibold text-slate-600 leading-relaxed text-balance">
               ( ) に なにを いれますか。１・２・３・４から いちばん いい ものを ひとつ えらんでください。
@@ -865,6 +900,32 @@ export default function QuizPage() {
                     {q.text}
                   </p>
                 </div>
+
+                {(q.audioUrl || (q.imageUrls && q.imageUrls.length > 0)) && (
+                  <div className="relative z-10 flex flex-col gap-4 rounded-2xl border border-slate-100 bg-slate-50/60 p-4">
+                    {q.imageUrls && q.imageUrls.length > 0 && (
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        {q.imageUrls.map((imageUrl) => (
+                          <img
+                            key={imageUrl}
+                            src={imageUrl}
+                            alt=""
+                            className="w-full max-h-80 rounded-xl object-contain bg-white border border-slate-100"
+                            draggable={false}
+                          />
+                        ))}
+                      </div>
+                    )}
+                    {q.audioUrl && (
+                      <audio
+                        controls
+                        preload="metadata"
+                        src={q.audioUrl}
+                        className="w-full"
+                      />
+                    )}
+                  </div>
+                )}
 
                 {/* 4 Ovals Options (2 Columns x 2 Rows Grid Layout) */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 relative z-10">
@@ -911,7 +972,7 @@ export default function QuizPage() {
                     {activeSection}: {answeredCount} dari {currentQuestions.length} Terjawab
                   </span>
                   <span className="text-[10px] px-1.5 py-0.5 bg-orange-50 text-[#F97316] rounded-md font-bold">
-                    {Math.round((answeredCount / currentQuestions.length) * 100)}%
+                    {progressPercent}%
                   </span>
                 </div>
               </div>
@@ -1030,7 +1091,9 @@ export default function QuizPage() {
               {(() => {
                 const totalActiveQuestions = questions.filter(q => sections.includes(q.section));
                 const totalCorrect = totalActiveQuestions.filter(q => selectedAnswers[q.id] === q.correctAnswer).length;
-                const scorePercent = Math.round((totalCorrect / totalActiveQuestions.length) * 100);
+                const scorePercent = totalActiveQuestions.length > 0
+                  ? Math.round((totalCorrect / totalActiveQuestions.length) * 100)
+                  : 0;
                 const isPassed = scorePercent >= 60; // 60% Passing mark
 
                 return (
