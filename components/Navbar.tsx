@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 
 interface NavbarProps {
   transparentOnTop?: boolean;
@@ -10,6 +10,7 @@ interface NavbarProps {
 
 export default function Navbar({ transparentOnTop = false }: NavbarProps) {
   const router = useRouter();
+  const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(!transparentOnTop);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -17,28 +18,19 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const profileRef = useRef<HTMLDivElement>(null);
 
-  // Dynamic scroll listener for header transition
   useEffect(() => {
     if (!transparentOnTop) {
       setIsScrolled(true);
       return;
     }
 
-    const handleScroll = () => {
-      if (window.scrollY > 50) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
-    };
-
+    const handleScroll = () => setIsScrolled(window.scrollY > 50);
     window.addEventListener("scroll", handleScroll);
-    handleScroll(); // Initial check
+    handleScroll();
 
     return () => window.removeEventListener("scroll", handleScroll);
   }, [transparentOnTop]);
 
-  // Load auth state from localStorage to avoid SSR hydration mismatches
   useEffect(() => {
     const logged = localStorage.getItem("isLoggedIn");
     const email = localStorage.getItem("userEmail");
@@ -50,13 +42,13 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
     }
   }, []);
 
-  // Handle outside click to close profile dropdown
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (profileRef.current && !profileRef.current.contains(event.target as Node)) {
         setIsProfileOpen(false);
       }
     }
+
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
@@ -71,121 +63,120 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
   };
 
   const navLinks = [
-    { label: "Tentang Kami", href: "/" },
-    { label: "Kursus", href: "/#kursus" },
-    { label: "Latihan JLPT", href: "/practice-test" },
-    { label: "Tryout Kaigofukushi", href: "/kaigofukushi-tryout" },
+    { label: "Tentang Kami", href: "/tentang-kami", match: "/tentang-kami" },
+    { label: "Teori JLPT", href: "/theory", match: "/theory" },
+    { label: "Latihan JLPT", href: "/practice-test", match: "/practice-test" },
+    { label: "Tryout Kaigofukushi", href: "/kaigofukushi-tryout", match: "/kaigofukushi-tryout" },
   ];
+
+  const solid = isScrolled || !transparentOnTop;
 
   return (
     <header
-      className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 backdrop-blur-xl ${isScrolled
-        ? "bg-white/85 shadow-md py-3 border-b border-slate-100/50"
-        : "bg-white/10 border-b border-white/10 py-4"
+      className={`fixed left-0 top-0 z-50 w-full transition-all duration-300 ${solid
+        ? "border-b border-orange-100/70 bg-[#fffaf5]/95 shadow-[0_10px_35px_rgba(15,23,42,0.08)] backdrop-blur-xl"
+        : "border-b border-white/10 bg-white/10 backdrop-blur-xl"
         }`}
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between">
-        {/* Logo */}
+      <div
+        className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8"
+        style={{ height: "72px" }}
+      >
         <Link
           href="/"
-          className="flex items-center gap-1 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-offset-2 rounded-lg"
+          className="group flex items-center gap-3 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-offset-2"
+          aria-label="Imam MGK Academy home"
         >
-          <span
-            className={`text-2xl sm:text-3xl font-extrabold flex items-center gap-1.5 transition-colors ${isScrolled ? "text-[#F97316]" : "text-white"
-              }`}
-          >
-            <span>
-              imammgk
-              <span className={isScrolled ? "text-[#111827]" : "text-white/85"}>
-                academy
-              </span>
+          <span className="relative flex h-10 w-10 items-center justify-center rounded-2xl bg-[#F97316] text-white shadow-[0_12px_28px_rgba(249,115,22,0.24)]">
+            <span className="text-lg font-black leading-none">学</span>
+            <span className="absolute -right-1 -top-1 h-3 w-3 rounded-full border-2 border-[#fffaf5] bg-[#FBBF24]" />
+          </span>
+          <span className="flex flex-col leading-none">
+            <span className={`text-[1.7rem] font-black tracking-[-0.03em] ${solid ? "text-[#111827]" : "text-white"}`}>
+              <span className="text-[#F97316]">imam</span>mgk
+              <span className={solid ? "text-[#172033]" : "text-white/90"}>academy</span>
+            </span>
+            <span className={`mt-1 hidden text-[9px] font-extrabold uppercase tracking-[0.22em] sm:block ${solid ? "text-slate-500" : "text-white/65"}`}>
+              JLPT and career preparation
             </span>
           </span>
         </Link>
 
-        {/* Navigation Links - Desktop */}
         <nav
-          className={`hidden md:flex items-center gap-8 font-extrabold text-[11px] tracking-wider uppercase transition-colors ${isScrolled ? "text-[#1C1C1C]" : "text-white/90"
+          className={`hidden items-center gap-1 rounded-full p-1.5 text-[11px] font-black uppercase tracking-[0.12em] md:flex ${solid
+            ? "border border-orange-100 bg-white/80 text-slate-700 shadow-inner shadow-orange-50"
+            : "border border-white/15 bg-white/10 text-white/90"
             }`}
+          aria-label="Primary navigation"
         >
-          {navLinks.map((link) => (
-            <Link
-              key={link.label}
-              href={link.href}
-              className={`hover:text-[#F97316] transition-colors rounded-md p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] ${!isScrolled ? "hover:text-white" : ""
-                }`}
-            >
-              {link.label}
-            </Link>
-          ))}
+          {navLinks.map((link) => {
+            const active = link.match === "/" ? pathname === "/" : pathname === link.match || pathname.startsWith(`${link.match}/`);
+
+            return (
+              <Link
+                key={link.label}
+                href={link.href}
+                className={`rounded-full px-4 py-2.5 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] ${active
+                  ? "bg-[#F97316] text-white shadow-[0_10px_22px_rgba(249,115,22,0.20)]"
+                  : solid
+                    ? "hover:bg-orange-50 hover:text-[#EA580C]"
+                    : "hover:bg-white/15 hover:text-white"
+                  }`}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
         </nav>
 
-        {/* Action Button & Language - Desktop */}
-        <div className="hidden md:flex items-center gap-4">
+        <div className="hidden items-center gap-3 md:flex">
           {isLoggedIn ? (
-            <div className="flex items-center gap-4 relative" ref={profileRef}>
-              {/* Notification Bell */}
-              <button className="p-2 text-slate-400 hover:text-[#F97316] transition-colors rounded-full relative cursor-pointer">
-                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"
-                  />
+            <div className="relative flex items-center gap-3" ref={profileRef}>
+              <button
+                className={`relative flex h-10 w-10 items-center justify-center rounded-2xl border transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] ${solid
+                  ? "border-orange-100 bg-white text-slate-500 hover:border-orange-200 hover:text-[#F97316]"
+                  : "border-white/15 bg-white/10 text-white/75 hover:bg-white/20 hover:text-white"
+                  }`}
+                aria-label="Notifications"
+              >
+                <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
                 </svg>
-                <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-red-500" />
+                <span className="absolute right-2 top-2 h-2.5 w-2.5 rounded-full border-2 border-white bg-red-500" />
               </button>
 
-              {/* Profile Avatar */}
               <button
                 onClick={() => setIsProfileOpen(!isProfileOpen)}
-                className="w-9 h-9 rounded-full bg-[#F97316]/15 hover:bg-[#F97316]/25 border border-[#F97316]/40 flex items-center justify-center overflow-hidden transition-colors cursor-pointer"
+                className="flex h-11 items-center gap-2 rounded-full border border-orange-200 bg-white px-2 py-1 pr-3 shadow-sm transition-all duration-200 hover:border-[#F97316]/50 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]"
               >
-                <img
-                  src="https://rikijepang.com/_nuxt/img/whatsapp.09e31cf.png"
-                  alt="Profile Avatar"
-                  className="w-7 h-7 object-contain"
-                />
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-orange-100 text-sm font-black text-[#F97316]">
+                  {userEmail ? userEmail.charAt(0).toUpperCase() : "A"}
+                </span>
+                <span className="max-w-28 truncate text-xs font-black text-slate-700">
+                  Akun
+                </span>
               </button>
 
-              {/* Profile Dropdown Menu */}
               {isProfileOpen && (
-                <div className="absolute right-0 top-[110%] w-52 bg-white border border-slate-100/80 rounded-2xl shadow-xl z-50 py-2 text-xs font-bold text-slate-700 animate-fadeIn">
-                  <div className="px-4 py-2 border-b border-slate-100 flex flex-col gap-0.5 text-left">
-                    <span className="text-[10px] text-slate-400 font-extrabold uppercase tracking-wider">
-                      Akun Aktif
+                <div className="absolute right-0 top-[120%] z-50 w-60 rounded-3xl border border-orange-100 bg-white p-2 text-xs font-bold text-slate-700 shadow-[0_24px_70px_rgba(15,23,42,0.16)] animate-fadeIn">
+                  <div className="rounded-2xl bg-orange-50 px-4 py-3 text-left">
+                    <span className="text-[10px] font-black uppercase tracking-[0.16em] text-[#F97316]">
+                      Akun aktif
                     </span>
-                    <span className="truncate text-slate-800 font-black">{userEmail}</span>
+                    <span className="mt-1 block truncate font-black text-slate-900">{userEmail}</span>
                   </div>
-                  <Link
-                    href="#"
-                    className="w-full px-4 py-2.5 hover:bg-slate-50 text-left block transition-colors"
-                  >
-                    Informasi pribadi
-                  </Link>
-                  <Link
-                    href="#"
-                    className="w-full px-4 py-2.5 hover:bg-slate-50 text-left block transition-colors"
-                  >
-                    Riwayat Tes
-                  </Link>
-                  <Link
-                    href="#"
-                    className="w-full px-4 py-2.5 hover:bg-slate-50 text-left block transition-colors"
-                  >
-                    Kursus saya
-                  </Link>
-                  <Link
-                    href="#"
-                    className="w-full px-4 py-2.5 hover:bg-slate-50 text-left block transition-colors"
-                  >
-                    Kelas saya
-                  </Link>
-                  <hr className="border-slate-100 my-1" />
+                  {["Informasi pribadi", "Riwayat Tes", "Kursus saya", "Kelas saya"].map((item) => (
+                    <Link
+                      key={item}
+                      href="#"
+                      className="mt-1 block rounded-2xl px-4 py-2.5 text-left transition-colors hover:bg-slate-50"
+                    >
+                      {item}
+                    </Link>
+                  ))}
                   <button
                     onClick={handleLogout}
-                    className="w-full px-4 py-2.5 text-red-500 hover:bg-red-50 text-left block transition-colors cursor-pointer"
+                    className="mt-1 w-full rounded-2xl px-4 py-2.5 text-left font-black text-red-500 transition-colors hover:bg-red-50"
                   >
                     Keluar
                   </button>
@@ -195,94 +186,89 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
           ) : (
             <Link
               href="/login"
-              className={`px-5 py-2 rounded-lg font-bold text-xs transition-all shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-offset-2 ${isScrolled
-                ? "bg-[#F97316] hover:bg-[#EA580C] text-white"
-                : "bg-white/10 hover:bg-white text-white hover:text-slate-900 border border-white/25 backdrop-blur-md"
-                }`}
+              className="rounded-2xl bg-[#F97316] px-5 py-3 text-xs font-black uppercase tracking-[0.08em] text-white shadow-[0_14px_30px_rgba(249,115,22,0.24)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#EA580C] active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-offset-2"
             >
               Masuk
             </Link>
           )}
 
-          {/* Indonesian Flag Icon */}
           <div
-            className="w-5 h-3.5 border border-slate-200/50 relative overflow-hidden rounded-xs shrink-0 shadow-xs"
-            aria-hidden="true"
+            className="relative h-7 w-10 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm"
+            aria-label="Bahasa Indonesia"
+            role="img"
           >
-            <div className="w-full h-1/2 bg-red-600"></div>
-            <div className="w-full h-1/2 bg-white"></div>
+            <div className="h-1/2 w-full bg-red-600" />
+            <div className="h-1/2 w-full bg-white" />
           </div>
         </div>
 
-        {/* Mobile Menu Button */}
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className={`md:hidden p-2 transition-colors rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] ${isScrolled ? "text-slate-600 hover:text-[#F97316]" : "text-white hover:text-white/80"
-            }`}
+          className={`flex h-11 w-11 items-center justify-center rounded-2xl border transition-all duration-200 md:hidden ${solid
+            ? "border-orange-100 bg-white text-slate-700 shadow-sm"
+            : "border-white/15 bg-white/10 text-white"
+            } focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]`}
           aria-label="Toggle Menu"
         >
           {mobileMenuOpen ? (
-            <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" />
             </svg>
           ) : (
-            <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M4 6h16M4 12h16m-7 6h7" />
+            <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M4 7h16M8 12h12M12 17h8" />
             </svg>
           )}
         </button>
       </div>
 
-      {/* Mobile Navigation Dropdown */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-white border-t border-slate-100 py-4 px-6 flex flex-col gap-4 shadow-lg text-left">
-          {navLinks.map((link) => (
-            <Link
-              key={link.label}
-              href={link.href}
-              onClick={() => setMobileMenuOpen(false)}
-              className="font-extrabold text-xs tracking-wider text-[#1C1C1C] uppercase rounded-md p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]"
-            >
-              {link.label}
-            </Link>
-          ))}
+        <div className="border-t border-orange-100 bg-[#fffaf5]/98 px-4 py-4 shadow-[0_22px_50px_rgba(15,23,42,0.12)] backdrop-blur-xl md:hidden">
+          <nav className="grid gap-2" aria-label="Mobile navigation">
+            {navLinks.map((link) => {
+              const active = link.match === "/" ? pathname === "/" : pathname === link.match || pathname.startsWith(`${link.match}/`);
 
-          <hr className="border-slate-100 my-1" />
+              return (
+                <Link
+                  key={link.label}
+                  href={link.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`rounded-2xl px-4 py-3 text-sm font-black uppercase tracking-[0.08em] transition-colors ${active
+                    ? "bg-[#F97316] text-white"
+                    : "bg-white text-slate-800 hover:bg-orange-50 hover:text-[#EA580C]"
+                    }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
+          </nav>
 
-          {isLoggedIn ? (
-            <div className="flex flex-col gap-3">
-              <div className="px-1 text-[10px] text-slate-400 font-extrabold uppercase tracking-wider">
-                Akun Aktif: <span className="text-slate-700 font-black">{userEmail}</span>
-              </div>
+          <div className="mt-4 flex items-center gap-3">
+            {isLoggedIn ? (
               <button
                 onClick={() => {
                   setMobileMenuOpen(false);
                   handleLogout();
                 }}
-                className="w-full py-2.5 rounded-lg font-bold text-xs bg-red-500 text-white text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+                className="w-full rounded-2xl bg-red-500 py-3 text-sm font-black text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
               >
                 Keluar
               </button>
-            </div>
-          ) : (
-            <div className="flex items-center justify-between gap-4">
+            ) : (
               <Link
                 href="/login"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full py-2 rounded-lg font-bold text-xs bg-[#F97316] text-white text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]"
+                className="w-full rounded-2xl bg-[#F97316] py-3 text-center text-sm font-black text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]"
               >
                 Masuk
               </Link>
-              {/* Indonesian Flag Icon */}
-              <div
-                className="w-7 h-5 border border-slate-200 relative overflow-hidden rounded-xs shrink-0 shadow-xs"
-                aria-hidden="true"
-              >
-                <div className="w-full h-1/2 bg-red-600"></div>
-                <div className="w-full h-1/2 bg-white"></div>
-              </div>
+            )}
+            <div className="h-8 w-12 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm" aria-hidden="true">
+              <div className="h-1/2 w-full bg-red-600" />
+              <div className="h-1/2 w-full bg-white" />
             </div>
-          )}
+          </div>
         </div>
       )}
     </header>

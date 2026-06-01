@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import Link from "next/link";
+import React, { useState } from "react";
+import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
@@ -27,7 +27,6 @@ interface CourseDetails {
 
 export default function Home() {
   // States
-  const [activeLevel, setActiveLevel] = useState<string>("JLPT N3");
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
   const [selectedCourse, setSelectedCourse] = useState<CourseDetails | null>(null);
 
@@ -139,35 +138,136 @@ export default function Home() {
     <div className="min-h-screen bg-white flex flex-col font-sans select-none text-[#1C1C1C] relative">
 
       {/* ==================== 1. HEADER (NAVBAR) ==================== */}
-      <Navbar transparentOnTop />
+      <Navbar />
 
-      {/* ==================== 2. PREMIUM SCENIC HERO SECTION ==================== */}
-      <section className="relative w-full min-h-[660px] md:min-h-[820px] bg-slate-900 overflow-hidden flex flex-col items-center justify-between pt-32 pb-12">
-        {/* Full-bleed background image of Yasaka Pagoda Kyoto at sunset */}
-        <div className="absolute inset-0 z-0">
-          <img
-            src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?q=80&w=1920&auto=format&fit=crop"
-            alt="Scenic Japan Yasaka Pagoda sunset"
-            className="w-full h-full object-cover select-none brightness-95 contrast-105"
-            draggable={false}
-            width={1920}
-            height={1080}
-            fetchPriority="high"
+      {/* ==================== 2. IMAGE-ONLY HERO SECTION ==================== */}
+      <section className="relative w-full min-h-[760px] bg-white overflow-hidden md:min-h-0" style={{ paddingTop: "72px" }}>
+        <Image
+          src="/hero.png"
+          alt="Belajar Bahasa Jepang jadi lebih mudah bersama Imam MGK Academy"
+          width={1672}
+          height={941}
+          priority
+          className="absolute right-0 top-[10.5rem] h-auto w-[50rem] max-w-none select-none md:hidden"
+          sizes="50rem"
+        />
+        <Image
+          src="/hero.png"
+          alt="Belajar Bahasa Jepang jadi lebih mudah bersama Imam MGK Academy"
+          width={1672}
+          height={941}
+          priority
+          className="hidden w-full h-auto select-none md:block"
+          sizes="100vw"
+        />
+        <div
+          className="absolute inset-0 md:hidden"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(255,250,244,0.98) 0%, rgba(255,250,244,0.9) 42%, rgba(255,250,244,0.48) 100%), linear-gradient(90deg, rgba(255,250,244,0.99) 0%, rgba(255,250,244,0.88) 58%, rgba(255,250,244,0.34) 100%)",
+          }}
+        />
+        <div className="absolute left-0 right-0 top-[72px] bottom-0 flex items-start pt-8 pointer-events-none sm:pt-12 md:items-center md:pt-0">
+          <div className="w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+            <div className="max-w-[34rem] animate-slideUp lg:max-w-[43rem]">
+              <span className="inline-flex w-fit items-center gap-2 rounded-md border border-[#F97316]/55 bg-white/72 px-3 py-2 text-[10px] font-black uppercase tracking-[0.08em] text-[#F97316] shadow-sm shadow-orange-200/20 backdrop-blur-md sm:px-4 sm:text-xs">
+                <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.4} aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M3 7.5 12 3l9 4.5-9 4.5L3 7.5Z" />
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M7 10v4.5c0 1.7 2.2 3 5 3s5-1.3 5-3V10" />
+                </svg>
+                Platform Ujian JLPT & Karier di Jepang
+              </span>
+              <h1 className="mt-7 text-[2.85rem] font-black uppercase leading-[0.98] tracking-tight text-[#1B2030] text-balance sm:text-6xl lg:text-[4.9rem]">
+                Belajar{" "}
+                <span className="block text-[#F97316]">Bahasa Jepang</span>{" "}
+                <span className="block">Jadi Lebih Mudah!</span>
+              </h1>
+              <p className="mt-5 max-w-[28rem] text-[15px] font-bold leading-relaxed text-[#303748] text-balance sm:text-lg lg:text-xl">
+                Platform terlengkap untuk persiapan JLPT, tryout, dan karier di Jepang. Belajar interaktif, modern, dan terpercaya untuk masa depanmu.
+              </p>
+
+              <div className="mt-8 grid max-w-[34rem] grid-cols-2 gap-x-4 gap-y-5 pointer-events-auto sm:mt-10 sm:grid-cols-4 sm:gap-x-0 lg:max-w-[41rem]">
+                {[
+                  {
+                    title: "Materi Lengkap",
+                    text: "Dari N5 hingga N1, tersusun sistematis.",
+                    icon: (
+                      <svg className="h-9 w-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} aria-hidden="true">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M4 5.5c1.7-.8 3.5-.8 5.2 0 1 .5 1.8 1.3 2.8 1.3s1.8-.8 2.8-1.3c1.7-.8 3.5-.8 5.2 0V19c-1.7-.8-3.5-.8-5.2 0-1 .5-1.8 1.3-2.8 1.3S10.2 19.5 9.2 19c-1.7-.8-3.5-.8-5.2 0V5.5Z" />
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.8v13.5" />
+                      </svg>
+                    ),
+                  },
+                  {
+                    title: "Tryout Akurat",
+                    text: "Evaluasi rutin dengan sistem yang terpercaya.",
+                    icon: (
+                      <svg className="h-9 w-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} aria-hidden="true">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M8 4h8l1 3h2v13H5V7h2l1-3Z" />
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4M9 17h6" />
+                      </svg>
+                    ),
+                  },
+                  {
+                    title: "Kelas Interaktif",
+                    text: "Belajar langsung dengan pengajar via Zoom.",
+                    icon: (
+                      <svg className="h-9 w-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} aria-hidden="true">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M4 7.5A2.5 2.5 0 0 1 6.5 5h8A2.5 2.5 0 0 1 17 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-8A2.5 2.5 0 0 1 4 16.5v-9Z" />
+                        <path strokeLinecap="round" strokeLinejoin="round" d="m17 10 4-2.5v9L17 14" />
+                      </svg>
+                    ),
+                  },
+                  {
+                    title: "Akses Fleksibel",
+                    text: "Belajar kapan saja sesuai kebutuhanmu.",
+                    icon: (
+                      <svg className="h-9 w-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} aria-hidden="true">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M12 3 20 6.5v5.7c0 4.2-3.2 7.3-8 8.8-4.8-1.5-8-4.6-8-8.8V6.5L12 3Z" />
+                        <path strokeLinecap="round" strokeLinejoin="round" d="m8.8 12.2 2.1 2.1 4.6-5" />
+                      </svg>
+                    ),
+                  },
+                ].map((item, index) => (
+                  <div
+                    key={item.title}
+                    className={`flex flex-col items-start text-left text-[#F97316] sm:items-center sm:text-center ${index > 0 ? "sm:border-l sm:border-orange-200/80" : ""}`}
+                  >
+                    <div className="mb-3">{item.icon}</div>
+                    <h2 className="text-[11px] font-black uppercase tracking-tight text-[#1B2030] sm:text-xs">
+                      {item.title}
+                    </h2>
+                    <p className="mt-1.5 max-w-[9.5rem] text-[10px] font-semibold leading-relaxed text-[#414A5C] sm:text-[11px]">
+                      {item.text}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+        {/* Full-bleed illustrated learning backdrop */}
+        <div className="hidden">
+          <Image
+            src="/images/hero/japanese-education-hero-bg.png"
+            alt=""
+            fill
+            aria-hidden="true"
+            className="object-cover object-center"
           />
-          {/* Subtle cinematic blur to reduce background busy-ness */}
-          <div className="absolute inset-0 backdrop-blur-[2px] z-[5]" />
-          {/* Balanced premium gradient overlay (Point 1) */}
           <div
-            className="absolute inset-0 z-[6]"
+            className="absolute inset-0"
             style={{
-              background: 'linear-gradient(to bottom, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.45) 50%, rgba(255, 255, 255, 1) 100%)'
+              background:
+                "linear-gradient(90deg, rgba(8,17,31,0.70) 0%, rgba(8,17,31,0.58) 46%, rgba(8,17,31,0.36) 100%), linear-gradient(180deg, rgba(8,17,31,0.52) 0%, rgba(8,17,31,0.26) 46%, rgba(255,255,255,0.94) 100%)",
             }}
           />
+          <div className="absolute inset-x-0 bottom-0 h-64 bg-gradient-to-b from-transparent via-white/70 to-white" />
         </div>
 
         {/* Giant Background Outline Text "JAPAN" (Point 6) */}
         <div
-          className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-[7] overflow-hidden"
+          className="hidden"
           style={{
             transform: 'translateY(-60px)'
           }}
@@ -175,7 +275,7 @@ export default function Home() {
           <span
             className="text-[12rem] sm:text-[18rem] md:text-[24rem] font-black tracking-[0.15em] leading-none uppercase opacity-35"
             style={{
-              WebkitTextStroke: '2px rgba(255, 255, 255, 0.12)',
+              WebkitTextStroke: '2px rgba(255, 255, 255, 0.10)',
               color: 'transparent',
             }}
           >
@@ -183,8 +283,30 @@ export default function Home() {
           </span>
         </div>
 
+        <div className="hidden">
+          <span className="hero-study-token left-[9%] top-[34%] hidden md:block">あ</span>
+          <span className="hero-study-token right-[12%] top-[52%] hidden md:block">漢</span>
+          <span className="hero-study-token left-[21%] bottom-[22%] hidden md:block">N3</span>
+          <span className="hero-study-token right-[30%] bottom-[18%] hidden md:block">合格</span>
+        </div>
+
+        {/* Brand Mascot Accent */}
+        <div
+          className="hidden"
+          style={{ right: "max(2rem, calc((100vw - 72rem) / 2))" }}
+        >
+          <Image
+            src="/images/mascot/imam-mgk-fox-mascot.png"
+            alt="Maskot rubah Imam MGK Academy"
+            width={440}
+            height={440}
+            className="object-contain drop-shadow-lg"
+            style={{ height: "clamp(17rem, 24vw, 22rem)", width: "auto" }}
+          />
+        </div>
+
         {/* Center Content Area */}
-        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center flex flex-col items-center justify-center flex-grow">
+        <div className="hidden">
           {/* Main Headline (Point 6) */}
           <h1 className="text-white font-black text-4xl sm:text-6xl md:text-7xl tracking-tight leading-tight uppercase mb-4 drop-shadow-md animate-fadeIn text-balance">
             Belajar Bahasa Jepang
@@ -226,10 +348,21 @@ export default function Home() {
               Lihat Kelas
             </a>
           </div>
+
+          <div className="mt-8 md:hidden animate-slideUp pointer-events-none">
+            <Image
+              src="/images/mascot/imam-mgk-fox-mascot.png"
+              alt="Maskot rubah Imam MGK Academy"
+              width={240}
+              height={240}
+              className="object-contain drop-shadow-lg"
+              style={{ height: "clamp(10rem, 45vw, 12rem)", width: "auto" }}
+            />
+          </div>
         </div>
 
         {/* Floating Stats Bar (Premium Unified Capsule Design) */}
-        <div className="relative z-10 w-full max-w-5xl mx-auto px-4 mt-16 md:mt-24 animate-slideUp">
+        <div className="hidden">
           <div className="bg-white/80 backdrop-blur-xl border border-white/60 shadow-xl shadow-slate-200/25 rounded-2xl py-6 px-8 md:px-12 flex flex-col md:flex-row items-center justify-between gap-6 md:gap-4">
 
             {/* Stat 1 */}
@@ -602,12 +735,13 @@ export default function Home() {
           {/* Right Contact details & Mascot */}
           <div className="flex flex-col sm:flex-row items-center gap-4.5 z-10 shrink-0">
             {/* Cartoon Mascot */}
-            <img
-              src="https://rikijepang.com/_nuxt/img/whatsapp.09e31cf.png"
+            <Image
+              src="/images/mascot/imam-mgk-fox-mascot.png"
               alt="imammgkacademy.com Mascot"
-              className="h-16 w-auto object-contain select-none"
-              width={64}
-              height={64}
+              className="object-contain select-none drop-shadow-sm"
+              style={{ height: "5rem", width: "auto" }}
+              width={120}
+              height={120}
               loading="lazy"
             />
             {/* Phone Capsule */}
@@ -783,6 +917,15 @@ export default function Home() {
         .no-scrollbar {
           -ms-overflow-style: none;
           scrollbar-width: none;
+        }
+        .hero-study-token {
+          position: absolute;
+          color: rgba(255, 255, 255, 0.08);
+          font-size: clamp(3.5rem, 8vw, 8rem);
+          font-weight: 900;
+          line-height: 1;
+          letter-spacing: 0;
+          text-shadow: 0 0 44px rgba(249, 115, 22, 0.18);
         }
       `}</style>
 

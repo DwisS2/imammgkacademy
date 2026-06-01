@@ -46,6 +46,87 @@ body {
   display: none;
 }
 
+.theory-kanji-stroke svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.theory-kanji-stroke path {
+  stroke: #111827;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.theory-rich-title h1,
+.theory-rich-title h2,
+.theory-rich-title h3 {
+  margin: 0;
+  font: inherit;
+}
+
+.theory-rich-copy p {
+  margin: 0.75rem 0;
+}
+
+.theory-rich-copy strong {
+  color: #f97316;
+}
+
+.theory-rich-copy ruby {
+  ruby-position: over;
+}
+
+.theory-rich-copy rt {
+  color: #f97316;
+  font-size: 0.62em;
+  font-weight: 800;
+}
+
+.theory-study-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.theory-study-detail {
+  order: 2;
+}
+
+.theory-study-list {
+  order: 1;
+}
+
+@media (min-width: 1024px) {
+  .theory-study-grid {
+    grid-template-columns: minmax(280px, 340px) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .theory-study-list {
+    position: sticky;
+    top: 6rem;
+    max-height: calc(100dvh - 7rem);
+    overflow-y: auto;
+    order: 1;
+    padding-right: 0.25rem;
+  }
+
+  .theory-study-detail {
+    position: static;
+    order: 2;
+  }
+
+  .theory-item-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (min-width: 1536px) {
+  .theory-study-grid {
+    grid-template-columns: minmax(320px, 380px) minmax(0, 1fr);
+  }
+}
+
 @media (max-width: 640px) {
   .kaigo-rich-text:has(rt) {
     line-height: 2;
@@ -77,6 +158,12 @@ body {
   }
 }
 
+@keyframes theory-stroke-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
 .loading-mascot-bounce {
   animation: loading-mascot-bounce 1.15s ease-in-out infinite;
 }
@@ -89,7 +176,8 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .loading-mascot-bounce,
-  .loading-progress {
+  .loading-progress,
+  .theory-kanji-stroke path {
     animation-duration: 0.01ms;
     animation-iteration-count: 1;
   }

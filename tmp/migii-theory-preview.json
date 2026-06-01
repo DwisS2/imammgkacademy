@@ -1,0 +1,3390 @@
+[
+  {
+    "id": "migii-n5-kanji-u1-76",
+    "remoteId": "6682547df337868e205578aa",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-kanji",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "kanji",
+    "typeLabel": "Kanji",
+    "unit": 1,
+    "itemId": 76,
+    "title": "一",
+    "kanji": "一",
+    "meaning": "satu; satu radikal (no.1)",
+    "onyomi": "イチ イツ",
+    "kunyomi": "ひと- ひと.つ",
+    "strokeCount": 1,
+    "strokeSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"109\" height=\"109\" viewBox=\"0 0 109 109\"><g id=\"kvg:StrokePaths_04e00\" style=\"fill:none;stroke:#000000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;\"><g id=\"kvg:04e00\" kvg:element=\"一\" kvg:radical=\"general\"><path id=\"kvg:04e00-s1\" kvg:type=\"㇐\" d=\"M11,54.25c3.19,0.62,6.25,0.75,9.73,0.5c20.64-1.5,50.39-5.12,68.58-5.24c3.6-0.02,5.77,0.24,7.57,0.49\"/></g></g><g id=\"kvg:StrokeNumbers_04e00\" style=\"font-size:8;fill:#808080\"><text transform=\"matrix(1 0 0 1 4.25 54.13)\">1</text></g></svg>",
+    "examples": [
+      {
+        "id": 8808,
+        "text": "マークは一度も舞台で演じたことがなく、不安だった。",
+        "meaning": "Mark tidak pernah berakting di atas panggung dan dia merasa tidak nyaman."
+      },
+      {
+        "id": 5311,
+        "text": "一言も彼は口にしなかった。",
+        "meaning": "Dia tidak berkata sepatah kata pun."
+      },
+      {
+        "id": 3346,
+        "text": "吹雪はまる一週間荒れ狂った。",
+        "meaning": "Badai salju mengamuk selama seminggu penuh."
+      },
+      {
+        "id": 6367,
+        "text": "ここから一番近い銀行はどこですか？",
+        "meaning": "Di mana bank yang paling dekat dari sini?"
+      },
+      {
+        "id": 8827,
+        "text": "彼は私にもう一度挑戦するようにと励ましてくれた。",
+        "meaning": "Dia menyemangati saya untuk mencoba lagi."
+      },
+      {
+        "id": 3018,
+        "text": "一緒に行かない？",
+        "meaning": "Mau pergi bareng?"
+      },
+      {
+        "id": 447,
+        "text": "一月は年の一番目の月です。",
+        "meaning": "Januari adalah bulan pertama tahun ini."
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-kanji-u1-100",
+    "remoteId": "6682547df337868e205578c2",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-kanji",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "kanji",
+    "typeLabel": "Kanji",
+    "unit": 1,
+    "itemId": 100,
+    "title": "右",
+    "kanji": "右",
+    "meaning": "Baik",
+    "onyomi": "ウ ユウ",
+    "kunyomi": "みぎ",
+    "strokeCount": 5,
+    "strokeSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"109\" height=\"109\" viewBox=\"0 0 109 109\"><g id=\"kvg:StrokePaths_053f3\" style=\"fill:none;stroke:#000000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;\"><g id=\"kvg:053f3\" kvg:element=\"右\"><path id=\"kvg:053f3-s1\" kvg:type=\"㇒\" d=\"M53.5,21.5c0.62,1.12,0.69,2.23,0.25,4C49.62,42,39.5,61,25.25,74.25\"/><path id=\"kvg:053f3-s2\" kvg:type=\"㇐\" d=\"M13,42.15c1.9,0.56,5.9,0.52,7.79,0.34c23.41-2.24,49.76-5.74,67.67-6.3c3.24-0.1,6.45,0.31,9.17,0.81\"/><g id=\"kvg:053f3-g1\" kvg:element=\"口\" kvg:radical=\"general\"><path id=\"kvg:053f3-s3\" kvg:type=\"㇑\" d=\"M41.75,66.5c0.75,0.75,1.35,1.93,1.54,2.95c0.94,5,2.38,16.66,3.07,22.76c0.24,2.15,0.39,2.8,0.39,3.54\"/><path id=\"kvg:053f3-s4\" kvg:type=\"㇕b\" d=\"M43.25,68c5.25-0.5,29.75-3.25,37-3.75c1.75-0.12,3.24,1.52,3,2.75c-1,5.12-3.38,18-4.5,23.25\"/><path id=\"kvg:053f3-s5\" kvg:type=\"㇐b\" d=\"M47,93.25c5.79-0.2,19.51-1.58,28.25-2.23c2.21-0.17,4.18-0.27,5.75-0.27\"/></g></g></g><g id=\"kvg:StrokeNumbers_053f3\" style=\"font-size:8;fill:#808080\"><text transform=\"matrix(1 0 0 1 47 20)\">1</text><text transform=\"matrix(1 0 0 1 8.25 40)\">2</text><text transform=\"matrix(1 0 0 1 37.25 78.63)\">3</text><text transform=\"matrix(1 0 0 1 45.75 64.50)\">4</text><text transform=\"matrix(1 0 0 1 51.75 89.43)\">5</text></g></svg>",
+    "examples": [
+      {
+        "id": 2147,
+        "text": "左に曲がれば、そのレストランは右手にあります。",
+        "meaning": "Berbelok ke kiri, Anda akan menemukan restoran di sebelah kanan Anda."
+      },
+      {
+        "id": 6567,
+        "text": "次の交差点を右に曲がってください。",
+        "meaning": "Tolong belok kanan di persimpangan berikutnya."
+      },
+      {
+        "id": 7844,
+        "text": "次の交差点を右に曲がってください。",
+        "meaning": "Tolong belok kanan di persimpangan berikutnya."
+      },
+      {
+        "id": 6566,
+        "text": "右に曲がってください。",
+        "meaning": "Tolong belok kanan."
+      },
+      {
+        "id": 3099,
+        "text": "次の交差点を右に曲がってください。",
+        "meaning": "Tolong belok kanan di persimpangan berikutnya."
+      },
+      {
+        "id": 7842,
+        "text": "回れ右！",
+        "meaning": "Balik kanan!"
+      },
+      {
+        "id": 7846,
+        "text": "左に曲がれば、そのレストランは右手にあります。",
+        "meaning": "Berbelok ke kiri, Anda akan menemukan restoran di sebelah kanan Anda."
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-kanji-u2-873",
+    "remoteId": "6682547df337868e20557bc7",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-kanji",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "kanji",
+    "typeLabel": "Kanji",
+    "unit": 2,
+    "itemId": 873,
+    "title": "校",
+    "kanji": "校",
+    "meaning": "ujian; sekolah; pencetakan; bukti; koreksi",
+    "onyomi": "コウ キョウ",
+    "strokeCount": 10,
+    "strokeSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"109\" height=\"109\" viewBox=\"0 0 109 109\"><g id=\"kvg:StrokePaths_06821\" style=\"fill:none;stroke:#000000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;\"><g id=\"kvg:06821\" kvg:element=\"校\"><g id=\"kvg:06821-g1\" kvg:element=\"木\" kvg:position=\"left\" kvg:radical=\"general\"><path id=\"kvg:06821-s1\" kvg:type=\"㇐\" d=\"M11.53,40.68c1.1,0.32,2.6,0.45,4.53,0.32c5.4-0.35,16.57-3,23.14-4.04c1.25-0.2,2.3-0.18,3.07,0\"/><path id=\"kvg:06821-s2\" kvg:type=\"㇑\" d=\"M28.99,17.25c1.07,1.07,1.76,3.25,1.76,5.25c0,0.77-0.03,48.09-0.18,65.25c-0.03,3.03-0.05,5.16-0.07,6\"/><path id=\"kvg:06821-s3\" kvg:type=\"㇒\" d=\"M30.25,40.75c0,1.25-0.49,2.66-0.96,3.77C25.28,53.91,20.88,62.25,15,70\"/><path id=\"kvg:06821-s4\" kvg:type=\"㇔/㇏\" d=\"M33.75,51.25c2.75,1.5,6,5.25,7.25,7.75\"/></g><g id=\"kvg:06821-g2\" kvg:element=\"交\" kvg:position=\"right\" kvg:phon=\"交\"><g id=\"kvg:06821-g3\" kvg:element=\"亠\"><path id=\"kvg:06821-s5\" kvg:type=\"㇑a\" d=\"M66.39,15.5c0.99,0.99,1.38,1.88,1.38,3.62c0,4.25-0.02,7.62-0.08,10.41\"/><path id=\"kvg:06821-s6\" kvg:type=\"㇐\" d=\"M48.12,31.71c2.3,0.29,3.9,0.44,6.09,0.2c10.28-1.16,20.32-2.66,32.45-3.53c2.35-0.17,4.03-0.01,5.33,0.32\"/></g><g id=\"kvg:06821-g4\" kvg:element=\"父\"><path id=\"kvg:06821-s7\" kvg:type=\"㇒\" d=\"M59.24,38.93c0.2,0.53,0.06,2.27-0.4,3.14C57,45.5,53.75,49.5,50,52.5\"/><path id=\"kvg:06821-s8\" kvg:type=\"㇔\" d=\"M79.27,38.5c4.34,3.07,8.73,8.68,10.9,12.41\"/><path id=\"kvg:06821-s9\" kvg:type=\"㇒\" d=\"M79.15,49.18c0.35,1.32,0.17,2.62-0.54,4.18C72.25,67.25,58.75,83.25,44,91.25\"/><path id=\"kvg:06821-s10\" kvg:type=\"㇏\" d=\"M55.95,55.88c6.3,3.37,21.64,22.12,31.45,30.33c2.64,2.21,5.07,4.15,8.6,4.44\"/></g></g></g></g><g id=\"kvg:StrokeNumbers_06821\" style=\"font-size:8;fill:#808080\"><text transform=\"matrix(1 0 0 1 5.50 41.50)\">1</text><text transform=\"matrix(1 0 0 1 18.75 16.50)\">2</text><text transform=\"matrix(1 0 0 1 19.50 52.50)\">3</text><text transform=\"matrix(1 0 0 1 35.50 49.50)\">4</text><text transform=\"matrix(1 0 0 1 58.50 12.50)\">5</text><text transform=\"matrix(1 0 0 1 47.25 28.50)\">6</text><text transform=\"matrix(1 0 0 1 50.50 41.50)\">7</text><text transform=\"matrix(1 0 0 1 70.50 40.50)\">8</text><text transform=\"matrix(1 0 0 1 71.50 50.50)\">9</text><text transform=\"matrix(1 0 0 1 61.50 58.50)\">10</text></g></svg>",
+    "examples": [
+      {
+        "id": 5760,
+        "text": "校長先生と何処で会ったのですか。",
+        "meaning": "Di mana Anda menemukan kepala sekolah?"
+      },
+      {
+        "id": 5364,
+        "text": "トムたちは毎月学校の印刷機を使って生徒会報を発行している。",
+        "meaning": "Tom dan kawan-kawannya setiap bulan menggunakan printer sekolah untuk mempublikasikan buletin OSIS."
+      },
+      {
+        "id": 7344,
+        "text": "彼女は、学校に遅れる傾向がある。",
+        "meaning": "Dia suka terlambat ke sekolah."
+      },
+      {
+        "id": 7343,
+        "text": "彼女は学校に遅れがちだ。",
+        "meaning": "Dia suka terlambat ke sekolah."
+      },
+      {
+        "id": 9116,
+        "text": "彼は学校では君よりはるかに成績がよい。",
+        "meaning": "Dia nilainya jauh lebih baik darimu di sekolah."
+      },
+      {
+        "id": 5761,
+        "text": "校長は卒業生ひとりひとりに卒業証書を授与した。",
+        "meaning": "Kepala sekolah menyerahkan ijazah kepada masing-masing lulusan."
+      },
+      {
+        "id": 4723,
+        "text": "中学・高校では陰湿ないじめが増える傾向にあるという。",
+        "meaning": "Di SMP dan SMA, mereka mengatakan bentuk-bentuk intimidasi yang berbahaya sedang terjadibangkitnya."
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-kanji-u2-898",
+    "remoteId": "6682547df337868e20557be0",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-kanji",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "kanji",
+    "typeLabel": "Kanji",
+    "unit": 2,
+    "itemId": 898,
+    "title": "行",
+    "kanji": "行",
+    "meaning": "pergi; perjalanan; bawa; mengadakan; bertindak; garis; baris; bank",
+    "onyomi": "コウ ギョウ アン",
+    "kunyomi": "い.く ゆ.く -ゆ.き -ゆき -い.き -いき おこな.う おこ.なう",
+    "strokeCount": 6,
+    "strokeSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"109\" height=\"109\" viewBox=\"0 0 109 109\"><g id=\"kvg:StrokePaths_0884c\" style=\"fill:none;stroke:#000000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;\"><g id=\"kvg:0884c\" kvg:element=\"行\" kvg:radical=\"general\"><g id=\"kvg:0884c-g1\" kvg:element=\"彳\" kvg:position=\"left\"><path id=\"kvg:0884c-s1\" kvg:type=\"㇒\" d=\"M32.49,12c-0.12,1-0.45,1.9-1.1,2.62C28.29,18.06,22.2,22.6,12.5,28\"/><g id=\"kvg:0884c-g2\" kvg:element=\"亻\" kvg:variant=\"true\" kvg:original=\"人\"><path id=\"kvg:0884c-s2\" kvg:type=\"㇒\" d=\"M36.5,31.75c0.07,0.73,0.08,2.28-0.39,3.18C32.12,42.5,23.83,52.5,11,62.75\"/><path id=\"kvg:0884c-s3\" kvg:type=\"㇑\" d=\"M25.57,51.75c0.9,0.9,1.23,2.25,1.23,3.26c0,0.72,0.04,24.47-0.07,35.49c-0.02,2.19-0.04,3.87-0.07,4.75\"/></g></g><g id=\"kvg:0884c-g3\" kvg:position=\"right\"><path id=\"kvg:0884c-s4\" kvg:type=\"㇐\" d=\"M50.5,18.45c1.44,0.35,3.81,0.52,5.23,0.35c7.14-0.8,16.01-2.43,24.49-3.06c2.38-0.18,3.83-0.06,5.02,0.11\"/><path id=\"kvg:0884c-s5\" kvg:type=\"㇐\" d=\"M43.13,41.42c1.5,0.38,4.27,0.58,5.76,0.38c12.86-1.67,28.86-4.05,41.85-5.38c2.49-0.26,4.01,0.18,5.26,0.37\"/><path id=\"kvg:0884c-s6\" kvg:type=\"㇚\" d=\"M71.52,41.33c1.26,1.26,1.76,2.79,1.76,5.27c0,14.56-0.26,38.66-0.26,43.62c0,8.03-7.21-0.5-8.71-1.75\"/></g></g></g><g id=\"kvg:StrokeNumbers_0884c\" style=\"font-size:8;fill:#808080\"><text transform=\"matrix(1 0 0 1 25.75 10.50)\">1</text><text transform=\"matrix(1 0 0 1 28.50 31.50)\">2</text><text transform=\"matrix(1 0 0 1 19.50 65.50)\">3</text><text transform=\"matrix(1 0 0 1 49.50 15.50)\">4</text><text transform=\"matrix(1 0 0 1 43.50 38.50)\">5</text><text transform=\"matrix(1 0 0 1 64.50 50.50)\">6</text></g></svg>",
+    "examples": [
+      {
+        "id": 2152,
+        "text": "床屋に行きなさい。",
+        "meaning": "Pergi ke tukang cukur."
+      },
+      {
+        "id": 3403,
+        "text": "肘が痛むんだよ。病院に行こうかな。",
+        "meaning": "Sikuku benar-benar sakit. Kurasa aku harus pergi ke rumah sakit."
+      },
+      {
+        "id": 7894,
+        "text": "病気のため、私は外国へ行けなかった。",
+        "meaning": "Karena sakit, saya tidak bisa pergi ke luar negeri."
+      },
+      {
+        "id": 7450,
+        "text": "彼はテニスをしないで魚釣りに行った。",
+        "meaning": "Dia pergi memancing, bukannya bermain tenis."
+      },
+      {
+        "id": 7477,
+        "text": "彼女は日曜日には映画を見に行くのが常だった。",
+        "meaning": "Dulu dia biasa pergi ke bioskop pada hari Minggu."
+      },
+      {
+        "id": 8398,
+        "text": "正月の伝統的な行事が嫌いな人もある。",
+        "meaning": "Beberapa orang tidak menyukai ritual tradisional Tahun Baru."
+      },
+      {
+        "id": 6527,
+        "text": "彼は公用でパリへ行っている。",
+        "meaning": "Dia pergi ke Paris untuk urusan resmi."
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-kanji-u3-1455",
+    "remoteId": "6682547ef337868e20557e0d",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-kanji",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "kanji",
+    "typeLabel": "Kanji",
+    "unit": 3,
+    "itemId": 1455,
+    "title": "人",
+    "kanji": "人",
+    "meaning": "orang",
+    "onyomi": "ジン ニン",
+    "kunyomi": "ひと -り -と",
+    "strokeCount": 2,
+    "strokeSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"109\" height=\"109\" viewBox=\"0 0 109 109\"><g id=\"kvg:StrokePaths_04eba\" style=\"fill:none;stroke:#000000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;\"><g id=\"kvg:04eba\" kvg:element=\"人\" kvg:radical=\"general\"><path id=\"kvg:04eba-s1\" kvg:type=\"㇒\" d=\"M54.5,20c0.37,2.12,0.23,4.03-0.22,6.27C51.68,39.48,38.25,72.25,16.5,87.25\"/><path id=\"kvg:04eba-s2\" kvg:type=\"㇏\" d=\"M46,54.25c6.12,6,25.51,22.24,35.52,29.72c3.66,2.73,6.94,4.64,11.48,5.53\"/></g></g><g id=\"kvg:StrokeNumbers_04eba\" style=\"font-size:8;fill:#808080\"><text transform=\"matrix(1 0 0 1 45.50 19.50)\">1</text><text transform=\"matrix(1 0 0 1 52.50 55.63)\">2</text></g></svg>",
+    "examples": [
+      {
+        "id": 5509,
+        "text": "純粋に、ミクシィユーザーが言うところの「変な人」ってどんな人なのか、私にはいまいちわからないのだ。",
+        "meaning": "Aku tidak begitu mengerti apa yang dimaksud dengan sebutan \"orang aneh\" oleh para pengguna Mixi."
+      },
+      {
+        "id": 4058,
+        "text": "お前が犯人だ。",
+        "meaning": "Kamu adalah pelakunya."
+      },
+      {
+        "id": 5165,
+        "text": "人生を幸福にする為には、日常の瑣事を愛さなければならぬ。",
+        "meaning": "Agar hidup kita bahagia, kita harus mencintai hal-hal kecil di sekitar kita."
+      },
+      {
+        "id": 1469,
+        "text": "平均的長さは７時間４５分で、人間の多くが必要とする時間と大して変わらない。",
+        "meaning": "Durasi rata-rata adalah tujuh jam empat puluh lima menit, tidak jauh berbedadari apa yang banyak manusia butuhkan."
+      },
+      {
+        "id": 3213,
+        "text": "あの人形怖い。",
+        "meaning": "Boneka itu menyeramkan."
+      },
+      {
+        "id": 1779,
+        "text": "故人をしのんで、記念碑が建てられた。",
+        "meaning": "Sebuah monumen didirikan untuk mengenang almarhum."
+      },
+      {
+        "id": 2738,
+        "text": "孤児が５歳の時彼は２人の姉にであった。",
+        "meaning": "Anak yatim itu bertemu dengan dua saudara perempuannya ketika dia berusia lima tahun."
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-kanji-u3-1479",
+    "remoteId": "6682547ef337868e20557e25",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-kanji",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "kanji",
+    "typeLabel": "Kanji",
+    "unit": 3,
+    "itemId": 1479,
+    "title": "水",
+    "kanji": "水",
+    "meaning": "air",
+    "onyomi": "スイ",
+    "kunyomi": "みず みず-",
+    "strokeCount": 4,
+    "strokeSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"109\" height=\"109\" viewBox=\"0 0 109 109\"><g id=\"kvg:StrokePaths_06c34\" style=\"fill:none;stroke:#000000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;\"><g id=\"kvg:06c34\" kvg:element=\"水\" kvg:radical=\"general\"><path id=\"kvg:06c34-s1\" kvg:type=\"㇚\" d=\"M52.77,15.08c1.08,1.08,1.67,2.49,1.76,5.52c0.4,14.55-0.26,62.16-0.26,67.12c0,9.78-7.52,0.03-9.02-1.22\"/><path id=\"kvg:06c34-s2\" kvg:type=\"㇇\" d=\"M17.5,45.75c1.75,0.62,3.73,0.43,5.25,0C25.88,44.88,36.09,41,38.59,40s4.47,1.24,3.75,3.5C39,54,28.25,69,19,74.75\"/><path id=\"kvg:06c34-s3\" kvg:type=\"㇒\" d=\"M81.22,27.5c-0.22,1.25-0.72,2.25-1.52,2.97c-5.64,5.1-12.45,9.78-22.45,13.78\"/><path id=\"kvg:06c34-s4\" kvg:type=\"㇏\" d=\"M57,46c8.82,10.73,19.23,21.46,28.42,27.42c2.16,1.4,4.52,3,7.08,3.58\"/></g></g><g id=\"kvg:StrokeNumbers_06c34\" style=\"font-size:8;fill:#808080\"><text transform=\"matrix(1 0 0 1 43.75 15.38)\">1</text><text transform=\"matrix(1 0 0 1 10.25 47.28)\">2</text><text transform=\"matrix(1 0 0 1 83.75 24.28)\">3</text><text transform=\"matrix(1 0 0 1 64.00 51.03)\">4</text></g></svg>",
+    "examples": [
+      {
+        "id": 411,
+        "text": "私の町にはまだ水道が無い。",
+        "meaning": "Kota kami belum memiliki layanan air bersih."
+      },
+      {
+        "id": 3465,
+        "text": "鼻水がたくさん出ました。",
+        "meaning": "Hidungku sangat berair."
+      },
+      {
+        "id": 7458,
+        "text": "水なしでは、生きて行けない。",
+        "meaning": "Kita tidak bisa hidup tanpa air."
+      },
+      {
+        "id": 1721,
+        "text": "堤防が洪水を防いだ。",
+        "meaning": "Tanggul menahan air banjir kembali."
+      },
+      {
+        "id": 689,
+        "text": "男の子と男の人は水を飲んでいます。",
+        "meaning": "Pria dan anak laki-laki itu sedang minum air."
+      },
+      {
+        "id": 1112,
+        "text": "洪水がその村を飲み込んでしまった。",
+        "meaning": "Banjir membanjiri desa."
+      },
+      {
+        "id": 5712,
+        "text": "井戸には少しの水も無かった。",
+        "meaning": "Tidak ada air di dalam sumur."
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-kanji-u4-2162",
+    "remoteId": "6682547ef337868e205580d0",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-kanji",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "kanji",
+    "typeLabel": "Kanji",
+    "unit": 4,
+    "itemId": 2162,
+    "title": "入",
+    "kanji": "入",
+    "meaning": "memasuki; memasukkan",
+    "onyomi": "ニュウ ジュ",
+    "kunyomi": "い.る -い.る -い.り い.れる -い.れ はい.る",
+    "strokeCount": 2,
+    "strokeSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"109\" height=\"109\" viewBox=\"0 0 109 109\"><g id=\"kvg:StrokePaths_05165\" style=\"fill:none;stroke:#000000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;\"><g id=\"kvg:05165\" kvg:element=\"入\" kvg:radical=\"general\"><path id=\"kvg:05165-s1\" kvg:type=\"㇒\" d=\"M54.75,48.75c-0.5,2-1.1,3.2-2.07,4.62C44.22,65.8,27.98,81.44,14.5,88\"/><path id=\"kvg:05165-s2\" kvg:type=\"㇏\" d=\"M36.5,20c8.25,1.38,15.12,34,48.81,62.08c2.71,2.26,5.56,4.8,9.44,6.42\"/></g></g><g id=\"kvg:StrokeNumbers_05165\" style=\"font-size:8;fill:#808080\"><text transform=\"matrix(1 0 0 1 45 51)\">1</text><text transform=\"matrix(1 0 0 1 28.5 21)\">2</text></g></svg>",
+    "examples": [
+      {
+        "id": 7479,
+        "text": "忘れずにその手紙をポストに入れなさい。",
+        "meaning": "Jangan lupa masukkan suratnya ke dalam kotak pos."
+      },
+      {
+        "id": 2129,
+        "text": "私たちの仲間に入るのが有利だ。",
+        "meaning": "Kau akan mendapatkan keuntungan jika bergabung dengan kami."
+      },
+      {
+        "id": 6210,
+        "text": "バケツに水がいっぱい入っている。",
+        "meaning": "Ember itu penuh dengan air."
+      },
+      {
+        "id": 1665,
+        "text": "内容が件名で判断出来ますので、記入をお願い致します。",
+        "meaning": "Saya menggunakan baris subjek untuk menentukan isinya, jadi silakan isi."
+      },
+      {
+        "id": 579,
+        "text": "応募書類を記入して十二月の二日までに送り返してください。",
+        "meaning": "Silakan isi formulir aplikasi dan kirimkan kembali sebelum 2 November."
+      },
+      {
+        "id": 2766,
+        "text": "私はあなたを受け入れます。",
+        "meaning": "Aku memeluk kalian."
+      },
+      {
+        "id": 3424,
+        "text": "品物は昨日入荷しました。",
+        "meaning": "Barang sudah sampai kemarin."
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-kanji-u4-2177",
+    "remoteId": "6682547ef337868e205580df",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-kanji",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "kanji",
+    "typeLabel": "Kanji",
+    "unit": 4,
+    "itemId": 2177,
+    "title": "年",
+    "kanji": "年",
+    "meaning": "tahun; counter selama bertahun-tahun",
+    "onyomi": "ネン",
+    "kunyomi": "とし",
+    "strokeCount": 6,
+    "strokeSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"109\" height=\"109\" viewBox=\"0 0 109 109\"><g id=\"kvg:StrokePaths_05e74\" style=\"fill:none;stroke:#000000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;\"><g id=\"kvg:05e74\" kvg:element=\"年\"><g id=\"kvg:05e74-g1\" kvg:element=\"丿\" kvg:radical=\"nelson\"><path id=\"kvg:05e74-s1\" kvg:type=\"㇒\" d=\"M40.01,11.89c0.24,1.61-0.01,2.86-0.84,4.46c-2.53,4.84-6.91,11.4-15.86,19.62\"/></g><g id=\"kvg:05e74-g2\" kvg:element=\"干\" kvg:part=\"1\" kvg:radical=\"tradit\"><path id=\"kvg:05e74-s2\" kvg:type=\"㇐\" d=\"M39.13,23.62c2.25,0.38,4.4,0.18,5.79,0.03c11.7-1.27,21.33-2.9,33.22-4.07c2.3-0.23,4.2,0,5.35,0.26\"/><g id=\"kvg:05e74-g3\" kvg:element=\"十\"><path id=\"kvg:05e74-s3\" kvg:type=\"㇐\" d=\"M30.13,43.59c1.36,0.33,3.87,0.46,5.21,0.33c10.91-1.05,28.53-3.42,40.78-4.26c2.26-0.15,3.63,0.16,4.76,0.32\"/></g></g><path id=\"kvg:05e74-s4\" kvg:type=\"㇑a\" d=\"M33.75,44.5c1,1.25,1,1.97,1.01,3.5C34.8,52.33,35,65.29,35,66.25\"/><path id=\"kvg:05e74-s5\" kvg:type=\"㇐\" d=\"M13.88,67.74c1.97,0.47,5.61,0.66,7.57,0.47c20.21-2.03,36.35-4.62,66.65-5.31c3.29-0.08,5.26,0.22,6.91,0.46\"/><g id=\"kvg:05e74-g4\" kvg:element=\"干\" kvg:part=\"2\" kvg:radical=\"tradit\"><path id=\"kvg:05e74-s6\" kvg:type=\"㇑\" d=\"M56.56,25.46c1.12,1.12,1.79,3.54,1.79,4.94c0,0.89-0.05,44.26-0.13,61.6c-0.01,3.12-0.03,5.39-0.05,6.38\"/></g></g></g><g id=\"kvg:StrokeNumbers_05e74\" style=\"font-size:8;fill:#808080\"><text transform=\"matrix(1 0 0 1 32.25 11.50)\">1</text><text transform=\"matrix(1 0 0 1 46.50 19.50)\">2</text><text transform=\"matrix(1 0 0 1 31.50 41.50)\">3</text><text transform=\"matrix(1 0 0 1 27.50 53.50)\">4</text><text transform=\"matrix(1 0 0 1 6.50 69.50)\">5</text><text transform=\"matrix(1 0 0 1 50.50 33.50)\">6</text></g></svg>",
+    "examples": [
+      {
+        "id": 7815,
+        "text": "同時に少年たちはドアに殺到した。",
+        "meaning": "Anak-anak laki-laki berdesak-desakan untuk masuk."
+      },
+      {
+        "id": 3692,
+        "text": "町は年々人口が減少している。",
+        "meaning": "Jumlah penduduk di kota itu semakin tahun semakin berkurang."
+      },
+      {
+        "id": 81,
+        "text": "彼は１０年級に在学中だ。",
+        "meaning": "Dia duduk di kelas sepuluh."
+      },
+      {
+        "id": 2031,
+        "text": "彼は定年まで大過なく勤めあげた。",
+        "meaning": "Dia menjabat tanpa kesalahan serius sampai dia mencapai usia pensiun."
+      },
+      {
+        "id": 3096,
+        "text": "マークは１９９１年にハーバードを卒業しました。",
+        "meaning": "Mark lulus dari Harvard pada tahun 1991."
+      },
+      {
+        "id": 2032,
+        "text": "こんな裁判官は、定年より前に引退する方がよい。",
+        "meaning": "Hakim seperti itu harus pensiun dari pekerjaannya sebelum usia pensiun."
+      },
+      {
+        "id": 2947,
+        "text": "少年は小犬を胸に抱き締めた。",
+        "meaning": "Anak laki-laki itu memeluk erat anak anjing itu."
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-javi-u1-10",
+    "remoteId": "66f9e4fcd5e0142081528e60",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-javi",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "javi",
+    "typeLabel": "Kosakata",
+    "unit": 1,
+    "itemId": 10,
+    "title": "涼しい",
+    "word": "涼しい",
+    "reading": "すずしい",
+    "meaning": "sejuk; sejuk nyaman",
+    "meanings": [
+      {
+        "kind": "adj-i",
+        "meaning": "sejuk, sejuk nyaman",
+        "exampleIds": [
+          "9"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-javi-u1-18",
+    "remoteId": "66f9e4fcd5e0142081528e68",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-javi",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "javi",
+    "typeLabel": "Kosakata",
+    "unit": 1,
+    "itemId": 18,
+    "title": "今月",
+    "word": "今月",
+    "reading": "こんげつ",
+    "meaning": "bulan ini",
+    "meanings": [
+      {
+        "kind": "n-adv, n-t",
+        "meaning": "bulan ini",
+        "exampleIds": [
+          "19"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-javi-u2-603",
+    "remoteId": "66f9e4fcd5e01420815290b1",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-javi",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "javi",
+    "typeLabel": "Kosakata",
+    "unit": 2,
+    "itemId": 603,
+    "title": "毎週",
+    "word": "毎週",
+    "reading": "まいしゅう",
+    "meaning": "tiap minggu; setiap minggu; majalah mingguan; mingguan",
+    "meanings": [
+      {
+        "kind": "n-adv, n-t",
+        "meaning": "tiap minggu, setiap minggu, majalah mingguan, mingguan",
+        "exampleIds": [
+          "596",
+          "597",
+          "598"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-javi-u2-609",
+    "remoteId": "66f9e4fcd5e01420815290b7",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-javi",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "javi",
+    "typeLabel": "Kosakata",
+    "unit": 2,
+    "itemId": 609,
+    "title": "夜",
+    "word": "夜",
+    "reading": "よる",
+    "meaning": "petang; malam; malam hari; petang hari",
+    "meanings": [
+      {
+        "kind": "n-adv, n-t",
+        "meaning": "petang, malam, malam hari, petang hari",
+        "exampleIds": [
+          "603",
+          "604",
+          "605"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-javi-u3-1275",
+    "remoteId": "66f9e4fcd5e0142081529351",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-javi",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "javi",
+    "typeLabel": "Kosakata",
+    "unit": 3,
+    "itemId": 1275,
+    "title": "置く",
+    "word": "置く",
+    "reading": "おく",
+    "meaning": "menaruh; meletakkan; taruh; letak; tempat; menempatkan; menaruhkan; meninggalkan",
+    "meanings": [
+      {
+        "kind": "v5k, vt",
+        "meaning": "menaruh, meletakkan, taruh, letak, tempat, menempatkan, menaruhkan, meninggalkan"
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-javi-u3-1294",
+    "remoteId": "66f9e4fcd5e0142081529364",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-javi",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "javi",
+    "typeLabel": "Kosakata",
+    "unit": 3,
+    "itemId": 1294,
+    "title": "欲しい",
+    "word": "欲しい",
+    "reading": "ほしい",
+    "meaning": "ingin; menginginkan; mau; hendak; ingin memiliki; menghendaki",
+    "meanings": [
+      {
+        "kind": "adj-i",
+        "meaning": "ingin, menginginkan, mau, hendak, ingin memiliki, menghendaki",
+        "exampleIds": [
+          "1299",
+          "1300",
+          "1301"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-javi-u4-2039",
+    "remoteId": "66f9e4fcd5e014208152964d",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-javi",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "javi",
+    "typeLabel": "Kosakata",
+    "unit": 4,
+    "itemId": 2039,
+    "title": "丈夫",
+    "word": "丈夫",
+    "reading": "じょうぶ じょうふ ますらお",
+    "meaning": "kuat; kokoh; sehat",
+    "meanings": [
+      {
+        "kind": "adj-na",
+        "meaning": "kuat, kokoh, sehat",
+        "exampleIds": [
+          "1990",
+          "1991",
+          "1992"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-javi-u4-2072",
+    "remoteId": "66f9e4fcd5e014208152966e",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-javi",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "javi",
+    "typeLabel": "Kosakata",
+    "unit": 4,
+    "itemId": 2072,
+    "title": "終わる",
+    "word": "終わる",
+    "reading": "おわる",
+    "meaning": "habis; selesai; tamat; akhir; berakhir; usai",
+    "meanings": [
+      {
+        "kind": "v5r, vi",
+        "meaning": "habis, selesai, tamat, akhir, berakhir, usai"
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-javi-u5-2616",
+    "remoteId": "66f9e4fcd5e014208152988e",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-javi",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "javi",
+    "typeLabel": "Kosakata",
+    "unit": 5,
+    "itemId": 2616,
+    "title": "文章",
+    "word": "文章",
+    "reading": "ぶんしょう",
+    "meaning": "kalimat; tulisan; isi tulisan",
+    "meanings": [
+      {
+        "kind": "n",
+        "meaning": "kalimat, tulisan, isi tulisan",
+        "exampleIds": [
+          "2541",
+          "2542"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-javi-u5-2651",
+    "remoteId": "66f9e4fcd5e01420815298b1",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-javi",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "javi",
+    "typeLabel": "Kosakata",
+    "unit": 5,
+    "itemId": 2651,
+    "title": "赤い",
+    "word": "赤い",
+    "reading": "あかい",
+    "meaning": "merah; mérah",
+    "meanings": [
+      {
+        "kind": "adj-i",
+        "meaning": "merah, mérah",
+        "exampleIds": [
+          "2571",
+          "2572",
+          "2573"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-javi-u6-3152",
+    "remoteId": "66f9e4fdd5e0142081529aa6",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-javi",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "javi",
+    "typeLabel": "Kosakata",
+    "unit": 6,
+    "itemId": 3152,
+    "title": "去年",
+    "word": "去年",
+    "reading": "きょねん こぞ",
+    "meaning": "tahun lalu",
+    "meanings": [
+      {
+        "kind": "n-adv, n-t",
+        "meaning": "tahun lalu",
+        "exampleIds": [
+          "3047",
+          "3048",
+          "3049"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-javi-u6-3158",
+    "remoteId": "66f9e4fdd5e0142081529aac",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-javi",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "javi",
+    "typeLabel": "Kosakata",
+    "unit": 6,
+    "itemId": 3158,
+    "title": "開ける",
+    "word": "開ける",
+    "reading": "はだける あける ひらける",
+    "meaning": "terbuka; membuka",
+    "meanings": [
+      {
+        "kind": "v1",
+        "meaning": "terbuka, membuka"
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-javi-u7-3757",
+    "remoteId": "66f9e4fdd5e0142081529d03",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-javi",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "javi",
+    "typeLabel": "Kosakata",
+    "unit": 7,
+    "itemId": 3757,
+    "title": "売る",
+    "word": "売る",
+    "reading": "うる",
+    "meaning": "jual; menjual",
+    "meanings": [
+      {
+        "kind": "v5r, vt",
+        "meaning": "jual, menjual",
+        "exampleIds": [
+          "3621"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-javi-u7-3762",
+    "remoteId": "66f9e4fdd5e0142081529d08",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-javi",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "javi",
+    "typeLabel": "Kosakata",
+    "unit": 7,
+    "itemId": 3762,
+    "title": "皆さん",
+    "word": "皆さん",
+    "reading": "みなさん みんなさん",
+    "meaning": "semua orang; semuanya",
+    "meanings": [
+      {
+        "kind": "n",
+        "meaning": "semua orang, semuanya",
+        "exampleIds": [
+          "3631"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-javi-u8-4253",
+    "remoteId": "66f9e4fdd5e0142081529ef3",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-javi",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "javi",
+    "typeLabel": "Kosakata",
+    "unit": 8,
+    "itemId": 4253,
+    "title": "夏",
+    "word": "夏",
+    "reading": "か げ なつ",
+    "meaning": "musim panas",
+    "meanings": [
+      {
+        "kind": "n-adv, n-t",
+        "meaning": "musim panas",
+        "exampleIds": [
+          "4135",
+          "4136",
+          "4137"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-javi-u8-4258",
+    "remoteId": "66f9e4fdd5e0142081529ef8",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-javi",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "javi",
+    "typeLabel": "Kosakata",
+    "unit": 8,
+    "itemId": 4258,
+    "title": "家庭",
+    "word": "家庭",
+    "reading": "かてい",
+    "meaning": "rumah; rumah tangga",
+    "meanings": [
+      {
+        "kind": "n, adj-no",
+        "meaning": "rumah, rumah tangga",
+        "exampleIds": [
+          "4138",
+          "4139",
+          "4140"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-javi-u9-4880",
+    "remoteId": "66f9e4fdd5e014208152a166",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-javi",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "javi",
+    "typeLabel": "Kosakata",
+    "unit": 9,
+    "itemId": 4880,
+    "title": "六つ",
+    "word": "六つ",
+    "reading": "むっつ むつ",
+    "meaning": "enam",
+    "meanings": [
+      {
+        "kind": "num",
+        "meaning": "enam"
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-javi-u9-4883",
+    "remoteId": "66f9e4fdd5e014208152a169",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-javi",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "javi",
+    "typeLabel": "Kosakata",
+    "unit": 9,
+    "itemId": 4883,
+    "title": "アパート",
+    "word": "アパート",
+    "reading": "あぱーと",
+    "meaning": "apartemen; selain; flat",
+    "meanings": [
+      {
+        "kind": "n",
+        "meaning": "apartemen, selain, flat",
+        "exampleIds": [
+          "4719",
+          "4720"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-javi-u10-5553",
+    "remoteId": "66f9e4fdd5e014208152a407",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-javi",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "javi",
+    "typeLabel": "Kosakata",
+    "unit": 10,
+    "itemId": 5553,
+    "title": "上",
+    "word": "上",
+    "reading": "かみ うわ じょう うえ",
+    "meaning": "di atas; ke atas; atas; bagian atas; kepala",
+    "meanings": [
+      {
+        "kind": "pref, suf, n",
+        "meaning": "di atas, ke atas, atas, bagian atas, kepala",
+        "exampleIds": [
+          "5317",
+          "5318",
+          "5319"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-javi-u10-5564",
+    "remoteId": "66f9e4fdd5e014208152a412",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-javi",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "javi",
+    "typeLabel": "Kosakata",
+    "unit": 10,
+    "itemId": 5564,
+    "title": "帽子",
+    "word": "帽子",
+    "reading": "ぼうし",
+    "meaning": "perusahaan topi wanita; topi wanita; péci; topi; penjualan topi wanita; penutup kepala",
+    "meanings": [
+      {
+        "kind": "n",
+        "meaning": "perusahaan topi wanita, topi wanita, péci, topi, penjualan topi wanita, penutup kepala",
+        "exampleIds": [
+          "5332",
+          "5333",
+          "5334"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-javi-u11-6058",
+    "remoteId": "66f9e4fed5e014208152a600",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-javi",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "javi",
+    "typeLabel": "Kosakata",
+    "unit": 11,
+    "itemId": 6058,
+    "title": "暗い",
+    "word": "暗い",
+    "reading": "くらい",
+    "meaning": "gelap; tua; buram",
+    "meanings": [
+      {
+        "kind": "adj, n",
+        "meaning": "gelap, tua, buram",
+        "exampleIds": [
+          "5806",
+          "5807"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-javi-u11-6065",
+    "remoteId": "66f9e4fed5e014208152a607",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-javi",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "javi",
+    "typeLabel": "Kosakata",
+    "unit": 11,
+    "itemId": 6065,
+    "title": "建物",
+    "word": "建物",
+    "reading": "たてもの",
+    "meaning": "bangunan; gedung-gedung; gedung; bangunan-bangunan; bina; rumah",
+    "meanings": [
+      {
+        "kind": "n",
+        "meaning": "bangunan, gedung-gedung, gedung, bangunan-bangunan, bina, rumah",
+        "exampleIds": [
+          "5811"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-javi-u12-6656",
+    "remoteId": "66f9e4fed5e014208152a856",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-javi",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "javi",
+    "typeLabel": "Kosakata",
+    "unit": 12,
+    "itemId": 6656,
+    "title": "銀行",
+    "word": "銀行",
+    "reading": "ぎんこう",
+    "meaning": "bank",
+    "meanings": [
+      {
+        "kind": "n, adj-no",
+        "meaning": "bank",
+        "exampleIds": [
+          "6366",
+          "6367"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-javi-u12-6671",
+    "remoteId": "66f9e4fed5e014208152a865",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-javi",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "javi",
+    "typeLabel": "Kosakata",
+    "unit": 12,
+    "itemId": 6671,
+    "title": "七日",
+    "word": "七日",
+    "reading": "なのか なぬか",
+    "meaning": "tujuh hari; tanggal tujuh",
+    "meanings": [
+      {
+        "kind": "n-adv",
+        "meaning": "tujuh hari, tanggal tujuh"
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-grammar-u1-481",
+    "remoteId": "6a16926efffbde8998eb05f4",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-grammar",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "grammar",
+    "typeLabel": "Tata Bahasa",
+    "unit": 1,
+    "itemId": 481,
+    "title": "Noun + で (Transportation)",
+    "titleHtml": "<h1>Noun + で (Transportation)</h1>",
+    "meaning": "Melalui (sarana transportasi)",
+    "structureHtml": "Kata benda (Kendaraan) + <strong style='color: #7C4DFF'>で</strong> + Kata kerja gerak",
+    "aboutHtml": "<p>Partikel <strong style='color: #7C4DFF'>で (de)</strong> dalam hal ini digunakan untuk mengidentifikasi <strong style='color: #7C4DFF'>sarana transportasi</strong> yang Anda gunakan untuk melakukan tindakan perpindahan.</p><strong style='color: #7C4DFF'>① Penggunaan Dasar</strong><p>Anda meletakkan partikel <span>で</span> segera setelah kata benda yang menunjukkan kendaraan, seperti kereta api, bus, sepeda, pesawat terbang...</p><strong style='color: #7C4DFF'>② Pertanyaan dengan \"Dengan apa?\"</strong><p>Untuk menanyakan dengan sarana apa seseorang pergi, gunakan frasa <span><ruby>何<rp>(</rp><rt>なん</rt><rp>)</rp></ruby> で</span>.</p><section><h4>Kasus Khusus</h4><p>Saat <strong style='color: #7C4DFF'>berjalan kaki</strong>, kita menggunakan frasa <strong style='color: #7C4DFF'>歩いて (aruite)</strong> dan <strong style='color: #7C4DFF'>TIDAK</strong> menyertainya dengan partikel <span>で</span>. (Salah: <s>歩いて で</s>)</p></section>",
+    "examples": [
+      {
+        "id": "6a1aa1ff69d4b49a183593d2",
+        "text": "A: まいにち なんで 学校 へ 行 きます か 。 B: 自転車 で 行 きます。",
+        "html": "A: まいにち <span><strong style='color: #7C4DFF'>なんで</strong></span> <ruby>学校<rp>(</rp><rt>がっこう</rt><rp>)</rp></ruby> へ <ruby>行<rp>(</rp><rt>い</rt></ruby> きます か 。<br>B: <ruby>自転車<rp>(</rp><rt>じてんしゃ</rt><rp>)</rp></ruby> <span><strong style='color: #7C4DFF'>で</strong></span> <ruby>行<rp>(</rp><rt>い</rt></ruby> きます。",
+        "meaning": "A: Bagaimana Anda pergi ke sekolah setiap hari?<br>B: Saya pergi dengan sepeda."
+      },
+      {
+        "id": "6a1aa1ff69d4b49a183593d3",
+        "text": "飛行機 で 日本 へ 行 きます。",
+        "html": "<ruby>飛行機<rp>(</rp><rt>ひこうき</rt><rp>)</rp></ruby> <span><strong style='color: #7C4DFF'>で</strong></span> <ruby>日本<rt>にほん</rt></ruby> へ <ruby>行<rp>(</rp><rt>い</rt></ruby> きます。",
+        "meaning": "Saya pergi ke Jepang dengan pesawat terbang."
+      },
+      {
+        "id": "6a1aa1ff69d4b49a183593d4",
+        "text": "駅 から 家 まで 歩いて 帰 ります。",
+        "html": "<ruby>駅<rp>(</rp><rt>えき</rt><rp>)</rp></ruby> から <ruby>家<rp>(</rp><rt>うち</rt><rp>)</rp></ruby> まで <span><strong style='color: #7C4DFF'>歩いて</strong></span> <ruby>帰<rp>(</rp><rt>かえ</rt></ruby> ります。",
+        "meaning": "Saya berjalan kaki dari stasiun ke rumah."
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-grammar-u1-482",
+    "remoteId": "6a16926efffbde8998eb05f5",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-grammar",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "grammar",
+    "typeLabel": "Tata Bahasa",
+    "unit": 1,
+    "itemId": 482,
+    "title": "Noun + で (Tools/Method)",
+    "titleHtml": "<h1>Noun + で (Tools/Method)</h1>",
+    "meaning": "Dengan, Menggunakan (alat, metode)",
+    "structureHtml": "Kata benda (Alat/Bahasa) + <strong style='color: #7C4DFF'>で</strong> + Kata kerja",
+    "aboutHtml": "<p>Selain menunjukkan sarana perjalanan, partikel <strong style='color: #7C4DFF'>で (de)</strong> juga digunakan untuk menunjukkan <strong style='color: #7C4DFF'>alat, metode, atau bahasa</strong> yang digunakan untuk menyelesaikan tindakan tertentu.</p><strong style='color: #7C4DFF'>① Menunjukkan alat/perkakas</strong><p>Digunakan saat Anda melakukan sesuatu dengan benda tertentu (makan dengan sumpit, menulis dengan pulpen).</p><strong style='color: #7C4DFF'>② Menunjukkan bahasa</strong><p>Digunakan untuk menyatakan bahasa apa yang Anda gunakan dalam suatu tindakan (berbicara, menulis, bernyanyi).</p><strong style='color: #7C4DFF'>③ Menunjukkan metode komunikasi</strong><p>Mengirim surat via pos, melakukan panggilan telepon, mengirim email.</p><section><h4>Tip Mengingat</h4><p>Anggap <span>で</span> sebagai jembatan antara \"benda\" dan \"hasil tindakan\". Ini menjawab pertanyaan \"Bagaimana Anda melakukannya?\".</p></section>",
+    "examples": [
+      {
+        "id": "6a1aa1ff69d4b49a183593d6",
+        "text": "ベトナム 人 は はし で ごはん を 食 べます。",
+        "html": "ベトナム <ruby>人<rp>(</rp><rt>じん</rt><rp>)</rp></ruby> は はし <span><strong style='color: #7C4DFF'>で</strong></span> ごはん を <ruby>食<rp>(</rp><rt>た</rt></ruby> べます。",
+        "meaning": "Orang Vietnam makan nasi dengan sumpit."
+      },
+      {
+        "id": "6a1aa1ff69d4b49a183593d7",
+        "text": "日本語 で レポート を 書 きました。",
+        "html": "日本語 <span><strong style='color: #7C4DFF'>で</strong></span> レポート を <ruby>書<rp>(</rp><rt>か</rt></ruby> きました。",
+        "meaning": "Saya menulis laporan dalam bahasa Jepang."
+      },
+      {
+        "id": "6a1aa1ff69d4b49a183593d8",
+        "text": "Eメール で 写真 を 送 りました。",
+        "html": "Eメール <span><strong style='color: #7C4DFF'>で</strong></span> <ruby>写真<rp>(</rp><rt>しゃしん</rt><rp>)</rp></ruby> を <ruby>送<rp>(</rp><rt>おく</rt><rp>)</rp></ruby> りました。",
+        "meaning": "Saya mengirim foto melalui Email."
+      },
+      {
+        "id": "6a1aa1ff69d4b49a183593d9",
+        "text": "ハサミ で 紙 を 切 ります。",
+        "html": "ハサミ <span><strong style='color: #7C4DFF'>で</strong></span> <ruby>紙<rp>(</rp><rt>かみ</rt><rp>)</rp></ruby> を <ruby>切<rp>(</rp><rt>き</rt></ruby> ります。",
+        "meaning": "Memotong kertas dengan gunting."
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-grammar-u2-487",
+    "remoteId": "6a16926efffbde8998eb05fa",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-grammar",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "grammar",
+    "typeLabel": "Tata Bahasa",
+    "unit": 2,
+    "itemId": 487,
+    "title": "はい・いいえ",
+    "titleHtml": "<h1>はい・いいえ</h1>",
+    "meaning": "Ya / Tidak (Menjawab pertanyaan konfirmasi)",
+    "structureHtml": "<div style='padding: 10px; border: 1px solid #7C4DFF;'><br>  <p>A: ～は ～です<b>か</b>。</p><br>  <p>B: <b style='color:#7C4DFF;'>はい</b>、～です。 (Ya, ...)</p><br>  <p>B: <b style='color:#7C4DFF;'>いいえ</b>、～じゃ ありません。 (Tidak, bukan...)</p><br></div>",
+    "aboutHtml": "<p>Saat menerima pertanyaan konfirmasi (pertanyaan tanpa kata tanya seperti Siapa, Apa...), orang yang menjawab harus mulai dengan <b style='color:#7C4DFF;'>はい</b> (Hai - Ya) atau <b style='color:#7C4DFF;'>いいえ</b> (Iie - Tidak).</p><br><p><b>Langkah-langkah untuk menjawab:</b></p><br><ul><br>  <li>Jika informasinya benar: Jawab <b style='color:#7C4DFF;'>はい</b>, lalu ulangi predikat dari pertanyaan atau gunakan frasa <i>\"Sou desu\"</i> (Begitulah).</li><br>  <li>Jika informasinya salah: Jawab <b style='color:#7C4DFF;'>いいえ</b>, lalu gunakan bentuk negatif (<b style='color:#7C4DFF;'>じゃ ありません</b>) atau berikan informasi pengganti yang benar.</li><br></ul><br><p>Catatan: Menjawab hanya dengan \"Hai\" atau \"Iie\" terkadang dianggap tidak sopan, jadi disarankan untuk menyertakan kalimat lengkap setelahnya.</p>",
+    "examples": [
+      {
+        "id": "6a1aa1ff69d4b49a183593dc",
+        "text": "A: シュミットさんは ドイツ 人 です か 。 B: はい 、ドイツ 人 です。",
+        "html": "A: シュミットさんは ドイツ<ruby>人<rt>じん</rt></ruby>です<b style='color:#7C4DFF;'>か</b>。<br>B: <b style='color:#7C4DFF;'>はい</b>、ドイツ<ruby>人<rt>じん</rt></ruby>です。",
+        "meaning": "A: Apakah Tuan Schmidt orang Jerman? - B: Ya, dia orang Jerman."
+      },
+      {
+        "id": "6a1aa1ff69d4b49a183593dd",
+        "text": "A: あなたは 医者 です か 。 B: いいえ 、 医者 じゃ ありません。 学生 です。",
+        "html": "A: あなたは <ruby>医者<rt>いしゃ</rt></ruby>です<b style='color:#7C4DFF;'>か</b>。<br>B: <b style='color:#7C4DFF;'>いいえ</b>、<ruby>医者<rt>いしゃ</rt></ruby>じゃ ありません。<ruby>学生<rt>がくせい</rt></ruby>です。",
+        "meaning": "A: Apakah Anda seorang dokter? - B: Tidak, saya bukan dokter. Saya seorang siswa."
+      },
+      {
+        "id": "6a1aa1ff69d4b49a183593de",
+        "text": "A: ミラーさんは アメリカ 人 です か 。 B: はい 、そうです。",
+        "html": "A: ミラーさんは アメリカ<ruby>人<rt>じん</rt></ruby>です<b style='color:#7C4DFF;'>か</b>。<br>B: <b style='color:#7C4DFF;'>はい</b>、そうです。",
+        "meaning": "A: Apakah Tuan Miller orang Amerika? - B: Ya, benar."
+      },
+      {
+        "id": "6a1aa1ff69d4b49a183593df",
+        "text": "A: あなたは 十八歳 です か 。 B: いいえ 、 二十歳 です。",
+        "html": "A: あなたは <ruby>十八歳<rt>じゅうはっさい</rt></ruby>です<b style='color:#7C4DFF;'>か</b>。<br>B: <b style='color:#7C4DFF;'>いいえ</b>、<ruby>二十歳<rt>はたち</rt></ruby>です。",
+        "meaning": "A: Apakah Anda berusia 18 tahun? - B: Tidak, saya berusia 20 tahun."
+      },
+      {
+        "id": "6a1aa1ff69d4b49a183593e0",
+        "text": "A: 田中さんは 先生 です か 。 B: はい 、そうです。",
+        "html": "A: 田中さんは <ruby>先生<rt>せんせい</rt></ruby>です<b style='color:#7C4DFF;'>か</b>。<br>B: <b style='color:#7C4DFF;'>はい</b>、そうです。",
+        "meaning": "A: Apakah Tuan Tanaka seorang guru? - B: Ya, benar."
+      },
+      {
+        "id": "6a1aa1ff69d4b49a183593e1",
+        "text": "A: あれは 日本語 の 本 です か 。 B: いいえ 、 中国語 の 本 です。",
+        "html": "A: あれは <ruby>日本語<rt>にほんご</rt></ruby>の <ruby>本<rt>ほん</rt></ruby>です<b style='color:#7C4DFF;'>か</b>。<br>B: <b style='color:#7C4DFF;'>いいえ</b>、<ruby>中国語<rt> ちゅうごくご</rt></ruby>の <ruby>本<rt>ほん</rt></ruby>です。",
+        "meaning": "A: Apakah itu buku bahasa Jepang? - B: Tidak, itu buku bahasa Mandarin."
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-grammar-u2-488",
+    "remoteId": "6a16926efffbde8998eb05fb",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-grammar",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "grammar",
+    "typeLabel": "Tata Bahasa",
+    "unit": 2,
+    "itemId": 488,
+    "title": "疑問詞 (なに・だれ・どこ)",
+    "titleHtml": "<h1>疑問詞 (なに・だれ・どこ)</h1>",
+    "meaning": "Siapa? Apa? Berapa umur? ...",
+    "structureHtml": "<p style='padding: 10px; border: 1px dashed #7C4DFF;'>Topik + <b>は</b> + <b style='color:#7C4DFF;'>Kata Tanya</b> + <b>ですか</b>。</p>",
+    "aboutHtml": "<p>Saat Anda ingin mengajukan pertanyaan untuk mendapatkan informasi spesifik, ganti bagian yang ingin Anda tanyakan dengan <b>Kata Tanya</b> dan pertahankan struktur pertanyaan dengan partikel <b style='color:#7C4DFF;'>か</b> di akhir.</p><br><p><b>Kata tanya umum di Pelajaran 1:</b></p><br><ul><br>  <li><b style='color:#7C4DFF;'>だれ / どなた</b>: Siapa? (Donata lebih sopan).</li><br>  <li><b style='color:#7C4DFF;'>なんさい / おいくつ</b>: Berapa umur? (Oikutsu lebih sopan).</li><br>  <li><b style='color:#7C4DFF;'>なん / なに</b>: Apa?</li><br></ul><br><p><b>Cara menjawab:</b></p><br><ul><br>  <li>Untuk jenis pertanyaan ini, kita <b>tidak menggunakan</b> <i>Hai/Iie</i> di awal kalimat.</li><br>  <li>Jawab langsung dengan informasi yang diminta.</li><br></ul>",
+    "examples": [
+      {
+        "id": "6a1aa1ff69d4b49a183593e3",
+        "text": "A: あの 方 は どなた です か。 B: ワット さん です。",
+        "html": "A: あの <ruby>方<rt>かた</rt></ruby> は <b style='color:#7C4DFF;'>どなた</b> です か。<br>B: ワット さん です。",
+        "meaning": "A: Siapa orang itu? - B: Itu adalah Tuan Watt."
+      },
+      {
+        "id": "6a1aa1ff69d4b49a183593e4",
+        "text": "A: テレサ ちゃん は なんさい です か。 B: 九歳 です。",
+        "html": "A: テレサ ちゃん は <b style='color:#7C4DFF;'>なんさい</b> です か。<br>B: <ruby>九歳<rt>きゅうさい</rt></ruby> です。",
+        "meaning": "A: Berapa umur Teresa? - B: Dia berumur 9 tahun."
+      },
+      {
+        "id": "6a1aa1ff69d4b49a183593e5",
+        "text": "A: あなた は だれ です か。 B: わたし は カリナ です。",
+        "html": "A: あなた は <b style='color:#7C4DFF;'>だれ</b> です か。<br>B: わたし は カリナ です。",
+        "meaning": "A: Siapa Anda? - B: Saya Karina."
+      },
+      {
+        "id": "6a1aa1ff69d4b49a183593e6",
+        "text": "A: ミラー さん は なんさい です か。 B: 二十八歳 です。",
+        "html": "A: ミラー さん は <b style='color:#7C4DFF;'>なんさい</b> です か。<br>B: <ruby>二十八歳<rt>にじゅうはっさい</rt></ruby> です。",
+        "meaning": "A: Berapa umur Tuan Miller? - B: Dia berumur 28 tahun."
+      },
+      {
+        "id": "6a1aa1ff69d4b49a183593e7",
+        "text": "A: あの 人 は だれ です か。 B: サントス さん です。",
+        "html": "A: あの <ruby>人<rt>ひと</rt></ruby> は <b style='color:#7C4DFF;'>だれ</b> です か。<br>B: サントス さん です。",
+        "meaning": "A: Siapa orang itu? - B: Itu Tuan Santos."
+      },
+      {
+        "id": "6a1aa1ff69d4b49a183593e8",
+        "text": "A: お 名前 は なん です か。 B: チャン です。",
+        "html": "A: お <ruby>名前<rt>なまえ</rt></ruby> は <b style='color:#7C4DFF;'>なん</b> です か。<br>B: チャン です。",
+        "meaning": "A: Siapa nama Anda? - B: Nama saya Chan."
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-grammar-u3-493",
+    "remoteId": "6a16926efffbde8998eb0600",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-grammar",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "grammar",
+    "typeLabel": "Tata Bahasa",
+    "unit": 3,
+    "itemId": 493,
+    "title": "そうです / ちがいます",
+    "titleHtml": "<h1>そうです / ちがいます</h1>",
+    "meaning": "Begitulah / Bukan begitu (Benar / Salah)",
+    "structureHtml": "<div style='padding: 10px; border: 1px solid #7C4DFF;'><br>  <p>A: ～は ～です<b>か</b>。</p><br>  <p>B: はい、<b style='color:#7C4DFF;'>そうです</b>。 (Ya, benar.)</p><br>  <p>B: いいえ、<b style='color:#7C4DFF;'>ちがいます</b>。 (Tidak, salah.)</p><br></div>",
+    "aboutHtml": "<p>Di Pelajaran 2, kita mempelajari cara yang lebih ringkas dan alami untuk menjawab pertanyaan konfirmasi kata benda daripada harus mengulangi seluruh kata bendanya.</p><br><p><b>1. <b style='color:#7C4DFF;'>そうです</b> (Sou desu):</b></p><br><ul><br>  <li>Digunakan saat Anda setuju dengan informasi yang diberikan oleh penanya.</li><br>  <li>Menggantikan pengulangan <i>\"Ya, itu adalah [Kata Benda]\"</i>.</li><br></ul><br><p><b>2. <b style='color:#7C4DFF;'>ちがいます</b> (Chigaimasu):</b></p><br><ul><br>  <li>Digunakan saat informasi yang diberikan oleh penanya salah.</li><br>  <li>Menggantikan <i>\"Tidak, itu bukan [Kata Benda]\"</i>. Cara bicara ini ringkas dan sangat umum digunakan dalam percakapan sehari-hari.</li><br></ul>",
+    "examples": [
+      {
+        "id": "6a1aa20169d4b49a183593eb",
+        "text": "A: これ は 新聞 です か。 B: はい、 そう です 。",
+        "html": "A: これ は <ruby>新聞<rt>しんぶん</rt></ruby> です か。<br>B: はい、<b style='color:#7C4DFF;'>そう です</b>。",
+        "meaning": "A: Apakah ini surat kabar? - B: Ya, benar."
+      },
+      {
+        "id": "6a1aa20169d4b49a183593ec",
+        "text": "A: それ は シャープペンシル です か。 B: いいえ、 ちがいます 。",
+        "html": "A: それ は シャープペンシル です か。<br>B: いいえ、<b style='color:#7C4DFF;'>ちがいます</b>。",
+        "meaning": "A: Apakah itu pensil mekanik? - B: Tidak, salah."
+      },
+      {
+        "id": "6a1aa20169d4b49a183593ed",
+        "text": "A: あなた は ミラー さん です か。 B: はい、 そう です 。",
+        "html": "A: あなた は ミラー さん です か。<br>B: はい、<b style='color:#7C4DFF;'>そう です</b>。",
+        "meaning": "A: Apakah Anda Tuan Miller? - B: Ya, benar."
+      },
+      {
+        "id": "6a1aa20169d4b49a183593ee",
+        "text": "A: あの 方 は 先生 です か。 B: いいえ、 ちがいます 。 学生 です。",
+        "html": "A: あの 方 は <ruby>先生<rt>せんせい</rt></ruby> です か。<br>B: いいえ、<b style='color:#7C4DFF;'>ちがいます</b>。<ruby>学生<rt>가くせい</rt></ruby> です。",
+        "meaning": "A: Apakah orang itu seorang guru? - B: Tidak, salah. Dia seorang siswa."
+      },
+      {
+        "id": "6a1aa20169d4b49a183593ef",
+        "text": "A: これ は あなた の 傘 です か。 B: はい、 そう です 。",
+        "html": "A: これ は あなた の <ruby>傘<rt>かさ</rt></ruby> です か。<br>B: はい、<b style='color:#7C4DFF;'>そう です</b>。",
+        "meaning": "A: Apakah ini payung Anda? - B: Ya, benar."
+      },
+      {
+        "id": "6a1aa20169d4b49a183593f0",
+        "text": "A: あした は 土曜日 です か。 B: いいえ、 ちがいます 。 日曜日 です。",
+        "html": "A: あした は <ruby>土曜日<rt>どようび</rt></ruby> です か。<br>B: いいえ、<b style='color:#7C4DFF;'>ちがいます</b>。<ruby>日曜日<rt>にちようび</rt></ruby> です。",
+        "meaning": "A: Apakah besok hari Sabtu? - B: Tidak, bukan. Besok hari Minggu."
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-grammar-u3-494",
+    "remoteId": "6a16926efffbde8998eb0601",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-grammar",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "grammar",
+    "typeLabel": "Tata Bahasa",
+    "unit": 3,
+    "itemId": 494,
+    "title": "～か、～か",
+    "titleHtml": "<h1>～か、～か</h1>",
+    "meaning": "Pertanyaan Alternatif (Pilihan antara N1 atau N2)",
+    "structureHtml": "<p style='padding: 10px; border: 1px dashed #7C4DFF;'>～は <b>N1</b> ですか、<b>N2</b> ですか。</p>",
+    "aboutHtml": "<p>Saat Anda bingung di antara dua atau lebih pilihan dan ingin pihak lain mengonfirmasi benda apa itu di antaranya, kita menggunakan pola pertanyaan alternatif.</p><br><p><b>Karakteristik utama:</b></p><br><ul><br>  <li>Struktur ini terdiri dari dua (atau lebih) pertanyaan sederhana yang digabung menjadi satu.</li><br>  <li><b>Cara menjawab:</b> Kita <b>tidak menggunakan</b> <i>Ya</i> atau <i>Tidak</i>. Sebaliknya, kita langsung memilih salah satu pilihan yang disediakan untuk menjawab.</li><br>  <li>Digunakan untuk menanyakan tentang benda, sifat, atau identitas seseorang saat ada keraguan.</li><br></ul>",
+    "examples": [
+      {
+        "id": "6a1aa20169d4b49a183593f2",
+        "text": "A: これ は 九 です か、 七 です か。 B: 九 です。",
+        "html": "A: これ は <ruby>九<rt>きゅう</rt></ruby> です か、<ruby>七<rt>なな</rt></ruby> です か。<br>B: <ruby>九<rt>きゅう</rt></ruby> です。",
+        "meaning": "A: Apakah ini angka 9 atau 7? - B: Ini angka 9."
+      },
+      {
+        "id": "6a1aa20169d4b49a183593f3",
+        "text": "A: それ は 新聞 です か、 雑誌 です か。 B: 雑誌 です。",
+        "html": "A: それ は <ruby>新聞<rt>しんぶん</rt></ruby> です か、<ruby>雑誌<rt>ざっし</rt></ruby> です か。<br>B: <ruby>雑誌<rt>ざっし</rt></ruby> です。",
+        "meaning": "A: Apakah itu surat kabar atau majalah? - B: Itu majalah."
+      },
+      {
+        "id": "6a1aa20169d4b49a183593f4",
+        "text": "A: あなた は 学生 です か、 先生 です か。 B: 学生 です。",
+        "html": "A: あなた は <ruby>学生<rt>가くせい</rt></ruby> です か、<ruby>先生<rt>せんせい</rt></ruby> です か。<br>B: <ruby>学生<rt>가くせい</rt></ruby> です。",
+        "meaning": "A: Apakah Anda seorang siswa atau guru? - B: Saya seorang siswa."
+      },
+      {
+        "id": "6a1aa20169d4b49a183593f5",
+        "text": "A: あの 方 は 日本人 です か、 韓国人 です か。 B: 日本人 です。",
+        "html": "A: あの 方 は <ruby>日本人<rt>にほんじん</rt></ruby> です か、<ruby>韓国人<rt>かんこくじん</rt></ruby> です か。<br>B: <ruby>日本人<rt>にほんじん</rt></ruby> です。",
+        "meaning": "A: Apakah orang itu orang Jepang atau orang Korea? - B: Dia orang Jepang."
+      },
+      {
+        "id": "6a1aa20169d4b49a183593f6",
+        "text": "A: これ は 本 です か、ノート です か。 B: ノート です。",
+        "html": "A: これ は <ruby>本<rt>ほん</rt></ruby> です か、ノート です か。<br>B: ノート です。",
+        "meaning": "A: Apakah ini buku atau buku catatan? - B: Itu buku catatan."
+      },
+      {
+        "id": "6a1aa20169d4b49a183593f7",
+        "text": "A: 今日 は 水曜日 です か、 木曜日 です か。 B: 木曜日 です。",
+        "html": "A: <ruby>今日<rt>きょう</rt></ruby> は <ruby>水曜日<rt>すいようび</rt></ruby> です か、<ruby>木曜日<rt>もくようび</rt></ruby> です か。<br>B: <ruby>木曜日<rt>もくようび</rt></ruby> です。",
+        "meaning": "A: Apakah hari ini hari Rabu atau Kamis? - B: Hari ini hari Kamis."
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-grammar-u4-499",
+    "remoteId": "6a16926efffbde8998eb0606",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-grammar",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "grammar",
+    "typeLabel": "Tata Bahasa",
+    "unit": 4,
+    "itemId": 499,
+    "title": "そうですか",
+    "titleHtml": "<h1>そうですか</h1>",
+    "meaning": "Begitu ya / Oh, begitu.",
+    "structureHtml": "そうですか。",
+    "aboutHtml": "<p>Frasa <strong><strong style=\"color: #7C4DFF;\">Sou desu ka</strong></strong> digunakan saat pembicara menerima informasi baru dari pihak lain dan ingin menunjukkan bahwa mereka telah memahami atau menerima informasi tersebut.</p><ul><li>Makna yang setara dalam bahasa Indonesia: \"Begitu ya\", \"Oh, begitu\", \"Oalah\".</li></ul><p><b>Poin yang perlu diperhatikan:</b></p><ul><li>Meskipun ada partikel tanya <strong>ka</strong> di akhir, ini bukan pertanyaan yang memerlukan jawaban.</li><li>Saat berbicara, perlu untuk <strong>merendahkan suara</strong> di akhir kalimat. Jika suara dinaikkan, itu menjadi pertanyaan \"Apakah itu benar?\" dengan nuansa keraguan.</li></ul>",
+    "examples": [
+      {
+        "id": "6a1aa20169d4b49a183593fa",
+        "text": "A: この かさ は あなた の です か。 B: いいえ、ちがいます. さとう さん の です。 A: そう です か。",
+        "html": "A: この かさ は あなた の です か。<br>B: いいえ、ちがいます. さとう さん の です。<br>A: <span><strong style=\"color: #7C4DFF;\">そう です か。</strong></span>",
+        "meaning": "A: Apakah payung ini milik Anda?<br>B: Tidak, bukan. Milik Ibu Sato.<br>A: Oh, begitu."
+      },
+      {
+        "id": "6a1aa20169d4b49a183593fb",
+        "text": "A: ミラー さん は 会社員 です か。 B: いいえ、 銀行員 です。 A: そう です か。",
+        "html": "A: ミラー さん は <ruby>会社員<rt>かいしゃいん</rt></ruby> です か。<br>B: いいえ、<ruby>銀行員<rt>ぎんこういん</rt></ruby> です。<br>A: <span><strong style=\"color: #7C4DFF;\">そう です か。</strong></span>",
+        "meaning": "A: Apakah Tuan Miller karyawan perusahaan?<br>B: Tidak, dia karyawan bank.<br>A: Oh, begitu."
+      },
+      {
+        "id": "6a1aa20169d4b49a183593fc",
+        "text": "A: この カメラ は 5 万 えん です。 B: そう です か。 ちょっと 高 い です ね。",
+        "html": "A: この カメラ は 5<ruby>万<rt>まん</rt></ruby> えん です。<br>B: <span><strong style=\"color: #7C4DFF;\">そう です か。</strong></span>ちょっと <ruby>高<rt>たか</rt></ruby> い です ね。",
+        "meaning": "A: Kamera ini harganya 50.000 Yen.<br>B: Begitu ya. Agak mahal ya."
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-grammar-u4-500",
+    "remoteId": "6a16926efffbde8998eb0607",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-grammar",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "grammar",
+    "typeLabel": "Tata Bahasa",
+    "unit": 4,
+    "itemId": 500,
+    "title": "ここ / そこ / あそこ",
+    "titleHtml": "<h1>ここ / そこ / あそこ</h1>",
+    "meaning": "Di sini / Di situ / Di sana (Tempat).",
+    "structureHtml": "<ruby>ここ<rt></rt></ruby> / <ruby>そこ<rt></rt></ruby> / <ruby>あそこ<rt></rt></ruby> は [Tempat] です。",
+    "aboutHtml": "<p>Ini adalah kata ganti penunjuk yang digunakan untuk mengidentifikasi posisi suatu tempat atau objek relatif terhadap pembicara dan pendengar:</p><ul><li><strong><strong style=\"color: #7C4DFF;\">Koko</strong></strong> (Di sini): Merujuk pada lokasi di dekat pembicara.</li><li><strong><strong style=\"color: #7C4DFF;\">Soko</strong></strong> (Di situ): Merujuk pada lokasi di dekat pendengar.</li><li><strong><strong style=\"color: #7C4DFF;\">Asoko</strong></strong> (Di sana): Merujuk pada lokasi yang jauh dari pembicara maupun pendengar.</li></ul><p>Ketika pembicara dan pendengar berada di lokasi yang sama, <strong>Koko</strong> merujuk pada area di sekitar mereka, <strong>Soko</strong> merujuk pada area yang sedikit lebih jauh, dan <strong>Asoko</strong> merujuk pada area yang sangat jauh.</p>",
+    "examples": [
+      {
+        "id": "6a1aa20169d4b49a183593fe",
+        "text": "ここ は 会議室 です。",
+        "html": "ここ は <ruby>会議室<rt>かいぎしつ</rt></ruby> です。",
+        "meaning": "Di sini adalah ruang rapat."
+      },
+      {
+        "id": "6a1aa20169d4b49a183593ff",
+        "text": "そこ は 受付 です。",
+        "html": "そこ は <ruby>受付<rt>うけつけ</rt></ruby> です。",
+        "meaning": "Di situ adalah bagian resepsionis."
+      },
+      {
+        "id": "6a1aa20169d4b49a18359400",
+        "text": "あそこ は トイレ です。",
+        "html": "あそこ は トイレ です。",
+        "meaning": "Di sana adalah toilet."
+      },
+      {
+        "id": "6a1aa20169d4b49a18359401",
+        "text": "ここ は 大学 です。",
+        "html": "ここ は <ruby>大学<rt>だいがく</rt></ruby> です。",
+        "meaning": "Di sini adalah universitas."
+      },
+      {
+        "id": "6a1aa20169d4b49a18359402",
+        "text": "そこ は 食堂 です。",
+        "html": "そこ は <ruby>食堂<rt>しょくどう</rt></ruby> です。",
+        "meaning": "Di situ adalah kantin."
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-grammar-u5-505",
+    "remoteId": "6a16926efffbde8998eb060c",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-grammar",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "grammar",
+    "typeLabel": "Tata Bahasa",
+    "unit": 5,
+    "itemId": 505,
+    "title": "どこの N (Asking for Origin)",
+    "titleHtml": "<h1>どこの N (Asking for Origin)</h1>",
+    "meaning": "KB dari mana? / KB buatan mana?",
+    "structureHtml": "どこ の KB ですか。",
+    "aboutHtml": "<p>Saat ingin menanyakan asal atau merek suatu benda, kita menggunakan kata tanya <strong><strong style=\"color: #7C4DFF;\">Doko</strong></strong> yang dikombinasikan dengan partikel <strong>no</strong> yang diletakkan sebelum kata benda tersebut.</p><ul><li>Jawabannya biasanya: <strong>[Nama Negara] + no + KB</strong> atau <strong>[Nama Perusahaan] + no + KB</strong>.</li></ul><p>Contoh: <strong>Nihon no kamera</strong> (Kamera Jepang), <strong>Sonii no terebi</strong> (TV Sony).</p>",
+    "examples": [
+      {
+        "id": "6a1aa20169d4b49a18359405",
+        "text": "A: これ は どこ の ワイン です か。 B: フランス の ワイン です。",
+        "html": "A: これ は <span><strong style=\"color: #7C4DFF;\">どこ の</strong></span> ワイン です か。<br>B: フランス の ワイン です。",
+        "meaning": "A: Anggur ini dari mana? - B: Ini anggur Prancis."
+      },
+      {
+        "id": "6a1aa20169d4b49a18359406",
+        "text": "A: それ は どこ の コンピューター です か。 B: パワー 電気 の コンピューター です。",
+        "html": "A: それ は <span><strong style=\"color: #7C4DFF;\">どこ の</strong></span> コンピューター です か。<br>B: パワー <ruby>電気<rt>でんき</rt></ruby> の コンピューター です。",
+        "meaning": "A: Komputer buatan mana itu? - B: Itu komputer Power Electric."
+      },
+      {
+        "id": "6a1aa20169d4b49a18359407",
+        "text": "A: この カメラ は どこ の です か。 B: 日本 の カメラ です。",
+        "html": "A: この カメラ は <span><strong style=\"color: #7C4DFF;\">どこ の</strong></span> です か。<br>B: 日本 の カメラ です。",
+        "meaning": "A: Di mana kamera ini dibuat? - B: Ini kamera Jepang."
+      },
+      {
+        "id": "6a1aa20169d4b49a18359408",
+        "text": "あれ は どこ の 車 です か。 ドイツ の 車 です。",
+        "html": "あれ は <span><strong style=\"color: #7C4DFF;\">どこ の</strong></span> <ruby>車<rt>くるま</rt></ruby> です か。<br>ドイツ の <ruby>車<rt>くるま</rt></ruby> です。",
+        "meaning": "A: Dari negara mana mobil itu? - B: Itu mobil Jerman."
+      },
+      {
+        "id": "6a1aa20169d4b49a18359409",
+        "text": "これ は どこ の ネクタイ です か。 イタリア の ネクタイ です。",
+        "html": "これ は <span><strong style=\"color: #7C4DFF;\">どこ の</strong></span> ネクタイ です か。<br>イタリア の ネクタイ です。",
+        "meaning": "A: Dari negara mana dasi ini? - B: Ini dasi Italia."
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-grammar-u5-506",
+    "remoteId": "6a16926efffbde8998eb060d",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-grammar",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "grammar",
+    "typeLabel": "Tata Bahasa",
+    "unit": 5,
+    "itemId": 506,
+    "title": "なんがい / ～かい",
+    "titleHtml": "<h1>なんがい / ～かい</h1>",
+    "meaning": "Menanyakan dan menyebutkan nomor lantai bangunan",
+    "structureHtml": "[Kata benda] + は + <strong style='color: #7C4DFF'>なんがい</strong> です か。<br>[Angka] + <strong style='color: #7C4DFF'>かい / がい</strong>",
+    "aboutHtml": "<p>Dalam bahasa Jepang, untuk menanyakan lantai berapa suatu lokasi atau kantor berada, kita menggunakan kata tanya <span>なんがい</span>. Satuan hitung untuk lantai adalah <span>かい</span>, tetapi ada beberapa kasus perubahan bunyi yang perlu diperhatikan.</p><p><strong style='color: #7C4DFF'>① Perhitungan lantai dasar</strong> — Kebanyakan angka bergabung dengan <span>かい</span>, tetapi angka-angka berikut mengalami perubahan bunyi:</p><ul><li><div>Lantai 1: <span>いっかい</span></div><div>Lantai 6: <span>ろっかい</span></div></li><li><div>Lantai 3: <span>さんがい</span> (Berubah menjadi 'gai')</div><div>Lantai 8: <span>はっか い</span></div></li><li><div>Lantai 10: <span>じゅっかい / じっかい</span></div><div>Pertanyaan: <span>なんがい</span></div></li></ul><p><strong style='color: #7C4DFF'>② Menghitung lantai rubanah</strong> — Untuk lantai di bawah permukaan tanah (rubanah/basement), kita menambahkan kata <span>ちか</span> (Rubanah) sebelum nomor lantai.</p><ul><li><div>Rubanah 1: <span>ちかいっかい</span></div><div>Rubanah 2: <span>ちかにかい</span></div></li></ul><section><h4>Catatan</h4><p>Di Jepang, lantai pertama di permukaan tanah disebut lantai 1 (<span>いっかい</span>). Tidak ada konsep terpisah untuk 'lantai dasar' (ground floor) sebelum mencapai lantai 1.</p></section>",
+    "examples": [
+      {
+        "id": "6a1aa20169d4b49a1835940b",
+        "text": "A: 受付 は なんがい です か。 B: 一階 です。",
+        "html": "A: <ruby>受付<rp>(</rp><rt>うけつけ</rt><rp>)</rp></ruby> は <strong style='color: #7C4DFF'>なんがい</strong> です か。<br>B: <ruby>一階<rp>(</rp><rt>いっかい</rt><rp>)</rp></ruby> です。",
+        "meaning": "A: Di lantai berapa bagian resepsionis?<br>B: Ada di lantai 1."
+      },
+      {
+        "id": "6a1aa20169d4b49a1835940c",
+        "text": "A: 事務所 は なんがい です か。 B: 三階 です。",
+        "html": "A: <ruby>事務所<rp>(</rp><rt>じむしょ</rt><rp>)</rp></ruby> は <strong style='color: #7C4DFF'>なんがい</strong> です か。<br>B: <ruby>三階<rp>(</rp><rt>さんがい</rt><rp>)</rp></ruby> です。",
+        "meaning": "A: Di lantai berapa kantornya?<br>B: Ada di lantai 3."
+      },
+      {
+        "id": "6a1aa20169d4b49a1835940d",
+        "text": "A: 食堂 は なんがい です か。 B: 地下 二階 です。",
+        "html": "A: <ruby>食堂<rp>(</rp><rt>しょくどう</rt><rp>)</rp></ruby> は <strong style='color: #7C4DFF'>なんがい</strong> です か。<br>B: <ruby>地下<rp>(</rp><rt>ちか</rt><rp>)</rp></ruby> <ruby>二階<rp>(</rp><rt>にかい</rt><rp>)</rp></ruby> です。",
+        "meaning": "A: Di lantai berapa kantinnya?<br>B: Ada di lantai rubanah 2."
+      },
+      {
+        "id": "6a1aa20169d4b49a1835940e",
+        "text": "この 建物 は 十階 まで あり ます。",
+        "html": "この <ruby>建物<rp>(</rp><rt>たてもの</rt><rp>)</rp></ruby> は <ruby>十階<rp>(</rp><rt>じゅっかい</rt><rp>)</rp></ruby> まで あり ます。",
+        "meaning": "Gedung ini memiliki hingga 10 lantai."
+      },
+      {
+        "id": "6a1aa20169d4b49a1835940f",
+        "text": "会議室 は 六階 です。",
+        "html": "<ruby>会議室<rp>(</rp><rt>かいぎしつ</rt><rp>)</rp></ruby> は <ruby>六階<rp>(</rp><rt>ろっかい</rt><rp>)</rp></ruby> です。",
+        "meaning": "Ruang rapat ada di lantai 6."
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-grammar-u6-511",
+    "remoteId": "6a16926efffbde8998eb0612",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-grammar",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "grammar",
+    "typeLabel": "Tata Bahasa",
+    "unit": 6,
+    "itemId": 511,
+    "title": "～から ～まで",
+    "titleHtml": "<h1>～から ～まで</h1>",
+    "meaning": "Dari... sampai...",
+    "structureHtml": "[KB 1] + <strong style='color: #7C4DFF'>から</strong> + [KB 2] + <strong style='color: #7C4DFF'>まで</strong>",
+    "aboutHtml": "<p>Pasangan partikel <span>から</span> dan <span>まで</span> digunakan untuk menunjukkan rentang waktu atau ruang. <span>から</span> menandai titik awal dan <span>まで</span> menandai titik akhir.</p><p><strong style='color: #7C4DFF'>① Rentang waktu</strong> — Digunakan untuk membicarakan jam kerja, jam belajar, atau durasi suatu acara.</p><ul><li><div>9<ruby>時<rp>(</rp><rt>じ</rt><rp>)</rp></ruby> <span><strong style='color: #7C4DFF'>から</strong></span> 5<ruby>時<rp>(</rp><rt>じ</rt><rp>)</rp></ruby> <span><strong style='color: #7C4DFF'>まで</strong></span> <ruby> 働<rp>(</rp><rt>はたら</rt><rp>)</rp></ruby> きます.</div><div>Saya bekerja <strong style='color: #7C4DFF'>dari</strong> jam 9 <strong style='color: #7C4DFF'>sampai</strong> jam 5.</div></li></ul><p><strong style='color: #7C4DFF'>② Rentang spasial</strong> — Digunakan untuk membicarakan jarak dari satu tempat ke tempat lain.</p><ul><li><div><ruby>大阪<rp>(</rp><rt>おおさか</rt><rp>)</rp></ruby> <span><strong style='color: #7C4DFF'>から</strong></span> <ruby>東京<rp>(</rp><rt>とうきょう</rt><rp>)</rp></ruby> <span><strong style='color: #7C4DFF'>まで</strong></span> 3<ruby>時間<rp>(</rp><rt>じかん</rt><rp>)</rp></ruby> かかります.</div><div>Membutuhkan waktu 3 jam <strong style='color: #7C4DFF'>dari</strong> Osaka <strong style='color: #7C4DFF'>sampai</strong> Tokyo.</div></li></ul><section><h4>Catatan</h4><p><span>から</span> dan <span>まで</span> tidak harus selalu berpasangan. Kita bisa menggunakannya secara terpisah: <ruby>銀行<rp>(</rp><rt>ぎんこう</rt><rp>)</rp></ruby> は 9<ruby>時<rp>(</rp><rt>じ</rt><rp>)</rp></ruby> <span>から</span> です (Bank buka mulai jam 9).</p></section>",
+    "examples": [
+      {
+        "id": "6a1aa20169d4b49a18359412",
+        "text": "A: 毎日 何曜日 から 何曜日 まで 勉強 します か。 B: 月曜日 から 金曜日 まで 勉強 します。",
+        "html": "A: <ruby>毎日<rp>(</rp><rt>まいにch</rt><rp>)</rp></ruby> <strong style='color: #7C4DFF'>何曜日 から 何曜日 まで</strong> <ruby>勉強<rp>(</rp><rt>べんきょう</rt><rp>)</rp></ruby> します か。<br>B: <ruby>月曜日<rp>(</rp><rt>げつようび</rt><rp>)</rp></ruby> <strong style='color: #7C4DFF'>から</strong> <ruby>金曜日<rp>(</rp><rt>きんようび</rt><rp>)</rp></ruby> <strong style='color: #7C4DFF'>まで</strong> <ruby>勉強<rp>(</rp><rt>べんきょう</rt><rp>)</rp></ruby> します。",
+        "meaning": "A: Setiap minggu, dari hari apa sampai hari apa Anda belajar?<br>B: Saya belajar dari hari Senin sampai Jumat."
+      },
+      {
+        "id": "6a1aa20169d4b49a18359413",
+        "text": "昼休み は 12 時 から 1 時 まで です。",
+        "html": "<ruby>昼休み<rp>(</rp><rt>ひるやすみ</rt><rp>)</rp></ruby> は 12<ruby>時<rp>(</rp><rt>じ</rt><rp>)</rp></ruby> <strong style='color: #7C4DFF'>から</strong> 1<ruby>時<rp>(</rp><rt>じ</rt><rp>)</rp></ruby> <strong style='color: #7C4DFF'>まで</strong> です。",
+        "meaning": "Istirahat siang adalah dari jam 12:00 sampai 1:00."
+      },
+      {
+        "id": "6a1aa20169d4b49a18359414",
+        "text": "銀行 は 9 時 から 3 時 まで です。",
+        "html": "<ruby>銀行<rp>(</rp><rt>ぎんこう</rt><rp>)</rp></ruby> は 9<ruby>時<rp>(</rp><rt>じ</rt><rp>)</rp></ruby> <strong style='color: #7C4DFF'>から</strong> 3<ruby>時<rp>(</rp><rt>じ</rt><rp>)</rp></ruby> <strong style='color: #7C4DFF'>まで</strong> です。",
+        "meaning": "Bank buka dari jam 9:00 sampai 3:00."
+      },
+      {
+        "id": "6a1aa20169d4b49a18359415",
+        "text": "A: 大学 は 何時 まで です か。 B: 5 時 まで です。",
+        "html": "A: <ruby>大学<rp>(</rp><rt>だいがく</rt><rp>)</rp></ruby> は <strong style='color: #7C4DFF'>何時 まで</strong> です か。<br>B: 5<ruby>時<rp>(</rp><rt>じ</rt><rp>)</rp></ruby> <strong style='color: #7C4DFF'>まで</strong> です。",
+        "meaning": "A: Sampai jam berapa universitasnya buka?<br>B: Buka sampai jam 5:00."
+      },
+      {
+        "id": "6a1aa20169d4b49a18359416",
+        "text": "ここ から 駅 まで 歩 いて 10 分 です。",
+        "html": "ここ <strong style='color: #7C4DFF'>から</strong> <ruby>駅<rp>(</rp><rt>えき</rt><rp>)</rp></ruby> <strong style='color: #7C4DFF'>まで</strong> <ruby>歩<rp>(</rp><rt>ある</rt><rp>)</rp></ruby> いて 10<ruby>分<rp>(</rp><rt>ぷん</rt><rp>)</rp></ruby> です。",
+        "meaning": "Dari sini sampai stasiun jalan kaki butuh 10 menit."
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-grammar-u6-512",
+    "remoteId": "6a16926efffbde8998eb0613",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-grammar",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "grammar",
+    "typeLabel": "Tata Bahasa",
+    "unit": 6,
+    "itemId": 512,
+    "title": "N1 と N2",
+    "titleHtml": "<h1>N1 と N2</h1>",
+    "meaning": "KB1 dan KB2 (Penyebutan kata benda)",
+    "structureHtml": "[KB 1] + <strong style='color: #7C4DFF'>と</strong> + [KB 2]",
+    "aboutHtml": "<p>Partikel <span>と</span> digunakan untuk menghubungkan dua kata benda dari jenis yang sama. Dalam bahasa Indonesia, ini setara dengan kata \"dan\".</p><p><strong style='color: #7C4DFF'>① Penyebutan lengkap</strong> — Saat menggunakan <span>と</span> untuk menghubungkan kata benda, pembicara menyiratkan bahwa daftar tersebut sudah lengkap, hanya berisi item yang disebutkan.</p><ul><li><div>パン <span><strong style='color: #7C4DFF'>と</strong></span> <ruby>卵<rp>(</rp><rt>たまご</rt><rp>)</rp></ruby> を <ruby>食<rp>(</rp><rt>た</rt><rp>)</rp></ruby> べます.</div><div>Saya makan roti <strong style='color: #7C4DFF'>dan</strong> telur.</div></li></ul><p><strong style='color: #7C4DFF'>② Menghubungkan penanda waktu</strong> — <span>と</span> juga digunakan untuk menghubungkan nama-nama hari atau titik waktu.</p><ul><li><div><ruby>銀行<rp>(</rp><rt>ぎんこう</rt><rp>)</rp></ruby> の <ruby>休<rp>(</rp><rt>やす</rt><rp>)</rp></ruby> mi は <ruby>土曜日<rp>(</rp><rt>どようび</rt><rp>)</rp></ruby> <span><strong style='color: #7C4DFF'>と</strong></span> <ruby>日曜日<rp>(</rp><rt>にちようび</rt><rp>)</rp></ruby> です.</div><div>Hari libur bank adalah hari Sabtu <strong style='color: #7C4DFF'>dan</strong> Minggu.</div></li></ul><section><h4>Catatan</h4><p>Jika ingin menyebutkan lebih dari 2 kata benda, ulangi partikel <span>と</span> di antara setiap kata benda: KB1 と KB2 と KB3.</p></section>",
+    "examples": [
+      {
+        "id": "6a1aa20169d4b49a18359418",
+        "text": "銀行 の 休 み は 土曜日 と 日曜日 です。",
+        "html": "<ruby>銀行<rp>(</rp><rt>ぎんこう</rt><rp>)</rp></ruby> の <ruby>休<rp>(</rp><rt>やす</rt><rp>)</rp></ruby> み は <ruby>土曜日<rp>(</rp><rt>どようび</rt><rp>)</rp></ruby> <strong style='color: #7C4DFF'>と</strong> <ruby>日曜日<rp>(</rp><rt>にちようび</rt><rp>)</rp></ruby> です。",
+        "meaning": "Hari libur bank adalah hari Sabtu dan Minggu."
+      },
+      {
+        "id": "6a1aa20169d4b49a18359419",
+        "text": "A: 図書館 は 何階 と 何階 です か。 B: 三階 と 四階 です。",
+        "html": "A: <ruby>図書館<rp>(</rp><rt>としょかん</rt><rp>)</rp></ruby> は <strong style='color: #7C4DFF'>何階 と 何階</strong> です か。<br>B: <ruby>三階<rp>(</rp><rt>さんがい</rt><rp>)</rp></ruby> <strong style='color: #7C4DFF'>と</strong> <ruby>四階<rp>(</rp><rt>よんかい</rt><rp>)</rp></ruby> です。",
+        "meaning": "A: Perpustakaannya ada di lantai berapa saja?<br>B: Ada di lantai 3 dan 4."
+      },
+      {
+        "id": "6a1aa20169d4b49a1835941a",
+        "text": "机 の 上 に 本 と 鉛筆 が あり ます。",
+        "html": "<ruby>机<rp>(</rp><rt>つくえ</rt><rp>)</rp></ruby> の <ruby>上<rp>(</rp><rt>うえ</rt><rp>)</rp></ruby> に <ruby>本<rp>(</rp><rt>ほん</rt><rp>)</rp></ruby> <strong style='color: #7C4DFF'>と</strong> <ruby>鉛筆<rp>(</rp><rt>えんぴつ</rt><rp>)</rp></ruby> が あり ます。",
+        "meaning": "Di atas meja ada buku dan pensil."
+      },
+      {
+        "id": "6a1aa20169d4b49a1835941b",
+        "text": "昨日 佐藤 さん と 鈴木 さん に 会 い ました。",
+        "html": "<ruby>昨日<rp>(</rp><rt>きのう</rt><rp>)</rp></ruby> <ruby>佐藤 さん<rp>(</rp><rt>さとうさん</rt><rp>)</rp></ruby> <strong style='color: #7C4DFF'>と</strong> <ruby>鈴木 さん<rp>(</rp><rt>すずきさん</rt><rp>)</rp></ruby> に <ruby>会<rp>(</rp><rt>あ</rt><rp>)</rp></ruby> い ました。",
+        "meaning": "Kemarin saya bertemu Tuan Sato dan Tuan Suzuki."
+      },
+      {
+        "id": "6a1aa20169d4b49a1835941c",
+        "text": "わたし は 日本語 と 英語 を 勉強 し ます。",
+        "html": "わたし は <ruby>日本語<rp>(</rp><rt>にほんご</rt><rp>)</rp></ruby> <strong style='color: #7C4DFF'>と</strong> <ruby>英語<rp>(</rp><rt> えいご</rt><rp>)</rp></ruby> を <ruby>勉強<rp>(</rp><rt>べんきょう</rt><rp>)</rp></ruby> し ます。",
+        "meaning": "Saya belajar bahasa Jepang dan bahasa Inggris."
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-grammar-u7-517",
+    "remoteId": "6a16926efffbde8998eb0618",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-grammar",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "grammar",
+    "typeLabel": "Tata Bahasa",
+    "unit": 7,
+    "itemId": 517,
+    "title": "も (negatif)",
+    "titleHtml": "<h1>も (negatif)</h1>",
+    "meaning": "Sama sekali tidak (Negatif)",
+    "structureHtml": "Kata Tanya + <strong style='color: #7C4DFF'>も</strong> + Kata kerja (negatif)",
+    "aboutHtml": "<p>Struktur yang menggabungkan <span>も</span> dengan kata tanya (seperti siapa, apa, ke mana) dan kata kerja dalam bentuk negatif digunakan untuk menekankan peniadaan mutlak. Ini mengekspresikan makna seperti 'tidak ada satu orang pun', 'tidak ada satu benda pun', atau 'tidak ke mana pun'.</p><p>Ini adalah cara yang sangat umum untuk menegaskan bahwa sama sekali tidak ada objek atau tindakan yang terjadi dalam rentang yang ditanyakan.</p><p><strong style='color: #7C4DFF'>① Peniadaan Total</strong> — Digunakan untuk menolak semua kemungkinan.</p><ul><li><div><ruby>何<rp>(</rp><rt>なに</rt><rp>)</rp></ruby> <span><strong style='color: #7C4DFF'>も</strong></span> <ruby>食<rp>(</rp><rt>た</rt><rp>)</rp></ruby> べませんでした。</div><div>Saya <strong style='color: #7C4DFF'>tidak</strong> makan <strong style='color: #7C4DFF'>apa pun</strong>.</div></li><li><div><ruby>誰<rp>(</rp><rt>だれ</rt><rp>)</rp></ruby> <span><strong style='color: #7C4DFF'>も</strong></span> いません。</div><div><strong style='color: #7C4DFF'>Tidak ada siapa pun</strong> sama sekali.</div></li></ul><section><h4>Catatan</h4><p>Dengan partikel <span>へ</span> (menunjukkan arah), Anda dapat menggunakan <span>どこも</span> atau <span>どこへも</span> untuk mengatakan 'tidak pergi ke mana pun'. Keduanya benar dan banyak digunakan.</p></section>",
+    "examples": [
+      {
+        "id": "6a1aa20269d4b49a1835941f",
+        "text": "A: 今週 の 日曜日 どこ へ 行 きます か。 B: いいえ、どこ も 行 きません。",
+        "html": "A: <ruby>今週<rp>(</rp><rt>こんしゅう</rt><rp>)</rp></ruby> の <ruby>日曜日<rp>(</rp><rt>にちようび</rt><rp>)</rp></ruby> どこ <span><strong style='color: #7C4DFF'>へ</strong></span> <ruby>行<rp>(</rp><rt>い</rt><rp>)</rp></ruby> きます か。<br>B: いいえ、どこ <span><strong style='color: #7C4DFF'>も</strong></span> <ruby>行<rp>(</rp><rt>い</rt><rp>)</rp></ruby> きません。",
+        "meaning": "A: Apakah hari Minggu ini Anda pergi ke suatu tempat?<br>B: Tidak, saya tidak pergi ke mana pun."
+      },
+      {
+        "id": "6a1aa20269d4b49a18359420",
+        "text": "A: 休み の 日 、どこ へ 行 きました か。 B: どこ も 行 きませんでした。",
+        "html": "A: <ruby>休み<rp>(</rp><rt>やすみ</rt><rp>)</rp></ruby> の <ruby>日<rp>(</rp><rt>ひ</rt><rp>)</rp></ruby>、どこ <span><strong style='color: #7C4DFF'>へ</strong></span> <ruby>行<rp>(</rp><rt>い</rt><rp>)</rp></ruby> きました か。<br>B: どこ <span><strong style='color: #7C4DFF'>も</strong></span> <ruby>行<rp>(</rp><rt>い</rt><rp>)</rp></ruby> きませんでした。",
+        "meaning": "A: Ke mana Anda pergi saat hari libur?<br>B: Saya tidak pergi ke mana pun."
+      },
+      {
+        "id": "6a1aa20269d4b49a18359421",
+        "text": "教室 に 誰 も いません。",
+        "html": "<ruby>教室<rp>(</rp><rt>きょうしつ</rt><rp>)</rp></ruby> に <ruby>誰<rp>(</rp><rt>だれ</rt><rp>)</rp></ruby> <span><strong style='color: #7C4DFF'>も</strong></span> いません。",
+        "meaning": "Tidak ada siapa pun di ruang kelas."
+      },
+      {
+        "id": "6a1aa20269d4b49a18359422",
+        "text": "鞄 の 中 に 何 も あり ません。",
+        "html": "<ruby>鞄<rp>(</rp><rt>かばん</rt><rp>)</rp></ruby> の <ruby>中<rp>(</rp><rt>なか</rt><rp>)</rp></ruby> に <ruby>何<rp>(</rp><rt>なに</rt><rp>)</rp></ruby> <span><strong style='color: #7C4DFF'>も</strong></span> あり ません。",
+        "meaning": "Tidak ada apa pun di dalam tas."
+      },
+      {
+        "id": "6a1aa20269d4b49a18359423",
+        "text": "おなかが いっぱい です から、もう 何 も 食 べられません。",
+        "html": "おなかが いっぱい です から、もう <ruby>何<rp>(</rp><rt>なに</rt><rp>)</rp></ruby> <span><strong style='color: #7C4DFF'>も</strong></span> <ruby>食<rp>(</rp><rt>た</rt><rp>)</rp></ruby> べられません。",
+        "meaning": "Karena sudah kenyang, saya tidak bisa makan apa-apa lagi."
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-grammar-u7-518",
+    "remoteId": "6a16926efffbde8998eb0619",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-grammar",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "grammar",
+    "typeLabel": "Tata Bahasa",
+    "unit": 7,
+    "itemId": 518,
+    "title": "時間の副詞",
+    "titleHtml": "<h1>時間の副詞</h1>",
+    "meaning": "Hari ini, Besok, Minggu depan...",
+    "structureHtml": "Keterangan Waktu + Kata Kerja",
+    "aboutHtml": "<p>Dalam bahasa Jepang, kata keterangan waktu dibagi menjadi dua jenis utama berdasarkan apakah mereka menggunakan partikel <span>に</span> atau tidak. Menguasai aturan ini membantu kalimat Anda terdengar lebih alami dan akurat.</p><p><strong style='color: #7C4DFF'>① Kata Keterangan TANPA に</strong> — Ini adalah kata waktu relatif yang berubah tergantung kapan Anda berbicara.</p><ul><li><div><ruby>今日<rp>(</rp><rt>きょう</rt><rp>)</rp></ruby>、<ruby>明日<rp>(</rp><rt>あした</rt><rp>)</rp></ruby>、<ruby>昨日<rp>(</rp><rt>きのう</rt><rp>)</rp></ruby> (Hari ini, besok, kemarin)</div></li><li><div><ruby>今朝<rp>(</rp><rt>けさ</rt><rp>)</rp></ruby>、<ruby>今晩<rp>(</rp><rt>こんばん</rt><rp>)</rp></ruby> (Tadi pagi, nanti malam)</div></li><li><div><ruby>毎日<rp>(</rp><rt>まいにち</rt><rp>)</rp></ruby>、<ruby>毎朝<rp>(</rp><rt>まいあさ</rt><rp>)</rp></ruby>、<ruby>毎晩<rp>(</rp><rt>まいばん</rt><rp>)</rp></ruby> (Setiap hari, setiap pagi, setiap malam)</div></li><li><div><ruby>来週<rp>(</rp><rt>らいしゅう</rt><rp>)</rp></ruby>、<ruby>先週<rp>(</rp><rt>せんしゅう</rt><rp>)</rp></ruby> (Minggu depan, minggu lalu)</div></li></ul><p><strong style='color: #7C4DFF'>② Kata Keterangan yang MEMERLUKAN に</strong> — Ini adalah titik waktu spesifik, dengan angka yang jelas atau nama-nama hari.</p><ul><li><div><ruby>6時<rp>(</rp><rt>ろくじ</rt><rp>)</rp></ruby> <span>に</span> (Pada jam 6)</div></li><li><div><ruby>月曜日<rp>(</rp><rt>げつようび</rt><rp>)</rp></ruby> <span>に</span> (Pada hari Senin)</div></li><li><div><ruby>1月<rp>(</rp><rt>いちがつ</rt><rp>)</rp></ruby> <ruby>1日<rp>(</rp><rt>ついたち</rt><rp>)</rp></ruby> <span>に</span> (Pada tanggal 1 Januari)</div></li></ul><section><h4>Catatan</h4><p>Kata-kata seperti <ruby>朝<rp>(</rp><rt>あさ</rt><rp>)</rp></ruby> (pagi), <ruby>晩<rp>(</rp><rt>ばん</rt><rp>)</rp></ruby> (malam), <ruby>休み<rp>(</rp><rt>やすみ</rt><rp>)</rp></ruby> (libur) dapat digunakan dengan atau tanpa <span>に</span>. Namun, orang Jepang biasanya menambahkan <span>に</span> jika mereka ingin menekankan titik waktu tersebut.</p></section>",
+    "examples": [
+      {
+        "id": "6a1aa20269d4b49a18359425",
+        "text": "明日 日本 へ 行 きます。",
+        "html": "<ruby>明日<rp>(</rp><rt>あした</rt><rp>)</rp></ruby> <ruby>日本<rp>(</rp><rt>にほん</rt><rp>)</rp></ruby> へ <ruby>行<rp>(</rp><rt>い</rt><rp>)</rp></ruby> きます。",
+        "meaning": "Saya akan pergi ke Jepang besok."
+      },
+      {
+        "id": "6a1aa20269d4b49a18359426",
+        "text": "毎日 日本語 を 勉強 しま す。",
+        "html": "<ruby>毎日<rp>(</rp><rt>まいにち</rt><rp>)</rp></ruby> <ruby>日本語<rp>(</rp><rt>にほんご</rt><rp>)</rp></ruby> を <ruby>勉強<rp>(</rp><rt>べんきょう</rt><rp>)</rp></ruby> しま す。",
+        "meaning": "Saya belajar bahasa Jepang setiap hari."
+      },
+      {
+        "id": "6a1aa20269d4b49a18359427",
+        "text": "毎朝 ７ 時 に 起 きます。",
+        "html": "<ruby>毎朝<rp>(</rp><rt>まいあさ</rt><rp>)</rp></ruby> ７<span>時</span> <span>に</span> <ruby>起<rp>(</rp><rt>お</rt><rp>)</rp></ruby> きます。",
+        "meaning": "Setiap pagi saya bangun jam 7."
+      },
+      {
+        "id": "6a1aa20269d4b49a18359428",
+        "text": "昨日 何 も 食 b ませんでした。",
+        "html": "<ruby>昨日<rp>(</rp><rt>きのう</rt><rp>)</rp></ruby> <ruby>何<rp>(</rp><rt>なに</rt><rp>)</rp></ruby> も <ruby>食<rp>(</rp><rt>た</rt><rp>)</rp></ruby> b ませんでした。",
+        "meaning": "Kemarin saya tidak makan apa-apa."
+      },
+      {
+        "id": "6a1aa20269d4b49a18359429",
+        "text": "来週 の 土曜日 に 映画 を 見 ます。",
+        "html": "<ruby>来週<rp>(</rp><rt>らいしゅう</rt><rp>)</rp></ruby> の <ruby>土曜日<rp>(</rp><rt>どようび</rt><rp>)</rp></ruby> <span>に</span> <ruby>映画<rp>(</rp><rt>えいが</rt><rp>)</rp></ruby> を <ruby>見<rp>(</rp><rt>み</rt><rp>)</rp></ruby> ます。",
+        "meaning": "Sabtu depan saya akan menonton film."
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-grammar-u8-523",
+    "remoteId": "6a16926efffbde8998eb061e",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-grammar",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "grammar",
+    "typeLabel": "Tata Bahasa",
+    "unit": 8,
+    "itemId": 523,
+    "title": "を",
+    "titleHtml": "<h1>を</h1>",
+    "meaning": "Penanda Objek Langsung",
+    "structureHtml": "Kata benda + <strong style='color: #7C4DFF'>を</strong> + Kata kerja (transitif)",
+    "aboutHtml": "<p>Partikel <span>を</span> digunakan untuk menandai objek langsung dalam sebuah kalimat. Kata benda yang mendahului <span>を</span> adalah objek yang dipengaruhi langsung oleh tindakan yang dinyatakan oleh kata kerja.</p><p><strong style='color: #7C4DFF'>① Menandai objek dari suatu tindakan</strong> — Mengidentifikasi benda atau tugas yang Anda beri tindakan.</p><ul><li><div>パン <span><strong style='color: #7C4DFF'>を</strong></span> <ruby>食<rp>(</rp><rt>た</rt><rp>)</rp></ruby> べます.</div><div>(Saya) makan roti. (Roti adalah objek yang dimakan).</div></li><li><div><ruby>水<rp>(</rp><rt>みず</rt><rp>)</rp></ruby> <span><strong style='color: #7C4DFF'>を</strong></span> <ruby>飲<rp>(</rp><rt>の</rt><rp>)</rp></ruby> みます.</div><div>(Saya) minum air. (Air adalah objek yang diminum).</div></li></ul><section><h4>Catatan</h4><p>Penting untuk membedakan kata kerja transitif (memerlukan <span>を</span>) dan kata kerja intransitif. Misalnya, dengan kata kerja gerak seperti <ruby>行<rp>(</rp><rt>い</rt><rp>)</rp></ruby> きます atau <ruby>来<rp>(</rp><rt>き</rt><rp>)</rp></ruby> ます, kita menggunakan partikel <span>へ (atau に)</span> alih-alih <span>を</span> untuk menunjukkan tujuan.</p></section>",
+    "examples": [
+      {
+        "id": "6a1aa20269d4b49a1835942c",
+        "text": "わたし は パン を 食 べます。",
+        "html": "わたし は パン <span><strong style='color: #7C4DFF'>を</strong></span> <ruby>食<rp>(</rp><rt>た</rt><rp>)</rp></ruby> べます。",
+        "meaning": "Saya makan roti."
+      },
+      {
+        "id": "6a1aa20269d4b49a1835942d",
+        "text": "あした 何 を 買 い ます か。",
+        "html": "あした <ruby>何<rp>(</rp><rt>なに</rt><rp>)</rp></ruby> <span><strong style='color: #7C4DFF'>を</strong></span> <ruby>買<rp>(</rp><rt>か</rt><rp>)</rp></ruby> い ます か。",
+        "meaning": "Apa yang akan Anda beli besok?"
+      },
+      {
+        "id": "6a1aa20269d4b49a1835942e",
+        "text": "日本語 を 勉強 し ます。",
+        "html": "<ruby>日本語<rp>(</rp><rt>にほんご</rt><rp>)</rp></ruby> <span><strong style='color: #7C4DFF'>を</strong></span> <ruby>勉強<rp>(</rp><rt>べんきょう</rt><rp>)</rp></ruby> し ます。",
+        "meaning": "Saya belajar bahasa Jepang."
+      },
+      {
+        "id": "6a1aa20269d4b49a1835942f",
+        "text": "毎晩 テレビ を 見 ます。",
+        "html": "<ruby>毎晩<rp>(</rp><rt>まいばん</rt><rp>)</rp></ruby> テレビ <span><strong style='color: #7C4DFF'>を</strong></span> <ruby>見<rp>(</rp><rt>み</rt><rp>)</rp></ruby> ます。",
+        "meaning": "Saya menonton TV setiap malam."
+      },
+      {
+        "id": "6a1aa20269d4b49a18359430",
+        "text": "新聞 を 読 み ました か。",
+        "html": "<ruby>新聞<rp>(</rp><rt>しんぶん</rt><rp>)</rp></ruby> <span><strong style='color: #7C4DFF'>を</strong></span> <ruby>読<rp>(</rp><rt>よ</rt><rp>)</rp></ruby> み ました か。",
+        "meaning": "Apakah Anda sudah membaca surat kabar?"
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-grammar-u8-524",
+    "remoteId": "6a16926efffbde8998eb061f",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-grammar",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "grammar",
+    "typeLabel": "Tata Bahasa",
+    "unit": 8,
+    "itemId": 524,
+    "title": "を します",
+    "titleHtml": "<h1>を します</h1>",
+    "meaning": "Melakukan, Bermain, Mengadakan (acara)",
+    "structureHtml": "Kata benda + <strong style='color: #7C4DFF'>を します</strong>",
+    "aboutHtml": "<p>Kata kerja <span>します</span> pada dasarnya berarti 'melakukan'. Ketika digabungkan dengan berbagai kata benda melalui partikel <span>を</span>, ia membentuk frasa kata kerja yang mengekspresikan tindakan spesifik yang sesuai dengan kata benda tersebut.</p><p><strong style='color: #7C4DFF'>① Bermain olahraga atau permainan</strong> — Digunakan untuk sebagian besar olahraga dan jenis permainan hiburan.</p><ul><li><div>サッカー <span><strong style='color: #7C4DFF'>を します</strong></span>.</div><div><strong style='color: #7C4DFF'>Bermain</strong> sepak bola.</div></li><li><div>カード <span><strong style='color: #7C4DFF'>を  します</strong></span>.</div><div><strong style='color: #7C4DFF'>Bermain</strong> kartu.</div></li></ul><p><strong style='color: #7C4DFF'>② Melakukan pekerjaan atau tugas</strong> — Mengekspresikan mulai mengerjakan sesuatu.</p><ul><li><div><ruby>仕事<rp>(</rp><rt>しごと</rt><rp>)</rp></ruby> <span><strong style='color: #7C4DFF'>を します</strong></span>.</div><div><strong style='color: #7C4DFF'>Mengerjakan</strong> pekerjaan.</div></li><li><div><ruby>宿題<rp>(</rp><rt>しゅくだい</rt><rp>)</rp></ruby> <span><strong style='color: #7C4DFF'>を します</strong></span>.</div><div><strong style='color: #7C4DFF'>Mengerjakan</strong> PR.</div></li></ul><p><strong style='color: #7C4DFF'>③ Mengadakan acara atau rapat</strong> — Mengekspresikan pengorganisasian sebuah pertemuan.</p><ul><li><div>パーティー <span><strong style='color: #7C4DFF'>を  します</strong></span>.</div><div><strong style='color: #7C4DFF'>Mengadakan</strong> pesta.</div></li><li><div><ruby>会議<rp>(</rp><rt>かいぎ</rt><rp>)</rp></ruby> <span><strong style='color: #7C4DFF'>を します</strong></span>.</div><div><strong style='color: #7C4DFF'>Mengadakan</strong> rapat.</div></li></ul><section><h4>Catatan</h4><p>Untuk kata benda Sino-Jepang yang terdiri dari 2 karakter atau lebih (seperti <span>勉強</span>, <span>相談</span>), partikel <span>を</span> dapat dihilangkan menjadi <span>勉強します</span>, <span>相談します</span> tanpa mengubah maknanya.</p></section>",
+    "examples": [
+      {
+        "id": "6a1aa20269d4b49a18359433",
+        "text": "テニス を します か。",
+        "html": "テニス <span><strong style='color: #7C4DFF'>を します</strong></span> か。",
+        "meaning": "Apakah Anda bermain tenis?"
+      },
+      {
+        "id": "6a1aa20269d4b49a18359434",
+        "text": "あした 何 を します か。",
+        "html": "あした <ruby>何<rp>(</rp><rt>なに</rt><rp>)</rp></ruby> <span><strong style='color: #7C4DFF'>を します</strong></span> か。",
+        "meaning": "Besok Anda mau mengerjakan apa?"
+      },
+      {
+        "id": "6a1aa20269d4b49a18359435",
+        "text": "昨日 電話 を しました 。",
+        "html": "<ruby>昨日<rp>(</rp><rt>きのう</rt><rp>)</rp></ruby> <ruby>電話<rp>(</rp><rt>でんわ</rt><rp>)</rp></ruby> <span><strong style='color: #7C4DFF'>を しました</strong></span>。",
+        "meaning": "Kemarin saya menelepon."
+      },
+      {
+        "id": "6a1aa20269d4b49a18359436",
+        "text": "どこ で 仕事 を します か。",
+        "html": "どこ で <ruby>仕事<rp>(</rp><rt>しごと</rt><rp>)</rp></ruby> <span><strong style='color: #7C4DFF'>を します</strong></span> か。",
+        "meaning": "Di mana Anda bekerja?"
+      },
+      {
+        "id": "6a1aa20269d4b49a18359437",
+        "text": "いっしょ に 宿題 を しましょう 。",
+        "html": "いっしょ に <ruby>宿題<rp>(</rp><rt>しゅくだい</rt><rp>)</rp></ruby> <span><strong style='color: #7C4DFF'>を しましょう</strong></span>。",
+        "meaning": "Ayo kita kerjakan PR bersama."
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-grammar-u9-529",
+    "remoteId": "6a16926efffbde8998eb0624",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-grammar",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "grammar",
+    "typeLabel": "Tata Bahasa",
+    "unit": 9,
+    "itemId": 529,
+    "title": "～ましょう",
+    "titleHtml": "<h1>～ましょう</h1>",
+    "meaning": "Ayo..., Bagaimana kalau...?",
+    "structureHtml": "Kata kerja (bentuk ます) + <strong style='color: #7C4DFF'>ましょう</strong>",
+    "aboutHtml": "<p>Struktur <span>～ましょう</span> digunakan untuk mengusulkan tindakan yang pembicara yakini akan disetujui oleh pendengar, atau untuk menanggapi ajakan orang lain dengan antusias. Ini setara dengan struktur 'Ayo...' dalam bahasa Indonesia.</p><p><strong style='color: #7C4DFF'>① Mengusulkan dengan inisiatif</strong> — Ketika Anda ingin melakukan sesuatu bersama pihak lain pada saat itu.</p><ul><li><div>ちょっと <ruby>休<rp>(</rp><rt>やす</rt><rp>)</rp></ruby> み <span><strong style='color: #7C4DFF'>ましょう</strong></span>.</div><div><strong style='color: #7C4DFF'>Ayo</strong> istirahat sebentar.</div></li></ul><p><strong style='color: #7C4DFF'>② Menyetujui ajakan</strong> — Digunakan untuk merespons ketika seseorang mengajak Anda menggunakan struktur <span>～ませんか</span>.</p><ul><li><div>A: いっしょ に <ruby>晩<rp>(</rp><rt>ばん</rt><rp>)</rp></ruby> ごはん を <ruby>食<rp>(</rp><rt>た</rt><rp>)</rp></ruby> べ ませんか。<br>B: ええ、 <ruby>食<rp>(</rp><rt>た</rt><rp>)</rp></ruby> べ <span><strong style='color: #7C4DFF'>ましょう</strong></span>。</div><div>A: Maukah Anda makan malam bersama saya?<br>B: Ya, <strong style='color: #7C4DFF'>ayo</strong> makan.</div></li></ul><section><h4>Perbedaan dengan ～ませんか</h4><p>Keduanya digunakan untuk mengajak, tetapi ada sedikit perbedaan nuansa:</p><ul><li><div><span>～ませんか</span>: Lebih sopan, menanyakan pendapat pendengar (Maukah Anda melakukannya?).</div></li><li><div><span>～ましょう</span>: Lebih ramah dan proaktif, menyiratkan pembicara yakin pendengar juga ingin melakukannya (Mari kita lakukan bersama!).</div></li></ul></section>",
+    "examples": [
+      {
+        "id": "6a1aa20269d4b49a1835943a",
+        "text": "疲 れました ね. ちょっと 休 み ましょう .",
+        "html": "<ruby>疲<rp>(</rp><rt>つか</rt><rp>)</rp></ruby> れました ね. ちょっと <ruby>休<rp>(</rp><rt>やす</rt><rp>)</rp></ruby> み <span><strong style='color: #7C4DFF'>ましょう</strong></span>.",
+        "meaning": "Kita lelah ya. Ayo istirahat sebentar."
+      },
+      {
+        "id": "6a1aa20269d4b49a1835943b",
+        "text": "A: 明日 いっしょ に 映画 を 見 に 行 き ませんか。 B: ええ、 行きましょう 。",
+        "html": "A: <ruby>明日<rp>(</rp><rt>あした</rt><rp>)</rp></ruby> いっしょ に <ruby>映画<rp>(</rp><rt>えいが</rt><rp>)</rp></ruby> を <ruby>見<rp>(</rp><rt>み</rt><rp>)</rp></ruby> に 行 き ませんか。<br>B: ええ、 <span><strong style='color: #7C4DFF'>行きましょう</strong></span>。",
+        "meaning": "A: Besok, maukah kita pergi menonton film bersama?<br>B: Ya, ayo pergi."
+      },
+      {
+        "id": "6a1aa20269d4b49a1835943c",
+        "text": "もう 12 時 です よ. 昼 ごはん を 食 べ ま しょう 。",
+        "html": "もう 12<span>時</span> です よ. <ruby>昼<rp>(</rp><rt>ひる</rt><rp>)</rp></ruby> ごはん を <ruby>食<rp>(</rp><rt>た</rt><rp>)</rp></ruby> べ <span><strong style='color: #7C4DFF'>ま しょう</strong></span>。",
+        "meaning": "Sudah jam 12 lho. Ayo makan siang."
+      },
+      {
+        "id": "6a1aa20269d4b49a1835943d",
+        "text": "駅 まで いっしょ に 歩 き ましょう 。",
+        "html": "<ruby>駅<rp>(</rp><rt>えき</rt><rp>)</rp></ruby> まで いっしょ に <ruby>歩<rp>(</rp><rt>ある</rt><rp>)</rp></ruby> き <span><strong style='color: #7C4DFF'>ましょう</strong></span>。",
+        "meaning": "Ayo jalan kaki sampai stasiun bersama."
+      },
+      {
+        "id": "6a1aa20269d4b49a1835943e",
+        "text": "A: あした どこ で 会 いましょう か。 B: 駅 で 会 い ましょう 。",
+        "html": "A: あした どこ で <ruby>会<rp>(</rp><rt>あ</rt><rp>)</rp></ruby> いましょう か。<br>B: <ruby>駅<rp>(</rp><rt>えき</rt><rp>)</rp></ruby> で <ruby>会<rp>(</rp><rt>あ</rt><rp>)</rp></ruby> い <span><strong style='color: #7C4DFF'>ましょう</strong></span>。",
+        "meaning": "A: Besok di mana kita sebaiknya bertemu?<br>B: Ayo bertemu di stasiun."
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-grammar-u9-530",
+    "remoteId": "6a16926efffbde8998eb0625",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-grammar",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "grammar",
+    "typeLabel": "Tata Bahasa",
+    "unit": 9,
+    "itemId": 530,
+    "title": "～か (Confirmation)",
+    "titleHtml": "<h1>～か (Confirmation)</h1>",
+    "meaning": "Oh, begitu ya; Oh, begitu.",
+    "structureHtml": "Pernyataan + か (intonasi menurun)",
+    "aboutHtml": "Dalam bahasa Jepang, partikel <b style=\"color: #7C4DFF;\">か</b> tidak hanya digunakan untuk mengajukan pertanyaan. Saat diletakkan di akhir kalimat dan diucapkan dengan intonasi menurun, ini menunjukkan bahwa pembicara telah menerima dan memahami informasi baru yang baru saja diberikan oleh pihak lain. Ini adalah bentuk respons sopan (aizuchi), mirip dengan <b style=\"color: #7C4DFF;\">Sou desu ka</b> (Oh, begitu).",
+    "examples": [
+      {
+        "id": "6a1aa20269d4b49a18359440",
+        "text": "A: 日曜日 、 京都 へ 行 きました。 B: 京都 ですか。いいですね。",
+        "html": "A: <ruby>日曜日<rt>にちようび</rt></ruby>、<ruby>京都<rt>きょうと</rt></ruby>へ <ruby>行<rt>い</rt></ruby>きました。 B: <ruby>京都<rt>きょうと</rt></ruby>ですか。いいですね。",
+        "meaning": "A: Hari Minggu kemarin, saya pergi ke Kyoto. B: Oh, Kyoto ya? Bagus ya."
+      },
+      {
+        "id": "6a1aa20269d4b49a18359441",
+        "text": "A: この 本 は 1000 円 です。 B: 1000 円 ですか。わかりました。",
+        "html": "A: この<ruby>本<rt>ほん</rt></ruby>は 1000<ruby>円<rt>えん</rt></ruby>です。 B: 1000<ruby>円<rt>えん</rt></ruby>ですか。わかりました。",
+        "meaning": "A: Buku ini harganya 1.000 Yen. B: 1.000 Yen ya. Baik, saya mengerti."
+      },
+      {
+        "id": "6a1aa20269d4b49a18359442",
+        "text": "A: わたしの 趣味 は 料理 です. B: 料理 ですか. すごいですね。",
+        "html": "A: わたしの <ruby>趣味<rt>しゅみ</rt></ruby>は <ruby>料理<rt>りょうり</rt></ruby>です. B: <ruby>料理<rt>りょうり</rt></ruby>ですか. すごいですね。",
+        "meaning": "A: Hobi saya memasak. B: Memasak ya? Hebat ya."
+      },
+      {
+        "id": "6a1aa20269d4b49a18359443",
+        "text": "A: 明日 は 休 みですよ. B: 休 みですか. よかった。",
+        "html": "A: <ruby>明日<rt>あした</rt></ruby>は <ruby>休<rt>やす</rt></ruby>みですよ. B: <ruby>休<rt>やす</rt></ruby>みですか. よかった。",
+        "meaning": "A: Besok libur, lho. B: Libur ya? Syukurlah."
+      },
+      {
+        "id": "6a1aa20269d4b49a18359444",
+        "text": "A: 佐藤 さんは 今日 来 ないそうです. B: そうですか. 残念ですね。",
+        "html": "A: <ruby>佐藤<rt>さとう</rt></ruby>さんは <ruby>今日<rt>きょう</rt></ruby> <ruby>来<rt>こ</rt></ruby>ないそうです. B: そうですか. 残念ですね。",
+        "meaning": "A: Katanya Tuan Sato tidak datang hari ini. B: Oh, begitu ya. Sayang sekali ya."
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-grammar-u10-535",
+    "remoteId": "6a16926efffbde8998eb062a",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-grammar",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "grammar",
+    "typeLabel": "Tata Bahasa",
+    "unit": 10,
+    "itemId": 535,
+    "title": "～もらいます",
+    "titleHtml": "<h1>～もらいます</h1>",
+    "meaning": "Menerima",
+    "structureHtml": "N1 (Penerima) + は + N2 (Pemberi) + <strong style='color: #7C4DFF'>に / から</strong> + N3 (Objek) + <strong style='color: #7C4DFF'>もらいます</strong>",
+    "aboutHtml": "Kata kerja <b style=\"color: #7C4DFF;\">もらいます</b> digunakan untuk mendeskripsikan menerima suatu benda dari seseorang. Dalam struktur ini, partikel <b style=\"color: #7C4DFF;\">に</b> atau <b style=\"color: #7C4DFF;\">から</b> digunakan setelah nama pemberi. Ketika pemberinya adalah sebuah organisasi (seperti sekolah atau perusahaan), kita hanya menggunakan <b style=\"color: #7C4DFF;\">から</b>.",
+    "examples": [
+      {
+        "id": "6a1aa20a69d4b49a1835944a",
+        "text": "わたし は 父 に 時計 を もらいました。",
+        "html": "わたし は <ruby>父<rt>ちち</rt></ruby> に <ruby>時計<rt>とけい</rt></ruby> を もらいました。",
+        "meaning": "Saya menerima jam tangan dari ayah."
+      },
+      {
+        "id": "6a1aa20a69d4b49a1835944b",
+        "text": "ナム さん は 先生 に 辞書 を もらいました。",
+        "html": "ナム さん は <ruby>先生<rt>せんせい</rt></ruby> に <ruby>辞書<rt>じしょ</rt></ruby> を もらいました。",
+        "meaning": "Nam menerima kamus dari guru."
+      },
+      {
+        "id": "6a1aa20a69d4b49a1835944c",
+        "text": "母 から 手紙 を もらいました。",
+        "html": "<ruby>母<rt>はは</rt></ruby> から <ruby>手紙<rt>てがみ</rt></ruby> を もらいました。",
+        "meaning": "Saya menerima surat dari ibu."
+      },
+      {
+        "id": "6a1aa20a69d4b49a1835944d",
+        "text": "学校 から プレゼント を もらいました。",
+        "html": "<ruby>学校<rt>がっこう</rt></ruby> から プレゼント を もらいました。",
+        "meaning": "Saya menerima hadiah dari sekolah."
+      },
+      {
+        "id": "6a1aa20a69d4b49a1835944e",
+        "text": "友達 に お 金 を もらいました。",
+        "html": "<ruby>友達<rt>ともだち</rt></ruby> に お <ruby>金<rt>かね</rt></ruby> を もらいました。",
+        "meaning": "Saya menerima uang dari teman."
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-grammar-u10-536",
+    "remoteId": "6a16926efffbde8998eb062b",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-grammar",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "grammar",
+    "typeLabel": "Tata Bahasa",
+    "unit": 10,
+    "itemId": 536,
+    "title": "もう～ました / まだ～ません",
+    "titleHtml": "<h1>もう～ました / まだ～ません</h1>",
+    "meaning": "Sudah... / Belum...",
+    "structureHtml": "<b style=\"color: #7C4DFF;\">もう + KK-mashita / まだ + KK-masen</b>",
+    "aboutHtml": "<b style=\"color: #7C4DFF;\">もう</b> (sudah) disertai dengan kata kerja dalam bentuk lampau untuk mendeskripsikan tindakan yang telah selesai. <b style=\"color: #7C4DFF;\">まだ</b> (belum) disertai dengan kata kerja dalam bentuk negatif masa kini untuk mendeskripsikan tindakan yang belum terjadi pada saat berbicara. Saat menjawab pertanyaan <b style=\"color: #7C4DFF;\">Mou ～mashita ka</b>, jika Anda belum melakukannya, biasanya dijawab singkat sebagai <b style=\"color: #7C4DFF;\">Iie, mada desu</b>.",
+    "examples": [
+      {
+        "id": "6a1aa20a69d4b49a18359450",
+        "text": "A: もう 昼 ごはん を 食 べました か. B: はい、もう 食 べました。",
+        "html": "A: もう <ruby>昼<rt>ひる</rt></ruby> ごはん を <ruby>食<rt>た</rt></ruby> べました か. B: はい、もう <ruby>食<rt>た</rt></ruby> べました。",
+        "meaning": "A: Apakah Anda sudah makan siang? B: Ya, saya sudah makan."
+      },
+      {
+        "id": "6a1aa20a69d4b49a18359451",
+        "text": "A: テレーザ ちゃん は もう 寝 ました か. B: いいえ、まだ です。",
+        "html": "A: テレーザ ちゃん は もう <ruby>寝<rt>ね</rt></ruby> ました か. B: いいえ、まだ です。",
+        "meaning": "A: Apakah Teresa kecil sudah tidur? B: Belum."
+      },
+      {
+        "id": "6a1aa20a69d4b49a18359452",
+        "text": "もう レポート を 書 きました。",
+        "html": "もう レポート を <ruby>書<rt>か</rt></ruby> きました。",
+        "meaning": "Saya sudah menulis laporan."
+      },
+      {
+        "id": "6a1aa20a69d4b49a18359453",
+        "text": "まだ 日本 の 映画 を 見 て いません。",
+        "html": "まだ <ruby>日本<rt>にほん</rt></ruby> の <ruby>映画<rt>えいが</rt></ruby> を <ruby>見<rt>み</rt></ruby> て いません。",
+        "meaning": "Saya belum pernah menonton film Jepang."
+      },
+      {
+        "id": "6a1aa20a69d4b49a18359454",
+        "text": "A: もう 荷物 を 送 りました か. B: いいえ、まだ です。",
+        "html": "A: もう <ruby>荷物<rt>にもつ</rt></ruby> を <ruby>送<rt>おく</rt></ruby> りました か. B: いいえ、まだ です。",
+        "meaning": "A: Apakah Anda sudah mengirim barangnya? B: Belum."
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-grammar-u11-541",
+    "remoteId": "6a16926efffbde8998eb0630",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-grammar",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "grammar",
+    "typeLabel": "Tata Bahasa",
+    "unit": 11,
+    "itemId": 541,
+    "title": "形容詞 + 名詞",
+    "titleHtml": "<h1>形容詞 + 名詞</h1>",
+    "meaning": "Kata Sifat + Kata Benda (Menerangkan kata benda)",
+    "structureHtml": "KS-i + KB / KS-na + な + KB",
+    "aboutHtml": "Saat Anda ingin menggunakan kata sifat untuk menerangkan kata benda, letakkan kata sifat tersebut sebelum kata benda itu. <br>- Untuk kata sifat -i: Tetap gunakan akhiran 「い」. <br>- Untuk kata sifat -na: Tambahkan 「な」 di antara kata sifat dan kata bendanya. <br>Kata tanya <b style=\"color: #7C4DFF;\">どんな</b> (yang bagaimana) juga digunakan dalam struktur ini untuk menanyakan sifat dari suatu kata benda.",
+    "examples": [
+      {
+        "id": "6a1aa20a69d4b49a18359457",
+        "text": "A: 田中 さん の カメラ は どんな カメラ です か. B: 高 い カメラ です。",
+        "html": "A: <ruby>田中<rt>たなか</rt></ruby> さん の カメラ は どんな カメラ です か. B: <ruby>高<rt>たか</rt></ruby>い カメラ です。",
+        "meaning": "A: Kamera Tuan Tanaka itu kamera yang bagaimana? B: Kamera yang mahal."
+      },
+      {
+        "id": "6a1aa20a69d4b49a18359458",
+        "text": "A: 富士山 は どんな 山 です か. B: 有名 な 山 です。",
+        "html": "A: <ruby>富士山<rt>ふじさん</rt></ruby> は どんな <ruby>山<rt>やま</rt></ruby> です か. B: <ruby>有名<rt>ゆうめい</rt></ruby>な <ruby>山<rt>やま</rt></ruby> です。",
+        "meaning": "A: Gunung Fuji itu gunung yang bagaimana? B: Gunung yang terkenal."
+      },
+      {
+        "id": "6a1aa20a69d4b49a18359459",
+        "text": "これ は 面白 い 本 です。",
+        "html": "これ は <ruby>面白<rt>おもしろ</rt></ruby>い <ruby>本<rt>ほん</rt></ruby> です。",
+        "meaning": "Ini adalah buku yang menarik."
+      },
+      {
+        "id": "6a1aa20a69d4b49a1835945a",
+        "text": "奈良 は 静 かな 町 です。",
+        "html": "<ruby>奈良<rt>なら</rt></ruby> は <ruby>静<rt>しず</rt></ruby>かな <ruby>町<rt>まち</rt></ruby> です。",
+        "meaning": "Nara adalah kota yang tenang."
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-grammar-u11-542",
+    "remoteId": "6a16926efffbde8998eb0631",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-grammar",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "grammar",
+    "typeLabel": "Tata Bahasa",
+    "unit": 11,
+    "itemId": 542,
+    "title": "とても / あまり",
+    "titleHtml": "<h1>とても / あまり</h1>",
+    "meaning": "Sangat / Tidak begitu... (Kata keterangan tingkat)",
+    "structureHtml": "とても + KS (Positif) / あまり + KS (Negatif)",
+    "aboutHtml": "Ini adalah kata keterangan tingkat. <br>- <b style=\"color: #7C4DFF;\">とても</b>: Berarti \"sangat\", digunakan dalam kalimat positif untuk menekankan suatu kualitas. <br>- <b style=\"color: #7C4DFF;\">あまり</b>: Berarti \"tidak begitu\", selalu disertai bentuk negatif di akhir kalimat untuk menyatakan tingkat kualitas yang rendah.",
+    "examples": [
+      {
+        "id": "6a1aa20a69d4b49a1835945c",
+        "text": "北京 は とても 寒 い です。",
+        "html": "<ruby>北京<rt>ぺきん</rt></ruby> は とても <ruby>寒<rt>さむ</rt></ruby>い です。",
+        "meaning": "Beijing sangat dingin."
+      },
+      {
+        "id": "6a1aa20a69d4b49a1835945d",
+        "text": "食堂 の ごはん は あまり 美味 しくない です。",
+        "html": "<ruby>食堂<rt>しょくどう</rt></ruby> の ごはん は あまり <ruby>美味<rt>おい</rt></ruby>しくない です。",
+        "meaning": "Makanan di kantin tidak begitu enak."
+      },
+      {
+        "id": "6a1aa20a69d4b49a1835945e",
+        "text": "A: さくら大学 は 有名 な 大学 です か. B: いいえ、あまり 有名 じゃ ありません。",
+        "html": "A: <ruby>さくら大学<rt>さくらだいがく</rt></ruby> は <ruby>有名<rt>ゆうめい</rt></ruby>な <ruby>大学<rt>だいがく</rt></ruby> です か. B: いいえ、あまり <ruby>有名<rt>ゆうめい</rt></ruby> じゃ ありません。",
+        "meaning": "A: Apakah Universitas Sakura universitas yang terkenal? B: Tidak, tidak begitu terkenal."
+      },
+      {
+        "id": "6a1aa20a69d4b49a1835945f",
+        "text": "この 映画 は とても おもしろい です。",
+        "html": "この <ruby>映画<rt>えいが</rt></ruby> は とても おもしろい です。",
+        "meaning": "Film ini sangat menarik."
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-grammar-u12-547",
+    "remoteId": "6a16926efffbde8998eb0636",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-grammar",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "grammar",
+    "typeLabel": "Tata Bahasa",
+    "unit": 12,
+    "itemId": 547,
+    "title": "N が わかります",
+    "titleHtml": "<h1>N が わかります</h1>",
+    "meaning": "Mengerti, Tahu KB",
+    "structureHtml": "KB + が + わかります",
+    "aboutHtml": "Kata kerja <b style=\"color: #7C4DFF;\">わかります</b> (mengerti/tahu) menyatakan kapasitas kognisi atau pemahaman terhadap suatu masalah. Mirip dengan kata sifat kemampuan, objek dari <b style=\"color: #7C4DFF;\">わかります</b> disertai dengan partikel <b style=\"color: #7C4DFF;\">が</b>.",
+    "examples": [
+      {
+        "id": "6a1aa20a69d4b49a18359462",
+        "text": "原田 さん は 英語 が わかります。",
+        "html": "<ruby>原田<rt>はらだ</rt></ruby> さん は <ruby>英語<rt>えいご</rt></ruby> が わかります。",
+        "meaning": "Tuan Harada mengerti bahasa Inggris."
+      },
+      {
+        "id": "6a1aa20a69d4b49a18359463",
+        "text": "わたし は 何 も わかりません。",
+        "html": "わたし は <ruby>何<rt>なに</rt></ruby> も わかりません。",
+        "meaning": "Saya sama sekali tidak mengerti apa pun."
+      },
+      {
+        "id": "6a1aa20a69d4b49a18359464",
+        "text": "この 漢字 の 意味 が わかります か.",
+        "html": "この <ruby>漢字<rt>かんじ</rt></ruby> の <ruby>意味<rt>いみ</rt></ruby> が わかります か. ",
+        "meaning": "Apakah Anda mengerti arti Kanji ini?"
+      },
+      {
+        "id": "6a1aa20a69d4b49a18359465",
+        "text": "日本語 が 少し わかります。",
+        "html": "<ruby>日本語<rt>にほんご</rt></ruby> が 少し わかります。",
+        "meaning": "Saya mengerti bahasa Jepang sedikit."
+      },
+      {
+        "id": "6a1aa20a69d4b49a18359466",
+        "text": "道 が わかりません。",
+        "html": "<ruby>道<rt>みち</rt></ruby> が わかりません。",
+        "meaning": "Saya tidak tahu jalannya."
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-grammar-u12-548",
+    "remoteId": "6a16926efffbde8998eb0637",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-grammar",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "grammar",
+    "typeLabel": "Tata Bahasa",
+    "unit": 12,
+    "itemId": 548,
+    "title": "よく・だいたい・たくさん・すこし",
+    "titleHtml": "<h1>よく・だいたい・たくさん・すこし</h1>",
+    "meaning": "Kata Keterangan Tingkat dan Jumlah (Banyak, Sedikit, Mengerti dengan baik...)",
+    "structureHtml": "Kata Keterangan + Kata Kerja/Kata Sifat",
+    "aboutHtml": "Kata keterangan ini digunakan untuk memodifikasi kata kerja atau kata sifat guna memperjelas tingkat atau jumlah. <br>- Tingkat: <b style=\"color: #7C4DFF;\">よく</b> (dengan baik), <b style=\"color: #7C4DFF;\">だいたい</b> (hampir semuanya/sebagian besar), <b style=\"color: #7C4DFF;\">すこし</b> (sedikit), <b style=\"color: #7C4DFF;\">あまり</b> (tidak begitu... — dengan negasi), <b style=\"color: #7C4DFF;\">ぜんぜん</b> (sama sekali tidak — dengan negasi). <br>- Jumlah: <b style=\"color: #7C4DFF;\">たくさん</b> (banyak).",
+    "examples": [
+      {
+        "id": "6a1aa20a69d4b49a18359468",
+        "text": "英語 が よく わかります。",
+        "html": "<ruby>英語<rt>えいご</rt></ruby> が よく わかります。",
+        "meaning": "Saya mengerti bahasa Inggris dengan baik."
+      },
+      {
+        "id": "6a1aa20a69d4b49a18359469",
+        "text": "英語 が あまり わかりません。",
+        "html": "<ruby>英語<rt>えいご</rt></ruby> が あまり わかりません。",
+        "meaning": "Saya tidak begitu mengerti bahasa Inggris."
+      },
+      {
+        "id": "6a1aa20a69d4b49a1835946a",
+        "text": "お 金 が たくさん あり ます。",
+        "html": "お <ruby>金<rt>かね</rt></ruby> が たくさん あり ます。",
+        "meaning": "Saya punya banyak uang."
+      },
+      {
+        "id": "6a1aa20a69d4b49a1835946b",
+        "text": "お 金 が 全然 あり ません。",
+        "html": "お <ruby>金<rt>かね</rt></ruby> が <ruby>全然<rt>ぜんぜん</rt></ruby> あり ません。",
+        "meaning": "Saya sama sekali tidak punya uang."
+      },
+      {
+        "id": "6a1aa20a69d4b49a1835946c",
+        "text": "あの 映画 は 全然 おもしろくない です。",
+        "html": "あの <ruby>映画<rt>えいが</rt></ruby> は <ruby>全然<rt>ぜんぜん</rt></ruby> おもしろくない です。",
+        "meaning": "Film itu sama sekali tidak menarik."
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-grammar-u13-553",
+    "remoteId": "6a16926efffbde8998eb063c",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-grammar",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "grammar",
+    "typeLabel": "Tata Bahasa",
+    "unit": 13,
+    "itemId": 553,
+    "title": "N1 の N2 (位置)",
+    "titleHtml": "<h1>N1 の N2 (位置)</h1>",
+    "meaning": "KB2 (posisi relatif) dari KB1",
+    "structureHtml": "KB1 + の + KB2 (Kata benda posisi)",
+    "aboutHtml": "Dalam bahasa Jepang, kata-kata untuk posisi seperti <ruby>上<rt>うえ</rt></ruby> (atas/di atas), <ruby>下<rt>した</rt></ruby> (bawah/di bawah), <ruby>前<rt>まえ</rt></ruby> (depan/sebelum), <ruby>後<rt>うし ろ</rt></ruby> (belakang/sesudah)... dianggap sebagai kata benda. Untuk menunjukkan posisi suatu benda relatif terhadap benda lain, kita menggunakan struktur <b style=\"color: #7C4DFF;\">KB1 no KB2</b>. Kata posisi umum lainnya meliputi: <ruby>右<rt>みぎ</rt></ruby> (kanan), <ruby>左<rt>ひだり</rt></ruby> (kiri), <ruby>中<rt>なか</rt></ruby> (dalam/tengah), <ruby>外<rt>そと</rt></ruby> (luar), <ruby>隣<rt>となり</rt></ruby> (sebelah), <ruby>近<rt>ちか</rt></ruby>く (dekat).",
+    "examples": [
+      {
+        "id": "6a1aa20f69d4b49a1835946f",
+        "text": "箱 の 中 に 写真 が あり ます。",
+        "html": "<ruby>箱<rt>はこ</rt></ruby> の <ruby>中<rt>なか</rt></ruby> に <ruby>写真<rt>しゃしん</rt></ruby> が あり ます。",
+        "meaning": "Ada foto di dalam kotak."
+      },
+      {
+        "id": "6a1aa20f69d4b49a18359470",
+        "text": "郵便局 は 銀行 の 隣 に あり ます。",
+        "html": "<ruby>郵便局<rt>ゆうびんきょく</rt></ruby> は <ruby>銀行<rt>ぎんこう</rt></ruby> の <ruby>隣<rt>となり</rt></ruby> に あり ます。",
+        "meaning": "Kantor pos ada di sebelah bank."
+      },
+      {
+        "id": "6a1aa20f69d4b49a18359471",
+        "text": "駅 の 前 に 喫茶店 が あり ます。",
+        "html": "<ruby>駅<rt>えき</rt></ruby> の <ruby>前<rt>まえ</rt></ruby> に <ruby>喫茶店<rt>きっさてん</rt></ruby> が あり ます。",
+        "meaning": "Ada kafe di depan stasiun."
+      },
+      {
+        "id": "6a1aa20f69d4b49a18359472",
+        "text": "木 の 下 に 猫 が います。",
+        "html": "<ruby>木<rt>き</rt></ruby> の <ruby>下<rt>した</rt></ruby> に <ruby>猫<rt>ねこ</rt></ruby> が います。",
+        "meaning": "Ada kucing di bawah pohon."
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-grammar-u13-554",
+    "remoteId": "6a16926efffbde8998eb063d",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-grammar",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "grammar",
+    "typeLabel": "Tata Bahasa",
+    "unit": 13,
+    "itemId": 554,
+    "title": "N1 と N2 の あいだ",
+    "titleHtml": "<h1>N1 と N2 の あいだ</h1>",
+    "meaning": "Di antara KB1 dan KB2",
+    "structureHtml": "KB1 + と + KB2 + の + あいだ",
+    "aboutHtml": "Struktur ini digunakan untuk menunjukkan posisi yang terletak di celah antara dua benda KB1 dan KB2. <b style=\"color: #7C4DFF;\">Aida</b> (<ruby>間<rt>あいだ</rt></ruby>) berarti ruang atau di antara. Kita sering menggunakannya dalam kombinasi dengan pola keberadaan untuk menentukan lokasi suatu benda/orang di antara dua titik acuan.",
+    "examples": [
+      {
+        "id": "6a1aa20f69d4b49a18359474",
+        "text": "本屋 は 花屋 と 銀行 の あいだ に あり ます。",
+        "html": "<ruby>本屋<rt>ほんや</rt></ruby> は <ruby>花屋<rt>花や</rt></ruby> と <ruby>銀行<rt>ぎんこう</rt></ruby> の あいだ に あり ます。",
+        "meaning": "Toko buku ada di antara toko bunga dan bank."
+      },
+      {
+        "id": "6a1aa20f69d4b49a18359475",
+        "text": "ミラー さん は サントス さん と カリナ さん の あいだ に います。",
+        "html": "ミラー さん は サントス さん と カリナ さん の あいだ に います。",
+        "meaning": "Tuan Miller ada di antara Tuan Santos dan Karina."
+      },
+      {
+        "id": "6a1aa20f69d4b49a18359476",
+        "text": "A さん と B さん の あいだ に だれ が います か。",
+        "html": "A さん と B さん の あいだ に だれ が います か。",
+        "meaning": "Siapa yang ada di antara Tuan A dan Tuan B?"
+      },
+      {
+        "id": "6a1aa20f69d4b49a18359477",
+        "text": "ベトナム は 中国 と カンボジア の あいだ に あり ます。",
+        "html": "ベトナム は <ruby>中国<rt>ちゅうごく</rt></ruby> と カンボジア の あいだ に あり ます。",
+        "meaning": "Vietnam ada di antara Tiongkok dan Kamboja."
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-grammar-u14-559",
+    "remoteId": "6a16926efffbde8998eb0642",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-grammar",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "grammar",
+    "typeLabel": "Tata Bahasa",
+    "unit": 14,
+    "itemId": 559,
+    "title": "N1 を L1 と N2 を L2 V",
+    "titleHtml": "<h1>N1 を L1 と N2 を L2 V</h1>",
+    "meaning": "Menyebutkan beberapa benda dengan jumlah yang berbeda",
+    "structureHtml": "KB1 を J1 と KB2 を J2 KK",
+    "aboutHtml": "Saat Anda ingin membicarakan tentang melakukan tindakan pada beberapa jenis kata benda dengan jumlah yang berbeda dalam kalimat yang sama, Anda dapat menyebutkannya dengan mengulangi kata benda dan jumlahnya, yang dihubungkan oleh partikel <b style=\"color: #7C4DFF;\">to</b>. Ini membantu kalimat menjadi jelas mengenai jumlah dari setiap barang spesifik tersebut.",
+    "examples": [
+      {
+        "id": "6a1aa20f69d4b49a1835947a",
+        "text": "りんご を 二 つ と みかん を 五 つ 買 い ました。",
+        "html": "りんご を <ruby>二<rt>ふた</rt></ruby> つ と みかん を <ruby>五<rt>いつ</rt></ruby> つ <ruby>買<rt>か</rt></ruby> い ました。",
+        "meaning": "Saya membeli 2 buah apel dan 5 buah jeruk mikan."
+      },
+      {
+        "id": "6a1aa20f69d4b49a1835947b",
+        "text": "ビール を 三 本 と お 酒 を 二 本 ください。",
+        "html": "ビール を <ruby>三<rt>さん</rt></ruby> <ruby>本<rt>ぼん</rt></ruby> と お <ruby>酒<rt>さけ</rt></ruby> を <ruby>二<rt>に</rt></ruby> <ruby>本<rt>ほん</rt></ruby> ください。",
+        "meaning": "Tolong beri saya 3 botol bir dan 2 botol sake."
+      },
+      {
+        "id": "6a1aa20f69d4b49a1835947c",
+        "text": "シャツ を 三 枚 と ネクタイ を 一 枚 買 い ます。",
+        "html": "シャツ を <ruby>三<rt>さん</rt></ruby> <ruby>枚<rt>mai</rt></ruby> と ネクタイ を <ruby>一<rt>いっ</rt></ruby> <ruby>枚<rt>mai</rt></ruby> <ruby>買<rt>か</rt></ruby> い ます。",
+        "meaning": "Saya akan membeli 3 helai kemeja dan 1 helai dasi."
+      },
+      {
+        "id": "6a1aa20f69d4b49a1835947d",
+        "text": "ノート を 二 冊 と 鉛筆 を 三 本 あり ます。",
+        "html": "ノート を <ruby>二<rt>に</rt></ruby> <ruby>冊<rt>さつ</rt></ruby> と <ruby>鉛筆<rt>えんぴつ</rt></ruby> を <ruby>三<rt>さん</rt></ruby> <ruby>本<rt>ぼん</rt></ruby> あり ます。",
+        "meaning": "Ada 2 buah buku catatan dan 3 buah pensil."
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-grammar-u14-560",
+    "remoteId": "6a16926efffbde8998eb0643",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-grammar",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "grammar",
+    "typeLabel": "Tata Bahasa",
+    "unit": 14,
+    "itemId": 560,
+    "title": "～ぐらい",
+    "titleHtml": "<h1>～ぐらい</h1>",
+    "meaning": "Sekitar, kira-kira (Jumlah/Waktu)",
+    "structureHtml": "Bilangan + ぐらい",
+    "aboutHtml": "Partikel <b style=\"color: #7C4DFF;\">gurai</b> (atau kurai) diletakkan setelah kata-kata yang menunjukkan jumlah atau durasi waktu untuk menyatakan perkiraan atau pendekatan. Ini setara dengan \"sekitar\", \"kira-kira\", atau \"kurang lebih\" dalam bahasa Indonesia.",
+    "examples": [
+      {
+        "id": "6a1aa20f69d4b49a1835947f",
+        "text": "九 時 から 五 時 まで 八 時間 ぐらい 働 きます。",
+        "html": "<ruby>九<rt>きゅう</rt></ruby> <ruby>時<rt>じ</rt></ruby> から <ruby>五<rt>ご</rt></ruby> <ruby>時<rt>じ</rt></ruby> まで <ruby>八<rt>はち</rt></ruby> <ruby>時間<rt>じかん</rt></ruby> ぐらい <ruby>働<rt>はたら</rt></ruby> きます。",
+        "meaning": "Saya bekerja selama sekitar 8 jam dari jam 9 sampai jam 5."
+      },
+      {
+        "id": "6a1aa20f69d4b49a18359480",
+        "text": "この 会社 に 外国 人 が 三 人 ぐらい います。",
+        "html": "この <ruby>会社<rt>かいしゃ</rt></ruby> に <ruby>外国<rt>がいこく</rt></ruby> 人 が <ruby>三<rt>さん</rt></ruby> <ruby>人<rt>にん</rt></ruby> ぐらい います。",
+        "meaning": "Di perusahaan ini ada sekitar 3 orang asing."
+      },
+      {
+        "id": "6a1aa20f69d4b49a18359481",
+        "text": "アイスクリーム を 二 つ ぐらい 食 べ たい です。",
+        "html": "アイスクリーム を <ruby>二<rt>ふた</rt></ruby> つ ぐらい <ruby>食<rt>た</rt></ruby> べ たい です。",
+        "meaning": "Saya ingin makan sekitar 2 buah es krim."
+      },
+      {
+        "id": "6a1aa20f69d4b49a18359482",
+        "text": "ベトナム から 日本 まで 飛行機 で 五 時間 ぐらい かかり ます。",
+        "html": "ベトナム から <ruby>日本<rt>にhon</rt></ruby> まで <ruby>飛行機<rt>ひこうき</rt></ruby> で <ruby>五<rt>ご</rt></ruby> <ruby>時間<rt>じかん</rt></ruby> ぐらい かかり ます。",
+        "meaning": "Dari Vietnam sampai Jepang membutuhkan waktu sekitar 5 jam dengan pesawat."
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-grammar-u15-565",
+    "remoteId": "6a16926efffbde8998eb0648",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-grammar",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "grammar",
+    "typeLabel": "Tata Bahasa",
+    "unit": 15,
+    "itemId": 565,
+    "title": "N1 は N2 ほど～ない",
+    "titleHtml": "<h1>N1 は N2 ほど～ない</h1>",
+    "meaning": "N1 tidak se-[Kata Sifat] N2",
+    "structureHtml": "N1 + は + N2 + ほど + Kata Sifat (negatif)",
+    "aboutHtml": "Struktur ini digunakan untuk membandingkan dua objek, yang berarti \"N1 tidak se-(kualitas) N2\". Hal penting yang perlu diperhatikan adalah kata sifat di akhir kalimat harus selalu dalam bentuk <b style=\"color: #7C4DFF;\">negatif</b>. Ini adalah cara sebaliknya untuk menyatakan kalimat perbandingan.",
+    "examples": [
+      {
+        "id": "6a1aa20f69d4b49a18359485",
+        "text": "昨日 は 今日 ほど 暑 くない です。",
+        "html": "<ruby>昨日<rt>きのう</rt></ruby> は <ruby>今日<rt>きょう</rt></ruby> ほど <ruby>暑<rt>あつ</rt></ruby> くない です。",
+        "meaning": "Kemarin tidak sepanas hari ini."
+      },
+      {
+        "id": "6a1aa20f69d4b49a18359486",
+        "text": "この 車 は あの 車 ほど 速 くない です。",
+        "html": "この <ruby>車<rt>くるま</rt></ruby> は あの <ruby>車<rt>くるま</rt></ruby> ほど <ruby>速<rt>はや</rt></ruby> くない です。",
+        "meaning": "Mobil ini tidak secepat mobil itu."
+      },
+      {
+        "id": "6a1aa20f69d4b49a18359487",
+        "text": "ベトナム は 日本 ほど 寒 くない です。",
+        "html": "ベトナム は <ruby>日本<rt>にほん</rt></ruby> ほど <ruby>寒<rt>さむ</rt></ruby> くない です。",
+        "meaning": "Vietnam tidak sedingin Jepang."
+      },
+      {
+        "id": "6a1aa20f69d4b49a18359488",
+        "text": "数学 は 英語 ほど 難 しくない です。",
+        "html": "<ruby>数学<rt>すうがく</rt></ruby> は <ruby>英語<rt>えいご</rt></ruby> ほど <ruby>難<rt>むずか</rt></ruby> しくない です。",
+        "meaning": "Matematika tidak sesulit bahasa Inggris."
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-grammar-u15-566",
+    "remoteId": "6a16926efffbde8998eb0649",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-grammar",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "grammar",
+    "typeLabel": "Tata Bahasa",
+    "unit": 15,
+    "itemId": 566,
+    "title": "N1 は N2 と おなじぐらい",
+    "titleHtml": "<h1>N1 は N2 と おなじぐらい</h1>",
+    "meaning": "N1 kira-kira se-[Kata Sifat] N2 (Perbandingan kesetaraan)",
+    "structureHtml": "N1 + は + N2 + と + おなじ ぐらい + Kata Sifat",
+    "aboutHtml": "Struktur ini digunakan untuk menyatakan bahwa dua objek, N1 and N2, memiliki tingkat properti yang setara. <b style=\"color: #7C4DFF;\">Onaji</b> (<ruby>同<rt>おな</rt></ruby>ji) berarti sama, dan <b style=\"color: #7C4DFF;\">gurai</b> berarti kira-kira. Ini berarti \"N1 juga kira-kira se-(kualitas) N2\".",
+    "examples": [
+      {
+        "id": "6a1aa20f69d4b49a1835948a",
+        "text": "この 鞄 は あの 鞄 と おなじ ぐらい 重 い です。",
+        "html": "この <ruby>鞄<rt>かばん</rt></ruby> は あの <ruby>鞄<rt>かばん</rt></ruby> と おなじ ぐらい <ruby>重<rt>おも</rt></ruby> い です。",
+        "meaning": "Tas ini kira-kira seberat tas itu."
+      },
+      {
+        "id": "6a1aa20f69d4b49a1835948b",
+        "text": "ミラー さん は サントス さん と おなじ ぐらい 背 が 高 い です。",
+        "html": "ミラー さん は サントス さん と おなじ ぐらい <ruby>背<rt>せ</rt></ruby> が <ruby>高<rt>たか</rt></ruby> い です。",
+        "meaning": "Miller-san kira-kira setinggi Santos-san."
+      },
+      {
+        "id": "6a1aa20f69d4b49a1835948c",
+        "text": "今日 は 昨日 と おなじ ぐらい 暑 い です。",
+        "html": "<ruby>今日<rt>きょう</rt></ruby> は <ruby>昨日<rt>きのう</rt></ruby> と おなじ ぐらい <ruby>暑<rt>あつ</rt></ruby> い です。",
+        "meaning": "Hari ini kira-kira sepanas kemarin."
+      },
+      {
+        "id": "6a1aa20f69d4b49a1835948d",
+        "text": "この 本 は あの 本 と おなじ ぐらい おもしろい です。",
+        "html": "この <ruby>本<rt>ほん</rt></ruby> は あの <ruby>本<rt>ほん</rt></ruby> と おなじ ぐらい おもしろい です。",
+        "meaning": "Buku ini kira-kira semenarik buku itu."
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-grammar-u16-571",
+    "remoteId": "6a16926efffbde8998eb064e",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-grammar",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "grammar",
+    "typeLabel": "Tata Bahasa",
+    "unit": 16,
+    "itemId": 571,
+    "title": "～たい",
+    "titleHtml": "<h1>～たい</h1>",
+    "meaning": "Ingin melakukan (sesuatu)",
+    "structureHtml": "Kata kerja (akar) + <strong style='color: #7C4DFF'>たい</strong>",
+    "aboutHtml": "<p>Struktur <span>～たい</span> digunakan untuk mengekspresikan keinginan pembicara untuk melakukan tindakan tertentu. Ini dibentuk dengan menggabungkan akar kata kerja (kata kerja dalam bentuk <span>ます</span> tanpa <span>ます</span>) dengan <span>たい</span>.</p><p><strong style='color: #7C4DFF'>① Sifat tata bahasa</strong> — Setelah penggabungan, <span>V-たい</span> berfungsi seperti kata sifat -i. Konjugasi untuk negatif, lampau, dan tanya identik dengan kata sifat -i.</p><ul><li><div><ruby>日本<rp>(</rp><rt>にほん</rt><rp>)</rp></ruby> へ <span><strong style='color: #7C4DFF'>行きたい です</strong></span>。</div><div>Saya <strong style='color: #7C4DFF'>ingin pergi</strong> ke Jepang.</div></li><li><div>何も <span><strong style='color: #7C4DFF'>したくない です</strong></span>。</div><div>Saya <strong style='color: #7C4DFF'>tidak ingin melakukan</strong> apa pun.</div></li></ul><p><strong style='color: #7C4DFF'>② Subjek penggunaan</strong> — Mirip dengan <span>～が ほしい</span>, struktur ini terutama digunakan untuk orang pertama (pembicara sendiri). Untuk menanyakan keinginan pendengar, gunakan bentuk tanya <span>～たい です か</span>.</p><section><h4>Catatan</h4><p>Struktur ini tidak digunakan dengan kata kerja <span>ある</span> (ada). Sebaliknya, jika Anda ingin mengatakan \"ingin memiliki\" sesuatu, gunakan <span>～가 ほしい</span>.</p></section>",
+    "examples": [
+      {
+        "id": "6a1aa20f69d4b49a18359490",
+        "text": "日本 の 料理 を 食べたい です 。",
+        "html": "<ruby>日本<rt>にほん</rt></ruby> の <ruby>料理<rt>りょうり</rt></ruby> を <span><strong style='color: #7C4DFF'>食べたい です</strong></span>。",
+        "meaning": "Saya ingin makan masakan Jepang."
+      },
+      {
+        "id": "6a1aa20f69d4b49a18359491",
+        "text": "明日 は どこ も 行きたくない です 。",
+        "html": "<ruby>明日<rt>あした</rt></ruby> は どこ も <span><strong style='color: #7C4DFF'>行きたくない です</strong></span>。",
+        "meaning": "Besok saya tidak ingin pergi ke mana pun."
+      },
+      {
+        "id": "6a1aa20f69d4b49a18359492",
+        "text": "日本語 で 話 したい dies か .",
+        "html": "<ruby>日本語<rt>にほんご</rt></ruby> で <ruby>話<rt>はな</rt></ruby> したい <span><strong style='color: #7C4DFF'>dies か</strong></span>.",
+        "meaning": "Apakah Anda ingin berbicara dalam bahasa Jepang?"
+      },
+      {
+        "id": "6a1aa20f69d4b49a18359493",
+        "text": "冷 たい ビール を 飲みた い です 。",
+        "html": "<ruby>冷<rp>(</rp><rt>つめ</rt><rp>)</rp></ruby>たい ビール を <span><strong style='color: #7C4DFF'>飲みた い です</strong></span>。",
+        "meaning": "Saya ingin minum bir dingin."
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-grammar-u16-572",
+    "remoteId": "6a16926efffbde8998eb064f",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-grammar",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "grammar",
+    "typeLabel": "Tata Bahasa",
+    "unit": 16,
+    "itemId": 572,
+    "title": "～は Nを Vたい",
+    "titleHtml": "<h1>～は Nを Vたい</h1>",
+    "meaning": "Ingin melakukan V terhadap N",
+    "structureHtml": "Kata benda + <strong style='color: #7C4DFF'>を / が</strong> + Kata kerja (akar) + <strong style='color: #7C4DFF'>たい です</strong>",
+    "aboutHtml": "<p>Saat menggunakan struktur <span>～たい</span> dengan kata kerja transitif (kata kerja yang mengambil objek bertanda partikel <span>を</span>), kita memiliki dua pilihan untuk partikel objeknya.</p><p><strong style='color: #7C4DFF'>① Partikel を dan が</strong> — Partikel <span>を</span> menekankan pada tindakan, sedangkan partikel <span>가</span> menekankan pada objek yang diinginkan. Biasanya, keduanya dapat digunakan secara bergantian tanpa mengubah makna kalimat secara signifikan.</p><ul><li><div><ruby>水<rp>(</rp><rt>みず</rt><rp>)</rp></ruby> <span><strong style='color: #7C4DFF'>を</strong></span> <ruby>飲<rp>(</rp><rt>の</rt><rp>)</rp></ruby> みたい です.</div><div>Saya ingin minum air. (Menekankan tindakan minum).</div></li><li><div><ruby>水<rp>(</rp><rt>みず</rt><rp>)</rp></ruby> <span><strong style='color: #7C4DFF'>가</strong></span> <ruby>飲<rp>(</rp><rt>の</rt><rp>)</rp></ruby> みたい です.</div><div>Saya ingin minum air. (Menekankan pada airnya).</div></li></ul><section><h4>Catatan</h4><p>Partikel lain seperti <span>に</span>, <span>へ</span>, <span>と</span>... tidak dapat digantikan oleh <span>가</span> saat digunakan dengan <span>～たい</span>.</p><p>Contoh: <span>日本へ 行きたい</span> (Benar), <span>日本が 行きたい</span> (Salah).</p></section>",
+    "examples": [
+      {
+        "id": "6a1aa20f69d4b49a18359495",
+        "text": "A: 今 何 を したい です か . B: 水 を 飲みた い です .",
+        "html": "A: <ruby>今<rp>(</rp><rt>いま</rt><rp>)</rp></ruby> <ruby>何<rp>(</rp><rt>なに</rt><rp>)</rp></ruby> を <span><strong style='color: #7C4DFF'>したい です か</strong></span>.<br>B: <ruby>水<rp>(</rp><rt>みず</rt><rp>)</rp></ruby> を <span><strong style='color: #7C4DFF'>飲みた い です</strong></span>.",
+        "meaning": "A: Sekarang apa yang ingin Anda lakukan? B: Saya ingin minum air."
+      },
+      {
+        "id": "6a1aa20f69d4b49a18359496",
+        "text": "映画 を 見たい です 。",
+        "html": "<ruby>映画<rp>(</rp><rt>えいが</rt><rp>)</rp></ruby> を <span><strong style='color: #7C4DFF'>見たい です</strong></span>。",
+        "meaning": "Saya ingin menonton film."
+      },
+      {
+        "id": "6a1aa20f69d4b49a18359497",
+        "text": "日本 へ 行きたい です 。",
+        "html": "<ruby>日本<rt>にほん</rt></ruby> へ <span><strong style='color: #7C4DFF'>行きたい です</strong></span>。",
+        "meaning": "Saya ingin pergi ke Jepang."
+      },
+      {
+        "id": "6a1aa20f69d4b49a18359498",
+        "text": "新しい 靴 が 買い たい です。",
+        "html": "新しい <ruby>靴<rp>(</rp><rt>くつ</rt><rp>)</rp></ruby> が <span><strong style='color: #7C4DFF'>買い たい</strong></span> です。",
+        "meaning": "Saya ingin membeli sepatu baru."
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-grammar-u17-577",
+    "remoteId": "6a16926efffbde8998eb0654",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-grammar",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "grammar",
+    "typeLabel": "Tata Bahasa",
+    "unit": 17,
+    "itemId": 577,
+    "title": "Te-form",
+    "titleHtml": "<h1>Te-form</h1>",
+    "meaning": "Bentuk -te (Konjugasi)",
+    "structureHtml": "<strong>Grup 1</strong>:<br>i / chi / ri → tte<br>mi / bi / ni → nde<br>ki → ite (khusus: iku → itte)<br>gi → ide<br>shi → shite<br><strong>Grup 2</strong>: masu → te<br><strong>Grup 3</strong>: shimasu → shite / kimasu → kite",
+    "aboutHtml": "<p>Bentuk <span>て</span> (Bentuk -te) adalah salah satu konjugasi kata kerja terpenting dalam bahasa Jepang. Digunakan untuk menghubungkan klausa, menunjukkan urutan tindakan, atau digabungkan dengan kata kerja bantu untuk menciptakan struktur dengan berbagai makna.</p><p><strong style='color: #7C4DFF'>① Aturan Grup 1</strong> — Berdasarkan suku kata terakhir sebelum <span>ます</span>:</p><ul><li><div><span>い, ち,  り</span> menjadi <span>って</span> (Contoh: <span>買います</span> → <span>買って</span>)</div></li><li><div><span>み, び, に</span> menjadi <span>nde</span> (Contoh: <span>飲みます</span> → <span>飲んで</span>)</div></li><li><div><span>き</span> menjadi <span>いて</span> (Contoh: <span>書きます</span> → <span>書いて</span>)</div></li><li><div><span>ぎ</span> menjadi <span>いで</span> (Contoh: <span>泳ぎます</span> → <span>泳いで</span>)</div></li><li><div><span>し</span> menjadi <span>して</span> (Contoh: <span>話します</span> → <span>話して</span>)</div></li><li><div><span>Khusus:</span> <span>行きます</span> → <span>行って</span></div></li></ul><p><strong style='color: #7C4DFF'>② Aturan Grup 2</strong> — Sangat sederhana, cukup ganti <span>ます</span> dengan <span>て</span>.</p><ul><li><div><span>食べます</span> → <span>食べて</span>, <span>見ます</span> → <span>見て</span></div></li></ul><p><strong style='color: #7C4DFF'>③ Aturan Grup 3</strong> — Perubahan tidak beraturan.</p><ul><li><div><span>しま す</span> → <span>して</span>, <span>来ます</span> → <span>来て</span></div></li></ul>"
+  },
+  {
+    "id": "migii-n5-grammar-u17-578",
+    "remoteId": "6a16926efffbde8998eb0655",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-grammar",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "grammar",
+    "typeLabel": "Tata Bahasa",
+    "unit": 17,
+    "itemId": 578,
+    "title": "～てください",
+    "titleHtml": "<h1>～てください</h1>",
+    "meaning": "Tolong..., silakan...",
+    "structureHtml": "V-te + <strong style='color: #7C4DFF'>ください</strong>",
+    "aboutHtml": "<p>Struktur <span>～てください</span> digunakan ketika pembicara ingin meminta, menyarankan, atau memohon pendengar untuk melakukan tindakan tertentu. Ini adalah cara berbicara yang sopan, yang umum digunakan dalam kehidupan sehari-hari.</p><p><strong style='color: #7C4DFF'>① Cara penggunaan</strong> — Konjugasikan kata kerja ke dalam bentuk <span>て</span> dan tambahkan <span>ください</span>. Untuk menekankan waktu sekarang, kita sering menambahkan kata keterangan <span>今 (いま)</span>.</p><ul><li><div><ruby>座<rp>(</rp><rt>すわ</rt><rp>)</rp></ruby> って ください.</div><div>Silakan duduk.</div></li></ul><p><strong style='color: #7C4DFF'>② Meningkatkan kesopanan</strong> — Untuk membuat permintaan lebih halus dan lebih sopan, pembicara sering menambahkan <span>すみませんが</span> (Maaf, tapi...) di awal kalimat.</p><ul><li><div>すみませんが、<ruby>教<rp>(</rp><rt>おし</rt><rp>)</rp></ruby> えて ください.</div><div>Maaf, tolong ajari saya.</div></li></ul><section><h4>Catatan</h4><p>Hindari penggunaan struktur ini kepada orang yang statusnya lebih tinggi atau atasan saat meminta bantuan penting, karena ini masih mengandung nuansa perintah ringan. Dalam kasus tersebut, struktur seperti <span>～して いただけませんか</span> lebih tepat.</p></section>",
+    "examples": [
+      {
+        "id": "6a1aa21069d4b49a1835949c",
+        "text": "すみません、 電気 を つけて ください 。",
+        "html": "すみません、<ruby>電気<rp>(</rp><rt>でんき</rt><rp>)</rp></ruby> を つけて <span><strong style='color: #7C4DFF'>ください</strong></span>。",
+        "meaning": "Maaf, tolong nyalakan lampu untuk saya."
+      },
+      {
+        "id": "6a1aa21069d4b49a1835949d",
+        "text": "みなさん、ここに 名前 を 書 いて ください 。",
+        "html": "みなさん、ここに <ruby>名前<rp>(</rp><rt>なまえ</rt><rp>)</rp></ruby> を <ruby>書<rp>(</rp><rt>か</rt><rp>)</rp></ruby> いて <span><strong style='color: #7C4DFF'>ください</strong></span>。",
+        "meaning": "Semuanya, tolong tulis nama kalian di sini."
+      },
+      {
+        "id": "6a1aa21069d4b49a1835949e",
+        "text": "ちょっと 待 って ください 。",
+        "html": "ちょっと <ruby>待<rp>(</rp><rt>ま</rt><rp>)</rp></ruby> って <span><strong style='color: #7C4DFF'>ください</strong></span>。",
+        "meaning": "Tolong tunggu sebentar."
+      },
+      {
+        "id": "6a1aa21069d4b49a1835949f",
+        "text": "ゆっくり 話 して ください 。",
+        "html": "ゆっくり <ruby>話<rp>(</rp><rt>はな</rt><rp>)</rp></ruby> して <span><strong style='color: #7C4DFF'>ください</strong></span>。",
+        "meaning": "Tolong bicara pelan-pelan."
+      },
+      {
+        "id": "6a1aa21069d4b49a183594a0",
+        "text": "あそこで 止 めて ください 。",
+        "html": "あそこで <ruby>止<rp>(</rp><rt>と</rt><rp>)</rp></ruby> めて <span><strong style='color: #7C4DFF'>ください</strong></span>。",
+        "meaning": "Tolong berhenti di sana."
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-grammar-u18-583",
+    "remoteId": "6a16926efffbde8998eb065a",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-grammar",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "grammar",
+    "typeLabel": "Tata Bahasa",
+    "unit": 18,
+    "itemId": 583,
+    "title": "N が V (Phenomena Description)",
+    "titleHtml": "<h1>N が V (Phenomena Description)</h1>",
+    "meaning": "Mendeskripsikan fenomena alam",
+    "structureHtml": "Kata benda (fenomena) + <strong style='color: #7C4DFF'>が</strong> + Kata kerja",
+    "aboutHtml": "<p>Ketika Anda ingin mendeskripsikan fenomena alam atau keadaan yang terlihat di mata Anda pada saat pengamatan, gunakan partikel <span>が</span> alih-alih <span>は</span> untuk menekankan subjek tersebut.</p><p><strong style='color: #7C4DFF'>① Fenomena alam</strong> — Paling umum digunakan untuk membicarakan cuaca atau kejadian yang terjadi tanpa mempedulikan kehendak manusia.</p><ul><li><div><ruby>雨<rp>(</rp><rt>あめ</rt><rp>)</rp></ruby> <span><strong style='color: #7C4DFF'>が</strong></span> <ruby>降<rp>(</rp><rt>ふ</rt><rp>)</rp></ruby> っています.</div><div>Sedang turun hujan.</div></li><li><div><ruby>雪<rp>(</rp><rt>ゆき</rt><rp>)</rp></ruby> <span><strong style='color: #7C4DFF'>が</strong></span> <ruby>降<rp>(</rp><rt>ふ</rt><rp>)</rp></ruby> ります.</div><div>Salju turun.</div></li></ul><p><strong style='color: #7C4DFF'>② Keadaan objektif</strong> — Digunakan untuk menginformasikan tentang ada atau tidak adanya objek tertentu dalam situasi yang diamati.</p><ul><li><div>ミラー さん <span><strong style='color: #7C4DFF'>가</strong></span> いません ね.</div><div>Miller-san tidak ada ya.</div></li></ul>",
+    "examples": [
+      {
+        "id": "6a1aa21069d4b49a183594a3",
+        "text": "雨 が 降 って います 。",
+        "html": "<ruby>雨<rp>(</rp><rt>あめ</rt><rp>)</rp></ruby> が <ruby>降<rp>(</rp><rt>ふ</rt><rp>)</rp></ruby> って <span><strong style='color: #7C4DFF'>います</strong></span>。",
+        "meaning": "Sedang turun hujan."
+      },
+      {
+        "id": "6a1aa21069d4b49a183594a4",
+        "text": "ミラー さん が い ません ね。",
+        "html": "ミラー さん が い ません ね。",
+        "meaning": "Miller-san tidak ada ya."
+      },
+      {
+        "id": "6a1aa21069d4b49a183594a5",
+        "text": "風 が 吹 いて います。",
+        "html": "<ruby>風<rp>(</rp><rt>かぜ</rt><rp>)</rp></ruby> が <ruby>吹<rp>(</rp><rt>ふ</rt><rp>)</rp></ruby> いて います。",
+        "meaning": "Angin sedang bertiup."
+      },
+      {
+        "id": "6a1aa21069d4b49a183594a6",
+        "text": "星 が 見 え ます。",
+        "html": "<ruby>星<rp>(</rp><rt>ほし</rt><rp>)</rp></ruby> が <ruby>見<rp>(</rp><rt>み</rt><rp>)</rp></ruby> え ます。",
+        "meaning": "Bintang-bintang terlihat."
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-grammar-u18-584",
+    "remoteId": "6a16926efffbde8998eb065b",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-grammar",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "grammar",
+    "typeLabel": "Tata Bahasa",
+    "unit": 18,
+    "itemId": 584,
+    "title": "～てもいいです",
+    "titleHtml": "<h1>～てもいいです</h1>",
+    "meaning": "Bolehkah saya...?, Tidak apa-apa jika..., Diizinkan untuk...",
+    "structureHtml": "V-te + <strong style='color: #7C4DFF'>もいいです</strong>",
+    "aboutHtml": "<p>Struktur <span>～てもいいです</span> digunakan dalam dua kasus utama: meminta izin untuk melakukan sesuatu (menggunakan bentuk tanya) dan memberikan izin kepada orang lain (menggunakan bentuk positif).</p><p><strong style='color: #7C4DFF'>① Meminta izin</strong> — Tambahkan <span>か</span> di akhir. Agar lebih sopan, pembicara sering menambahkan <span>すみませんが</span> di awal.</p><ul><li><div>タバコ を <ruby> 吸<rp>(</rp><rt>す</rt><rp>)</rp></ruby> っても <span><strong style='color: #7C4DFF'>いい です か</strong></span>.</div><div>Bolehkah saya merokok?</div></li></ul><p><strong style='color: #7C4DFF'>② Memberikan izin</strong> — Jawab dengan mengulangi struktur atau menggunakan frasa seperti <span>はい、どうぞ</span> (Ya, silakan).</p><ul><li><div>はい、<ruby>吸<rp>(</rp><rt>す</rt><rp>)</rp></ruby> っても <span><strong style='color: #7C4DFF'>いい です よ</strong></span>.</div><div>Ya, Anda boleh merokok.</div></li></ul><section><h4>Catatan</h4><p><span>いいです</span> dapat diganti dengan <span>かまいません</span> (tidak masalah/saya tidak keberatan) untuk menekankan bahwa itu tidak menimbulkan masalah.</p></section>",
+    "examples": [
+      {
+        "id": "6a1aa21069d4b49a183594a8",
+        "text": "A: すみませんが、タバコ を すっても いい です か 。 B: はい、どうぞ。",
+        "html": "A: すみませんが、タバコ を すっても <span><strong style='color: #7C4DFF'>いい です か</strong></span>。<br>B: はい、どうぞ。",
+        "meaning": "A: Maaf, bolehkah saya merokok? B: Ya, silakan."
+      },
+      {
+        "id": "6a1aa21069d4b49a183594a9",
+        "text": "A: すみません、ギター を ひいても いい です か 。 B: ええ、 いい です よ 。",
+        "html": "A: すみません、ギター を ひいても <span><strong style='color: #7C4DFF'>いい です か</strong></span>。<br>B: ええ、 <span><strong style='color: #7C4DFF'>いい です よ</strong></span>。",
+        "meaning": "A: Maaf, bolehkah saya bermain gitar? B: Ya, tentu saja."
+      },
+      {
+        "id": "6a1aa21069d4b49a183594aa",
+        "text": "ここに 座 っても いい です か 。",
+        "html": "ここに <ruby>座<rp>(</rp><rt>すわ</rt><rp>)</rp></ruby> っても <span><strong style='color: #7C4DFF'>いい です か</strong></span>。",
+        "meaning": "Bolehkah saya duduk di sini?"
+      },
+      {
+        "id": "6a1aa21069d4b49a183594ab",
+        "text": "この 辞書 を 借 りても いい です よ。",
+        "html": "この <ruby>辞書<rp>(</rp><rt>じしょ</rt><rp>)</rp></ruby> を <ruby>借<rp>(</rp><rt>か</rt><rp>)</rp></ruby> りても <span><strong style='color: #7C4DFF'>いい です</strong></span> よ。",
+        "meaning": "Anda boleh meminjam kamus ini."
+      },
+      {
+        "id": "6a1aa21069d4b49a183594ac",
+        "text": "写真 を 撮 っても いい です か 。",
+        "html": "<ruby>写真<rp>(</rp><rt>しゃしん</rt><rp>)</rp></ruby> を <ruby>撮<rp>(</rp><rt>と</rt><rp>)</rp></ruby> っても <span><strong style='color: #7C4DFF'>いい です か</strong></span>。",
+        "meaning": "Bolehkah saya mengambil foto?"
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-grammar-u19-589",
+    "remoteId": "6a16926efffbde8998eb0660",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-grammar",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "grammar",
+    "typeLabel": "Tata Bahasa",
+    "unit": 19,
+    "itemId": 589,
+    "title": "N1 (tempat) に N2 を V",
+    "titleHtml": "<h1>N1 (tempat) に N2 を V</h1>",
+    "meaning": "Menaruh, Meletakkan, Menulis... N2 di/pada N1",
+    "structureHtml": "Kata benda 1 [Tempat] + <strong style='color: #7C4DFF'>に</strong> + Kata benda 2 [Objek] + <strong style='color: #7C4DFF'>を</strong> + Kata kerja",
+    "aboutHtml": "<p>Struktur ini memperluas makna partikel <span>に</span> (menunjukkan titik henti) dengan menambahkan objek yang dikenai tindakan. Digunakan untuk mendeskripsikan peletakan objek di lokasi tertentu atau mencatat informasi di suatu tempat.</p><p><strong style='color: #7C4DFF'>① Kata kerja umum</strong> — </p><ul><li><div><span>おきます</span> (Meletakkan/Menaruh)</div><li><div><span>かきます</span> (Menulis/Mencatat di)</div><li><div><span>いれます</span> (Memasukkan/Menyisipkan)</div><li><div><span>とめます</span> (Menghentikan/Memarkir)</div></ul><p><strong style='color: #7C4DFF'>② Makna</strong> — Berbeda dengan tindakan yang terjadi di suatu tempat (menggunakan <span>で</span>), struktur ini menekankan bahwa setelah tindakan berakhir, objek <span>N2</span> akan tetap berada di lokasi <span>N1</span>.</p>",
+    "examples": [
+      {
+        "id": "6a1aa21069d4b49a183594af",
+        "text": "ここ に 車 を 止 めて ください。",
+        "html": "ここ に <ruby>車<rp>(</rp><rt>くるま</rt><rp>)</rp></ruby> を <ruby>止<rp>(</rp><rt>と</rt><rp>)</rp></ruby> めて ください。",
+        "meaning": "Tolong parkirkan mobilnya di sini."
+      },
+      {
+        "id": "6a1aa21069d4b49a183594b0",
+        "text": "ここ に 住所 を 書 いて ください。",
+        "html": "ここ に <ruby>住所<rp>(</rp><rt>じゅうしょ</rt><rp>)</rp></ruby> を <ruby>書<rp>(</rp><rt>か</rt><rp>)</rp></ruby> いて ください。",
+        "meaning": "Tolong tuliskan alamat Anda di sini."
+      },
+      {
+        "id": "6a1aa21069d4b49a183594b1",
+        "text": "鞄 の 中 に 本 を 入 れました。",
+        "html": "<ruby>鞄<rp>(</rp><rt>かばん</rt><rp>)</rp></ruby> の <ruby>中<rp>(</rp><rt>なか</rt><rp>)</rp></ruby> に <ruby>本<rp>(</rp><rt>ほん</rt><rp>)</rp></ruby> を <ruby>入<rp>(</rp><rt>い</rt><rp>)</rp></ruby> れました。",
+        "meaning": "Saya sudah memasukkan buku-buku ke dalam tas."
+      },
+      {
+        "id": "6a1aa21069d4b49a183594b2",
+        "text": "テーブル の 上 に 花瓶 を 置 きました。",
+        "html": "テーブル の <ruby>上<rp>(</rp><rt>うえ</rt><rp>)</rp></ruby> に <ruby>花瓶<rp>(</rp><rt>かびん</rt><rp>)</rp></ruby> を <ruby>置<rp>(</rp><rt>お</rt><rp>)</rp></ruby> きました。",
+        "meaning": "Saya telah meletakkan vas bunga di atas meja."
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-grammar-u19-590",
+    "remoteId": "6a16926efffbde8998eb0661",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-grammar",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "grammar",
+    "typeLabel": "Tata Bahasa",
+    "unit": 19,
+    "itemId": 590,
+    "title": "N で いきます (交通手段)",
+    "titleHtml": "<h1>N で いきます (交通手段)</h1>",
+    "meaning": "Naik, Turun, Ganti kereta/bus",
+    "structureHtml": "[Kendaraan] + <strong style='color: #7C4DFF'>に 乗ります</strong> (Naik)<br>[Kendaraan] + <strong style='color: #7C4DFF'>を 降ります</strong> (Turun)<br>[Kendaraan A] <strong style='color: #7C4DFF'>から</strong> [Kendaraan B] <strong style='color: #7C4DFF'>に 乗り換えます</strong> (Pindah)",
+    "aboutHtml": "<p>Saat menggunakan transportasi umum seperti kereta, bus, pesawat... kita memerlukan partikel khusus untuk mengekspresikan tindakan yang sesuai.</p><p><strong style='color: #7C4DFF'>① Naik (に 乗ります)</strong> — Partikel <span>に</span> menunjukkan tujuan tubuh saat melangkah ke kendaraan.</p><p><strong style='color: #7C4DFF'>② Turun (を 降ります)</strong> — Partikel <span>を</span> menunjukkan ruang yang kita tinggalkan (titik keberangkatan).</p><p><strong style='color: #7C4DFF'>③ Ganti Kendaraan (乗り換えます)</strong> — Menggabungkan <span>から</span> (dari kendaraan lama) dan <span>に</span> (ke kendaraan baru).</p>",
+    "examples": [
+      {
+        "id": "6a1aa21069d4b49a183594b4",
+        "text": "電車 に 乗 ります。",
+        "html": "<ruby>電車<rp>(</rp><rt>でんしゃ</rt><rp>)</rp></ruby> に <ruby>乗<rp>(</rp><rt>の</rt><rp>)</rp></ruby> ります。",
+        "meaning": "Naik kereta."
+      },
+      {
+        "id": "6a1aa21069d4b49a183594b5",
+        "text": "電車 を 降 ります。",
+        "html": "<ruby>電車<rp>(</rp><rt>でんしゃ</rt><rp>)</rp></ruby> を <ruby>降<rp>(</rp><rt>お</rt><rp>)</rp></ruby> ります。",
+        "meaning": "Turun dari kereta."
+      },
+      {
+        "id": "6a1aa21069d4b49a183594b6",
+        "text": "電車 から バス に 乗 り 換 えます。",
+        "html": "<ruby>電車<rp>(</rp><rt>でんしゃ</rt><rp>)</rp></ruby> から バス に <ruby>乗<rp>(</rp><rt>の</rt><rp>)</rp></ruby> り <ruby>換<rp>(</rp><rt>か</rt><rp>)</rp></ruby> えます。",
+        "meaning": "Pindah dari kereta ke bus."
+      },
+      {
+        "id": "6a1aa21069d4b49a183594b7",
+        "text": "あそこ で タクシー に 乗 りましょう。",
+        "html": "あそこ で タクシー に <ruby>乗<rp>(</rp><rt>の</rt><rp>)</rp></ruby> りましょう。",
+        "meaning": "Ayo naik taksi di sana."
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-grammar-u20-595",
+    "remoteId": "6a16926efffbde8998eb0666",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-grammar",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "grammar",
+    "typeLabel": "Tata Bahasa",
+    "unit": 20,
+    "itemId": 595,
+    "title": "どれ / どのＮ",
+    "titleHtml": "<h1>どれ / どのＮ</h1>",
+    "meaning": "Yang mana / N yang mana",
+    "structureHtml": "<strong style='color: #7C4DFF'>どれ</strong> (Independen)<br><strong style='color: #7C4DFF'>どの</strong> + Kata benda",
+    "aboutHtml": "<p><span>どれ</span> dan <span>どの</span> adalah kata tanya yang digunakan untuk mengidentifikasi objek atau orang tertentu dari kelompok yang terdiri dari tiga atau lebih. </p> <p><strong style='color: #7C4DFF'>① どれ</strong> — Digunakan sebagai kata ganti, berdiri secara independen sebagai subjek atau objek.</p> <p><strong style='color: #7C4DFF'>② どの</strong> — Digunakan sebagai penentu, selalu membutuhkan kata benda yang mengikutinya secara langsung.</p>",
+    "examples": [
+      {
+        "id": "6a1aa21069d4b49a183594ba",
+        "text": "あなた の かさ は どれ です か。",
+        "html": "あなた の かさ は <span><strong style='color: #7C4DFF'>どれ</strong></span> です か。",
+        "meaning": "Payung Anda yang mana?"
+      },
+      {
+        "id": "6a1aa21069d4b49a183594bb",
+        "text": "カリナ さん は どの 人 です か。",
+        "html": "カリナ さん は <span><strong style='color: #7C4DFF'>どの</strong></span> <ruby>人<rp>(</rp><rt>ひと</rt><rp>)</rp></ruby> です か。",
+        "meaning": "Karina-san orang yang mana?"
+      },
+      {
+        "id": "6a1aa21069d4b49a183594bc",
+        "text": "あの 背 が 高 く て、 髪 が 黒 い 人 です。",
+        "html": "あの <ruby>背<rp>(</rp><rt>せ</rt><rp>)</rp></ruby> が <ruby>高<rp>(</rp><rt>たか</rt><rp>)</rp></ruby> く て、<ruby>髪<rp>(</rp><rt>かみ</rt><rp>)</rp></ruby> が <ruby>黒<rp>(</rp><rt>くろ</rt><rp>)</rp></ruby> い <ruby>人<rp>(</rp><rt>ひと</rt><rp>)</rp></ruby> です。",
+        "meaning": "Orang yang tinggi dan berambut hitam itu."
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-grammar-u20-596",
+    "remoteId": "6a16926efffbde8998eb0667",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-grammar",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "grammar",
+    "typeLabel": "Tata Bahasa",
+    "unit": 20,
+    "itemId": 596,
+    "title": "Nai-form",
+    "titleHtml": "<h1>Nai-form</h1>",
+    "meaning": "Bentuk Negatif (Bentuk pendek)",
+    "structureHtml": "<strong>Grup 1:</strong> Kata kerja (baris i) ます → Kata kerja (baris a) + <strong style='color: #7C4DFF'>ない</strong> (i → wa)<br><strong>Grup 2:</strong> Vます → V + <strong style='color: #7C4DFF'>ない</strong><br><strong>Grup 3:</strong> します → <strong style='color: #7C4DFF'>しない</strong> / きます → <strong style='color: #7C4DFF'>こない</strong>",
+    "aboutHtml": "<p>Bentuk <span>ない</span> (Bentuk Nai) adalah bentuk negatif pendek dari sebuah kata kerja. Dalam bahasa Jepang, ini tidak hanya digunakan untuk berbicara secara negatif dalam cara informal (menggantikan <span>ません</span>), tetapi juga merupakan komponen dari banyak pola tata bahasa penting pada tingkat N5 dan N4.</p> <p><strong style='color: #7C4DFF'>Konjugasi Dasar:</strong></p> <ul><li><strong style='color: #7C4DFF'>Grup 1:</strong> Ubah akhiran dari baris i ke baris a dan tambahkan <span>ない</span>. Catatan: <span>い</span> berubah menjadi <span>わ</span> (bukan a). <br>Contoh: <ruby>書<rp>(</rp><rt>か</rt><rp>)</rp></ruby> きます → <ruby>書<rp>(</rp><rt>か</rt><rp>)</rp></ruby> か <span>ない</span>; <ruby>会<rp>(</rp><rt>あ</rt><rp>)</rp></ruby> います → <ruby>会<rp>(</rp><rt>あ</rt><rp>)</rp></ruby> わ <span>ない</span>.</li> <li><strong style='color: #7C4DFF'>Grup 2:</strong> Hilangkan <span>ます</span> dan tambahkan <span>ない</span>. <br>Contoh: <ruby>食<rp>(</rp><rt>た</rt><rp>)</rp></ruby> べます → <ruby>食<rp>(</rp><rt>た</rt><rp>)</rp></ruby> べ <span>ない</span>.</li> <li><strong style='color: #7C4DFF'>Grup 3:</strong> <ruby>来<rp>(</rp><rt>く</rt><rp>)</rp></ruby> ます → <ruby>来<rp>(</rp><rt>こ</rt><rp>)</rp></ruby> <span>ない</span>; します → し <span>ない</span>.</li> </ul> <p><section><h4>Catatan Khusus</h4> Kata kerja <span>あります</span> (ada/punya) ketika diubah ke bentuk <span>ない</span> menjadi <span>ない</span> saja (bukan aranai).</section></p>",
+    "examples": [
+      {
+        "id": "6a1aa21069d4b49a183594be",
+        "text": "あした は 学校 へ 行か ない 。",
+        "html": "あした は <ruby>学校<rp>(</rp><rt>가っこう</rt><rp>)</rp></ruby> へ 行か <span><strong style='color: #7C4DFF'>ない</strong></span>。",
+        "meaning": "Besok saya tidak akan pergi ke sekolah. (Informal)"
+      },
+      {
+        "id": "6a1aa21069d4b49a183594bf",
+        "text": "朝 ごはん を 食 べ ない で、 会社 へ 行き ました。",
+        "html": "<ruby>朝<rp>(</rp><rt>あさ</rt><rp>)</rp></ruby> ごはん を <ruby>食<rp>(</rp><rt>た</rt><rp>)</rp></ruby> べ <span><strong style='color: #7C4DFF'>ない</strong></span> で、<ruby>会社<rp>(</rp><rt>かいしゃ</rt><rp>)</rp></ruby> へ 行き ました。",
+        "meaning": "Saya pergi ke kantor tanpa sarapan."
+      },
+      {
+        "id": "6a1aa21069d4b49a183594c0",
+        "text": "おなか が すき ません でした から、何 も 食べない 。",
+        "html": "おなか が すき ません でした から、何 も <span><strong style='color: #7C4DFF'>食べない</strong></span>。",
+        "meaning": "Karena saya tidak lapar, saya tidak makan apa pun. (Informal)"
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-grammar-u21-601",
+    "remoteId": "6a16926efffbde8998eb066c",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-grammar",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "grammar",
+    "typeLabel": "Tata Bahasa",
+    "unit": 21,
+    "itemId": 601,
+    "title": "Nは V (Objek sebagai topik)",
+    "titleHtml": "<h1>Nは V (Objek sebagai topik)</h1>",
+    "meaning": "Mengenai N..., (Penekanan objek)",
+    "structureHtml": "Kata benda + は ... + Kata kerja",
+    "aboutHtml": "<p>Dalam bahasa Jepang, ketika Anda ingin menekankan sebuah objek yang aslinya adalah objek langsung dari sebuah tindakan (menggunakan partikel <span>を</span>), Anda dapat memindahkan objek tersebut ke awal kalimat dan mengganti partikel <span>を</span> dengan <span>は</span>. Pada titik ini, objek tersebut menjadi topik dari seluruh pernyataan.</p> <p>Cara berbicara ini membantu pendengar fokus pada objek yang disebutkan daripada tindakannya.</p>",
+    "examples": [
+      {
+        "id": "6a1aa21169d4b49a183594c3",
+        "text": "荷物 は ここ に 置 か ない で くだ さい。",
+        "html": "<ruby>荷物<rp>(</rp><rt>にもつ</rt><rp>)</rp></ruby> <span><strong style='color: #7C4DFF'>は</strong></span> ここ に <ruby>置<rp>(</rp><rt>お</rt><rp>)</rp></ruby> か ない で くだ さい。",
+        "meaning": "Mengenai barang bawaan ini, tolong jangan diletakkan di sini."
+      },
+      {
+        "id": "6a1aa21169d4b49a183594c4",
+        "text": "昼 ごはん は 会社 の 食堂 で 食 べ ます。",
+        "html": "<ruby>昼<rp>(</rp><rt>ひる</rt><rp>)</rp></ruby> ごはん <span><strong style='color: #7C4DFF'>は</strong></span> <ruby>会社<rp>(</rp><rt>かいしゃ</rt><rp>)</rp></ruby> の <ruby> 食堂<rp>(</rp><rt>しょくどう</rt><rp>)</rp></ruby> で <ruby>食<rp>(</rp><rt>た</rt><rp>)</rp></ruby> べ ます。",
+        "meaning": "Mengenai makan siang, saya memakannya di kantin perusahaan."
+      },
+      {
+        "id": "6a1aa21169d4b49a183594c5",
+        "text": "その 雑誌 は もう 読 mi ました。",
+        "html": "その <ruby>雑誌<rp>(</rp><rt>ざっし</rt><rp>)</rp></ruby> <span><strong style='color: #7C4DFF'>は</strong></span> もう <ruby>読<rp>(</rp><rt>よ</rt><rp>)</rp></ruby> mi ました。",
+        "meaning": "Mengenai majalah itu, saya sudah membacanya."
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-grammar-u21-602",
+    "remoteId": "6a16926efffbde8998eb066d",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-grammar",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "grammar",
+    "typeLabel": "Tata Bahasa",
+    "unit": 21,
+    "itemId": 602,
+    "title": "～たら (Pengandaian)",
+    "titleHtml": "<h1>～たら (Pengandaian)</h1>",
+    "meaning": "Jika..., maka...",
+    "structureHtml": "V-ta + <strong style='color: #7C4DFF'>ら</strong><br>i-Adj (hilangkan i) + <strong style='color: #7C4DFF'>かったら</strong><br>N / na-Adj + <strong style='color: #7C4DFF'>だったら</strong>",
+    "aboutHtml": "<p>Struktur <span>～たら</span> digunakan untuk menetapkan kondisi hipotesis. Jika kondisi pada klausa pertama terjadi atau terpenuhi, maka tindakan atau keadaan pada klausa berikutnya akan dilakukan.</p> <p>Ini adalah struktur kondisional paling fleksibel dalam bahasa Jepang, yang dapat digunakan baik untuk hipotesis yang tidak nyata maupun situasi masa depan yang potensial.</p>",
+    "examples": [
+      {
+        "id": "6a1aa21169d4b49a183594c7",
+        "text": "もし お 金 が あっ たら 、 新 しい 車 を 買 いたい です。",
+        "html": "もし お <ruby>金<rp>(</rp><rt>かね</rt><rp>)</rp></ruby> が あっ <span><strong style='color: #7C4DFF'>たら</strong></span>、<ruby>新<rp>(</rp><rt>あたら</rt><rp>)</rp></ruby> しい <ruby>車<rp>(</rp><rt>くるま</rt><rp>)</rp></ruby> を <ruby>買<rp>(</rp><rt>か</rt><rp>)</rp></ruby> いたい です。",
+        "meaning": "Seandainya saya punya uang, saya ingin membeli mobil baru."
+      },
+      {
+        "id": "6a1aa21169d4b49a183594c8",
+        "text": "もし 暇 だったら 、 海 へ 行 きたい です。",
+        "html": "もし <ruby>暇<rp>(</rp><rt>ひま</rt><rp>)</rp></ruby> <span><strong style='color: #7C4DFF'>だったら</strong></span>、<ruby>海<rp>(</rp><rt>うみ</rt><rp>)</rp></ruby> へ <ruby>行<rp>(</rp><rt>い</rt><rp>)</rp></ruby> きたい です。",
+        "meaning": "Seandainya saya senggang, saya ingin pergi ke laut."
+      },
+      {
+        "id": "6a1aa21169d4b49a183594c9",
+        "text": "安 かったら、 買 い ます。",
+        "html": "<ruby>安<rp>(</rp><rt>やす</rt><rp>)</rp></ruby> かったら、<ruby>買<rp>(</rp><rt>か</rt><rp>)</rp></ruby> い ます。",
+        "meaning": "Jika murah, saya akan membelinya."
+      },
+      {
+        "id": "6a1aa21169d4b49a183594ca",
+        "text": "いい 天気 だったら 、 散歩 し ましょう。",
+        "html": "いい <ruby>天気<rp>(</rp><rt>てんき</rt><rp>)</rp></ruby> <span><strong style='color: #7C4DFF'>だったら</strong></span>、<ruby>散歩<rp>(</rp><rt>さんぽ</rt><rp>)</rp></ruby> し ましょう。",
+        "meaning": "Jika cuacanya bagus, mari jalan-jalan."
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-grammar-u22-607",
+    "remoteId": "6a16926efffbde8998eb0672",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-grammar",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "grammar",
+    "typeLabel": "Tata Bahasa",
+    "unit": 22,
+    "itemId": 607,
+    "title": "～まえに",
+    "titleHtml": "<h1>～まえに</h1>",
+    "meaning": "Sebelum melakukan..., (waktu) yang lalu",
+    "structureHtml": "V-dict + <strong style='color: #7C4DFF'>まえに</strong><br>Kata benda + の + <strong style='color: #7C4DFF'>まえに</strong><br>[Durasi Waktu] + <strong style='color: #7C4DFF'>まえに</strong>",
+    "aboutHtml": "<p>Struktur <span>～まえに</span> digunakan untuk menunjukkan urutan kronologis, di mana tindakan pada klausa berikutnya dilakukan sebelum tindakan pada klausa yang mendahului <span> まえに</span>.</p> <p><strong style='color: #7C4DFF'>① Kata kerja:</strong> Gunakan <span>V-dict</span> sebelum <span>まえに</span>. Terlepas dari apakah seluruh kalimat berada di masa lalu atau masa depan, kata kerja sebelum <span>まえに</span> selalu tetap dalam bentuk <span>V-dict</span>.</p> <p><strong style='color: #7C4DFF'>② Kata benda:</strong> Digunakan dengan kata benda tindakan (seperti makan atau rapat) disertai dengan partikel <span>の</span>.</p> <p><strong style='color: #7C4DFF'>③ Durasi waktu:</strong> Langsung disertai dengan jumlah waktu untuk mengekspresikan arti \"... yang lalu\" (misalnya, 1 jam yang lalu, 2 tahun yang lalu).</p>",
+    "examples": [
+      {
+        "id": "6a1aa21669d4b49a183594ce",
+        "text": "寝 る まえに は を みがき ました。",
+        "html": "<ruby>寝<rp>(</rp><rt>ね</rt><rp>)</rp></ruby> る <span><strong style='color: #7C4DFF'>まえに</strong></span> は を みがき ました。",
+        "meaning": "Saya menggosok gigi sebelum tidur."
+      },
+      {
+        "id": "6a1aa21669d4b49a183594cf",
+        "text": "食事 の まえに 手 を あらい ました。",
+        "html": "<ruby>食事<rp>(</rp><rt>しょくじ</rt><rp>)</rp></ruby> の <span><strong style='color: #7C4DFF'>まえに</strong></span> <ruby>手<rp>(</rp><rt>て</rt><rp>)</rp></ruby> を あらい ました。",
+        "meaning": "Saya mencuci tangan sebelum makan."
+      },
+      {
+        "id": "6a1aa21669d4b49a183594d0",
+        "text": "1 時間 まえに でかけ ました。",
+        "html": "1<ruby>時間<rp>(</rp><rt>じかん</rt><rp>)</rp></ruby> <span><strong style='color: #7C4DFF'>まえに</strong></span> でかけ ました。",
+        "meaning": "Saya pergi ke luar 1 jam yang lalu."
+      },
+      {
+        "id": "6a1aa21669d4b49a183594d1",
+        "text": "日本 へ 来 る まえに 日本 語 を 勉強 し ました。",
+        "html": "<ruby>日本<rp>(</rp><rt>にほん</rt><rp>)</rp></ruby> へ <ruby>来<rp>(</rp><rt>く</rt><rp>)</rp></ruby> る <span><strong style='color: #7C4DFF'>まえに</strong></span> <ruby>日本 語<rp>(</rp><rt>にほんご</rt><rp>)</rp></ruby> を <ruby>勉強<rp>(</rp><rt>べんきょう</rt><rp>)</rp></ruby> し ました。",
+        "meaning": "Saya belajar bahasa Jepang sebelum datang ke Jepang."
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-grammar-u22-608",
+    "remoteId": "6a16926efffbde8998eb0673",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-grammar",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "grammar",
+    "typeLabel": "Tata Bahasa",
+    "unit": 22,
+    "itemId": 608,
+    "title": "なかなか ～ない",
+    "titleHtml": "<h1>なかなか ～ない</h1>",
+    "meaning": "Tidak mudah..., tidak kunjung...",
+    "structureHtml": "<span><strong style='color: #7C4DFF'>なかなか</strong></span> + Kata kerja (negatif)",
+    "aboutHtml": "<p>Kata keterangan <span>なかなか</span> ketika digunakan dengan bentuk negatif digunakan untuk mendeskripsikan keadaan atau tindakan yang tidak terjadi sesuai harapan, meskipun telah menghabiskan banyak waktu atau upaya. Ini mengandung nuansa ketidaksabaran, kekecewaan, atau penekanan pada kesulitan untuk mencapai hasil.</p> <p>Sering digunakan dengan kata kerja potensial (bisa melakukan) untuk mengatakan bahwa sesuatu \"masih belum memungkinkan...\" meskipun sudah mencoba.</p>",
+    "examples": [
+      {
+        "id": "6a1aa22169d4b49a183594d3",
+        "text": "仕事 が たくさん あり ます から、 なかなか 家 へ かえる こと が でき ません 。",
+        "html": "<ruby>仕事<rp>(</rp><rt>しごと</rt><rp>)</rp></ruby> が たくさん あり ます から、<span><strong style='color: #7C4DFF'>なかなか</strong></span> <ruby>家<rp>(</rp><rt>うち</rt><rp>)</rp></ruby> へ かえる こと が でき <span><strong style='color: #7C4DFF'>ません</strong></span>。",
+        "meaning": "Karena ada banyak pekerjaan, saya hampir tidak bisa pulang ke rumah."
+      },
+      {
+        "id": "6a1aa22169d4b49a183594d4",
+        "text": "バス が なかなか 来 ません 。",
+        "html": "バス が <span><strong style='color: #7C4DFF'>なかなか</strong></span> <ruby>来<rp>(</rp><rt>き</rt><rp>)</rp></ruby> <span><strong style='color: #7C4DFF'>ません</strong></span> 。",
+        "meaning": "Busnya tidak kunjung datang."
+      },
+      {
+        "id": "6a1aa22169d4b49a183594d5",
+        "text": "日本語 が なかなか 上手 に なり ません 。",
+        "html": "<ruby>日本語<rp>(</rp><rt>にほんご</rt><rp>)</rp></ruby> が <span><strong style='color: #7C4DFF'>なかなか</strong></span> <ruby>上手<rp>(</rp><rt>じょうず</rt><rp>)</rp></ruby> に なり <span><strong style='color: #7C4DFF'>ません</strong></span>。",
+        "meaning": "Bahasa Jepang saya sepertinya tidak kunjung membaik."
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-grammar-u23-613",
+    "remoteId": "6a16926efffbde8998eb0678",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-grammar",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "grammar",
+    "typeLabel": "Tata Bahasa",
+    "unit": 23,
+    "itemId": 613,
+    "title": "～なります",
+    "titleHtml": "<h1>～なります</h1>",
+    "meaning": "Menjadi, kian...",
+    "structureHtml": "i-Adj (-i -> ku) + <strong style='color: #7C4DFF'>くなります</strong><br>na-Adj / Kata benda + <strong style='color: #7C4DFF'>に なります</strong>",
+    "aboutHtml": "<p>Struktur <span>なります</span> digunakan untuk menyatakan perubahan keadaan, kualitas, atau profesi dari subjek tertentu.</p> <p><strong style='color: #7C4DFF'>① Kata sifat -i:</strong> Hilangkan <span>い</span> dan tambahkan <span>く</span> sebelum <span>なります</span>.</p> <p><strong style='color: #7C4DFF'>② Kata sifat -na:</strong> Tambahkan <span>に</span> sebelum <span>なります</span>.</p> <p><strong style='color: #7C4DFF'>③ Kata benda:</strong> Tambahkan <span>に</span> sebelum <span>なります</span>. Digunakan untuk membicarakan tentang menjadi suatu profesi atau mencapai tonggak usia.</p>",
+    "examples": [
+      {
+        "id": "6a1aa22169d4b49a183594d8",
+        "text": "医者 に なりました 。",
+        "html": "<ruby>医者<rp>(</rp><rt>いしゃ</rt><rp>)</rp></ruby> <span><strong style='color: #7C4DFF'>に なりました</strong></span>。",
+        "meaning": "Saya telah menjadi dokter."
+      },
+      {
+        "id": "6a1aa22169d4b49a183594d9",
+        "text": "掃除 を し ました から、 部屋 が きれい に なり ました 。",
+        "html": "<ruby>掃除<rp>(</rp><rt>そうじ</rt><rp>)</rp></ruby> を し ました から、<ruby>部屋<rp>(</rp><rt>へや</rt><rp>)</rp></ruby> が きれい <span><strong style='color: #7C4DFF'>に なり ました</strong></span>。",
+        "meaning": "Karena saya sudah bersih-bersih, ruangannya menjadi bersih."
+      },
+      {
+        "id": "6a1aa22169d4b49a183594da",
+        "text": "冬 に なり ました から、 寒 く なり ました 。",
+        "html": "<ruby>冬<rp>(</rp><rt>ふゆ</rt><rp>)</rp></ruby> に なり ました から、<ruby>寒<rp>(</rp><rt>さむ</rt><rp>)</rp></ruby> <span><strong style='color: #7C4DFF'>く なり ました</strong></span>。",
+        "meaning": "Karena musim dingin sudah tiba, cuaca menjadi dingin."
+      },
+      {
+        "id": "6a1aa22169d4b49a183594db",
+        "text": "20 歳 に なり ました 。",
+        "html": "20<span><strong style='color: #7C4DFF'>歳<rp>(</rp><rt>さい</rt><rp>)</rp></ruby> に なり ました</strong></span>。",
+        "meaning": "Sudah berusia 20 tahun."
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-grammar-u23-614",
+    "remoteId": "6a16926efffbde8998eb0679",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-grammar",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "grammar",
+    "typeLabel": "Tata Bahasa",
+    "unit": 23,
+    "itemId": 614,
+    "title": "Verb: Polite vs. Plain form",
+    "titleHtml": "<h1>Verb: Polite vs. Plain form</h1>",
+    "meaning": "Kata Kerja: Bentuk Sopan (Teineigo) / Bentuk Biasa (Futsuukei)",
+    "structureHtml": "Sopan: bentuk masu<br>Biasa: bentuk kamus / bentuk nai / bentuk ta / bentuk nakatta",
+    "aboutHtml": "<p>Dalam bahasa Jepang, pilihan antara bentuk sopan dan bentuk biasa sangat bergantung pada orang yang Anda ajak berkomunikasi dan situasi spesifiknya. </p> <p><strong style='color: #7C4DFF'>① Bentuk Sopan (Teineigo):</strong> Berakhiran <span>～ます</span>. Digunakan saat berbicara dengan orang yang baru ditemui, atasan, atau dalam situasi formal.</p> <p><strong style='color: #7C4DFF'>② Bentuk Biasa (Futsuukei):</strong> Ini adalah bentuk singkat. Digunakan saat berbicara dengan teman dekat, anggota keluarga, atau seseorang yang statusnya lebih rendah dari Anda sendiri.</p> <p><section><h4>Tabel Perbandingan</h4> <ul> <li>Positif (Sekarang/Masa Depan): <span>V-masu</span> ↔ <span>V-dict</span></li> <li>Negatif (Sekarang/Masa Depan): <span>V-masen</span> ↔ <span>V-nai</span></li> <li>Positif (Lampau): <span>V-mashita</span> ↔ <span>V-ta</span></li> <li>Negatif (Lampau): <span>V-masen deshita</span> ↔ <span>V-nakatta</span></li> </ul></section></p>",
+    "examples": [
+      {
+        "id": "6a1aa22169d4b49a183594dd",
+        "text": "A: あした 京都 へ 行 く？ B: うん、 行 く。",
+        "html": "A: あした <ruby>京都<rp>(</rp><rt>きょうと</rt><rp>)</rp></ruby> へ <ruby>行<rp>(</rp><rt>い</rt><rp>)</rp></ruby> く？ B: うん、<ruby>行<rp>(</rp><rt>い</rt><rp>)</rp></ruby>  く。",
+        "meaning": "A: Besok pergi ke Kyoto? B: Iya, pergi. (Informal)"
+      },
+      {
+        "id": "6a1aa22169d4b49a183594de",
+        "text": "A: あした 京都 へ 行 きます か。 B: はい、 行 きます。",
+        "html": "A: あした <ruby>京都<rp>(</rp><rt>きょうと</rt><rp>)</rp></ruby> へ <ruby>行<rp>(</rp><rt>い</rt><rp>)</rp></ruby> きます か。 B: はい、<ruby>行<rp>(</rp><rt>い</rt><rp>)</rp></ruby> きます。",
+        "meaning": "A: Apakah besok Anda pergi ke Kyoto? B: Ya, saya pergi. (Sopan)"
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-grammar-u24-619",
+    "remoteId": "6a16926efffbde8998eb067e",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-grammar",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "grammar",
+    "typeLabel": "Tata Bahasa",
+    "unit": 24,
+    "itemId": 619,
+    "title": "普通形の会話",
+    "titleHtml": "<h1>普通形の会話</h1>",
+    "meaning": "Aturan Percakapan Bentuk Biasa",
+    "structureHtml": "Pertanyaan: Hilangkan 'ka', intonasi naik di akhir<br>Partikel: Hilangkan 'wa', 'ga', 'o', 'e' jika makna jelas<br>V-te iru: Hilangkan 'i' -> V-teru",
+    "aboutHtml": "<p>Percakapan dalam bentuk biasa (Bahasa Jepang Kasual) memiliki aturan khusus yang membuat ucapan menjadi lebih singkat dan lebih alami.</p><p><strong style='color: #7C4DFF'>① Kalimat Tanya</strong> — Jangan gunakan partikel <span>か</span>. Sebagai gantinya, pembicara menaikkan suara mereka pada suku kata terakhir dari kalimat tersebut. Untuk Kata Benda dan kata sifat -na, kata <span>だ</span> juga dihilangkan.</p><ul><li><div>お <ruby>茶<rp>(</rp><rt>ちゃ</rt><rp>)</rp></ruby> <ruby>飲<rp>(</rp><rt>の</rt><rp>)</rp></ruby> む?⤴</div><div>(Mau) minum teh?</div></li></ul><p><strong style='color: #7C4DFF'>② Penghilangan Partikel</strong> — Partikel seperti <span>は</span>, <span>가</span>, <span>を</span>, <span>へ</span> sering dihilangkan dalam ucapan jika konteksnya jelas. Namun, partikel seperti <span>で</span>, <span>に</span>, <span>から</span>, <span>まで</span>, <span>と</span> tidak dihilangkan karena akan menyebabkan hilangnya makna.</p><ul><li><div>ごはん ［を］ <ruby>食<rp>(</rp><rt>た</rt><rp>)</rp></ruby> べta?</div><div>Sudah makan?</div></li></ul><p><strong style='color: #7C4DFF'>③ Pemendekan V-te iru</strong> — Dalam percakapan akrab, <span>い</span> biasanya menghilang, mengubah <span>V-te iru</span> menjadi <span>V-te ru</span>.</p><ul><li><div><ruby>何<rp>(</rp><rt>なに</rt><rp>)</rp></ruby> を して ［い］ る の?</div><div>Lagi ngapain?</div></li></ul><section><h4>Catatan</h4><p>Jawaban untuk 'Ya/Tidak' juga berubah: <span>はい</span> → <span>うん</span>, <span>いいえ</span> → <span>ううん</span>.</p></section>",
+    "examples": [
+      {
+        "id": "6a1aa22169d4b49a183594e1",
+        "text": "A: 日本語 の 勉強 、 大変 ？ B: ううん、 大変 じゃ ない よ。",
+        "html": "A: <ruby>日本語<rp>(</rp><rt>にほんご</rt><rp>)</rp></ruby> の <ruby>勉強<rp>(</rp><rt>べんきょう</rt><rp>)</rp></ruby>、<ruby>大変<rp>(</rp><rt>たいへん</rt><rp>)</rp></ruby>？ B: ううん、<ruby>大変<rp>(</rp><rt>たいへん</rt><rp>)</rp></ruby> じゃ ない よ。",
+        "meaning": "A: Belajar bahasa Jepangnya berat? B: Enggak, nggak berat kok."
+      },
+      {
+        "id": "6a1aa22169d4b49a183594e2",
+        "text": "A: パソコン、 持 ってる？ B: うん、 持 ってる よ。",
+        "html": "A: パソコン、<ruby>持<rp>(</rp><rt>も</rt><rp>)</rp></ruby> ってる？ B: うん、<ruby>持<rp>(</rp><rt>も</rt><rp>)</rp></ruby> ってる よ。",
+        "meaning": "A: Punya komputer? B: Iya, punya kok."
+      },
+      {
+        "id": "6a1aa22169d4b49a183594e3",
+        "text": "A: 明日 、どこ 行 く？ B: 海 へ 行 く。",
+        "html": "A: <ruby>明日<rp>(</rp><rt>あした</rt><rp>)</rp></ruby>、どこ <ruby>行<rp>(</rp><rt>い</rt><rp>)</rp></ruby> く？ B: <ruby>海<rp>(</rp><rt>うみ</rt><rp>)</rp></ruby> へ <ruby>行<rp>(</rp><rt>い</rt><rp>)</rp></ruby> く。",
+        "meaning": "A: Besok mau pergi ke mana? B: Mau ke laut."
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-grammar-u24-620",
+    "remoteId": "6a16926efffbde8998eb067f",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-grammar",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "grammar",
+    "typeLabel": "Tata Bahasa",
+    "unit": 24,
+    "itemId": 620,
+    "title": "～と思います",
+    "titleHtml": "<h1>～と思います</h1>",
+    "meaning": "Saya pikir..., menurut pendapat saya...",
+    "structureHtml": "Bentuk Biasa + <strong style='color: #7C4DFF'>と 思います</strong>",
+    "aboutHtml": "<p>Struktur ini digunakan untuk mengekspresikan pendapat, penilaian, atau pemikiran pribadi pembicara tentang sesuatu. Dalam bahasa Jepang, berbicara terlalu langsung terkadang dianggap terlalu keras, sehingga <span>～と 思います</span> sering ditambahkan untuk membuat pernyataan menjadi lebih halus dan lebih subjektif.</p><p><strong style='color: #7C4DFF'>① Menyatakan pendapat</strong> — Digunakan untuk menyatakan sudut pandang pribadi tentang suatu masalah.</p><ul><li><div><ruby>日本<rp>(</rp><rt>にほん</rt><rp>)</rp></ruby> は <ruby>物価<rp>(</rp><rt>ぶっか</rt><rp>)</rp></ruby> が <ruby>高<rp>(</rp><rt>たか</rt><rp>)</rp></ruby> い <span><strong style='color: #7C4DFF'>と 思います</strong></span>.</div><div>Saya pikir biaya hidup di Jepang mahal.</div></li></ul><p><strong style='color: #7C4DFF'>② Penilaian</strong> — Memprediksi kejadian yang akan terjadi atau situasi yang tidak jelas.</p><ul><li><div><ruby>明日<rp>(</rp><rt>あした</rt><rp>)</rp></ruby> は <ruby>雨<rp>(</rp><rt>あめ</rt><rp>)</rp></ruby> が <ruby>降<rp>(</rp><rt>ふ</rt><rp>)</rp></ruby> る <span><strong style='color: #7C4DFF'>と 思います</strong></span>.</div><div>Saya pikir besok akan turun hujan.</div></li></ul><p><strong style='color: #7C4DFF'>③ Menanyakan pendapat</strong> — Gunakan pola <span>どう 思います か</span> untuk menanyakan apa yang dipikirkan orang lain.</p><ul><li><div>この <ruby>料理<rp>(</rp><rt>りょうり</rt><rp>)</rp></ruby> に ついて どう <ruby>思<rp>(</rp><rt>おも</rt><rp>)</rp></ruby> います か.</div><div>Apa pendapatmu tentang masakan ini?</div></li></ul><section><h4>Catatan</h4><p>Meskipun seluruh kalimat dalam bentuk sopan (berakhiran <span>ます</span>), klausa isi di dalamnya (sebelum <span>と</span>) harus dalam bentuk biasa.</p></section>",
+    "examples": [
+      {
+        "id": "6a1aa22169d4b49a183594e5",
+        "text": "A: 箱 の 中 に 何 が あり ます か。 B: 猫 が いる と 思います 。",
+        "html": "A: <ruby>箱<rp>(</rp><rt>はこ</rt><rp>)</rp></ruby> の <ruby>中<rp>(</rp><rt>なか</rt><rp>)</rp></ruby> に <ruby>何<rp>(</rp><rt>なに</rt><rp>)</rp></ruby> が あり ます か。<br>B: <ruby>猫<rp>(</rp><rt>ねこ</rt><rp>)</rp></ruby> が いる <span><strong style='color: #7C4DFF'>と 思います</strong></span>。",
+        "meaning": "A: Ada apa di dalam kotak itu? B: Saya pikir ada kucing."
+      },
+      {
+        "id": "6a1aa22169d4b49a183594e6",
+        "text": "田中 さん は もう 帰 った と 思います 。",
+        "html": "<ruby>田中<rp>(</rp><rt>たなか</rt><rp>)</rp></ruby> さん は もう <ruby>帰<rp>(</rp><rt>かえ</rt><rp>)</rp></ruby> った <span><strong style='color: #7C4DFF'>と 思います</strong></span>。",
+        "meaning": "Saya pikir Tanaka-san sudah pulang."
+      },
+      {
+        "id": "6a1aa22169d4b49a183594e7",
+        "text": "この 本 は 面白 い と 思います 。",
+        "html": "この <ruby>本<rp>(</rp><rt>ほん</rt><rp>)</rp></ruby> は <ruby>面白<rp>(</rp><rt>おもしろ</rt><rp>)</rp></ruby> い <span><strong style='color: #7C4DFF'>と 思います</strong></span>。",
+        "meaning": "Saya pikir buku ini menarik."
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-grammar-u25-625",
+    "remoteId": "6a16926efffbde8998eb0684",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-grammar",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "grammar",
+    "typeLabel": "Tata Bahasa",
+    "unit": 25,
+    "itemId": 625,
+    "title": "Noun Modification",
+    "titleHtml": "<h1>Noun Modification</h1>",
+    "meaning": "Modifikasi Kata Benda",
+    "structureHtml": "[Kata benda 1] + <strong style='color: #7C4DFF'>の</strong> + [Kata benda 2]<br>[KS -i] + [Kata benda]<br>[KS -na] + <strong style='color: #7C4DFF'>な</strong> + [Kata benda]<br>[Kata kerja (Bentuk Biasa)] + [Kata benda]",
+    "aboutHtml": "<p>Modifikasi kata benda adalah tindakan menggunakan kata-kata atau klausa untuk memperjelas makna, kualitas, atau karakteristik bagi kata benda tersebut. Ini adalah fondasi penting untuk membuat kalimat yang lebih panjang dan lebih kompleks.</p><p><strong style='color: #7C4DFF'>① Modifikasi dengan kata benda</strong> — Gunakan partikel <span>の</span> untuk menghubungkan dua kata benda.</p><ul><li><div><ruby>日本<rp>(</rp><rt>にほん</rt><rp>)</rp></ruby> <span><strong style='color: #7C4DFF'>の</strong></span> <ruby>車<rp>(</rp><rt>くるま</rt><rp>)</rp></ruby></div><div>Mobil Jepang (Mobil buatan Jepang).</div></li></ul><p><strong style='color: #7C4DFF'>② Modifikasi dengan kata sifat</strong> — Kata sifat -i tetap seperti aslinya, kata sifat -na menambahkan <span>な</span> sebelum kata benda.</p><ul><li><div><ruby>新<rp>(</rp><rt>あたら</rt><rp>)</rp></ruby> しい <ruby>靴<rp>(</rp><rt>くつ</rt><rp>)</rp></ruby> / <ruby>静<rp>(</rp><rt>しず</rt><rp>)</rp></ruby> か <span><strong style='color: #7C4DFF'>な</strong></span> <ruby>町<rp>(</rp><rt>まち</rt><rp>)</rp></ruby></div><div>Sepatu baru / Kota yang tenang.</div></li></ul><p><strong style='color: #7C4DFF'>③ Modifikasi dengan kata kerja (Klausa relatif)</strong> — Gunakan kata kerja dalam bentuk Biasa untuk mengubah seluruh tindakan menjadi komponen modifikasi.</p><ul><li><div><ruby>母<rp>(</rp><rt>はは</rt><rp>)</rp></ruby> が <ruby>作<rp>(</rp><rt>つく</rt><rp>)</rp></ruby> った <ruby>料理<rp>(</rp><rt>りょうり</rt><rp>)</rp></ruby></div><div>Masakan yang ibu saya buat.</div></li></ul><section><h4>Catatan</h4><p>Berbeda dengan bahasa Inggris (The book I bought), bahasa Jepang selalu menempatkan bagian modifikasi di awal (Buku yang-saya-beli - <ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby> が <ruby>買<rp>(</rp><rt>か</rt><rp>)</rp></ruby> った <ruby>本<rp>(</rp><rt>hon</rt><rp>)</rp></ruby>).</p></section>",
+    "examples": [
+      {
+        "id": "6a1aa22169d4b49a183594ea",
+        "text": "これ は 京都 で 撮 った 写真 です。",
+        "html": "これ は <ruby>京都<rp>(</rp><rt>きょうと</rt><rp>)</rp></ruby> で <ruby>撮<rp>(</rp><rt>と</rt><rp>)</rp></ruby> った <ruby>写真<rp>(</rp><rt>しゃしん</rt><rp>)</rp></ruby> です。",
+        "meaning": "Ini adalah foto yang diambil di Kyoto."
+      },
+      {
+        "id": "6a1aa22169d4b49a183594eb",
+        "text": "背 が 高 い 人 は ミラー さん です。",
+        "html": "<ruby>背<rp>(</rp><rt>せ</rt><rp>)</rp></ruby> が <ruby>高<rp>(</rp><rt>たか</rt><rp>)</rp></ruby> い <ruby>人<rp>(</rp><rt>ひと</rt><rp>)</rp></ruby> は ミラー さん です。",
+        "meaning": "Orang yang tinggi itu adalah Miller-san."
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-grammar-u25-626",
+    "remoteId": "6a16926efffbde8998eb0685",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-grammar",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "grammar",
+    "typeLabel": "Tata Bahasa",
+    "unit": 25,
+    "itemId": 626,
+    "title": "Relative Clauses",
+    "titleHtml": "<h1>Relative Clauses</h1>",
+    "meaning": "Klausa Modifikasi Kata Benda (Klausa Relatif)",
+    "structureHtml": "KK (Bentuk Biasa) + <strong style='color: #7C4DFF'>Kata Benda</strong>",
+    "aboutHtml": "<p>Dalam bahasa Jepang, untuk memodifikasi kata benda, kita dapat menggunakan kata sifat, kata benda lain, atau frasa kata kerja (klausa). <span>Klausa modifikasi kata benda</span> membantu kita mendeskripsikan kata benda tersebut secara lebih detail, setara dengan struktur \"yang...\" dalam bahasa Indonesia.</p><p><strong style='color: #7C4DFF'>① Pembentukan</strong> — Gunakan Bentuk Biasa (Futsuukei) dari kata kerja tepat sebelum kata benda yang dimodifikasi. Waktu (lampau/sekarang) ditentukan oleh kata kerja di dalam klausa tersebut.</p><ul><li><div><ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby> が <ruby>昨日<rp>(</rp><rt>きのう</rt><rp>)</rp></ruby> <ruby>買<rp>(</rp><rt>か</rt><rp>)</rp></ruby> った <span><strong style='color: #7C4DFF'>本</strong></span></div><div>Buku yang dia beli kemarin.</div></li></ul><p><strong style='color: #7C4DFF'>② Partikel Subjek</strong> — Subjek di dalam klausa modifikasi harus menggunakan partikel <span>が</span>, bukan <span>は</span>.</p><ul><li><div><span>ミラーさん <strong>が</strong></span> <ruby>作<rp>(</rp><rt>つく</rt><rp>)</rp></ruby> った <span><strong style='color: #7C4DFF'>ケーキ</strong></span></div><div>Kue yang Miller-san buat.</div></li></ul>",
+    "examples": [
+      {
+        "id": "6a1aa22369d4b49a183594ed",
+        "text": "彼 が 書 いた 手紙 は テーブル の 上 に あり ます。",
+        "html": "<ruby>彼<rp>(</rp><rt>かれ</rt><rp>)</rp></ruby> が <ruby>書<rp>(</rp><rt>か</rt><rp>)</rp></ruby> いた <span><strong style='color: #7C4DFF'>手紙 は</strong></span> テーブル の <ruby>上<rp>(</rp><rt>うえ</rt><rp>)</rp></ruby> に あり ます。",
+        "meaning": "Surat yang dia tulis ada di atas meja."
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-grammar-u26-631",
+    "remoteId": "6a16926efffbde8998eb068a",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-grammar",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "grammar",
+    "typeLabel": "Tata Bahasa",
+    "unit": 26,
+    "itemId": 631,
+    "title": "～とき",
+    "titleHtml": "<h1>～とき</h1>",
+    "meaning": "Ketika, Saat..., Waktu...",
+    "structureHtml": "KK (Bentuk Biasa) + <strong style='color: #7C4DFF'>とき</strong><br>KS -i + <strong style='color: #7C4DFF'>とき</strong><br>KS -na + <strong>な</strong> + <strong style='color: #7C4DFF'>とき</strong><br>Kata benda + <strong>の</strong> + <strong style='color: #7C4DFF'>とき</strong>",
+    "aboutHtml": "<p>Struktur <span>～とき</span> digunakan untuk mengidentifikasi titik waktu ketika suatu tindakan atau keadaan terjadi. Dalam bahasa Indonesia, ini setara dengan \"Ketika...\" atau \"Saat...\".</p><p><strong style='color: #7C4DFF'>① Urutan tindakan dengan Kata Kerja</strong> — Ini adalah poin terpenting:</p><ul><li><div>V1 (bentuk kamus) <span><strong style='color: #7C4DFF'>とき</strong></span>, V2: Melakukan V2 SEBELUM V1 selesai.</div></li><li><div>V1 (bentuk Ta) <span><strong style='color: #7C4DFF'>とき</strong></span>, V2: Melakukan V2 SETELAH V1 selesai.</div></li></ul><p><strong style='color: #7C4DFF'>② Dengan kelas kata lain</strong> — Kata sifat dan kata benda juga dapat memodifikasi <span>とき</span>.</p><ul><li><div><ruby>暇<rp>(</rp><rt>ひま</rt><rp>)</rp></ruby> な <span><strong style='color: #7C4DFF'>とき</strong></span>, <ruby>本<rp>(</rp><rt>ほん</rt><rp>)</rp></ruby> を <ruby>読<rp>(</rp><rt>よ</rt><rp>)</rp></ruby> み ます. (Saat senggang, saya membaca buku)</div></li><li><div><ruby>子供<rp>(</rp><rt>こども</rt><rp>)</rp></ruby> の <span><strong style='color: #7C4DFF'>とき</strong></span>, よく <ruby>川<rp>(</rp><rt>かわ</rt><rp>)</rp></ruby> で <ruby>遊<rp>(</rp><rt>あそ</rt><rp>)</rp></ruby> び ました. (Waktu kecil, saya sering bermain di sungai)</div></li></ul>",
+    "examples": [
+      {
+        "id": "6a1aa22369d4b49a183594f0",
+        "text": "日本 へ 行 く とき 、パスポー ト が 要 り ます。",
+        "html": "<ruby>日本<rp>(</rp><rt>にほん</rt><rp>)</rp></ruby> へ <ruby>行<rp>(</rp><rt>い</rt><rp>)</rp></ruby> く <span><strong style='color: #7C4DFF'>とき</strong></span>、パスポー ト が <ruby>要<rp>(</rp><rt>い</rt><rp>)</rp></ruby> り ます。",
+        "meaning": "Ketika pergi ke Jepang (sebelum pergi), paspor diperlukan."
+      },
+      {
+        "id": "6a1aa22369d4b49a183594f1",
+        "text": "うち に 帰 った とき 、「ただいま」 と 言 い ます。",
+        "html": "うち に <ruby>帰<rp>(</rp><rt>かえ</rt><rp>)</rp></ruby> った <span><strong style='color: #7C4DFF'>とき</strong></span>、「ただいま」 と <ruby>言<rp>(</rp><rt>い</rt><rp>)</rp></ruby> い ます。",
+        "meaning": "Begitu sampai di rumah (setelah sampai), saya mengucapkan \"Tadaima\" (Saya pulang)."
+      },
+      {
+        "id": "6a1aa22369d4b49a183594f2",
+        "text": "忙 しい とき 、 夜 まで 働 き ます。",
+        "html": "<ruby>忙<rp>(</rp><rt>いそが</rt><rp>)</rp></ruby> しい <span><strong style='color: #7C4DFF'>とき</strong></span>、<ruby>夜<rp>(</rp><rt>よる</rt><rp>)</rp></ruby> まで <ruby>働<rp>(</rp><rt>はたら</rt><rp>)</rp></ruby> き ます。",
+        "meaning": "Saat sibuk, saya bekerja sampai larut malam."
+      },
+      {
+        "id": "6a1aa22369d4b49a183594f3",
+        "text": "病気 の とき 、この 薬 を 飲 んで ください。",
+        "html": "<ruby>病気<rp>(</rp><rt>びょうき</rt><rp>)</rp></ruby> の <span><strong style='color: #7C4DFF'>とき</strong></span>、この <ruby>薬<rp>(</rp><rt>くすり</rt><rp>)</rp></ruby> を <ruby>飲<rp>(</rp><rt>の</rt><rp>)</rp></ruby> んで ください。",
+        "meaning": "Silakan minum obat ini saat Anda sakit."
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-grammar-u26-632",
+    "remoteId": "6a16926efffbde8998eb068b",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-grammar",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "grammar",
+    "typeLabel": "Tata Bahasa",
+    "unit": 26,
+    "itemId": 632,
+    "title": "V-dict + と",
+    "titleHtml": "<h1>V-dict + と</h1>",
+    "meaning": "Kapan pun..., kalau... maka...",
+    "structureHtml": "Kata kerja (bentuk kamus) + <strong style='color: #7C4DFF'>と</strong>",
+    "aboutHtml": "<p>The <span>～と</span> structure is used to express an inevitable relationship: whenever the first action is performed, the result in the following clause will certainly occur.</p><p><strong style='color: #7C4DFF'>① Hukum alam / Mesin</strong> — Kapan pun ini dilakukan, mesin menyala, atau kapan pun musim ini tiba, fenomena itu terjadi.</p><ul><li><div>この ボタン を <ruby>押<rp>(</rp><rt>お</rt><rp>)</rp></ruby> す <span><strong style='color: #7C4DFF'>と</strong></span>, おつり が <ruby>出<rp>(</rp><rt>で</rt><rp>)</rp></ruby> ます.</div><div>Kapan pun Anda menekan tombol ini, uang kembaliannya keluar.</div></li></ul><p><strong style='color: #7C4DFF'>② Petunjuk jalan</strong> — Digunakan untuk memberikan petunjuk langkah demi langkah.</p><ul><li><div>まっすぐ <ruby>行<rp>(</rp><rt>い</rt><rp>)</rp></ruby> く <span><strong style='color: #7C4DFF'>と</strong></span>, <ruby>橋<rp>(</rp><rt>はし</rt><rp>)</rp></ruby> が あり ます.</div><div>Jika Anda jalan lurus, ada jembatan.</div></li></ul><section><h4>Catatan</h4><p>Klausa yang mengikuti <span>～と</span> <strong>tidak boleh</strong> mengandung ungkapan kemauan (ingin), permintaan (tolong lakukan), atau ajakan.</p></section>",
+    "examples": [
+      {
+        "id": "6a1aa22369d4b49a183594f5",
+        "text": "冬 に な ると 、 雪 が 降 り ます。",
+        "html": "<ruby>冬<rp>(</rp><rt>ふゆ</rt><rp>)</rp></ruby> に な <span><strong style='color: #7C4DFF'>ると</strong></span>、<ruby>雪<rp>(</rp><rt>ゆき</rt><rp>)</rp></ruby> が <ruby>降<rp>(</rp><rt>ふ</rt><rp>)</rp></ruby> り ます。",
+        "meaning": "Kapan pun musim dingin tiba, salju turun. (Hukum alam)"
+      },
+      {
+        "id": "6a1aa22369d4b49a183594f6",
+        "text": "お 酒 を 飲 むと 、 顔 が 赤 く なり ます。",
+        "html": "お <ruby>酒<rp>(</rp><rt>さけ</rt><rp>)</rp></ruby> を <ruby>飲<rp>(</rp><rt>の</rt><rp>)</rp></ruby> <span><strong style='color: #7C4DFF'>むと</strong></span>、<ruby>顔<rp>(</rp><rt>かお</rt><rp>)</rp></ruby> が <ruby>赤<rp>(</rp><rt>あか</rt><rp>)</rp></ruby> く なり ます。",
+        "meaning": "Kapan pun saya minum sake, wajah saya langsung merah."
+      },
+      {
+        "id": "6a1aa22369d4b49a183594f7",
+        "text": "あの 角 を 右 へ 曲 が ると 、 銀行 が あり ます。",
+        "html": "あの <ruby>角<rp>(</rp><rt>かど</rt><rp>)</rp></ruby> を <ruby>右<rp>(</rp><rt>みぎ</rt><rp>)</rp></ruby> へ <ruby>曲<rp>(</rp><rt>ま</rt><rp>)</rp></ruby> が <span><strong style='color: #7C4DFF'>ると</strong></span>、<ruby>銀行<rp>(</rp><rt>ぎんこう</rt><rp>)</rp></ruby> が あり ます。",
+        "meaning": "Belok kanan di sudut itu dan Anda akan melihat bank. (Petunjuk)"
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-grammar-u27-637",
+    "remoteId": "6a16926efffbde8998eb0690",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-grammar",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "grammar",
+    "typeLabel": "Tata Bahasa",
+    "unit": 27,
+    "itemId": 637,
+    "title": "～てもらいます vs ～てくれます",
+    "titleHtml": "<h1>～てもらいます vs ～てくれます</h1>",
+    "meaning": "Perbandingan Menerima Tindakan (Benefaktif)",
+    "structureHtml": "Penerima sebagai subjek: <strong>[Penerima] は</strong> [Pemberi] に <strong>V-te もらい ます</strong><br>Pemberi sebagai subjek: <strong>[Pemberi] が</strong> [Penerima] に <strong>V-te くれ ます</strong>",
+    "aboutHtml": "<p>Baik <span>～てもらいます</span> maupun <span>～てくれます</span> adalah untuk membicarakan tentang menerima bantuan dari orang lain, tetapi keduanya berbeda dalam sudut pandang (subjek).</p><p><strong style='color: #7C4DFF'>① Sudut pandang penerima (te-morau)</strong> — Digunakan ketika ingin menekankan fakta bahwa seseorang menerima manfaat. Sering kali mengandung nuansa bahwa seseorang memintanya.</p><ul><li><div><ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby> <span><strong style='color: #7C4DFF'>は</strong></span> <ruby>母<rp>(</rp><rt>はは</rt><rp>)</rp></ruby> に <ruby>料理<rp>(</rp><rt>りょう り</rt><rp>)</rp></ruby> を <ruby>作<rp>(</rp><rt>つく</rt><rp>)</rp></ruby> って <span><strong style='color: #7C4DFF'>もらいました</strong></span>.</div><div>Saya minta ibu memasak untuk saya. (Saya adalah penerimanya).</div></li></ul><p><strong style='color: #7C4DFF'>② Sudut pandang pemberi (te-kureru)</strong> — Digunakan ketika ingin menekankan kebaikan atau sifat sukarela dari pihak lain.</p><ul><li><div><ruby>母<rp>(</rp><rt>はは</rt><rp>)</rp></ruby> <span><strong style='color: #7C4DFF'>가</strong></span> （<ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby> に） <ruby>料理<rp>(</rp><rt>りょうり</rt><rp>)</rp></ruby> を <ruby>作<rp>(</rp><rt>つく</rt><rp>)</rp></ruby> って <span><strong style='color: #7C4DFF'>くれました</strong></span>.</div><div>Ibu memasakkan makanan untuk saya (Beliau yang berbaik hati melakukannya).</div></li></ul>",
+    "examples": [
+      {
+        "id": "6a1aa22369d4b49a183594fa",
+        "text": "私 は 田中 さん に 車 で 送 って もらいました 。",
+        "html": "<ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby> は <ruby>田中<rp>(</rp><rt>たなか</rt><rp>)</rp></ruby> さん に <ruby>車<rp>(</rp><rt>くるま</rt><rp>)</rp></ruby> で <ruby>送<rp>(</rp><rt>おく</rt><rp>)</rp></ruby> って <span><strong style='color: #7C4DFF'>もらいました</strong></span>。",
+        "meaning": "Tanaka-san memberikan tumpangan mobil kepada saya."
+      },
+      {
+        "id": "6a1aa22369d4b49a183594fb",
+        "text": "田中 さん が 私 を 車 で 送 って くれました 。",
+        "html": "<ruby>田中<rp>(</rp><rt>たなか</rt><rp>)</rp></ruby> さん が <ruby>私<rp>(</rp><rt>わたし</rt><rp>)</rp></ruby> を <ruby>車<rp>(</rp><rt>くるま</rt><rp>)</rp></ruby> で <ruby>送<rp>(</rp><rt>おく</rt><rp>)</rp></ruby> って <span><strong style='color: #7C4DFF'>くれました</strong></span>。",
+        "meaning": "Tanaka-san memberi saya tumpangan di mobilnya."
+      }
+    ]
+  },
+  {
+    "id": "migii-n5-grammar-u27-638",
+    "remoteId": "6a16926efffbde8998eb0691",
+    "source": "migii",
+    "sourceUrl": "https://jlpt.migii.net/id/theory-n5-grammar",
+    "level": "JLPT N5",
+    "levelNumber": 5,
+    "type": "grammar",
+    "typeLabel": "Tata Bahasa",
+    "unit": 27,
+    "itemId": 638,
+    "title": "～ても",
+    "titleHtml": "<h1>～ても</h1>",
+    "meaning": "Walaupun, meskipun, biar pun",
+    "structureHtml": "V-te + <strong style='color: #7C4DFF'>も</strong><br>KS -i (hilangkan i) + <strong>くても</strong><br>KS -na / Kata benda + <strong>demo</strong>",
+    "aboutHtml": "<p>Struktur <span>～ても</span> digunakan untuk menghubungkan dua klausa dalam hubungan yang kontras atau paradoks. Dalam bahasa Indonesia, ini setara dengan \"Walaupun...\", \"Meskipun...\", \"Biar pun...\".</p><p><strong style='color: #7C4DFF'>① Penggunaan dasar</strong> — Walaupun kondisi pada klausa pertama terjadi, klausa berikutnya tetap tidak berubah atau terjadi berlawanan dengan harapan normal.</p><ul><li><div><ruby>雨<rp>(</rp><rt>あめ</rt><rp>)</rp></ruby> が <ruby>降<rp>(</rp><rt>ふ</rt><rp>)</rp></ruby> って <span><strong style='color: #7C4DFF'>も</strong></span>, <ruby>出<rp>(</rp><rt>出</rt><rp>)</rp></ruby> かけます.</div><div>Walaupun hujan turun, saya tetap akan pergi keluar.</div></li></ul><p><strong style='color: #7C4DFF'>② Penekanan dengan ikura</strong> — Sering disertai dengan <span>いくら</span> untuk menekankan tingkat kondisinya.</p><ul><li><div><ruby>いくら</ruby> <ruby>考<rp>(</rp><rt>かんが</rt><rp>)</rp></ruby> えて <span><strong style='color: #7C4DFF'>も</strong></span>, わかりません.</div><div>Seberapa banyak pun aku berpikir, aku tidak mengerti.</div></li></ul>",
+    "examples": [
+      {
+        "id": "6a1aa22369d4b49a183594fd",
+        "text": "安 く ても 、この 服 は 買 いたい く ない です。",
+        "html": "<ruby>安<rp>(</rp><rt>やす</rt><rp>)</rp></ruby> く <span><strong style='color: #7C4DFF'>ても</strong></span>、この <ruby>服<rp>(</rp><rt>ふく</rt><rp>)</rp></ruby> は <ruby>買<rp>(</rp><rt>か</rt><rp>)</rp></ruby> いたい く ない です。",
+        "meaning": "Walaupun murah, saya tidak ingin membeli pakaian ini."
+      },
+      {
+        "id": "6a1aa22369d4b49a183594fe",
+        "text": "日曜日 でも 、 仕事 を し ます。",
+        "html": "<ruby>日曜日<rp>(</rp><rt>にちようび</rt><rp>)</rp></ruby> <span><strong style='color: #7C4DFF'>でも</strong></span>、<ruby>仕事<rp>(</rp><rt>しごと</rt><rp>)</rp></ruby> を し ます。",
+        "meaning": "Walaupun hari Minggu, saya tetap bekerja."
+      },
+      {
+        "id": "6a1aa22369d4b49a183594ff",
+        "text": "辞書 を 見 て も 、 意味 が わかり ません。",
+        "html": "<ruby>辞書<rp>(</rp><rt>じしょ</rt><rp>)</rp></ruby> を <ruby>見<rp>(</rp><rt>み</rt><rp>)</rp></ruby> て <span><strong style='color: #7C4DFF'>も</strong></span>、<ruby>意味<rp>(</rp><rt>いみ</rt><rp>)</rp></ruby> が わかり ません。",
+        "meaning": "Walaupun saya melihat kamus, saya tidak mengerti artinya."
+      }
+    ]
+  }
+]

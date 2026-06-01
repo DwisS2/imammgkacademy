@@ -7,6 +7,9 @@
     "build": "next build",
     "import:kaigo": "node scripts/import-kaigo-reference.mjs",
     "import:learntowork": "node scripts/import-learntowork-reference.mjs",
+    "import:migii-theory": "node scripts/import-migii-theory-reference.mjs",
+    "import:migii-kanji-details": "node scripts/enrich-migii-kanji-details.mjs",
+    "enrich:migii-theory": "node scripts/enrich-migii-theory.mjs",
     "start": "next start",
     "lint": "eslint"
   },
