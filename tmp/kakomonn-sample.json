@@ -1,0 +1,86 @@
+[
+  {
+    "id": "2025-001",
+    "year": 2025,
+    "examRound": "第37回（令和6年度）",
+    "subjectId": 1,
+    "subjectName": "人間の尊厳と自立",
+    "number": 1,
+    "subjectQuestionNumber": 1,
+    "kakomonnYearId": 2019,
+    "kakomonnQuestionId": 83468,
+    "promptHtml": "次の記述のうち、介護福祉職がアドボカシー（advocacy）の視点から行う対応として、最も適切なものを1つ選びなさい。",
+    "choices": [
+      {
+        "id": "1",
+        "label": "1",
+        "html": "介護を行う前には、利用者に十分な説明をして同意を得る。"
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "html": "利用者の介護計画を作成するときに、他職種に専門的な助言を求める。"
+      },
+      {
+        "id": "3",
+        "label": "3",
+        "html": "利用者個人の趣味を生かして、レクリエーション活動を行う。"
+      },
+      {
+        "id": "4",
+        "label": "4",
+        "html": "希望を言い出しにくい利用者の意思をくみ取り、その実現に向けて働きかける。"
+      },
+      {
+        "id": "5",
+        "label": "5",
+        "html": "視覚障害者が必要とする情報を、利用しやすいようにする。"
+      }
+    ],
+    "correctChoiceId": "4",
+    "explanationHtml": "<div class=\"item \" ><a id=\"expblock478277\"></a><div class=\"text\" ><div class=\"expound-top\"><div class=\"expound-txt\"><p><span><strong>正解</strong>は<strong>「希望を言い出しにくい利用者の意思をくみ取り、その実現に向けて働きかける。」</strong>です。</span></p><p></p><p><span>アドボカシーとは、</span><span><strong>利用者の意思や権利をくみ取り、必要な支援や働きかけを行うこと</strong></span><span>を意味します。</span></p><p><span>とくに、自分の思いをうまく言葉にできない利用者に対しては、介護職がその気持ちを察し、代弁する姿勢が求められます。</span></p><p></p><p><span>「本当はこうしたいけど、遠慮して言えない」といった場面は、現場でもよくあります。</span></p><p><span>その気づきを行動に移すことで、<strong>利用者の尊厳や希望を大切にする支援</strong>につながります。</span></p><p></p><p><span>試験では、「意思の尊重」や「代弁」「働きかけ」といった言葉が出てきたら、アドボカシーの視点を思い出しましょう。</span></p></div><p></p></div><div class=\"expound-1\"><div class=\"h_sentakushi\"> 選択肢1. 介護を行う前には、利用者に十分な説明をして同意を得る。 </div><div class=\"expound-txt\"><p><span>これは<strong>インフォームド・コンセント</strong>に基づく適切な対応です。</span></p><p><span><strong>アドボカシーは「本人の意思を代弁する姿勢」が中心</strong>であり、意味合いが異なります。</span></p></div><p></p></div><div class=\"expound-2\"><div class=\"h_sentakushi\"> 選択肢2. 利用者の介護計画を作成するときに、他職種に専門的な助言を求める。 </div><div class=\"expound-txt\"><p><span>他職種との連携は大切ですが、これは<strong>チームケアの視点に基づくもの</strong>です。</span></p><p><span>アドボカシーの本質である<strong>「本人の声をくみ取る姿勢」</strong>とは異なります。</span></p></div><p></p></div><div class=\"expound-3\"><div class=\"h_sentakushi\"> 選択肢3. 利用者個人の趣味を生かして、レクリエーション活動を行う。 </div><div class=\"expound-txt\"><p><span>趣味を活かす支援は個別ケアとして重要です。</span></p><p><span>アドボカシーに求められる<strong>「言いにくい思いを代弁する姿勢」</strong>とは異なります。</span></p></div><p></p></div><div class=\"expound-4\"><div class=\"h_sentakushi\"> 選択肢4. 希望を言い出しにくい利用者の意思をくみ取り、その実現に向けて働きかける。 </div><div class=\"expound-txt\"><p><span><strong>正解。</strong></span></p><p><span>アドボカシーとは、</span><span><strong>伝えにくい思いに気づき、代わって支援につなげること</strong></span><span>です。</span></p><p><span><strong>介護職には強く求められる大切な姿勢です</strong>。</span></p></div><p></p></div><div class=\"expound-5\"><div class=\"h_sentakushi\"> 選択肢5. 視覚障害者が必要とする情報を、利用しやすいようにする。 </div><div class=\"expound-txt\"><p><span>これは<strong>情報保障や環境整備の一環</strong>として重要です。</span></p><p><span>アドボカシーの視点は<strong>「本人の意思をくみ取ること」</strong>が中心です。</span></p></div><p></p></div><div class=\"expound-bottom\"><div class=\"h_sentakushi\">まとめ</div><div class=\"expound-txt\"><p><span><strong>アドボカシー</strong>とは、</span><span><strong>利用者が自分の思いや希望をうまく伝えられないときに、その意思をくみ取り、代わって伝え、実現に向けて働きかける支援</strong></span><span>のことです。</span></p><p></p><p><span>単に説明をすることや、環境を整えることも大切ですが、<strong>「本人の代弁」という視点がなければ、アドボカシーとは言えません</strong>。</span></p><p></p><p><span>似たような選択肢に迷ったときは、<strong>「これは誰の意思に寄り添っているのか？」「本人の声を代弁しているか？」</strong>を考えると見極めやすくなりますよ。</span></p><p></p><p><span>間違えやすいのは、<strong>丁寧な説明や専門職との連携をアドボカシーと勘違いしてしまう点</strong>です。</span></p><p><span>問いの意図を丁寧に読み取っていきましょう。</span></p></div><p></p></div></div>",
+    "sourceUrl": "https://kaigofukushi.kakomonn.com/questions/83468"
+  },
+  {
+    "id": "2025-002",
+    "year": 2025,
+    "examRound": "第37回（令和6年度）",
+    "subjectId": 1,
+    "subjectName": "人間の尊厳と自立",
+    "number": 2,
+    "subjectQuestionNumber": 2,
+    "kakomonnYearId": 2019,
+    "kakomonnQuestionId": 83469,
+    "promptHtml": "Aさん（83歳、女性、要介護3）は、脳梗塞（cerebral infarction）の後遺症で左片麻痺（ひだりかたまひ）があり、介護老人福祉施設で生活している。家族から、「できることは自分で行ってほしい」と希望があり、Aさんは自室から食堂まで車いすで自走することを日課としている。<br />1週間前から、介護福祉士養成施設の学生がAさんのフロアで実習を開始した。数日前からAさんは実習生に、「今日は腕が痛いので、食堂まで車いすを押してください」と依頼するようになった。悩んだ実習生は、実習指導者に相談をした。<br />実習生に対する実習指導者の最初の助言として、最も適切なものを1つ選びなさい。",
+    "choices": [
+      {
+        "id": "1",
+        "label": "1",
+        "html": "「Aさんの腕は痛くないので、気にしないでください」"
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "html": "「どのようなときも、Aさん自身で行ってもらうことが必要です」"
+      },
+      {
+        "id": "3",
+        "label": "3",
+        "html": "「ご家族から自分で行うように、言われています」"
+      },
+      {
+        "id": "4",
+        "label": "4",
+        "html": "「それは自立につながらないので、車いすを押さないでください」"
+      },
+      {
+        "id": "5",
+        "label": "5",
+        "html": "「Aさんが依頼する理由を、まず考えてみることが大切です」"
+      }
+    ],
+    "correctChoiceId": "5",
+    "explanationHtml": "<div class=\"item \" ><a id=\"expblock478584\"></a><div class=\"text\" ><div class=\"expound-top\"><div class=\"expound-txt\"><p><span><strong>正解</strong>は「<strong>Aさんが依頼する理由を、まず考えてみることが大切です</strong>」です。</span><br /><br /><span>介護の現場では、</span><span><strong>利用者の言葉や行動の背景にある「思い」や「理由」に目を向けること</strong></span><span>がとても大切です。</span></p><p></p><p><span>今回のように、実習生が利用者からの依頼に戸惑っている場面では、<strong>頭ごなしに指示するのではなく、なぜそう言ったのかを一緒に考える姿勢</strong>が求められます。</span></p><p><span>特に実習の場では、<strong>気づきや視点の広がりを促す助言が、成長につながるポイント</strong>になります。</span></p><p><br /><span>「自立支援」とは、やみくもに「やらせる」ことではなく、<strong>その人の状態に応じた「今できること」を大切にすること</strong>だと覚えておきましょう。</span></p></div><p></p></div><div class=\"expound-1\"><div class=\"h_sentakushi\"> 選択肢1. 「Aさんの腕は痛くないので、気にしないでください」 </div><div class=\"expound-txt\"><p><span>本人が「痛い」と言っているのに、それを否定するのは<strong>尊厳や信頼関係を損なう対応</strong>です。</span></p><p><span>まずは<strong>訴えを受け止めること</strong>が基本です。</span></p></div><p></p></div><div class=\"expound-2\"><div class=\"h_sentakushi\"> 選択肢2. 「どのようなときも、Aさん自身で行ってもらうことが必要です」 </div><div class=\"expound-txt\"><p><span>自立支援は重要ですが、「どのようなときも」という表現は<strong>柔軟性を欠いています</strong>。</span></p><p><span>その日の体調や気持ちをふまえた対応が必要です。</span></p></div><p></p></div><div class=\"expound-3\"><div class=\"h_sentakushi\"> 選択肢3. 「ご家族から自分で行うように、言われています」 </div><div class=\"expound-txt\"><p><span>ご家族の意向も大切ですが、<strong>介護の中心はあくまで本人</strong>です。</span></p><p><span><strong>本人の意思や状態を優先する視点</strong>が求められます。</span></p></div><p></p></div><div class=\"expound-4\"><div class=\"h_sentakushi\"> 選択肢4. 「それは自立につながらないので、車いすを押さないでください」 </div><div class=\"expound-txt\"><p><span>一見正しそうですが、<strong>体調の変化や訴えを無視してまで自立を優先するのは本末転倒</strong>です。</span></p><p><span>支援には<strong>安全や安心の視点</strong>も欠かせません。</span></p></div><p></p></div><div class=\"expound-5\"><div class=\"h_sentakushi\"> 選択肢5. 「Aさんが依頼する理由を、まず考えてみることが大切です」 </div><div class=\"expound-txt\"><p><span><strong>正解。</strong></span></p><p><span><strong>利用者の言動の背景にある理由を見つめる視点</strong></span><span>は、支援の質を高めるうえでとても重要です。</span></p><p><span>実習生にもその視点を育てる声かけが必要ですね。</span></p></div><p></p></div><div class=\"expound-bottom\"><div class=\"h_sentakushi\">まとめ</div><div class=\"expound-txt\"><p><span><strong>利用者の行動には、必ず何らかの理由があります。</strong></span></p><p><span>その理由に気づかず、「やるべきことだから」「本人のためだから」と決めつけてしまうと、<strong>本当の支援からは離れてしまいます</strong>。</span></p><p></p><p><span>この問題では、実習指導者の立場からの助言が問われています。</span></p><p><span><strong>答えを与えるより「考えるきっかけ」を与えることが正解につながるポイント</strong>です。</span></p><p></p><p><span>「この人はなぜ、そうしたのか？」</span></p><p><span>そんな問いを忘れずに持っておきたいですね。</span></p></div><p></p></div></div>",
+    "sourceUrl": "https://kaigofukushi.kakomonn.com/questions/83469"
+  }
+]

@@ -1,29 +1,5 @@
 import type { KaigoQuestion } from "./types";
-import importedQuestions from "./imported-questions.json";
-
-export const kaigoSubjects = [
-  { id: 1, name: "人間の尊厳と自立" },
-  { id: 2, name: "人間関係とコミュニケーション" },
-  { id: 3, name: "社会の理解" },
-  { id: 4, name: "介護の基本" },
-  { id: 5, name: "コミュニケーション技術" },
-  { id: 6, name: "生活支援技術" },
-  { id: 7, name: "介護過程" },
-  { id: 8, name: "発達と老化の理解" },
-  { id: 9, name: "認知症の理解" },
-  { id: 10, name: "障害の理解" },
-  { id: 11, name: "こころとからだのしくみ" },
-  { id: 12, name: "医療的ケア" },
-  { id: 13, name: "総合問題" },
-] as const;
-
-export const kaigoYears = [
-  { year: 2025, examRound: "第37回 令和6年度" },
-  { year: 2024, examRound: "第36回 令和5年度" },
-  { year: 2023, examRound: "第35回 令和4年度" },
-  { year: 2022, examRound: "第34回 令和3年度" },
-  { year: 2021, examRound: "第33回 令和2年度" },
-] as const;
+import importedQuestions from "./imported-questions-kakomonn.json";
 
 const seedQuestions: KaigoQuestion[] = [
   {
@@ -137,3 +113,19 @@ const importedKaigoQuestions = (importedQuestions as KaigoQuestion[]).filter(
 
 export const kaigoQuestions: KaigoQuestion[] =
   importedKaigoQuestions.length > 0 ? importedKaigoQuestions : seedQuestions;
+
+export const kaigoSubjects = Array.from(
+  new Map(
+    kaigoQuestions
+      .filter((question) => question.subjectId && question.subjectName)
+      .map((question) => [question.subjectId, { id: question.subjectId, name: question.subjectName }])
+  ).values()
+).sort((a, b) => a.id - b.id);
+
+export const kaigoYears = Array.from(
+  new Map(
+    kaigoQuestions
+      .filter((question) => Number.isFinite(question.year) && question.examRound)
+      .map((question) => [question.year, { year: question.year, examRound: question.examRound }])
+  ).values()
+).sort((a, b) => b.year - a.year);

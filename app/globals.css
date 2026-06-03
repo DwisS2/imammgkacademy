@@ -46,6 +46,104 @@ body {
   display: none;
 }
 
+.kaigo-rich-text .kaigo-id-explanation {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.kaigo-rich-text .kaigo-id-card,
+.kaigo-rich-text .kaigo-id-choice,
+.kaigo-rich-text .kaigo-id-original {
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  background: #ffffff;
+  padding: 0.9rem;
+}
+
+.kaigo-rich-text .kaigo-id-summary {
+  border-color: #fed7aa;
+  background: #fff7ed;
+}
+
+.kaigo-rich-text .kaigo-id-kicker {
+  margin: 0 0 0.45rem;
+  color: #ea580c;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.kaigo-rich-text .kaigo-id-choice-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.kaigo-rich-text .kaigo-id-choice {
+  background: #f8fafc;
+}
+
+.kaigo-rich-text .kaigo-id-choice.is-correct {
+  border-color: #a7f3d0;
+  background: #ecfdf5;
+}
+
+.kaigo-rich-text .kaigo-id-choice-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.45rem;
+  color: #0f172a;
+}
+
+.kaigo-rich-text .kaigo-id-jp {
+  color: #0f172a;
+  font-weight: 900;
+}
+
+.kaigo-rich-text .kaigo-id-badge {
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: #475569;
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  padding: 0.35rem 0.5rem;
+}
+
+.kaigo-rich-text .kaigo-id-choice.is-correct .kaigo-id-badge {
+  background: #10b981;
+  color: #ffffff;
+}
+
+.kaigo-rich-text .kaigo-id-point {
+  border-color: #bfdbfe;
+  background: #eff6ff;
+}
+
+.kaigo-rich-text .kaigo-id-original {
+  background: #ffffff;
+}
+
+.kaigo-rich-text .kaigo-id-original summary {
+  cursor: pointer;
+  color: #475569;
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.kaigo-rich-text .kaigo-id-explanation p {
+  margin: 0.45rem 0 0;
+}
+
+.kaigo-rich-text .kaigo-id-explanation p:first-child {
+  margin-top: 0;
+}
+
 .theory-kanji-stroke svg {
   display: block;
   width: 100%;

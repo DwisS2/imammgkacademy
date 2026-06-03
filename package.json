@@ -6,6 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "import:kaigo": "node scripts/import-kaigo-reference.mjs",
+    "scrape:kaigo-tryout": "node scripts/scrape-kaigo-tryout-data.mjs",
+    "scrape:kaigo-kakomonn": "node scripts/scrape-kakomonn-kaigo-tryout-data.mjs",
     "import:learntowork": "node scripts/import-learntowork-reference.mjs",
     "import:migii-theory": "node scripts/import-migii-theory-reference.mjs",
     "import:migii-kanji-details": "node scripts/enrich-migii-kanji-details.mjs",
