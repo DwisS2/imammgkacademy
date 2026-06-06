@@ -16,6 +16,17 @@ import type { KaigoHistoryEntry, KaigoTryoutConfig } from "@/lib/kaigofukushi/ty
 
 type AnswerMap = Record<string, string | null>;
 
+function keepOriginalExplanationOpen(html: string, isOpen: boolean) {
+  if (!isOpen) {
+    return html;
+  }
+
+  return html.replace(
+    /<details(\s+class=["'][^"']*\bkaigo-id-original\b[^"']*["'])(?![^>]*\bopen\b)([^>]*)>/i,
+    "<details$1 open$2>",
+  );
+}
+
 export default function KaigofukushiQuizPage() {
   const router = useRouter();
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -26,6 +37,7 @@ export default function KaigofukushiQuizPage() {
   const [timeLeft, setTimeLeft] = useState(0);
   const [furiganaEnabled, setFuriganaEnabled] = useState(true);
   const [furiganaHtml, setFuriganaHtml] = useState<Record<string, string>>({});
+  const [originalExplanationOpen, setOriginalExplanationOpen] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     if (localStorage.getItem("isLoggedIn") !== "true") {
@@ -178,6 +190,10 @@ export default function KaigofukushiQuizPage() {
 
     return furiganaHtml[key] || addKaigoFurigana(html);
   };
+  const explanationHtml = keepOriginalExplanationOpen(
+    renderJapaneseHtml(`${currentQuestion.id}:explanation`, currentQuestion.explanationHtml),
+    originalExplanationOpen[currentQuestion.id] === true,
+  );
   const progress = Math.round(((currentIndex + 1) / questions.length) * 100);
 
   return (
@@ -381,9 +397,34 @@ export default function KaigofukushiQuizPage() {
               <div className="border-t border-slate-100 px-4 py-4 sm:px-5 sm:py-5">
                 <p className="text-[10px] font-black uppercase tracking-widest text-[#F97316]">Pembahasan</p>
                 <div
-                  className="kaigo-rich-text mt-2 text-[13px] sm:text-sm font-semibold leading-7 sm:leading-8 text-slate-700"
+                  className={`kaigo-rich-text mt-2 text-[13px] sm:text-sm font-semibold leading-7 sm:leading-8 text-slate-700 ${
+                    currentQuestion.year === 2025 ? "kaigo-hide-summary" : ""
+                  }`}
+                  onClick={(event) => {
+                    const summary = (event.target as HTMLElement).closest(
+                      "details.kaigo-id-original > summary",
+                    );
+
+                    if (!summary) {
+                      return;
+                    }
+
+                    const details = summary.parentElement as HTMLDetailsElement;
+                    const nextOpen = !details.open;
+
+                    setOriginalExplanationOpen((current) => {
+                      if (current[currentQuestion.id] === nextOpen) {
+                        return current;
+                      }
+
+                      return {
+                        ...current,
+                        [currentQuestion.id]: nextOpen,
+                      };
+                    });
+                  }}
                   dangerouslySetInnerHTML={{
-                    __html: renderJapaneseHtml(`${currentQuestion.id}:explanation`, currentQuestion.explanationHtml),
+                    __html: explanationHtml,
                   }}
                 />
               </div>

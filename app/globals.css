@@ -65,6 +65,10 @@ body {
   background: #fff7ed;
 }
 
+.kaigo-rich-text.kaigo-hide-summary .kaigo-id-summary {
+  display: none;
+}
+
 .kaigo-rich-text .kaigo-id-kicker {
   margin: 0 0 0.45rem;
   color: #ea580c;
