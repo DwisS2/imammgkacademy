@@ -220,15 +220,19 @@ function splitHtmlChunks(html: string) {
   return html.split(/(<[^>]+>)/g);
 }
 
-export async function addKaigoFuriganaAsync(html: string) {
-  if (html.includes("<ruby")) {
-    return html;
-  }
+function removeExistingFurigana(html: string) {
+  return html.replace(
+    /<ruby\b[^>]*>([\s\S]*?)<rt\b[^>]*>[\s\S]*?<\/rt>([\s\S]*?)<\/ruby>/gi,
+    "$1$2",
+  );
+}
 
+export async function addKaigoFuriganaAsync(html: string) {
   try {
     const kuroshiro = await getKuroshiro();
+    const normalizedHtml = removeExistingFurigana(html);
     const chunks = await Promise.all(
-      splitHtmlChunks(html).map((chunk) => {
+      splitHtmlChunks(normalizedHtml).map((chunk) => {
         if (chunk.startsWith("<")) {
           return chunk;
         }
@@ -239,7 +243,7 @@ export async function addKaigoFuriganaAsync(html: string) {
 
     return chunks.join("");
   } catch {
-    return addKaigoFurigana(html);
+    return html;
   }
 }
 

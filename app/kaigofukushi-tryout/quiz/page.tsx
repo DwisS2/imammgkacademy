@@ -4,7 +4,6 @@ import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
-  addKaigoFurigana,
   addKaigoFuriganaAsync,
   formatTimer,
   getQuestionsForConfig,
@@ -69,16 +68,6 @@ export default function KaigofukushiQuizPage() {
       [`${currentQuestion.id}:explanation`, currentQuestion.explanationHtml],
       ...currentQuestion.choices.map((choice) => [`${currentQuestion.id}:choice:${choice.id}`, choice.html] as const),
     ] as const;
-
-    setFuriganaHtml((current) => {
-      const next = { ...current };
-      for (const [key, html] of entries) {
-        if (!next[key]) {
-          next[key] = addKaigoFurigana(html);
-        }
-      }
-      return next;
-    });
 
     Promise.all(entries.map(async ([key, html]) => [key, await addKaigoFuriganaAsync(html)] as const)).then(
       (convertedEntries) => {
@@ -188,7 +177,7 @@ export default function KaigofukushiQuizPage() {
       return html;
     }
 
-    return furiganaHtml[key] || addKaigoFurigana(html);
+    return furiganaHtml[key] || html;
   };
   const explanationHtml = keepOriginalExplanationOpen(
     renderJapaneseHtml(`${currentQuestion.id}:explanation`, currentQuestion.explanationHtml),
