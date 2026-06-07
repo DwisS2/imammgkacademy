@@ -188,6 +188,13 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
                       {item}
                     </Link>
                   ))}
+                  <Link
+                    href="/ganti-password"
+                    onClick={() => setIsProfileOpen(false)}
+                    className="mt-1 block rounded-2xl px-4 py-2.5 text-left transition-colors hover:bg-slate-50 text-slate-700"
+                  >
+                    Ganti Password
+                  </Link>
                   <button
                     onClick={handleLogout}
                     className="mt-1 w-full rounded-2xl px-4 py-2.5 text-left font-black text-red-500 transition-colors hover:bg-red-50"
