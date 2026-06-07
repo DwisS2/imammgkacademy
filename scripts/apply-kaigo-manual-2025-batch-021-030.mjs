@@ -40,22 +40,8 @@ function choice(label, heading, status, lines) {
 }
 
 function buildManual(question, bodyHtml) {
-  const original = originalExplanation(question.explanationHtml || "");
-  const correct = question.choices.find((item) => item.id === question.correctChoiceId);
-  return `
-<div class="kaigo-id-explanation kaigo-id-manual">
-  <section class="kaigo-id-card kaigo-id-summary">
-    <p class="kaigo-id-kicker">Pembahasan Bahasa Indonesia</p>
-    <p><strong>Terjemahan manual kalimat demi kalimat.</strong></p>
-    <p><strong>Jawaban benar:</strong> ${escapeHtml(question.correctChoiceId)}. ${escapeHtml(correct?.html || "")}</p>
-  </section>
-
+  return `<div class="kaigo-id-explanation kaigo-id-manual">
   ${bodyHtml}
-
-  <details class="kaigo-id-original">
-    <summary>Pembahasan Jepang asli</summary>
-    ${original}
-  </details>
 </div>`;
 }
 

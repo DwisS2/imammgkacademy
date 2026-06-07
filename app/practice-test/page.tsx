@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
@@ -16,6 +17,7 @@ interface LeaderboardEntry {
 }
 
 export default function PracticeTestPage() {
+  const { data: session, status } = useSession();
   const router = useRouter();
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [userEmail, setUserEmail] = useState("");
@@ -38,20 +40,31 @@ export default function PracticeTestPage() {
 
   // Authenticate and load history
   useEffect(() => {
-    const isLoggedIn = localStorage.getItem("isLoggedIn");
-    if (isLoggedIn !== "true") {
-      router.push("/login");
-    } else {
-      setIsAuthenticated(true);
-      setUserEmail(localStorage.getItem("userEmail") || "user@domain.com");
+    if (status === "loading") return;
 
-      // Load quiz history from localStorage
-      const savedHistory = localStorage.getItem("quizHistory");
-      if (savedHistory) {
-        setHistory(JSON.parse(savedHistory));
-      }
+    const isLoggedIn = localStorage.getItem("isLoggedIn");
+    if (isLoggedIn !== "true" || !session) {
+      router.push("/login");
+      return;
     }
-  }, [router]);
+
+    const role = (session.user as any)?.role;
+    const allowedMenus = (session.user as any)?.allowedMenus || [];
+
+    if (role !== "admin" && !allowedMenus.includes("practice-test")) {
+      router.push("/access-denied");
+      return;
+    }
+
+    setIsAuthenticated(true);
+    setUserEmail(localStorage.getItem("userEmail") || "user@domain.com");
+
+    // Load quiz history from localStorage
+    const savedHistory = localStorage.getItem("quizHistory");
+    if (savedHistory) {
+      setHistory(JSON.parse(savedHistory));
+    }
+  }, [router, session, status]);
 
   if (!isAuthenticated) {
     return (
@@ -112,8 +125,8 @@ export default function PracticeTestPage() {
   const sectionsList = prepLevel === "Pilih Level"
     ? jlptSections
     : jlptSections.filter((section) =>
-        jlptQuestions.some((question) => question.level === prepLevel && question.section === section.id)
-      );
+      jlptQuestions.some((question) => question.level === prepLevel && question.section === section.id)
+    );
 
   // Toggle sections checkbox selection
   const handleToggleSection = (section: string) => {
@@ -237,7 +250,7 @@ export default function PracticeTestPage() {
           <div className="relative shrink-0 w-64 h-64 sm:w-80 sm:h-80 lg:w-[360px] lg:h-[360px] flex items-center justify-center z-10 animate-slideUp">
             <img
               src="/mascot_cheerleader.png"
-              alt="Mascot Riki Jepang Cheerleader"
+              alt="Mascot Cheerleader"
               className="w-full h-auto object-contain max-h-[340px] mix-blend-multiply"
             />
             {/* Cute bouncing stars to mimic the original screenshot */}
@@ -264,7 +277,7 @@ export default function PracticeTestPage() {
               <p className="text-[11px] font-bold text-slate-400 leading-relaxed">Soal diacak secara otomatis dan tidak berulang</p>
             </div>
           </div>
-          
+
           <div className="hidden md:block w-px bg-slate-200/50 self-stretch" />
 
           <div className="flex items-start gap-4 flex-1">
@@ -300,7 +313,7 @@ export default function PracticeTestPage() {
               Pilih Level JLPT Anda
             </h3>
           </div>
-          
+
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5">
             {[
               { lvl: "JLPT N5", label: "N5", desc: "Tingkat Dasar", activeColor: "hover:border-emerald-500/40 hover:bg-emerald-50/10 text-emerald-600", dot: "bg-emerald-500" },
@@ -595,11 +608,10 @@ export default function PracticeTestPage() {
                       <button
                         type="button"
                         onClick={() => handleToggleSection("Semua bagian ujian")}
-                        className={`flex items-center gap-3 px-4 py-3 rounded-xl border cursor-pointer select-none transition-all duration-300 ${
-                          prepSections.length === sectionsList.length
+                        className={`flex items-center gap-3 px-4 py-3 rounded-xl border cursor-pointer select-none transition-all duration-300 ${prepSections.length === sectionsList.length
                             ? "border-2 border-[#F97316] bg-[#F97316]/5 font-black text-slate-850"
                             : "border-slate-100 bg-white hover:bg-slate-50/50 hover:border-slate-200"
-                        }`}
+                          }`}
                       >
                         <div className={`w-4 h-4 rounded border flex items-center justify-center shrink-0 transition-colors ${prepSections.length === sectionsList.length ? 'bg-[#F97316] border-[#F97316] text-white shadow-xs' : 'border-slate-300 bg-white'}`}>
                           {prepSections.length === sectionsList.length && (
@@ -619,11 +631,10 @@ export default function PracticeTestPage() {
                             key={sec.id}
                             type="button"
                             onClick={() => handleToggleSection(sec.id)}
-                            className={`flex items-center gap-3 px-4 py-3 rounded-xl border cursor-pointer select-none transition-all duration-300 ${
-                              isSelected
+                            className={`flex items-center gap-3 px-4 py-3 rounded-xl border cursor-pointer select-none transition-all duration-300 ${isSelected
                                 ? "border-2 border-[#F97316] bg-[#F97316]/5 font-black text-slate-850"
                                 : "border-slate-100 bg-white hover:bg-slate-50/50 hover:border-slate-200"
-                            }`}
+                              }`}
                           >
                             <div className={`w-4 h-4 rounded border flex items-center justify-center shrink-0 transition-colors ${isSelected ? 'bg-[#F97316] border-[#F97316] text-white shadow-xs' : 'border-slate-300 bg-white'}`}>
                               {isSelected && (
@@ -648,8 +659,8 @@ export default function PracticeTestPage() {
                 onClick={handleStartPractice}
                 disabled={prepLevel === "Pilih Level" || prepSections.length === 0}
                 className={`px-6 py-3.5 rounded-xl font-extrabold text-xs uppercase tracking-wider flex items-center gap-2 cursor-pointer transition-all ${prepLevel === "Pilih Level" || prepSections.length === 0
-                    ? 'bg-slate-100 text-slate-400 cursor-not-allowed shadow-none'
-                    : 'bg-[#F97316] hover:bg-[#EA580C] text-white shadow-lg shadow-orange-500/15 hover:scale-102 active:scale-98'
+                  ? 'bg-slate-100 text-slate-400 cursor-not-allowed shadow-none'
+                  : 'bg-[#F97316] hover:bg-[#EA580C] text-white shadow-lg shadow-orange-500/15 hover:scale-102 active:scale-98'
                   }`}
               >
                 Mulai latihan

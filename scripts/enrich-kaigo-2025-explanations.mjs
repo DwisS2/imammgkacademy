@@ -344,11 +344,6 @@ function buildIndonesianExplanation(question) {
   <section class="kaigo-id-card kaigo-id-point">
     <p><strong>Kesimpulan belajar:</strong> ${textToHtml(bottom?.text ? translateLite(bottom.text) : `Cocokkan pilihan dengan kata kunci soal, kondisi kasus, dan tujuan dukungan. Jangan memilih hanya karena kalimatnya terdengar baik secara umum.`)}</p>
   </section>
-
-  <details class="kaigo-id-original">
-    <summary>Pembahasan Jepang asli</summary>
-    ${original}
-  </details>
 </div>`;
 }
 

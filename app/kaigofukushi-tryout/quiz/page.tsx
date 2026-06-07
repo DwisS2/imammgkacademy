@@ -3,10 +3,9 @@
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { trpc } from "@/lib/trpc/client";
 import {
   addKaigoFuriganaAsync,
-  formatTimer,
-  getQuestionsForConfig,
   KAIGO_CONFIG_STORAGE_KEY,
   KAIGO_FURIGANA_STORAGE_KEY,
   KAIGO_HISTORY_STORAGE_KEY,
@@ -33,10 +32,14 @@ export default function KaigofukushiQuizPage() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answers, setAnswers] = useState<AnswerMap>({});
   const [revealed, setRevealed] = useState<Record<string, boolean>>({});
-  const [timeLeft, setTimeLeft] = useState(0);
+  const [timeSpent, setTimeSpent] = useState(0);
   const [furiganaEnabled, setFuriganaEnabled] = useState(true);
   const [furiganaHtml, setFuriganaHtml] = useState<Record<string, string>>({});
   const [originalExplanationOpen, setOriginalExplanationOpen] = useState<Record<string, boolean>>({});
+  
+  // Backend tryout session ID
+  const [sessionId, setSessionId] = useState<string | null>(null);
+  const [activeSessionId, setActiveSessionId] = useState<string | null>(null);
 
   useEffect(() => {
     if (localStorage.getItem("isLoggedIn") !== "true") {
@@ -47,13 +50,115 @@ export default function KaigofukushiQuizPage() {
     const savedConfig = localStorage.getItem(KAIGO_CONFIG_STORAGE_KEY);
     const parsedConfig = savedConfig ? (JSON.parse(savedConfig) as KaigoTryoutConfig) : null;
     const savedFurigana = localStorage.getItem(KAIGO_FURIGANA_STORAGE_KEY);
+    const savedSessionId = localStorage.getItem("kaigofukushi_active_session_id");
 
     setConfig(parsedConfig);
     setFuriganaEnabled(savedFurigana !== "false");
+    if (savedSessionId) {
+      setActiveSessionId(savedSessionId);
+    }
     setIsAuthenticated(true);
   }, [router]);
 
-  const questions = useMemo(() => getQuestionsForConfig(config), [config]);
+  // Query to resume session if activeSessionId is present
+  const { data: resumedData, isLoading: isLoadingResume } = trpc.progress.resumeSession.useQuery(
+    { sessionId: activeSessionId! },
+    {
+      enabled: !!activeSessionId,
+      retry: false,
+    }
+  );
+
+  // Load questions via tRPC based on configuration (only if not resuming)
+  const { data: loadedQuestions = [], isLoading: isLoadingQuestions } = trpc.questions.list.useQuery(
+    config && !activeSessionId
+      ? {
+          year: config.mode === "year" ? config.year : undefined,
+          subjectId: config.mode === "subject" ? config.subjectId : undefined,
+          ids: config.mode === "selection" ? config.questionIds : undefined,
+        }
+      : undefined,
+    {
+      enabled: !!config && !activeSessionId,
+    }
+  );
+
+  const questions = resumedData?.questions || loadedQuestions;
+  const isPageLoading = isLoadingQuestions || (!!activeSessionId && isLoadingResume);
+
+  const startSessionMutation = trpc.progress.startSession.useMutation({
+    onSuccess: (data) => {
+      setSessionId(data.sessionId);
+      localStorage.setItem("kaigofukushi_active_session_id", data.sessionId);
+    },
+  });
+
+  const submitAnswerMutation = trpc.progress.submitAnswer.useMutation();
+  const completeSessionMutation = trpc.progress.completeSession.useMutation({
+    onSuccess: () => {
+      const activeId = localStorage.getItem("kaigofukushi_active_session_id");
+      if (activeId) {
+        localStorage.removeItem(`kaigofukushi_time_spent_${activeId}`);
+      }
+      localStorage.removeItem("kaigofukushi_active_session_id");
+      router.push("/kaigofukushi-tryout");
+    },
+  });
+
+  // Populate resumed session state when loaded
+  useEffect(() => {
+    if (resumedData) {
+      setSessionId(resumedData.session.id);
+      
+      const loadedAnswers: AnswerMap = {};
+      const loadedRevealed: Record<string, boolean> = {};
+      
+      resumedData.answers.forEach((ans) => {
+        loadedAnswers[ans.questionId] = ans.chosenChoiceId;
+        loadedRevealed[ans.questionId] = true;
+      });
+      
+      setAnswers(loadedAnswers);
+      setRevealed(loadedRevealed);
+      
+      if (resumedData.questions.length > 0) {
+        let firstUnanswered = resumedData.questions.findIndex(
+          (q) => !loadedAnswers[q.id]
+        );
+        if (firstUnanswered === -1) {
+          firstUnanswered = resumedData.questions.length - 1;
+        }
+        setCurrentIndex(firstUnanswered);
+      }
+      
+      // Calculate spent time based on saved timeSpentSeconds or localStorage
+      const dbSpent = resumedData.session.timeSpentSeconds || 0;
+      const savedSpent = localStorage.getItem(`kaigofukushi_time_spent_${resumedData.session.id}`);
+      const spent = savedSpent ? Number(savedSpent) : dbSpent;
+      
+      setTimeSpent(spent);
+    }
+  }, [resumedData]);
+
+  // Start tryout session when questions are loaded (if not resuming)
+  useEffect(() => {
+    if (
+      config &&
+      questions.length > 0 &&
+      !sessionId &&
+      !activeSessionId &&
+      !startSessionMutation.isPending &&
+      !startSessionMutation.isSuccess
+    ) {
+      startSessionMutation.mutate({
+        title: config.title || "過去問",
+        mode: config.mode,
+        totalQuestions: questions.length,
+        questionIds: questions.map((q) => q.id),
+      });
+    }
+  }, [config, questions.length, sessionId, activeSessionId]);
+
   const currentQuestion = questions[currentIndex];
   const answeredCount = Object.keys(answers).filter((id) => answers[id]).length;
   const currentRevealed = currentQuestion ? revealed[currentQuestion.id] : false;
@@ -86,20 +191,20 @@ export default function KaigofukushiQuizPage() {
   }, [currentQuestion, furiganaEnabled]);
 
   useEffect(() => {
-    if (questions.length > 0 && timeLeft === 0) {
-      setTimeLeft(questions.length * 90);
-    }
-  }, [questions.length, timeLeft]);
+    if (!isAuthenticated) return;
 
-  useEffect(() => {
-    if (!isAuthenticated || timeLeft <= 0) return;
-
-    const timer = window.setInterval(() => {
-      setTimeLeft((current) => Math.max(0, current - 1));
+    const interval = window.setInterval(() => {
+      setTimeSpent((current) => current + 1);
     }, 1000);
 
-    return () => window.clearInterval(timer);
-  }, [isAuthenticated, timeLeft]);
+    return () => window.clearInterval(interval);
+  }, [isAuthenticated]);
+
+  useEffect(() => {
+    if (sessionId && timeSpent > 0) {
+      localStorage.setItem(`kaigofukushi_time_spent_${sessionId}`, String(timeSpent));
+    }
+  }, [sessionId, timeSpent]);
 
   const toggleFurigana = () => {
     setFuriganaEnabled((current) => {
@@ -120,32 +225,24 @@ export default function KaigofukushiQuizPage() {
       ...current,
       [currentQuestion.id]: true,
     }));
+
+    if (sessionId) {
+      submitAnswerMutation.mutate({
+        sessionId,
+        questionId: currentQuestion.id,
+        chosenChoiceId: choiceId,
+        isCorrect: choiceId === currentQuestion.correctChoiceId,
+        totalTimeSpentSeconds: timeSpent,
+      });
+    }
   };
 
   const finishTryout = () => {
-    const correctAnswers = questions.filter((question) => answers[question.id] === question.correctChoiceId).length;
-    const answeredQuestions = questions.filter((question) => answers[question.id]).length;
-    const scorePercent = questions.length > 0 ? Math.round((correctAnswers / questions.length) * 100) : 0;
-    const entry: KaigoHistoryEntry = {
-      id: `${Date.now()}`,
-      title: config?.title || "Tryout Kaigofukushi",
-      totalQuestions: questions.length,
-      answeredQuestions,
-      correctAnswers,
-      scorePercent,
-      date: new Date().toLocaleString("id-ID", {
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit",
-      }),
-    };
-
-    const savedHistory = localStorage.getItem(KAIGO_HISTORY_STORAGE_KEY);
-    const history = savedHistory ? (JSON.parse(savedHistory) as KaigoHistoryEntry[]) : [];
-    localStorage.setItem(KAIGO_HISTORY_STORAGE_KEY, JSON.stringify([entry, ...history].slice(0, 20)));
-    router.push("/kaigofukushi-tryout");
+    if (sessionId) {
+      completeSessionMutation.mutate({ sessionId });
+    } else {
+      router.push("/kaigofukushi-tryout");
+    }
   };
 
   const goNext = () => {
@@ -158,11 +255,11 @@ export default function KaigofukushiQuizPage() {
     finishTryout();
   };
 
-  if (!isAuthenticated || !currentQuestion) {
+  if (!isAuthenticated || isPageLoading || !currentQuestion) {
     return (
       <div className="min-h-screen bg-[#f5f7f8] flex items-center justify-center">
-        <span className="text-xs font-black uppercase tracking-widest text-slate-400">
-          Memuat tryout...
+        <span className="text-xs font-black uppercase tracking-widest text-slate-400 animate-pulse">
+          {!isAuthenticated ? "Memeriksa autentikasi..." : "Memuat soal dari database..."}
         </span>
       </div>
     );
@@ -193,7 +290,7 @@ export default function KaigofukushiQuizPage() {
             <div className="min-w-0">
               <div className="flex items-center gap-2 truncate text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-slate-400">
                 <Link href="/kaigofukushi-tryout" className="hover:text-[#F97316]">
-                  Tryout Kaigofukushi
+                  過去問
                 </Link>
                 <span className="hidden sm:inline">/</span>
                 <span className="hidden truncate sm:inline">{config?.title || "Paket Soal"}</span>
@@ -203,7 +300,7 @@ export default function KaigofukushiQuizPage() {
               </h1>
             </div>
 
-            <div className="grid grid-cols-4 gap-1.5 sm:flex sm:flex-wrap sm:items-center sm:gap-2">
+            <div className="grid grid-cols-3 gap-1.5 sm:flex sm:flex-wrap sm:items-center sm:gap-2">
               <button
                 onClick={toggleFurigana}
                 className={`rounded-lg border px-2 py-2 text-[9px] sm:px-3 sm:text-[10px] font-black uppercase tracking-wider cursor-pointer ${
@@ -214,7 +311,6 @@ export default function KaigofukushiQuizPage() {
               >
                 Furigana {furiganaEnabled ? "ON" : "OFF"}
               </button>
-              <StatusPill label="Waktu" value={formatTimer(timeLeft)} />
               <StatusPill label="Benar" value={`${totalCorrect}/${answeredCount || 0}`} />
               <StatusPill label="Soal" value={`${currentIndex + 1}/${questions.length}`} dark />
             </div>
@@ -275,9 +371,12 @@ export default function KaigofukushiQuizPage() {
                   Pilih satu jawaban yang paling tepat.
                 </p>
               </div>
-              <span className="shrink-0 rounded-lg bg-white px-2.5 py-1.5 text-[11px] sm:text-xs font-black text-slate-700 ring-1 ring-slate-200">
-                問題 {currentQuestion.number}
-              </span>
+              <div className="flex items-center gap-2">
+                <BookmarkButton questionId={currentQuestion.id} />
+                <span className="shrink-0 rounded-lg bg-white px-2.5 py-1.5 text-[11px] sm:text-xs font-black text-slate-700 ring-1 ring-slate-200">
+                  問題 {currentQuestion.number}
+                </span>
+              </div>
             </div>
 
             <div className="px-4 py-4 sm:px-7 sm:py-8">
@@ -470,5 +569,36 @@ function AnswerPanel({ title, html, accent = false }: { title: string; html: str
         dangerouslySetInnerHTML={{ __html: html }}
       />
     </div>
+  );
+}
+
+function BookmarkButton({ questionId }: { questionId: string }) {
+  const utils = trpc.useUtils();
+  const { data: isBookmarked = false } = trpc.bookmarks.isBookmarked.useQuery({ questionId });
+  const toggleMutation = trpc.bookmarks.toggle.useMutation({
+    onSuccess: () => {
+      utils.bookmarks.isBookmarked.invalidate({ questionId });
+    },
+  });
+
+  return (
+    <button
+      onClick={() => toggleMutation.mutate({ questionId })}
+      disabled={toggleMutation.isPending}
+      className={`shrink-0 rounded-lg p-2 transition-all border cursor-pointer ${
+        isBookmarked
+          ? "bg-orange-50 border-orange-200 text-[#F97316]"
+          : "bg-white border-slate-200 text-slate-400 hover:text-slate-600"
+      }`}
+      title={isBookmarked ? "Hapus dari Bookmark" : "Simpan ke Bookmark"}
+    >
+      <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+        {isBookmarked ? (
+          <path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z" />
+        ) : (
+          <path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2zm0 15l-5-2.18L7 18V5h10v13z" />
+        )}
+      </svg>
+    </button>
   );
 }

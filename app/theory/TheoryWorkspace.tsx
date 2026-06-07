@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useSession } from "next-auth/react";
 import Navbar from "@/components/Navbar";
 import TheoryGames from "./TheoryGames";
 import type {
@@ -92,15 +93,26 @@ function overviewFor(
 function useAuthGate() {
   const pathname = usePathname();
   const [ready, setReady] = useState(false);
+  const { data: session, status } = useSession();
 
   useEffect(() => {
-    if (localStorage.getItem("isLoggedIn") !== "true") {
+    if (status === "loading") return;
+
+    if (!session || localStorage.getItem("isLoggedIn") !== "true") {
       window.location.replace(`/login?next=${encodeURIComponent(pathname)}`);
       return;
     }
 
+    const role = (session.user as any)?.role;
+    const allowedMenus = (session.user as any)?.allowedMenus || [];
+
+    if (role !== "admin" && !allowedMenus.includes("theory")) {
+      window.location.replace("/access-denied");
+      return;
+    }
+
     setReady(true);
-  }, [pathname]);
+  }, [session, status, pathname]);
 
   return ready;
 }

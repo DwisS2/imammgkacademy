@@ -31,13 +31,8 @@ function choice(label, heading, status, lines) {
 }
 
 function buildManual(question, bodyHtml) {
-  const original = originalExplanation(question.explanationHtml);
   return `<div class="kaigo-id-explanation kaigo-id-manual">
   ${bodyHtml}
-  <details class="kaigo-id-original">
-    <summary>Pembahasan Jepang asli</summary>
-    ${original}
-  </details>
 </div>`;
 }
 

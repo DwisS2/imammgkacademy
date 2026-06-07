@@ -1,0 +1,414 @@
+import { router, adminProcedure } from "../trpc";
+import { questions } from "@/db/schema/questions";
+import { users } from "@/db/schema/users";
+import { eq, and, like, sql, count, desc } from "drizzle-orm";
+import { z } from "zod";
+import { TRPCError } from "@trpc/server";
+import bcrypt from "bcryptjs";
+
+const questionInputSchema = z.object({
+  id: z.string().min(1),
+  source: z.string().default("kaigofukushi"),
+  year: z.number().int(),
+  examRound: z.string().min(1),
+  subjectId: z.number().int(),
+  subjectName: z.string().min(1),
+  number: z.number().int(),
+  promptHtml: z.string().min(1),
+  choices: z.array(
+    z.object({
+      id: z.string().min(1),
+      label: z.string().min(1),
+      html: z.string().min(1),
+    })
+  ).min(2),
+  correctChoiceId: z.string().min(1),
+  explanationHtml: z.string().default(""),
+  explanationId: z.string().optional().nullable(),
+  difficulty: z.enum(["easy", "medium", "hard"]).optional().nullable(),
+  isVerified: z.boolean().default(true),
+});
+
+export const adminRouter = router({
+  stats: adminProcedure.query(async ({ ctx }) => {
+    const totalResult = await ctx.db.select({ count: count() }).from(questions);
+    const verifiedResult = await ctx.db
+      .select({ count: count() })
+      .from(questions)
+      .where(eq(questions.isVerified, true));
+
+    const distinctYears = await ctx.db
+      .selectDistinct({ year: questions.year })
+      .from(questions);
+    const distinctSubjects = await ctx.db
+      .selectDistinct({ subjectId: questions.subjectId })
+      .from(questions);
+
+    return {
+      totalQuestions: totalResult[0]?.count ?? 0,
+      verifiedQuestions: verifiedResult[0]?.count ?? 0,
+      totalYears: distinctYears.length,
+      totalSubjects: distinctSubjects.length,
+    };
+  }),
+
+  listQuestions: adminProcedure
+    .input(
+      z.object({
+        page: z.number().int().min(1).default(1),
+        limit: z.number().int().min(1).max(100).default(10),
+        search: z.string().optional(),
+        year: z.number().int().optional(),
+        subjectId: z.number().int().optional(),
+        difficulty: z.enum(["easy", "medium", "hard"]).optional(),
+        isVerified: z.boolean().optional(),
+      })
+    )
+    .query(async ({ ctx, input }) => {
+      const { page, limit, search, year, subjectId, difficulty, isVerified } = input;
+      const offset = (page - 1) * limit;
+      const conditions = [];
+
+      if (search) {
+        conditions.push(like(questions.promptHtml, `%${search}%`));
+      }
+      if (year !== undefined) {
+        conditions.push(eq(questions.year, year));
+      }
+      if (subjectId !== undefined) {
+        conditions.push(eq(questions.subjectId, subjectId));
+      }
+      if (difficulty !== undefined) {
+        conditions.push(eq(questions.difficulty, difficulty));
+      }
+      if (isVerified !== undefined) {
+        conditions.push(eq(questions.isVerified, isVerified));
+      }
+
+      const whereClause = conditions.length > 0 ? and(...conditions) : undefined;
+
+      // Fetch questions
+      const items = await ctx.db
+        .select()
+        .from(questions)
+        .where(whereClause)
+        .orderBy(sql`${questions.year} DESC, ${questions.number} ASC`)
+        .limit(limit)
+        .offset(offset);
+
+      // Fetch total count
+      const totalCountResult = await ctx.db
+        .select({ count: count() })
+        .from(questions)
+        .where(whereClause);
+      const total = totalCountResult[0]?.count ?? 0;
+
+      return {
+        items,
+        total,
+        page,
+        limit,
+        totalPages: Math.ceil(total / limit),
+      };
+    }),
+
+  getQuestion: adminProcedure
+    .input(z.object({ id: z.string() }))
+    .query(async ({ ctx, input }) => {
+      const result = await ctx.db
+        .select()
+        .from(questions)
+        .where(eq(questions.id, input.id))
+        .limit(1);
+
+      if (result.length === 0) {
+        throw new TRPCError({
+          code: "NOT_FOUND",
+          message: "Soal tidak ditemukan",
+        });
+      }
+      return result[0];
+    }),
+
+  createQuestion: adminProcedure
+    .input(questionInputSchema)
+    .mutation(async ({ ctx, input }) => {
+      // Check if id already exists
+      const existing = await ctx.db
+        .select({ id: questions.id })
+        .from(questions)
+        .where(eq(questions.id, input.id))
+        .limit(1);
+
+      if (existing.length > 0) {
+        throw new TRPCError({
+          code: "CONFLICT",
+          message: `ID Soal '${input.id}' sudah digunakan. Gunakan ID unik lainnya.`,
+        });
+      }
+
+      await ctx.db.insert(questions).values({
+        id: input.id,
+        source: input.source,
+        year: input.year,
+        examRound: input.examRound,
+        subjectId: input.subjectId,
+        subjectName: input.subjectName,
+        number: input.number,
+        promptHtml: input.promptHtml,
+        choices: input.choices,
+        correctChoiceId: input.correctChoiceId,
+        explanationHtml: input.explanationHtml,
+        explanationId: input.explanationId,
+        difficulty: input.difficulty,
+        isVerified: input.isVerified,
+      });
+
+      return { success: true };
+    }),
+
+  updateQuestion: adminProcedure
+    .input(
+      z.object({
+        targetId: z.string(),
+        data: questionInputSchema,
+      })
+    )
+    .mutation(async ({ ctx, input }) => {
+      const { targetId, data } = input;
+
+      // Check if trying to change ID to an already existing ID
+      if (targetId !== data.id) {
+        const existing = await ctx.db
+          .select({ id: questions.id })
+          .from(questions)
+          .where(eq(questions.id, data.id))
+          .limit(1);
+
+        if (existing.length > 0) {
+          throw new TRPCError({
+            code: "CONFLICT",
+            message: `ID Soal '${data.id}' sudah digunakan.`,
+          });
+        }
+      }
+
+      await ctx.db
+        .update(questions)
+        .set({
+          id: data.id,
+          source: data.source,
+          year: data.year,
+          examRound: data.examRound,
+          subjectId: data.subjectId,
+          subjectName: data.subjectName,
+          number: data.number,
+          promptHtml: data.promptHtml,
+          choices: data.choices,
+          correctChoiceId: data.correctChoiceId,
+          explanationHtml: data.explanationHtml,
+          explanationId: data.explanationId,
+          difficulty: data.difficulty,
+          isVerified: data.isVerified,
+          updatedAt: new Date(),
+        })
+        .where(eq(questions.id, targetId));
+
+      return { success: true };
+    }),
+
+  deleteQuestion: adminProcedure
+    .input(z.object({ id: z.string() }))
+    .mutation(async ({ ctx, input }) => {
+      await ctx.db.delete(questions).where(eq(questions.id, input.id));
+      return { success: true };
+    }),
+
+  importQuestions: adminProcedure
+    .input(z.array(questionInputSchema))
+    .mutation(async ({ ctx, input }) => {
+      if (input.length === 0) {
+        throw new TRPCError({
+          code: "BAD_REQUEST",
+          message: "Data impor kosong",
+        });
+      }
+
+      const batchSize = 100;
+      let countVal = 0;
+
+      for (let i = 0; i < input.length; i += batchSize) {
+        const batch = input.slice(i, i + batchSize);
+        const insertData = batch.map((q) => ({
+          id: q.id,
+          source: q.source,
+          year: q.year,
+          examRound: q.examRound,
+          subjectId: q.subjectId,
+          subjectName: q.subjectName,
+          number: q.number,
+          promptHtml: q.promptHtml,
+          choices: q.choices,
+          correctChoiceId: q.correctChoiceId,
+          explanationHtml: q.explanationHtml,
+          explanationId: q.explanationId,
+          difficulty: q.difficulty,
+          isVerified: q.isVerified,
+        }));
+
+        await ctx.db
+          .insert(questions)
+          .values(insertData)
+          .onConflictDoUpdate({
+            target: questions.id,
+            set: {
+              source: sql`EXCLUDED.source`,
+              year: sql`EXCLUDED.year`,
+              examRound: sql`EXCLUDED.exam_round`,
+              subjectId: sql`EXCLUDED.subject_id`,
+              subjectName: sql`EXCLUDED.subject_name`,
+              number: sql`EXCLUDED.number`,
+              promptHtml: sql`EXCLUDED.prompt_html`,
+              choices: sql`EXCLUDED.choices`,
+              correctChoiceId: sql`EXCLUDED.correct_choice_id`,
+              explanationHtml: sql`EXCLUDED.explanation_html`,
+              explanationId: sql`EXCLUDED.explanation_id`,
+              difficulty: sql`EXCLUDED.difficulty`,
+              isVerified: sql`EXCLUDED.is_verified`,
+              updatedAt: new Date(),
+            },
+          });
+
+        countVal += batch.length;
+      }
+
+      return { success: true, count: countVal };
+    }),
+
+  listUsers: adminProcedure.query(async ({ ctx }) => {
+    const allUsers = await ctx.db
+      .select({
+        id: users.id,
+        name: users.name,
+        email: users.email,
+        phone: users.phone,
+        gender: users.gender,
+        role: users.role,
+        allowedMenus: users.allowedMenus,
+        createdAt: users.createdAt,
+      })
+      .from(users)
+      .orderBy(desc(users.createdAt));
+    return allUsers;
+  }),
+
+  createUser: adminProcedure
+    .input(
+      z.object({
+        name: z.string().min(2, "Nama minimal 2 karakter"),
+        email: z.string().email("Format email tidak valid"),
+        phone: z.string().optional().nullable(),
+        gender: z.string().optional().nullable(),
+        password: z.string().min(6, "Password minimal 6 karakter"),
+        role: z.string().default("user"),
+        allowedMenus: z.array(z.string()).default([]),
+      })
+    )
+    .mutation(async ({ ctx, input }) => {
+      const { name, email, phone, gender, password, role, allowedMenus } = input;
+
+      // Check if user already exists
+      const existing = await ctx.db
+        .select({ id: users.id })
+        .from(users)
+        .where(eq(users.email, email))
+        .limit(1);
+
+      if (existing.length > 0) {
+        throw new TRPCError({
+          code: "CONFLICT",
+          message: "Email sudah terdaftar",
+        });
+      }
+
+      const passwordHash = await bcrypt.hash(password, 10);
+
+      await ctx.db.insert(users).values({
+        name,
+        email,
+        phone: phone || null,
+        gender: gender || null,
+        passwordHash,
+        role,
+        allowedMenus,
+      });
+
+      return { success: true };
+    }),
+
+  updateUser: adminProcedure
+    .input(
+      z.object({
+        id: z.string(),
+        name: z.string().min(2, "Nama minimal 2 karakter"),
+        email: z.string().email("Format email tidak valid"),
+        phone: z.string().optional().nullable(),
+        gender: z.string().optional().nullable(),
+        password: z.string().optional().nullable(),
+        role: z.string(),
+        allowedMenus: z.array(z.string()),
+      })
+    )
+    .mutation(async ({ ctx, input }) => {
+      const { id, name, email, phone, gender, password, role, allowedMenus } = input;
+
+      // Check if email taken by someone else
+      const existing = await ctx.db
+        .select({ id: users.id })
+        .from(users)
+        .where(eq(users.email, email))
+        .limit(1);
+
+      if (existing.length > 0 && existing[0].id !== id) {
+        throw new TRPCError({
+          code: "CONFLICT",
+          message: "Email sudah digunakan oleh user lain",
+        });
+      }
+
+      const updateData: any = {
+        name,
+        email,
+        phone: phone || null,
+        gender: gender || null,
+        role,
+        allowedMenus,
+      };
+
+      if (password && password.trim().length >= 6) {
+        updateData.passwordHash = await bcrypt.hash(password, 10);
+      }
+
+      await ctx.db
+        .update(users)
+        .set(updateData)
+        .where(eq(users.id, id));
+
+      return { success: true };
+    }),
+
+  deleteUser: adminProcedure
+    .input(z.object({ id: z.string() }))
+    .mutation(async ({ ctx, input }) => {
+      // Prevent deleting self
+      if (input.id === ctx.session.user.id) {
+        throw new TRPCError({
+          code: "BAD_REQUEST",
+          message: "Anda tidak dapat menghapus akun Anda sendiri",
+        });
+      }
+
+      await ctx.db.delete(users).where(eq(users.id, input.id));
+      return { success: true };
+    }),
+});

@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { useSession, signOut } from "next-auth/react";
 
 interface NavbarProps {
   transparentOnTop?: boolean;
@@ -11,6 +12,7 @@ interface NavbarProps {
 export default function Navbar({ transparentOnTop = false }: NavbarProps) {
   const router = useRouter();
   const pathname = usePathname();
+  const { data: session } = useSession();
   const [isScrolled, setIsScrolled] = useState(!transparentOnTop);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -59,15 +61,27 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
     setIsLoggedIn(false);
     setUserEmail("");
     setIsProfileOpen(false);
-    router.push("/login");
+    signOut({ callbackUrl: "/login" });
   };
 
-  const navLinks = [
+  const userRole = (session?.user as any)?.role;
+  const allowedMenus = (session?.user as any)?.allowedMenus || [];
+
+  const rawLinks = [
     { label: "Tentang Kami", href: "/tentang-kami", match: "/tentang-kami" },
-    { label: "Teori JLPT", href: "/theory", match: "/theory" },
-    { label: "Latihan JLPT", href: "/practice-test", match: "/practice-test" },
-    { label: "Tryout Kaigofukushi", href: "/kaigofukushi-tryout", match: "/kaigofukushi-tryout" },
+    { label: "Teori JLPT", href: "/theory", match: "/theory", key: "theory" },
+    { label: "Latihan JLPT", href: "/practice-test", match: "/practice-test", key: "practice-test" },
+    { label: "過去問", href: "/kaigofukushi-tryout", match: "/kaigofukushi-tryout", key: "kaigofukushi-tryout" },
   ];
+
+  const navLinks = rawLinks.filter((link) => {
+    if (!link.key) return true;
+    if (userRole === "admin") return true;
+    if (session) {
+      return allowedMenus.includes(link.key);
+    }
+    return true;
+  });
 
   const solid = isScrolled || !transparentOnTop;
 

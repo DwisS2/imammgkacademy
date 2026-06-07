@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Nunito } from "next/font/google";
 import { Suspense } from "react";
+import { Providers } from "@/app/providers";
 import NavigationLoading from "@/components/NavigationLoading";
 import "./globals.css";
 
@@ -48,7 +49,9 @@ export default function RootLayout({
   return (
     <html lang="id" className={`${nunito.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-zinc-50/50 text-neutral-800">
-        {children}
+        <Providers>
+          {children}
+        </Providers>
         <Suspense fallback={null}>
           <NavigationLoading />
         </Suspense>

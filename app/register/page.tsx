@@ -5,9 +5,12 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { trpc } from "@/lib/trpc/client";
+import { useSession } from "next-auth/react";
 
 export default function RegisterPage() {
   const router = useRouter();
+  const { status } = useSession();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -19,13 +22,23 @@ export default function RegisterPage() {
   const [success, setSuccess] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
-  // Check if already logged in
+  // Public registration is disabled, redirect to login
   useEffect(() => {
-    const isLoggedIn = localStorage.getItem("isLoggedIn");
-    if (isLoggedIn === "true") {
-      router.push("/practice-test");
-    }
+    router.replace("/login");
   }, [router]);
+
+  const registerMutation = trpc.auth.register.useMutation({
+    onSuccess: () => {
+      setSuccess("Pendaftaran berhasil! Mengalihkan ke halaman masuk...");
+      setTimeout(() => {
+        router.push("/login");
+      }, 1500);
+    },
+    onError: (err) => {
+      setError(err.message || "Pendaftaran gagal. Silakan coba lagi.");
+      setIsLoading(false);
+    },
+  });
 
   const handleRegister = (e: React.FormEvent) => {
     e.preventDefault();
@@ -40,15 +53,13 @@ export default function RegisterPage() {
     if (password !== confirmPassword) return setError("Konfirmasi kata sandi tidak cocok!");
 
     setIsLoading(true);
-
-    // Simulate successful registration
-    setTimeout(() => {
-      setIsLoading(false);
-      setSuccess("Pendaftaran berhasil! Mengalihkan ke halaman masuk...");
-      setTimeout(() => {
-        router.push("/login");
-      }, 1500);
-    }, 1500);
+    registerMutation.mutate({
+      name,
+      email,
+      phone,
+      gender,
+      password,
+    });
   };
 
   return (
@@ -69,7 +80,7 @@ export default function RegisterPage() {
           <div className="text-center">
             <h1 className="text-2xl font-black text-slate-800 tracking-tight mb-1">Daftar akun</h1>
             <p className="text-xs font-semibold text-slate-500">
-              Lengkapi formulir di bawah ini untuk bergabung dengan Riki Jepang.
+              Lengkapi formulir di bawah ini untuk bergabung.
             </p>
           </div>
 

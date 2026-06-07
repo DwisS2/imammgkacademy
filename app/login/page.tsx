@@ -5,9 +5,11 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { signIn, useSession } from "next-auth/react";
 
 export default function LoginPage() {
   const router = useRouter();
+  const { status } = useSession();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -15,13 +17,12 @@ export default function LoginPage() {
 
   // Check if already logged in
   useEffect(() => {
-    const isLoggedIn = localStorage.getItem("isLoggedIn");
-    if (isLoggedIn === "true") {
-      router.push("/practice-test");
+    if (status === "authenticated") {
+      router.push("/kaigofukushi-tryout");
     }
-  }, [router]);
+  }, [status, router]);
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
 
@@ -32,13 +33,26 @@ export default function LoginPage() {
 
     setIsLoading(true);
 
-    // Simulate successful login
-    setTimeout(() => {
-      localStorage.setItem("isLoggedIn", "true");
-      localStorage.setItem("userEmail", email);
+    try {
+      const res = await signIn("credentials", {
+        redirect: false,
+        email,
+        password,
+      });
+
+      if (res?.error) {
+        setError("Email atau kata sandi salah!");
+        setIsLoading(false);
+      } else {
+        // Write to localstorage for backwards compatibility with non-migrated pages
+        localStorage.setItem("isLoggedIn", "true");
+        localStorage.setItem("userEmail", email);
+        router.push("/kaigofukushi-tryout");
+      }
+    } catch (err) {
+      setError("Terjadi kesalahan. Silakan coba lagi.");
       setIsLoading(false);
-      router.push("/practice-test");
-    }, 1500);
+    }
   };
 
   return (
@@ -59,7 +73,7 @@ export default function LoginPage() {
           <div className="text-center">
             <h1 className="text-2xl font-black text-slate-800 tracking-tight mb-2">Masuk</h1>
             <p className="text-xs font-semibold text-slate-500">
-              Selamat datang! Masuk untuk melanjutkan pembelajaran Anda di Riki Jepang.
+              Selamat datang! Masuk untuk melanjutkan pembelajaran Anda.
             </p>
           </div>
 
@@ -136,22 +150,6 @@ export default function LoginPage() {
               )}
             </button>
           </form>
-
-          {/* Divider */}
-          <div className="relative flex items-center justify-center my-1 select-none">
-            <hr className="w-full border-slate-100" />
-            <span className="absolute bg-white px-3 text-[10px] font-extrabold text-slate-400 uppercase tracking-widest">
-              Atau
-            </span>
-          </div>
-
-          {/* Link to Register */}
-          <div className="text-center text-xs font-bold text-slate-600 select-none">
-            <span>Belum punya akun? </span>
-            <Link href="/register" className="text-[#F97316] hover:underline">
-              Daftar sekarang
-            </Link>
-          </div>
         </div>
       </main>
 

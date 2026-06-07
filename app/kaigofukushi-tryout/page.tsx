@@ -1,10 +1,11 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
+import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { kaigoQuestions, kaigoSubjects, kaigoYears } from "@/lib/kaigofukushi/questions";
+import { trpc } from "@/lib/trpc/client";
 import {
   KAIGO_CONFIG_STORAGE_KEY,
   KAIGO_HISTORY_STORAGE_KEY,
@@ -15,27 +16,51 @@ import type { KaigoHistoryEntry, KaigoTryoutConfig } from "@/lib/kaigofukushi/ty
 type CatalogMode = "year" | "subject";
 
 export default function KaigofukushiTryoutPage() {
+  const { data: session, status } = useSession();
   const router = useRouter();
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [mode, setMode] = useState<CatalogMode>("year");
-  const [history, setHistory] = useState<KaigoHistoryEntry[]>([]);
   const [selectionOpen, setSelectionOpen] = useState(false);
   const [selectionTitle, setSelectionTitle] = useState("");
-  const [selectionQuestions, setSelectionQuestions] = useState<typeof kaigoQuestions>([]);
+  const [showAbandonConfirm, setShowAbandonConfirm] = useState(false);
+  const [pendingConfig, setPendingConfig] = useState<KaigoTryoutConfig | null>(null);
+  
+  // Load data via tRPC
+  const { data: kaigoQuestions = [], isLoading: isLoadingQuestions } = trpc.questions.list.useQuery();
+  const { data: kaigoYears = [], isLoading: isLoadingYears } = trpc.questions.years.useQuery();
+  const { data: kaigoSubjects = [], isLoading: isLoadingSubjects } = trpc.questions.subjects.useQuery();
+  const { data: history = [] } = trpc.progress.history.useQuery(undefined, {
+    enabled: isAuthenticated,
+  });
+  const { data: statsOverview } = trpc.stats.overview.useQuery(undefined, {
+    enabled: isAuthenticated,
+  });
+  const { data: statsBySubject = [] } = trpc.stats.bySubject.useQuery(undefined, {
+    enabled: isAuthenticated,
+  });
+
+  const [selectionQuestions, setSelectionQuestions] = useState<any[]>([]);
   const [selectedQuestionIds, setSelectedQuestionIds] = useState<string[]>([]);
 
   useEffect(() => {
-    if (localStorage.getItem("isLoggedIn") !== "true") {
+    if (status === "loading") return;
+
+    const isLoggedIn = localStorage.getItem("isLoggedIn");
+    if (isLoggedIn !== "true" || !session) {
       router.push("/login");
       return;
     }
 
-    setIsAuthenticated(true);
-    const savedHistory = localStorage.getItem(KAIGO_HISTORY_STORAGE_KEY);
-    if (savedHistory) {
-      setHistory(JSON.parse(savedHistory));
+    const role = (session.user as any)?.role;
+    const allowedMenus = (session.user as any)?.allowedMenus || [];
+
+    if (role !== "admin" && !allowedMenus.includes("kaigofukushi-tryout")) {
+      router.push("/access-denied");
+      return;
     }
-  }, [router]);
+
+    setIsAuthenticated(true);
+  }, [router, session, status]);
 
   const yearStats = useMemo(
     () =>
@@ -46,7 +71,7 @@ export default function KaigofukushiTryoutPage() {
           kaigoQuestions.filter((question) => question.year === item.year).map((question) => question.subjectId)
         ).size,
       })),
-    []
+    [kaigoYears, kaigoQuestions]
   );
 
   const subjectStats = useMemo(
@@ -59,15 +84,40 @@ export default function KaigofukushiTryoutPage() {
           years: new Set(questions.map((question) => question.year)).size,
         };
       }),
-    []
+    [kaigoSubjects, kaigoQuestions]
   );
 
-  const totalYears = new Set(kaigoQuestions.map((question) => question.year)).size;
-  const totalSubjects = new Set(kaigoQuestions.map((question) => question.subjectId)).size;
+  const totalYears = useMemo(() => new Set(kaigoQuestions.map((question) => question.year)).size, [kaigoQuestions]);
+  const totalSubjects = useMemo(() => new Set(kaigoQuestions.map((question) => question.subjectId)).size, [kaigoQuestions]);
 
   const startTryout = (config: KaigoTryoutConfig) => {
-    localStorage.setItem(KAIGO_CONFIG_STORAGE_KEY, JSON.stringify(config));
-    router.push("/kaigofukushi-tryout/quiz");
+    const prevSessionId = localStorage.getItem("kaigofukushi_active_session_id");
+    if (prevSessionId) {
+      setPendingConfig(config);
+      setShowAbandonConfirm(true);
+    } else {
+      localStorage.setItem(KAIGO_CONFIG_STORAGE_KEY, JSON.stringify(config));
+      router.push("/kaigofukushi-tryout/quiz");
+    }
+  };
+
+  const confirmAbandonSession = () => {
+    const prevSessionId = localStorage.getItem("kaigofukushi_active_session_id");
+    if (prevSessionId) {
+      localStorage.removeItem(`kaigofukushi_time_spent_${prevSessionId}`);
+      localStorage.removeItem("kaigofukushi_active_session_id");
+    }
+    if (pendingConfig) {
+      localStorage.setItem(KAIGO_CONFIG_STORAGE_KEY, JSON.stringify(pendingConfig));
+      router.push("/kaigofukushi-tryout/quiz");
+    }
+    setShowAbandonConfirm(false);
+    setPendingConfig(null);
+  };
+
+  const cancelAbandonSession = () => {
+    setShowAbandonConfirm(false);
+    setPendingConfig(null);
   };
 
   const openSelection = (title: string, questions: typeof kaigoQuestions) => {
@@ -87,11 +137,11 @@ export default function KaigofukushiTryoutPage() {
     });
   };
 
-  if (!isAuthenticated) {
+  if (!isAuthenticated || isLoadingQuestions || isLoadingYears || isLoadingSubjects) {
     return (
       <div className="min-h-screen bg-[#f5f7f8] flex items-center justify-center">
-        <span className="text-xs font-black uppercase tracking-widest text-slate-400">
-          Memeriksa autentikasi...
+        <span className="text-xs font-black uppercase tracking-widest text-slate-400 animate-pulse">
+          {!isAuthenticated ? "Memeriksa autentikasi..." : "Memuat bank soal dari database..."}
         </span>
       </div>
     );
@@ -108,7 +158,7 @@ export default function KaigofukushiTryoutPage() {
             <div className="relative z-10 max-w-3xl">
               <div className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-[10px] font-black uppercase tracking-[0.18em] text-[#F97316] shadow-sm ring-1 ring-orange-100">
                 <span className="h-2 w-2 rounded-full bg-[#F97316]" />
-                Kaigofukushishi Tryout
+                過去問
               </div>
               <h1 className="mt-4 text-[1.85rem] leading-[1.05] sm:text-5xl sm:leading-[1.02] font-black tracking-tight text-slate-950">
                 Latihan ujian kaigo yang lebih ringan dibuka setiap hari.
@@ -242,6 +292,37 @@ export default function KaigofukushiTryoutPage() {
               />
             </div>
 
+            {statsOverview && statsOverview.total > 0 && (
+              <div className="rounded-xl sm:rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-sm animate-fadeIn">
+                <div className="flex items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                  <h2 className="text-sm font-black text-slate-900">Statistik Belajar</h2>
+                </div>
+                <div className="mt-4 grid grid-cols-2 gap-2 text-center">
+                  <div className="rounded-xl bg-orange-50 p-3">
+                    <span className="block text-[10px] font-black uppercase tracking-widest text-[#F97316]">Akurasi</span>
+                    <span className="mt-1 block text-xl font-black text-[#F97316]">{statsOverview.accuracy}%</span>
+                  </div>
+                  <div className="rounded-xl bg-slate-50 p-3">
+                    <span className="block text-[10px] font-black uppercase tracking-widest text-slate-400">Total Soal</span>
+                    <span className="mt-1 block text-xl font-black text-slate-900">{statsOverview.total}</span>
+                  </div>
+                </div>
+                {statsBySubject.length > 0 && (
+                  <div className="mt-4 space-y-2">
+                    <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Akurasi per Bidang</p>
+                    <div className="max-h-[160px] overflow-y-auto pr-1 space-y-1.5">
+                      {statsBySubject.map((subj) => (
+                        <div key={subj.subjectId} className="flex justify-between items-center text-xs font-bold text-slate-700 bg-slate-50/50 rounded-lg p-2 border border-slate-100">
+                          <span className="truncate max-w-[70%]">{subj.subjectName}</span>
+                          <span className="text-[#F97316] shrink-0 font-extrabold">{subj.accuracy}% ({subj.total} soal)</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+
             <div className="rounded-xl sm:rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-sm">
               <div className="flex items-center justify-between gap-3 border-b border-slate-100 pb-3">
                 <h2 className="text-sm font-black text-slate-900">Riwayat Terakhir</h2>
@@ -266,7 +347,7 @@ export default function KaigofukushiTryoutPage() {
                         <span className="text-lg font-black text-[#F97316]">{entry.scorePercent}%</span>
                       </div>
                       <p className="mt-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                        {entry.correctAnswers}/{entry.totalQuestions} benar
+                        {((entry as any).correct !== undefined ? (entry as any).correct : (entry as any).correctAnswers)}/{entry.totalQuestions} benar
                       </p>
                     </div>
                   ))}
@@ -374,6 +455,69 @@ export default function KaigofukushiTryoutPage() {
                 className="rounded-xl bg-[#F97316] px-4 sm:px-5 py-2.5 text-xs font-black uppercase tracking-wider text-white shadow-sm disabled:bg-slate-200 disabled:text-slate-400 cursor-pointer disabled:cursor-not-allowed"
               >
                 Mulai {selectedQuestionIds.length} Soal
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {showAbandonConfirm && (
+        <div className="fixed inset-0 z-[90] flex items-end justify-center p-0 sm:items-center sm:p-4">
+          <button
+            aria-label="Tutup konfirmasi"
+            onClick={cancelAbandonSession}
+            className="absolute inset-0 bg-slate-950/60 backdrop-blur-sm cursor-default"
+          />
+          <div className="relative flex w-full max-w-md flex-col overflow-hidden rounded-t-2xl bg-white p-5 shadow-2xl sm:rounded-2xl">
+            <div className="flex flex-col gap-3">
+              <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-orange-50 text-[#F97316]">
+                <svg
+                  className="h-5 w-5"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  strokeWidth={2.5}
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
+                  />
+                </svg>
+              </div>
+              <div>
+                <h3 className="text-base font-black text-slate-950">Sesi Aktif Terdeteksi</h3>
+                <p className="mt-2 text-xs font-bold leading-5 text-slate-500">
+                  Anda memiliki sesi latihan yang sedang berjalan. Apakah Anda ingin melanjutkan sesi tersebut atau memulai latihan baru?
+                </p>
+                <p className="mt-1.5 text-[11px] font-bold text-amber-600">
+                  * Memulai latihan baru akan menghapus progres sesi yang belum selesai.
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-6 flex flex-col gap-2">
+              <button
+                onClick={() => {
+                  setShowAbandonConfirm(false);
+                  setPendingConfig(null);
+                  router.push("/kaigofukushi-tryout/quiz");
+                }}
+                className="w-full rounded-xl bg-[#F97316] py-3 text-xs font-black uppercase tracking-wider text-white shadow-sm hover:bg-[#EA580C] cursor-pointer text-center"
+              >
+                Lanjutkan Sesi Lama
+              </button>
+              <button
+                onClick={confirmAbandonSession}
+                className="w-full rounded-xl bg-slate-950 py-3 text-xs font-black uppercase tracking-wider text-white shadow-sm hover:bg-slate-900 cursor-pointer text-center"
+              >
+                Mulai Baru
+              </button>
+              <button
+                onClick={cancelAbandonSession}
+                className="w-full rounded-xl border border-slate-200 py-3 text-xs font-black uppercase tracking-wider text-slate-500 hover:bg-slate-50 cursor-pointer text-center"
+              >
+                Batal
               </button>
             </div>
           </div>
