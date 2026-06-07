@@ -6,6 +6,8 @@ const questions = JSON.parse(fs.readFileSync(filePath, "utf8")).filter(
 );
 const errors = [];
 let completed = 0;
+const stripTags = (value) =>
+  value.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 
 for (const question of questions) {
   const html = question.explanationHtml ?? "";
@@ -58,10 +60,31 @@ for (const question of questions) {
   if (/\u00c3|\u00e2\u20ac|\u00e4\u00bb\u2039|\u00e3\u0081/u.test(html)) {
     errors.push(`${question.id}: indikasi mojibake ditemukan`);
   }
+  if (
+    !question.choices?.some(
+      (choice) => String(choice.id) === String(question.correctChoiceId),
+    )
+  ) {
+    errors.push(`${question.id}: correctChoiceId tidak ada dalam choices`);
+  }
+
+  for (const [index, paragraph] of bilingualParagraphs.entries()) {
+    if (!stripTags(paragraph[1])) {
+      errors.push(`${question.id}: teks Jepang kosong pada paragraf ${index + 1}`);
+    }
+    if (!stripTags(paragraph[2])) {
+      errors.push(
+        `${question.id}: teks Indonesia kosong pada paragraf ${index + 1}`,
+      );
+    }
+  }
 }
 
 if (questions.length !== 125) {
   errors.push(`jumlah soal tahun 2023 adalah ${questions.length}, bukan 125`);
+}
+if (completed !== 125) {
+  errors.push(`jumlah soal bilingual tahun 2023 adalah ${completed}, bukan 125`);
 }
 
 if (errors.length > 0) {
