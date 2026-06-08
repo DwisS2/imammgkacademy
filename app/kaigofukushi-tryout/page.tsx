@@ -24,6 +24,10 @@ export default function KaigofukushiTryoutPage() {
   const [selectionTitle, setSelectionTitle] = useState("");
   const [showAbandonConfirm, setShowAbandonConfirm] = useState(false);
   const [pendingConfig, setPendingConfig] = useState<KaigoTryoutConfig | null>(null);
+
+  // Bookmark review modal states
+  const [selectedQuestionForModal, setSelectedQuestionForModal] = useState<any | null>(null);
+  const [isReviewModalOpen, setIsReviewModalOpen] = useState(false);
   
   // Load data via tRPC
   const { data: kaigoQuestions = [], isLoading: isLoadingQuestions } = trpc.questions.list.useQuery();
@@ -37,6 +41,20 @@ export default function KaigofukushiTryoutPage() {
   });
   const { data: statsBySubject = [] } = trpc.stats.bySubject.useQuery(undefined, {
     enabled: isAuthenticated,
+  });
+
+  // Bookmarks list query
+  const { data: dbBookmarks = [], refetch: refetchBookmarks } = trpc.bookmarks.list.useQuery(undefined, {
+    enabled: isAuthenticated,
+  });
+
+  const toggleBookmarkMutation = trpc.bookmarks.toggle.useMutation({
+    onSuccess: () => {
+      refetchBookmarks();
+    },
+    onError: (err) => {
+      alert(`Gagal menghapus penanda: ${err.message}`);
+    }
   });
 
   const [selectionQuestions, setSelectionQuestions] = useState<any[]>([]);
@@ -273,6 +291,80 @@ export default function KaigofukushiTryoutPage() {
                         />
                       );
                     })}
+            </div>
+
+            {/* Soal yang Ditandai (Bookmarks List) */}
+            <div className="flex flex-col gap-5 mt-8 border-t border-slate-200/80 pt-6">
+              <div className="flex items-center justify-between">
+                <h3 className="text-lg font-black text-slate-950 tracking-tight flex items-center gap-2">
+                  <svg className="w-5 h-5 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+                  </svg>
+                  Soal yang Ditandai
+                </h3>
+                <span className="text-xs font-bold text-slate-400">
+                  {dbBookmarks.length} Soal
+                </span>
+              </div>
+
+              {dbBookmarks.length === 0 ? (
+                <div className="bg-white border border-slate-200 rounded-2xl p-8 flex flex-col items-center justify-center text-center gap-3">
+                  <div className="w-12 h-12 rounded-full bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-400">
+                    <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+                    </svg>
+                  </div>
+                  <h5 className="text-xs font-black text-slate-700 uppercase tracking-widest">Belum ada penanda</h5>
+                  <p className="text-[11px] text-slate-400 max-w-xs font-semibold leading-relaxed">
+                    Anda belum menandai soal apa pun. Bookmark soal saat mengerjakan latihan kuis untuk menyimpannya di sini.
+                  </p>
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 gap-4">
+                  {dbBookmarks.map((item) => (
+                    <div key={item.question.id} className="bg-white border border-slate-200 rounded-2xl p-5 flex flex-col justify-between gap-4 transition-all hover:border-orange-200 hover:shadow-xs">
+                      <div className="flex flex-col gap-2.5">
+                        <div className="flex items-center gap-2">
+                          <span className="px-2 py-0.5 bg-[#F97316]/10 text-[#F97316] rounded-md text-[9px] font-black uppercase tracking-wider">
+                            {item.question.examRound}
+                          </span>
+                          <span className="px-2 py-0.5 bg-slate-100 text-slate-600 rounded-md text-[9px] font-black uppercase tracking-wider">
+                            No. {item.question.number}
+                          </span>
+                          <span className="px-2 py-0.5 bg-orange-50 text-[#F97316] rounded-md text-[9px] font-black uppercase tracking-wider truncate max-w-[200px]">
+                            {item.question.subjectName}
+                          </span>
+                        </div>
+                        <p className="text-xs font-bold text-slate-750 line-clamp-3 leading-relaxed">
+                          {stripHtml(item.question.promptHtml)}
+                        </p>
+                        {item.note && (
+                          <div className="p-2.5 bg-amber-50/60 rounded-xl border border-amber-100/40 text-[10px] text-amber-800 font-semibold leading-relaxed">
+                            <strong className="font-bold">Catatan:</strong> {item.note}
+                          </div>
+                        )}
+                      </div>
+                      <div className="flex items-center gap-3 border-t border-slate-100/80 pt-3">
+                        <button
+                          onClick={() => {
+                            setSelectedQuestionForModal(item.question);
+                            setIsReviewModalOpen(true);
+                          }}
+                          className="px-4 py-2 rounded-xl bg-slate-950 text-white font-extrabold text-[10px] uppercase tracking-wider hover:bg-slate-900 transition-colors cursor-pointer"
+                        >
+                          Ulas Soal
+                        </button>
+                        <button
+                          onClick={() => toggleBookmarkMutation.mutate({ questionId: item.question.id })}
+                          className="px-4 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-500 font-extrabold text-[10px] uppercase tracking-wider transition-colors cursor-pointer"
+                        >
+                          Hapus
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
 
@@ -518,6 +610,107 @@ export default function KaigofukushiTryoutPage() {
                 className="w-full rounded-xl border border-slate-200 py-3 text-xs font-black uppercase tracking-wider text-slate-500 hover:bg-slate-50 cursor-pointer text-center"
               >
                 Batal
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ==================== BOOKMARK REVIEW MODAL ==================== */}
+      {isReviewModalOpen && selectedQuestionForModal && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+          <div 
+            onClick={() => {
+              setIsReviewModalOpen(false);
+              setSelectedQuestionForModal(null);
+            }} 
+            className="absolute inset-0 bg-[#111827]/60 backdrop-blur-xs transition-all duration-300 animate-fadeIn" 
+          />
+          <div className="bg-white rounded-3xl w-full max-w-2xl p-6 sm:p-8 shadow-2xl relative z-10 animate-scaleUp flex flex-col gap-5">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+              <div className="flex items-center gap-2">
+                <span className="px-2 py-0.5 bg-[#F97316]/10 text-[#F97316] rounded-md text-[9px] font-black uppercase tracking-wider">
+                  {selectedQuestionForModal.examRound}
+                </span>
+                <span className="px-2 py-0.5 bg-slate-100 text-slate-600 rounded-md text-[9px] font-black uppercase tracking-wider">
+                  No. {selectedQuestionForModal.number}
+                </span>
+                <span className="px-2 py-0.5 bg-orange-50 text-[#F97316] rounded-md text-[9px] font-black uppercase tracking-wider">
+                  {selectedQuestionForModal.subjectName}
+                </span>
+              </div>
+              <button
+                onClick={() => {
+                  setIsReviewModalOpen(false);
+                  setSelectedQuestionForModal(null);
+                }}
+                className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+
+            <div className="flex flex-col gap-4 overflow-y-auto max-h-[60vh] pr-1">
+              <div className="p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                <div 
+                  className="kaigo-rich-text text-sm sm:text-base font-bold text-slate-900 leading-relaxed text-balance text-left"
+                  dangerouslySetInnerHTML={{ __html: selectedQuestionForModal.promptHtml }}
+                />
+              </div>
+
+              <div className="flex flex-col gap-2">
+                <span className="text-[10px] font-black text-slate-400 uppercase tracking-wider text-left">Pilihan Jawaban:</span>
+                <div className="flex flex-col gap-2.5">
+                  {(selectedQuestionForModal.choices as Array<{ id: string; label: string; html: string }>).map((choice) => {
+                    const isCorrect = choice.id === selectedQuestionForModal.correctChoiceId;
+                    return (
+                      <div
+                        key={choice.id}
+                        className={`px-4 py-3.5 rounded-xl flex items-start gap-3.5 text-xs sm:text-sm font-semibold border ${
+                          isCorrect
+                            ? "border-emerald-200 bg-emerald-50/40 text-emerald-800 font-extrabold"
+                            : "border-slate-100 bg-white text-slate-600"
+                        }`}
+                      >
+                        <div className={`w-6 h-6 rounded-full border flex items-center justify-center shrink-0 font-black text-[10px] ${
+                          isCorrect
+                            ? "border-emerald-500 bg-emerald-500 text-white"
+                            : "border-slate-200 bg-slate-50 text-slate-400"
+                        }`}>
+                          {choice.label}
+                        </div>
+                        <div 
+                          className="kaigo-rich-text pt-0.5 text-left leading-relaxed"
+                          dangerouslySetInnerHTML={{ __html: choice.html }}
+                        />
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {selectedQuestionForModal.explanationHtml && (
+                <div className="border-t border-slate-100 pt-4 flex flex-col gap-1.5 text-left">
+                  <span className="text-[10px] font-black text-[#F97316] uppercase tracking-wider">Pembahasan:</span>
+                  <div 
+                    className="kaigo-rich-text text-xs font-semibold text-slate-600 leading-relaxed bg-orange-50/30 p-3.5 rounded-xl border border-orange-100/30"
+                    dangerouslySetInnerHTML={{ __html: selectedQuestionForModal.explanationHtml }}
+                  />
+                </div>
+              )}
+            </div>
+
+            <div className="border-t border-slate-100 pt-4 flex justify-end">
+              <button
+                onClick={() => {
+                  setIsReviewModalOpen(false);
+                  setSelectedQuestionForModal(null);
+                }}
+                className="px-5 py-2.5 rounded-xl bg-slate-950 hover:bg-slate-900 text-white font-extrabold text-xs uppercase tracking-wider transition-colors cursor-pointer"
+              >
+                Selesai Ulas
               </button>
             </div>
           </div>

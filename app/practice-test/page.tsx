@@ -1,20 +1,13 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { jlptQuestions, jlptSections } from "@/lib/jlpt/questions";
-
-interface LeaderboardEntry {
-  rank: number;
-  name: string;
-  score: number;
-  exercises: number;
-  accuracy: string;
-}
+import { jlptSections } from "@/lib/jlpt/questions";
+import { trpc } from "@/lib/trpc/client";
 
 export default function PracticeTestPage() {
   const { data: session, status } = useSession();
@@ -35,10 +28,77 @@ export default function PracticeTestPage() {
   const [prepType, setPrepType] = useState("Latihan baru");
   const [prepSections, setPrepSections] = useState<string[]>([]);
 
-  // Local history state
-  const [history, setHistory] = useState<any[]>([]);
+  // Bookmark review modal states
+  const [selectedQuestionForModal, setSelectedQuestionForModal] = useState<any | null>(null);
+  const [isReviewModalOpen, setIsReviewModalOpen] = useState(false);
 
-  // Authenticate and load history
+  // tRPC Queries
+  const { data: dbHistory = [], refetch: refetchHistory } = trpc.jlptProgress.history.useQuery(undefined, {
+    enabled: isAuthenticated,
+  });
+
+  const { data: leaderboardData = [], isLoading: isLoadingLeaderboard } = trpc.jlptProgress.leaderboard.useQuery(
+    { level: `JLPT ${activeLeaderboardLevel}` },
+    { enabled: isAuthenticated }
+  );
+
+  const { data: dbSections = [] } = trpc.jlptQuestions.sections.useQuery(
+    { level: prepLevel },
+    { enabled: prepLevel !== "Pilih Level" }
+  );
+
+  // Bookmarks list query
+  const { data: dbBookmarks = [], refetch: refetchBookmarks } = trpc.jlptBookmarks.list.useQuery(undefined, {
+    enabled: isAuthenticated,
+  });
+
+  const toggleBookmarkMutation = trpc.jlptBookmarks.toggle.useMutation({
+    onSuccess: () => {
+      refetchBookmarks();
+    },
+    onError: (err) => {
+      alert(`Gagal menghapus penanda: ${err.message}`);
+    }
+  });
+
+  const sectionsList = useMemo(() => {
+    return jlptSections.filter((sec) => dbSections.includes(sec.id));
+  }, [dbSections, prepLevel]);
+
+  const formattedHistory = useMemo(() => {
+    return dbHistory.map((h) => ({
+      id: h.id,
+      level: h.level,
+      sections: h.sections as string[],
+      score: h.scorePercent,
+      date: h.completedAt
+        ? new Date(h.completedAt).toLocaleDateString("id-ID", {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric",
+          })
+        : new Date(h.startedAt).toLocaleDateString("id-ID", {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric",
+          }),
+      type: h.status === "completed" ? "Selesai" : "Belum selesai",
+      status: h.status,
+    }));
+  }, [dbHistory]);
+
+  const startSessionMutation = trpc.jlptProgress.startSession.useMutation({
+    onSuccess: (data) => {
+      localStorage.setItem("jlpt_active_session_id", data.sessionId);
+      setIsModalOpen(false);
+      router.push(`/practice-test/quiz?sessionId=${data.sessionId}`);
+    },
+    onError: (err) => {
+      alert(`Gagal memulai latihan: ${err.message}`);
+    },
+  });
+
+  // Authenticate
   useEffect(() => {
     if (status === "loading") return;
 
@@ -58,13 +118,14 @@ export default function PracticeTestPage() {
 
     setIsAuthenticated(true);
     setUserEmail(localStorage.getItem("userEmail") || "user@domain.com");
-
-    // Load quiz history from localStorage
-    const savedHistory = localStorage.getItem("quizHistory");
-    if (savedHistory) {
-      setHistory(JSON.parse(savedHistory));
-    }
   }, [router, session, status]);
+
+  // Auto-select all sections when loaded
+  useEffect(() => {
+    if (prepLevel !== "Pilih Level" && sectionsList.length > 0 && prepSections.length === 0) {
+      setPrepSections(sectionsList.map(s => s.id));
+    }
+  }, [sectionsList, prepLevel]);
 
   if (!isAuthenticated) {
     return (
@@ -87,47 +148,6 @@ export default function PracticeTestPage() {
     router.push("/login");
   };
 
-  // Mock Leaderboard Data
-  const leaderboards: Record<string, LeaderboardEntry[]> = {
-    N5: [
-      { rank: 1, name: "YooKay", score: 26, exercises: 2, accuracy: "65%" },
-      { rank: 2, name: "Kris Adiwinata", score: 15, exercises: 3, accuracy: "25%" },
-      { rank: 3, name: "Thanh Huyen Tran", score: 13, exercises: 3, accuracy: "22%" },
-      { rank: 4, name: "Nurjanah", score: 13, exercises: 1, accuracy: "65%" },
-      { rank: 5, name: "DaoPham", score: 8, exercises: 1, accuracy: "40%" },
-    ],
-    N4: [
-      { rank: 1, name: "Budi Santoso", score: 45, exercises: 2, accuracy: "90%" },
-      { rank: 2, name: "Ahmad Fauzi", score: 38, exercises: 2, accuracy: "75%" },
-      { rank: 3, name: "Siti Rahma", score: 30, exercises: 3, accuracy: "60%" },
-      { rank: 4, name: "Mega Utami", score: 25, exercises: 1, accuracy: "80%" },
-      { rank: 5, name: "Deni Prasetyo", score: 18, exercises: 2, accuracy: "45%" },
-    ],
-    N3: [
-      { rank: 1, name: "Riki Sensei", score: 120, exercises: 6, accuracy: "98%" },
-      { rank: 2, name: "Dewi Ayu", score: 88, exercises: 4, accuracy: "85%" },
-      { rank: 3, name: "Kenji Sato", score: 72, exercises: 3, accuracy: "90%" },
-      { rank: 4, name: "Eko Pratama", score: 55, exercises: 3, accuracy: "70%" },
-      { rank: 5, name: "Agus Salim", score: 42, exercises: 2, accuracy: "75%" },
-    ],
-    N2: [
-      { rank: 1, name: "Andi Wijaya", score: 95, exercises: 4, accuracy: "92%" },
-      { rank: 2, name: "Yuki Tanaka", score: 82, exercises: 3, accuracy: "88%" },
-      { rank: 3, name: "Hendra Gunawan", score: 60, exercises: 2, accuracy: "80%" },
-    ],
-    N1: [
-      { rank: 1, name: "Rian Hidayat", score: 110, exercises: 5, accuracy: "95%" },
-      { rank: 2, name: "Minami San", score: 95, exercises: 3, accuracy: "90%" },
-    ]
-  };
-
-  // Sections configuration based on imported LearnToWork JLPT bank.
-  const sectionsList = prepLevel === "Pilih Level"
-    ? jlptSections
-    : jlptSections.filter((section) =>
-      jlptQuestions.some((question) => question.level === prepLevel && question.section === section.id)
-    );
-
   // Toggle sections checkbox selection
   const handleToggleSection = (section: string) => {
     if (section === "Semua bagian ujian") {
@@ -148,20 +168,16 @@ export default function PracticeTestPage() {
   // Start Practice
   const handleStartPractice = () => {
     if (prepLevel === "Pilih Level" || prepSections.length === 0) return;
-
-    // Save configuration variables to localStorage to load on the quiz page
-    localStorage.setItem("quizLevel", prepLevel);
-    localStorage.setItem("quizSections", JSON.stringify(prepSections));
-    localStorage.setItem("quizType", prepType);
-
-    setIsModalOpen(false);
-    router.push("/practice-test/quiz");
+    startSessionMutation.mutate({
+      level: prepLevel,
+      sections: prepSections,
+    });
   };
 
   // Filtered History
   const filteredHistory = activeHistoryFilter === "Semua"
-    ? history
-    : history.filter(h => h.level === activeHistoryFilter);
+    ? formattedHistory
+    : formattedHistory.filter(h => h.level === activeHistoryFilter);
 
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col font-sans select-none text-[#1C1C1C] relative">
@@ -325,11 +341,8 @@ export default function PracticeTestPage() {
               <button
                 key={item.lvl}
                 onClick={() => {
-                  const availableSections = jlptSections.filter((section) =>
-                    jlptQuestions.some((question) => question.level === item.lvl && question.section === section.id)
-                  );
                   setPrepLevel(item.lvl);
-                  setPrepSections(availableSections.map(s => s.id));
+                  setPrepSections([]);
                   setIsModalOpen(true);
                 }}
                 className={`group relative p-6 bg-white border border-slate-100 rounded-2xl text-center flex flex-col items-center justify-between gap-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-xs active:scale-98 cursor-pointer ${item.activeColor}`}
@@ -385,7 +398,7 @@ export default function PracticeTestPage() {
 
               {isLeaderboardDropdownOpen && (
                 <div className="absolute right-0 top-[105%] w-24 bg-white border border-slate-100 rounded-xl shadow-lg z-20 py-1 font-bold text-xs">
-                  {Object.keys(leaderboards).map((lvl) => (
+                  {["N5", "N4", "N3", "N2", "N1"].map((lvl) => (
                     <button
                       key={lvl}
                       onClick={() => { setActiveLeaderboardLevel(lvl); setIsLeaderboardDropdownOpen(false); }}
@@ -413,27 +426,35 @@ export default function PracticeTestPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100/30">
-                  {leaderboards[activeLeaderboardLevel].map((entry) => {
-                    // Rank badge style
-                    let rankBg = "bg-slate-100 text-slate-600";
-                    if (entry.rank === 1) rankBg = "bg-amber-100 text-amber-600";
-                    else if (entry.rank === 2) rankBg = "bg-slate-200 text-slate-700";
-                    else if (entry.rank === 3) rankBg = "bg-orange-100 text-orange-600";
+                  {leaderboardData.length === 0 ? (
+                    <tr>
+                      <td colSpan={5} className="px-6 py-10 text-center text-slate-400 font-bold">
+                        Belum ada peringkat untuk level ini. Mulai kuis pertama Anda!
+                      </td>
+                    </tr>
+                  ) : (
+                    leaderboardData.map((entry) => {
+                      // Rank badge style
+                      let rankBg = "bg-slate-100 text-slate-600";
+                      if (entry.rank === 1) rankBg = "bg-amber-100 text-amber-600";
+                      else if (entry.rank === 2) rankBg = "bg-slate-200 text-slate-700";
+                      else if (entry.rank === 3) rankBg = "bg-orange-100 text-orange-600";
 
-                    return (
-                      <tr key={entry.rank} className="hover:bg-white/40 transition-colors">
-                        <td className="px-6 py-4.5">
-                          <span className={`w-6 h-6 rounded-full flex items-center justify-center font-black ${rankBg}`}>
-                            {entry.rank}
-                          </span>
-                        </td>
-                        <td className="px-6 py-4.5 font-black text-slate-800">{entry.name}</td>
-                        <td className="px-6 py-4.5">{entry.score}</td>
-                        <td className="px-6 py-4.5">{entry.exercises}</td>
-                        <td className="px-6 py-4.5 text-[#F97316] font-extrabold">{entry.accuracy}</td>
-                      </tr>
-                    );
-                  })}
+                      return (
+                        <tr key={entry.rank} className="hover:bg-white/40 transition-colors">
+                          <td className="px-6 py-4.5">
+                            <span className={`w-6 h-6 rounded-full flex items-center justify-center font-black ${rankBg}`}>
+                              {entry.rank}
+                            </span>
+                          </td>
+                          <td className="px-6 py-4.5 font-black text-slate-800">{entry.name}</td>
+                          <td className="px-6 py-4.5">{entry.score}</td>
+                          <td className="px-6 py-4.5">{entry.exercises}</td>
+                          <td className="px-6 py-4.5 text-[#F97316] font-extrabold">{entry.accuracy}</td>
+                        </tr>
+                      );
+                    })
+                  )}
                 </tbody>
               </table>
             </div>
@@ -509,8 +530,94 @@ export default function PracticeTestPage() {
                     </div>
                   </div>
                   <div className="flex flex-col items-end gap-1.5">
-                    <span className="text-lg font-black text-[#F97316]">{item.score}%</span>
-                    <span className="px-2 py-0.5 rounded-md text-[9px] font-extrabold uppercase bg-emerald-50 text-emerald-600">Lulus</span>
+                    {item.status === "active" ? (
+                      <Link
+                        href={`/practice-test/quiz?sessionId=${item.id}`}
+                        className="px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-wider bg-[#F97316] text-white hover:bg-[#EA580C] hover:scale-105 transition-all shadow-xs cursor-pointer"
+                      >
+                        Lanjutkan
+                      </Link>
+                    ) : (
+                      <>
+                        <span className="text-lg font-black text-[#F97316]">{item.score}%</span>
+                        <span className={`px-2 py-0.5 rounded-md text-[9px] font-extrabold uppercase ${
+                          item.score >= 60 ? "bg-emerald-50 text-emerald-600" : "bg-rose-50 text-rose-600"
+                        }`}>
+                          {item.score >= 60 ? "Lulus" : "Tidak Lulus"}
+                        </span>
+                      </>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+
+        {/* Soal yang Ditandai (Bookmarks List) */}
+        <section className="flex flex-col gap-5">
+          <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+            <h3 className="text-lg font-black text-slate-800 tracking-tight flex items-center gap-2">
+              <svg className="w-5 h-5 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+              </svg>
+              Soal yang Ditandai
+            </h3>
+            <span className="text-xs font-bold text-slate-400">
+              {dbBookmarks.length} Soal
+            </span>
+          </div>
+
+          {dbBookmarks.length === 0 ? (
+            <div className="bg-white/40 border border-slate-100/40 backdrop-blur-md rounded-2xl p-12 flex flex-col items-center justify-center text-center gap-4">
+              <div className="w-16 h-16 rounded-full bg-slate-50/50 border border-slate-100/30 flex items-center justify-center text-slate-400">
+                <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+                </svg>
+              </div>
+              <h5 className="text-xs font-black text-slate-700 uppercase tracking-widest">Belum ada penanda</h5>
+              <p className="text-[11px] text-slate-400 max-w-xs font-semibold leading-relaxed">
+                Anda belum menandai soal apa pun. Bookmark soal saat mengerjakan latihan kuis untuk menyimpannya di sini.
+              </p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {dbBookmarks.map((item) => (
+                <div key={item.question.id} className="bg-white/40 border border-slate-100/40 backdrop-blur-md rounded-2xl p-5 flex flex-col justify-between gap-4 transition-all hover:bg-white/60 hover:-translate-y-0.5 shadow-xs">
+                  <div className="flex flex-col gap-2.5">
+                    <div className="flex items-center gap-2">
+                      <span className="px-2 py-0.5 bg-[#F97316]/10 text-[#F97316] rounded-md text-[9px] font-black uppercase tracking-wider">
+                        {item.question.level}
+                      </span>
+                      <span className="px-2 py-0.5 bg-slate-100 text-slate-600 rounded-md text-[9px] font-black uppercase tracking-wider">
+                        {item.question.section}
+                      </span>
+                    </div>
+                    <p className="text-xs font-bold text-slate-750 line-clamp-3 leading-relaxed">
+                      {item.question.questionText}
+                    </p>
+                    {item.note && (
+                      <div className="p-2.5 bg-amber-50/60 rounded-xl border border-amber-100/40 text-[10px] text-amber-800 font-semibold leading-relaxed">
+                        <strong className="font-bold">Catatan:</strong> {item.note}
+                      </div>
+                    )}
+                  </div>
+                  <div className="flex items-center gap-3 border-t border-slate-100/40 pt-3">
+                    <button
+                      onClick={() => {
+                        setSelectedQuestionForModal(item.question);
+                        setIsReviewModalOpen(true);
+                      }}
+                      className="px-4 py-2 rounded-xl bg-slate-950 text-white font-extrabold text-[10px] uppercase tracking-wider hover:bg-slate-900 transition-colors cursor-pointer"
+                    >
+                      Ulas Soal
+                    </button>
+                    <button
+                      onClick={() => toggleBookmarkMutation.mutate({ questionId: item.question.id })}
+                      className="px-4 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-500 font-extrabold text-[10px] uppercase tracking-wider transition-colors cursor-pointer"
+                    >
+                      Hapus
+                    </button>
                   </div>
                 </div>
               ))}
@@ -518,6 +625,111 @@ export default function PracticeTestPage() {
           )}
         </section>
       </main>
+
+      {/* ==================== BOOKMARK REVIEW MODAL ==================== */}
+      {isReviewModalOpen && selectedQuestionForModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div 
+            onClick={() => {
+              setIsReviewModalOpen(false);
+              setSelectedQuestionForModal(null);
+            }} 
+            className="absolute inset-0 bg-[#111827]/60 backdrop-blur-xs transition-all duration-300 animate-fadeIn" 
+          />
+          <div className="bg-white rounded-3xl w-full max-w-lg p-6 sm:p-8 shadow-2xl relative z-10 animate-scaleUp flex flex-col gap-5">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+              <div className="flex items-center gap-2">
+                <span className="px-2 py-0.5 bg-[#F97316]/10 text-[#F97316] rounded-md text-[9px] font-black uppercase tracking-wider">
+                  {selectedQuestionForModal.level}
+                </span>
+                <span className="px-2 py-0.5 bg-slate-100 text-slate-600 rounded-md text-[9px] font-black uppercase tracking-wider">
+                  {selectedQuestionForModal.section}
+                </span>
+              </div>
+              <button
+                onClick={() => {
+                  setIsReviewModalOpen(false);
+                  setSelectedQuestionForModal(null);
+                }}
+                className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+
+            <div className="flex flex-col gap-4 overflow-y-auto max-h-[60vh] pr-1">
+              <div className="p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                <p className="text-sm sm:text-base font-bold text-slate-800 leading-relaxed text-balance text-left">
+                  {selectedQuestionForModal.questionText}
+                </p>
+              </div>
+
+              {selectedQuestionForModal.audioUrl && (
+                <div className="p-3 bg-slate-50 rounded-xl border border-slate-100">
+                  <audio controls preload="metadata" src={selectedQuestionForModal.audioUrl} className="w-full" />
+                </div>
+              )}
+
+              {selectedQuestionForModal.imageUrls && (selectedQuestionForModal.imageUrls as string[]).length > 0 && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {(selectedQuestionForModal.imageUrls as string[]).map((imgUrl) => (
+                    <img key={imgUrl} src={imgUrl} alt="" className="w-full rounded-xl object-contain border border-slate-100 max-h-48 bg-white" />
+                  ))}
+                </div>
+              )}
+
+              <div className="flex flex-col gap-2">
+                <span className="text-[10px] font-black text-slate-400 uppercase tracking-wider text-left">Pilihan Jawaban:</span>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {(selectedQuestionForModal.options as string[]).map((opt, optIdx) => {
+                    const isCorrect = opt === selectedQuestionForModal.correctAnswer;
+                    return (
+                      <div
+                        key={opt}
+                        className={`px-4 py-3 rounded-xl flex items-center gap-3 text-xs sm:text-sm font-semibold border ${
+                          isCorrect
+                            ? "border-emerald-200 bg-emerald-50/40 text-emerald-800 font-extrabold"
+                            : "border-slate-100 bg-white text-slate-600"
+                        }`}
+                      >
+                        <div className={`w-5.5 h-5.5 rounded-full border flex items-center justify-center shrink-0 font-black text-[9px] ${
+                          isCorrect
+                            ? "border-emerald-500 bg-emerald-500 text-white"
+                            : "border-slate-200 bg-slate-50 text-slate-400"
+                        }`}>
+                          {optIdx + 1}
+                        </div>
+                        <span>{opt}</span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="border-t border-slate-100 pt-4 flex flex-col gap-1.5 text-left">
+                <span className="text-[10px] font-black text-[#F97316] uppercase tracking-wider">Pembahasan:</span>
+                <p className="text-xs font-semibold text-slate-600 leading-relaxed bg-orange-50/30 p-3.5 rounded-xl border border-orange-100/30 whitespace-pre-line">
+                  {selectedQuestionForModal.explanation}
+                </p>
+              </div>
+            </div>
+
+            <div className="border-t border-slate-100 pt-4 flex justify-end">
+              <button
+                onClick={() => {
+                  setIsReviewModalOpen(false);
+                  setSelectedQuestionForModal(null);
+                }}
+                className="px-5 py-2.5 rounded-xl bg-slate-950 hover:bg-slate-900 text-white font-extrabold text-xs uppercase tracking-wider transition-colors cursor-pointer"
+              >
+                Selesai Ulas
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* ==================== 3. DETAILED LEVEL SELECTION MODAL ==================== */}
       {isModalOpen && (

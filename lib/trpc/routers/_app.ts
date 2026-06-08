@@ -7,6 +7,9 @@ import { statsRouter } from "./stats";
 import { questionNotesRouter } from "./question_notes";
 import { studyStreaksRouter } from "./study_streaks";
 import { adminRouter } from "./admin";
+import { jlptQuestionsRouter } from "./jlpt_questions";
+import { jlptProgressRouter } from "./jlpt_progress";
+import { jlptBookmarksRouter } from "./jlpt_bookmarks";
 
 export const appRouter = router({
   questions: questionsRouter,
@@ -17,6 +20,10 @@ export const appRouter = router({
   questionNotes: questionNotesRouter,
   studyStreaks: studyStreaksRouter,
   admin: adminRouter,
+  jlptQuestions: jlptQuestionsRouter,
+  jlptProgress: jlptProgressRouter,
+  jlptBookmarks: jlptBookmarksRouter,
 });
 
 export type AppRouter = typeof appRouter;
+

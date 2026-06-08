@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { jlptQuestions } from "@/lib/jlpt/questions";
+import { trpc } from "@/lib/trpc/client";
 
 interface Question {
   id: string;
@@ -20,414 +20,175 @@ interface Question {
   source?: string;
 }
 
-const QUESTIONS_PER_SECTION = 5;
+function BookmarkButton({ questionId }: { questionId: string }) {
+  const utils = trpc.useUtils();
+  const { data: isBookmarked = false } = trpc.jlptBookmarks.isBookmarked.useQuery({ questionId });
+  const toggleMutation = trpc.jlptBookmarks.toggle.useMutation({
+    onSuccess: () => {
+      utils.jlptBookmarks.isBookmarked.invalidate({ questionId });
+    },
+  });
 
-function shuffleQuestions<T>(items: T[]): T[] {
-  return [...items].sort(() => Math.random() - 0.5);
+  return (
+    <button
+      onClick={() => toggleMutation.mutate({ questionId })}
+      disabled={toggleMutation.isPending}
+      className={`shrink-0 rounded-lg p-2 transition-all border cursor-pointer ${
+        isBookmarked
+          ? "bg-orange-50 border-orange-200 text-[#F97316]"
+          : "bg-white border-slate-200 text-slate-400 hover:text-slate-600"
+      }`}
+      title={isBookmarked ? "Hapus dari Bookmark" : "Simpan ke Bookmark"}
+    >
+      <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+        {isBookmarked ? (
+          <path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z" />
+        ) : (
+          <path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2zm0 15l-5-2.18L7 18V5h10v13z" />
+        )}
+      </svg>
+    </button>
+  );
 }
 
 export default function QuizPage() {
   const router = useRouter();
   const [isAuthenticated, setIsAuthenticated] = useState(false);
-  
-  // Quiz parameters from state/localstorage
-  const [level, setLevel] = useState("JLPT N3");
-  const [sections, setSections] = useState<string[]>(["Kosakata"]);
-  const [quizType, setQuizType] = useState("Latihan baru");
+  const [sessionId, setSessionId] = useState<string | null>(null);
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
   const [userEmail, setUserEmail] = useState("user@domain.com");
 
-  // Timer state (adjusted dynamically based on selected sections)
+  // Timer state
   const [timeLeft, setTimeLeft] = useState(1200);
+  const [timeSpent, setTimeSpent] = useState(0);
   const [isTimeUp, setIsTimeUp] = useState(false);
 
   // Selected Answers: Map of question ID -> chosen option
   const [selectedAnswers, setSelectedAnswers] = useState<Record<string, string>>({});
   
-  // Navigation
+  // Navigation & UI state
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
   const [confirmSubmitOpen, setConfirmSubmitOpen] = useState(false);
   const [resultsOpen, setResultsOpen] = useState(false);
   const [isWindowBlurred, setIsWindowBlurred] = useState(false);
 
-  // 40 Authentic JLPT N3 Questions partitioned across sections
-  const legacyQuestions = [
-    // --- SECTION 1: KOSAKATA (Vocabulary - 20 Questions) ---
-    {
-      id: 1,
-      text: "先生に( ) を褒められて、嬉しかった。",
-      options: ["案", "目的", "理由", "努力"],
-      correctAnswer: "努力",
-      explanation: "努力 (doryoku) berarti 'usaha/kerja keras'. Kalimat: 'Saya senang dipuji oleh guru atas usaha keras saya.'",
-      section: "Kosakata"
-    },
-    {
-      id: 2,
-      text: "彼は( ) 毎日ジョギングを続けている。",
-      options: ["欠かさず", "たまたま", "多少", "案外"],
-      correctAnswer: "欠かさず",
-      explanation: "欠かさず (kakasazu) berarti 'tanpa absen/selalu'. Kalimat: 'Dia terus melakukan jogging setiap hari tanpa absen.'",
-      section: "Kosakata"
-    },
-    {
-      id: 3,
-      text: "部屋を( ) にして、客を迎える。",
-      options: ["正直", "意外", "清潔", "相当"],
-      correctAnswer: "清潔",
-      explanation: "清潔 (seiketsu) berarti 'bersih/higienis'. Kalimat: 'Menjadikan kamar bersih lalu menyambut tamu.'",
-      section: "Kosakata"
-    },
-    {
-      id: 4,
-      text: "暗いので、部屋の( ) をつけましょう。",
-      options: ["穴", "嵐", "明かり", "跡"],
-      correctAnswer: "明かり",
-      explanation: "明かり (akari) berarti 'cahaya/lampu'. Kalimat: 'Karena gelap, mari nyalakan lampu kamar.'",
-      section: "Kosakata"
-    },
-    {
-      id: 5,
-      text: "階段を急いで登ったので、( ) が切れた。",
-      options: ["胃", "息", "明かり", "汗"],
-      correctAnswer: "息",
-      explanation: "息 (iki) berarti 'nafas'. Iki ga kireru berarti 'nafas terengah-engah'. Kalimat: 'Karena naik tangga dengan tergesa-gesa, nafas saya terengah-engah.'",
-      section: "Kosakata"
-    },
-    {
-      id: 6,
-      text: "昔の( ) を大切にしている。",
-      options: ["思い出", "恩", "笑顔", "おなか"],
-      correctAnswer: "思い出",
-      explanation: "思い出 (omoide) berarti 'kenangan'. Kalimat: 'Saya sangat menghargai kenangan masa lalu.'",
-      section: "Kosakata"
-    },
-    {
-      id: 7,
-      text: "プロの( ) になるのが私の夢です。",
-      options: ["学者", "画家", "会計", "歌手"],
-      correctAnswer: "歌手",
-      explanation: "歌手 (kashu) berarti 'penyanyi'. Kalimat: 'Mimpi saya adalah menjadi penyanyi profesional.'",
-      section: "Kosakata"
-    },
-    {
-      id: 8,
-      text: "彼はしけんで素晴らしい( ) を収めた。",
-      options: ["精神", "正式", "成績", "成功"],
-      correctAnswer: "成績",
-      explanation: "成績 (seiseki) berarti 'nilai/prestasi'. Kalimat: 'Dia memperoleh nilai luar biasa di ujian.'",
-      section: "Kosakata"
-    },
-    {
-      id: 9,
-      text: "私は大学で日本の経済を( ) しています。",
-      options: ["選択", "専攻", "専門", "選挙"],
-      correctAnswer: "専攻",
-      explanation: "専攻 (senkou) berarti 'jurusan/mengambil spesialisasi'. Kalimat: 'Saya mengambil jurusan ekonomi Jepang di universitas.'",
-      section: "Kosakata"
-    },
-    {
-      id: 10,
-      text: "自分の( ) 外のことは、よくわかりません。",
-      options: ["専用", "専攻", "専門", "専念"],
-      correctAnswer: "専門",
-      explanation: "専門 (senmon) berarti 'keahlian/bidang spesialisasi'. Kalimat: 'Saya kurang paham hal-hal di luar bidang spesialisasi saya.'",
-      section: "Kosakata"
-    },
-    {
-      id: 11,
-      text: "将来の( ) について、先生と面談した。",
-      options: ["進路", "線路", "通路", "道路"],
-      correctAnswer: "進路",
-      explanation: "進路 (shinro) berarti 'jalur masa depan/pilihan karier'. Kalimat: 'Saya berdiskusi dengan guru mengenai pilihan karier masa depan.'",
-      section: "Kosakata"
-    },
-    {
-      id: 12,
-      text: "レストランで( ) を払ってから店を出た。",
-      options: ["資金", "代金", "借金", "費用"],
-      correctAnswer: "代金",
-      explanation: "代金 (daikin) berarti 'biaya/harga pembayaran'. Kalimat: 'Setelah membayar biaya makanan di restoran, saya keluar dari toko.'",
-      section: "Kosakata"
-    },
-    {
-      id: 13,
-      text: "彼の新しい作品は、今世界中から( ) されている。",
-      options: ["宣伝", "調査", "注文", "注目"],
-      correctAnswer: "注目",
-      explanation: "注目 (chuumoku) berarti 'perhatian/sorotan'. Kalimat: 'Karya terbarunya kini sedang mendapatkan perhatian dari seluruh dunia.'",
-      section: "Kosakata"
-    },
-    {
-      id: 14,
-      text: "彼は( ) に自分の意見を曲げない性格だ。",
-      options: ["伝統的", "徹底的", "適度的", "典型的"],
-      correctAnswer: "徹底的",
-      explanation: "徹底的 (tetteiteki) berarti 'konsisten/menyeluruh/keras kepala'. Kalimat: 'Dia memiliki kepribadian yang keras kepala tidak mau mengubah opininya secara konsisten.'",
-      section: "Kosakata"
-    },
-    {
-      id: 15,
-      text: "台風の影響で農作物に大きな( ) が出た。",
-      options: ["犯罪", "否定", "犯人", "被害"],
-      correctAnswer: "被害",
-      explanation: "被害 (higai) berarti 'kerusakan/kerugian'. Kalimat: 'Akibat badai topan, kerugian besar terjadi pada hasil pertanian.'",
-      section: "Kosakata"
-    },
-    {
-      id: 16,
-      text: "彼は( ) から勉強熱心で、成績も良かった。",
-      options: ["不安", "平等", "普通", "普段"],
-      correctAnswer: "普段",
-      explanation: "普段 (fudan) berarti 'sehari-hari/biasanya'. Kalimat: 'Biasanya dia sangat rajin belajar, makanya nilainya bagus.'",
-      section: "Kosakata"
-    },
-    {
-      id: 17,
-      text: "弟は今、新しいゲームに( ) になっている。",
-      options: ["夢中", "無理", "勇気", "無駄"],
-      correctAnswer: "夢中",
-      explanation: "夢中 (muchuu) berarti 'tergila-gila/sangat menyukai'. Kalimat: 'Adik saya saat ini sedang tergila-gila dengan game baru.'",
-      section: "Kosakata"
-    },
-    {
-      id: 18,
-      text: "大雨の影響で、川の水が( ) ている。",
-      options: ["流して", "零れて", "汚れて", "流れて"],
-      correctAnswer: "汚れて",
-      explanation: "汚れて (yogorete) berarti 'menjadi kotor'. Kalimat: 'Akibat hujan deras, air sungai menjadi kotor.'",
-      section: "Kosakata"
-    },
-    {
-      id: 19,
-      text: "この薬は頭痛によく( ) 。",
-      options: ["気付きます", "聴きます", "訊きます", "効きます"],
-      correctAnswer: "効きます",
-      explanation: "効きます (kikimasu) berarti 'mujarab/berkhasiat'. Kalimat: 'Obat ini sangat berkhasiat untuk sakit kepala.'",
-      section: "Kosakata"
-    },
-    {
-      id: 20,
-      text: "事故の状況を( ) に警察に伝えた。",
-      options: ["慎重", "適切", "正確", "豪華"],
-      correctAnswer: "正確",
-      explanation: "正確 (seikaku) berarti 'akurat/tepat'. Kalimat: 'Saya menyampaikan situasi kecelakaan secara akurat kepada polisi.'",
-      section: "Kosakata"
-    },
-
-    // --- SECTION 2: TATA BAHASA (Grammar - 10 Questions) ---
-    {
-      id: 21,
-      text: "旅行に( ) なら、カメラを持っていったほうがいい。",
-      options: ["行く", "行ったら", "行くの", "行けば"],
-      correctAnswer: "行くの",
-      explanation: "行くのなら (ikuno nara) berarti 'jika akan pergi...'. Menunjukkan pengandaian bersyarat. Kalimat: 'Jika Anda akan pergi berwisata, sebaiknya membawa kamera.'",
-      section: "Tata bahasa"
-    },
-    {
-      id: 22,
-      text: "彼は病気( ) 、学校を休んだ。",
-      options: ["のために", "のに", "からには", "ついでに"],
-      correctAnswer: "のために",
-      explanation: "のために (no tame ni) menyatakan sebab/alasan terjadinya suatu hal yang bersifat objektif/negatif. Kalimat: 'Dia tidak masuk sekolah karena sakit.'",
-      section: "Tata bahasa"
-    },
-    {
-      id: 23,
-      text: "この本は子供( ) 書かれたものです。",
-      options: ["にとって", "にむけて", "によって", "にたいして"],
-      correctAnswer: "にむけて",
-      explanation: "に向けて (ni mukete) berarti 'ditujukan/ditargetkan untuk'. Kalimat: 'Buku ini ditulis dan ditujukan untuk anak-anak.'",
-      section: "Tata bahasa"
-    },
-    {
-      id: 24,
-      text: "日本語が上手になる( ) 、毎日練習しています。",
-      options: ["ように", "ために", "つもりで", "はずで"],
-      correctAnswer: "ように",
-      explanation: "ように (youni) menyatakan tujuan/harapan 'supaya' (biasanya diikuti kata kerja potensial/kondisional). Kalimat: 'Agar mahir berbahasa Jepang, saya berlatih setiap hari.'",
-      section: "Tata bahasa"
-    },
-    {
-      id: 25,
-      text: "雨が降り( ) だから、傘を持っていこう。",
-      options: ["やすい", "そう", "がち", "みたい"],
-      correctAnswer: "そう",
-      explanation: "そう (sou) dilekatkan pada akar kata kerja (furi-sou) menyatakan perkiraan subjektif 'kelihatannya akan'. Kalimat: 'Karena kelihatannya akan turun hujan, mari bawa payung.'",
-      section: "Tata bahasa"
-    },
-    {
-      id: 26,
-      text: "先輩にお酒を( ) 。",
-      options: ["飲ませました", "飲まれました", "飲ませられました", "飲めました"],
-      correctAnswer: "飲ませられました",
-      explanation: "飲ませられました (nomaseraremashita) adalah bentuk kausatif-pasif yang menyatakan keterpaksaan 'dipaksa minum'. Kalimat: 'Saya dipaksa minum alkohol oleh senior.'",
-      section: "Tata bahasa"
-    },
-    {
-      id: 27,
-      text: "先生に作文を( ) 。",
-      options: ["直していただきました", "直してあげました", "直してくれました", "直してもらいました"],
-      correctAnswer: "直していただきました",
-      explanation: "直していただきました (naoshite itadakimashita) bentuk sopan merendahkan diri atas kebaikan atasan. Kalimat: 'Karangan saya telah dikoreksi oleh guru.'",
-      section: "Tata bahasa"
-    },
-    {
-      id: 28,
-      text: "いくら練習( ) 、なかなか上手にならない。",
-      options: ["しても", "すれば", "したら", "するなら"],
-      correctAnswer: "しても",
-      explanation: "いくら ... ても (ikura ... temo) bermakna 'meskipun seberapa keras pun ...'. Kalimat: 'Meski seberapa sering pun berlatih, saya tidak kunjung mahir.'",
-      section: "Tata bahasa"
-    },
-    {
-      id: 29,
-      text: "会議は午後３時から行われる( ) になっています。",
-      options: ["こと", "よう", "もの", "わけ"],
-      correctAnswer: "こと",
-      explanation: "ことになっている (koto ni natte iru) menyatakan ketentuan, jadwal, aturan, atau kesepakatan formal. Kalimat: 'Rapat dijadwalkan untuk dilaksanakan mulai jam 3 sore.'",
-      section: "Tata bahasa"
-    },
-    {
-      id: 30,
-      text: "窓を( ) まま、寝てしまった。",
-      options: ["開ける", "開けた", "開けて", "開けたら"],
-      correctAnswer: "開けた",
-      explanation: "たまま (ta mama) bermakna membiarkan kondisi sesuatu dalam keadaan tersebut tanpa perubahan. Kalimat: 'Saya tertidur dengan membiarkan jendela terbuka.'",
-      section: "Tata bahasa"
-    },
-
-    // --- SECTION 3: KANJI (Kanji & Reading - 10 Questions) ---
-    {
-      id: 31,
-      text: "昨日は友達と 映画 を見ました。 (Kanji: 映画)",
-      options: ["えいが", "えいか", "えが", "えい画"],
-      correctAnswer: "えいが",
-      explanation: "映画 dibaca えいが (eiga) yang berarti film.",
-      section: "Kanji"
-    },
-    {
-      id: 32,
-      text: "この料理はとても 辛い です。 (Kanji: 辛い)",
-      options: ["あまい", "からい", "しおからい", "にがい"],
-      correctAnswer: "からい",
-      explanation: "辛い dibaca からい (karai) yang berarti pedas.",
-      section: "Kanji"
-    },
-    {
-      id: 33,
-      text: "彼女は 英語 の先生です。 (Kanji: 英語)",
-      options: ["えいご", "えいごう", "えご", "えい語"],
-      correctAnswer: "えいご",
-      explanation: "英語 dibaca えいご (eigo) yang berarti bahasa Inggris.",
-      section: "Kanji"
-    },
-    {
-      id: 34,
-      text: "健康のために毎日 歩いて います。 (Kanji: 歩いて)",
-      options: ["はしって", "あるいて", "およいで", "のぼって"],
-      correctAnswer: "あるいて",
-      explanation: "歩いて dibaca あるいて (aruite) dari kata 歩く (aruku) yang berarti berjalan kaki.",
-      section: "Kanji"
-    },
-    {
-      id: 35,
-      text: "駅の近くに新しい 図書館 ができました。 (Kanji: 図書館)",
-      options: ["とうしょかん", "としょかん", "としょけん", "どうしょかん"],
-      correctAnswer: "としょかん",
-      explanation: "図書館 dibaca としょかん (toshokan) yang berarti perpustakaan.",
-      section: "Kanji"
-    },
-    {
-      id: 36,
-      text: "日本語の 漢字 は難しいですね。 (Kanji: 漢字)",
-      options: ["かんじ", "かな", "かたかな", "かんし"],
-      correctAnswer: "かんじ",
-      explanation: "漢字 dibaca かんじ (kanji) yang berarti huruf Kanji.",
-      section: "Kanji"
-    },
-    {
-      id: 37,
-      text: "来週から新しい 授業 が始まります。 (Kanji: 授業)",
-      options: ["じゅぎょう", "じゅぎょ", "じゅうぎょう", "じょぎょう"],
-      correctAnswer: "じゅぎょう",
-      explanation: "授業 dibaca じゅぎょう (jugyou) yang berarti pelajaran atau perkuliahan.",
-      section: "Kanji"
-    },
-    {
-      id: 38,
-      text: "先生に日本語で 手紙 を書きました。 (Kanji: 手紙)",
-      options: ["てがみ", "てかみ", "しゅし", "てがみ紙"],
-      correctAnswer: "てがみ",
-      explanation: "手紙 dibaca てがみ (tegami) yang berarti surat.",
-      section: "Kanji"
-    },
-    {
-      id: 39,
-      text: "日本の料理は 世界 で人気があります。 (Kanji: 世界)",
-      options: ["せかい", "せいかい", "せがい", "せいがい"],
-      correctAnswer: "せかい",
-      explanation: "世界 dibaca せかい (sekai) yang berarti dunia.",
-      section: "Kanji"
-    },
-    {
-      id: 40,
-      text: "この建物には大きな 窓 があります。 (Kanji: 窓)",
-      options: ["まど", "かべ", "ドア", "ゆか"],
-      correctAnswer: "まど",
-      explanation: "窓 dibaca まど (mado) yang berarti jendela.",
-      section: "Kanji"
-    }
-  ];
-
-  const questions: Question[] = useMemo(() => {
-    return sections.flatMap((section) => {
-      const sectionQuestions = jlptQuestions.filter(
-        (question) => question.level === level && question.section === section
-      );
-
-      return shuffleQuestions(sectionQuestions).slice(0, QUESTIONS_PER_SECTION);
-    });
-  }, [level, sections]);
-
-  // Auth and state loading
+  // Load active session from URL or localStorage
   useEffect(() => {
     const isLoggedIn = localStorage.getItem("isLoggedIn");
     if (isLoggedIn !== "true") {
       router.push("/login");
+      return;
+    }
+    setIsAuthenticated(true);
+
+    const email = localStorage.getItem("userEmail");
+    if (email) setUserEmail(email);
+
+    // Get sessionId from URL params or localStorage
+    const params = new URLSearchParams(window.location.search);
+    const urlSessionId = params.get("sessionId");
+    const activeId = urlSessionId || localStorage.getItem("jlpt_active_session_id");
+
+    if (activeId) {
+      setSessionId(activeId);
+      if (!urlSessionId) {
+        window.history.replaceState(null, "", `/practice-test/quiz?sessionId=${activeId}`);
+      }
     } else {
-      setIsAuthenticated(true);
-      
-      // Load configuration from localStorage
-      const savedLevel = localStorage.getItem("quizLevel");
-      const savedSections = localStorage.getItem("quizSections");
-      const savedType = localStorage.getItem("quizType");
-      
-      if (savedLevel) setLevel(savedLevel);
-      if (savedSections) {
-        const parsed = JSON.parse(savedSections);
-        setSections(parsed);
-        // Calculate timer dynamically: 20 minutes per checked section
-        setTimeLeft(parsed.length * 1200);
-      }
-      if (savedType) setQuizType(savedType);
-      
-      const email = localStorage.getItem("userEmail");
-      if (email) setUserEmail(email);
-      
-      // Close sidebar by default on mobile screens (width < 768)
-      if (typeof window !== "undefined" && window.innerWidth < 768) {
-        setIsSidebarOpen(false);
-      }
+      router.push("/practice-test");
+    }
+
+    // Close sidebar by default on mobile screens (width < 768)
+    if (typeof window !== "undefined" && window.innerWidth < 768) {
+      setIsSidebarOpen(false);
     }
   }, [router]);
 
+  // Query to resume session
+  const { data: resumedData, isLoading: isLoadingResume } = trpc.jlptProgress.resumeSession.useQuery(
+    { sessionId: sessionId! },
+    {
+      enabled: !!sessionId,
+      retry: false,
+    }
+  );
+
+  const questions: Question[] = useMemo(() => {
+    if (!resumedData) return [];
+    return resumedData.questions.map((q) => ({
+      id: q.id,
+      level: q.level,
+      text: q.questionText,
+      options: q.options,
+      correctAnswer: q.correctAnswer,
+      explanation: q.explanation,
+      section: q.section,
+      course: q.course ?? undefined,
+      sourceUrl: q.sourceUrl ?? undefined,
+      audioUrl: q.audioUrl ?? undefined,
+      imageUrls: (q.imageUrls as string[]) ?? undefined,
+      source: q.dataSource ?? undefined,
+    }));
+  }, [resumedData]);
+
+  const level = resumedData?.session.level || "JLPT N3";
+  const sections = useMemo(() => {
+    return (resumedData?.session.sections as string[]) || ["Kosakata"];
+  }, [resumedData]);
+
+  const isPageLoading = isLoadingResume || !sessionId;
+
+  // Mutations
+  const submitAnswerMutation = trpc.jlptProgress.submitAnswer.useMutation();
+  const completeSessionMutation = trpc.jlptProgress.completeSession.useMutation({
+    onSuccess: () => {
+      localStorage.removeItem("jlpt_active_session_id");
+      setResultsOpen(true);
+    },
+    onError: (err) => {
+      alert(`Gagal menyelesaikan sesi: ${err.message}`);
+    }
+  });
+
+  // Populate resumed session state when loaded
+  useEffect(() => {
+    if (resumedData) {
+      const initialAnswers: Record<string, string> = {};
+      resumedData.answers.forEach((ans) => {
+        if (ans.chosenAnswer) {
+          initialAnswers[ans.questionId] = ans.chosenAnswer;
+        }
+      });
+      setSelectedAnswers(initialAnswers);
+
+      // Find the first section that has unanswered questions to resume from
+      const sectionList = (resumedData.session.sections as string[]) || [];
+      let firstUncompletedStep = 0;
+      for (let i = 0; i < sectionList.length; i++) {
+        const sec = sectionList[i];
+        const secQuestions = resumedData.questions.filter((q) => q.section === sec);
+        const answeredInSec = secQuestions.filter((q) => !!initialAnswers[q.id]).length;
+        if (answeredInSec < secQuestions.length) {
+          firstUncompletedStep = i;
+          break;
+        }
+      }
+      setCurrentStepIndex(firstUncompletedStep);
+
+      const dbSpent = resumedData.session.timeSpentSeconds || 0;
+      const totalLimit = sectionList.length * 1200;
+      setTimeSpent(dbSpent);
+      setTimeLeft(Math.max(0, totalLimit - dbSpent));
+    }
+  }, [resumedData]);
+
   // Timer countdown hook
   useEffect(() => {
-    if (!isAuthenticated || resultsOpen) return;
+    if (!isAuthenticated || resultsOpen || isPageLoading) return;
 
     if (timeLeft <= 0) {
       setIsTimeUp(true);
-      handleForceSubmit(); // Auto-submit when time is up
+      handleForceSubmit();
       return;
     }
 
@@ -436,19 +197,28 @@ export default function QuizPage() {
     }, 1000);
 
     return () => clearInterval(timer);
-  }, [timeLeft, isAuthenticated, resultsOpen]);
+  }, [timeLeft, isAuthenticated, resultsOpen, isPageLoading]);
 
-  // Security Protections Hook (Disable Copy, Paste, Print, Save, Screenshot on focus loss)
+  // Time spent counter hook
   useEffect(() => {
-    if (!isAuthenticated || resultsOpen) return;
+    if (!isAuthenticated || resultsOpen || isPageLoading) return;
 
-    // 1. Disable Context Menu (Right Click)
+    const timer = setInterval(() => {
+      setTimeSpent(prev => prev + 1);
+    }, 1000);
+
+    return () => clearInterval(timer);
+  }, [isAuthenticated, resultsOpen, isPageLoading]);
+
+  // Security Protections Hook
+  useEffect(() => {
+    if (!isAuthenticated || resultsOpen || isPageLoading) return;
+
     const handleContextMenu = (e: MouseEvent) => {
       e.preventDefault();
       alert("Peringatan Keamanan: Klik kanan dinonaktifkan untuk melindungi kerahasiaan soal ujian.");
     };
 
-    // 2. Disable Clipboard actions (Copy, Cut, Paste, Drag)
     const handleClipboard = (e: ClipboardEvent) => {
       e.preventDefault();
     };
@@ -457,50 +227,43 @@ export default function QuizPage() {
       e.preventDefault();
     };
 
-    // 3. Disable Keyboard Shortcuts (Ctrl+C, V, X, P, S, U, F12, PrintScreen)
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "PrintScreen") {
         e.preventDefault();
         if (typeof navigator !== "undefined" && navigator.clipboard) {
-          navigator.clipboard.writeText(""); // Clear clipboard to prevent screenshot leaking
+          navigator.clipboard.writeText("");
         }
         alert("Peringatan Keamanan: Tangkapan layar (Screenshot) dilarang selama ujian.");
       }
 
       const isCtrlOrCmd = e.ctrlKey || e.metaKey;
       if (isCtrlOrCmd) {
-        // Copy, Paste, Cut
         if (["c", "v", "x", "C", "V", "X"].includes(e.key)) {
           e.preventDefault();
           return;
         }
-        // Print (Ctrl+P)
         if (e.key === "p" || e.key === "P") {
           e.preventDefault();
           alert("Peringatan Keamanan: Pencetakan lembar ujian (Print) dinonaktifkan.");
           return;
         }
-        // Save/Download (Ctrl+S)
         if (e.key === "s" || e.key === "S") {
           e.preventDefault();
           alert("Peringatan Keamanan: Pengunduhan halaman kuis (Save/Download) dinonaktifkan.");
           return;
         }
-        // View Source (Ctrl+U)
         if (e.key === "u" || e.key === "U") {
           e.preventDefault();
           return;
         }
       }
 
-      // DevTools (F12)
       if (e.key === "F12") {
         e.preventDefault();
         return;
       }
     };
 
-    // 4. Blur & Lock Screen on window focus loss (Anti-Screenshot Snipper tool / multi-tab)
     const handleBlur = () => {
       setIsWindowBlurred(true);
     };
@@ -509,7 +272,6 @@ export default function QuizPage() {
       setIsWindowBlurred(false);
     };
 
-    // 5. Inject media query print blocker
     const printBlockerStyle = document.createElement("style");
     printBlockerStyle.id = "quiz-print-blocker";
     printBlockerStyle.innerHTML = `
@@ -520,7 +282,6 @@ export default function QuizPage() {
     `;
     document.head.appendChild(printBlockerStyle);
 
-    // Register all listeners
     document.addEventListener("contextmenu", handleContextMenu);
     document.addEventListener("copy", handleClipboard);
     document.addEventListener("cut", handleClipboard);
@@ -545,10 +306,20 @@ export default function QuizPage() {
         injectedStyle.remove();
       }
     };
-  }, [isAuthenticated, resultsOpen]);
+  }, [isAuthenticated, resultsOpen, isPageLoading]);
 
-  if (!isAuthenticated) {
-    return <div className="min-h-screen bg-slate-50" />;
+  if (!isAuthenticated || isPageLoading) {
+    return (
+      <div className="min-h-screen bg-slate-50 flex items-center justify-center font-sans">
+        <div className="flex flex-col items-center gap-3">
+          <svg className="animate-spin h-8 w-8 text-[#F97316]" fill="none" viewBox="0 0 24 24">
+            <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+            <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+          </svg>
+          <span className="text-xs font-bold text-slate-500">Memuat sesi kuis...</span>
+        </div>
+      </div>
+    );
   }
 
   // Format Timer
@@ -560,10 +331,24 @@ export default function QuizPage() {
 
   // Option selection
   const handleSelectOption = (questionId: string, option: string) => {
+    const q = questions.find(item => item.id === questionId);
+    const isCorrect = q ? q.correctAnswer === option : false;
+
     setSelectedAnswers(prev => ({
       ...prev,
       [questionId]: option
     }));
+
+    if (sessionId) {
+      submitAnswerMutation.mutate({
+        sessionId,
+        questionId,
+        chosenAnswer: option,
+        isCorrect,
+        isSkipped: false,
+        totalTimeSpentSeconds: timeSpent,
+      });
+    }
   };
 
   // Active section data
@@ -588,56 +373,23 @@ export default function QuizPage() {
     setConfirmSubmitOpen(false);
     
     if (currentStepIndex < sections.length - 1) {
-      // Move to the next step
       setCurrentStepIndex(prev => prev + 1);
       window.scrollTo({ top: 0, behavior: "smooth" });
     } else {
-      // Final step submit -> process history and show results overlay
       handleFinalizeQuiz();
     }
   };
 
-  // Force submit (e.g. on timeout)
   const handleForceSubmit = () => {
     handleFinalizeQuiz();
   };
 
-  // Process history log and finalize
   const handleFinalizeQuiz = () => {
-    // Only calculate score for questions that belong to selected sections
-    const activeTestQuestions = questions.filter(q => sections.includes(q.section));
-    
-    let correctCount = 0;
-    activeTestQuestions.forEach(q => {
-      if (selectedAnswers[q.id] === q.correctAnswer) {
-        correctCount++;
-      }
-    });
-
-    const scorePercentage = activeTestQuestions.length > 0
-      ? Math.round((correctCount / activeTestQuestions.length) * 100)
-      : 0;
-    
-    // Save to local quizHistory
-    const savedHistory = localStorage.getItem("quizHistory");
-    const historyList = savedHistory ? JSON.parse(savedHistory) : [];
-    
-    const newEntry = {
-      level: level,
-      sections: sections,
-      type: quizType,
-      score: scorePercentage,
-      date: new Date().toLocaleDateString("id-ID", {
-        day: "2-digit",
-        month: "2-digit",
-        year: "numeric"
-      })
-    };
-    
-    localStorage.setItem("quizHistory", JSON.stringify([newEntry, ...historyList]));
-    
-    // Toggle Results Screen
-    setResultsOpen(true);
+    if (sessionId) {
+      completeSessionMutation.mutate({ sessionId });
+    } else {
+      setResultsOpen(true);
+    }
   };
 
   return (
@@ -647,7 +399,7 @@ export default function QuizPage() {
       <header className="sticky top-0 bg-white border-b border-slate-100/80 shadow-md z-30 py-3 sm:py-3.5">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col gap-2.5 sm:gap-3">
           
-          {/* Breadcrumbs (Sleek typographic look, hidden on very small screens to save space) */}
+          {/* Breadcrumbs */}
           <div className="hidden sm:flex items-center gap-1.5 text-[9px] font-bold text-slate-400">
             <Link href="/practice-test" className="hover:text-[#F97316] transition-colors">Halaman rumah</Link>
             <span>&gt;</span>
@@ -698,7 +450,7 @@ export default function QuizPage() {
 
           </div>
 
-          {/* Stepper Visual Timeline (Positioned inside an elegant separate row, wrapping perfectly on mobile) */}
+          {/* Stepper Visual Timeline */}
           <div className="flex items-center gap-2 py-1.5 border-t border-slate-100/50 justify-between sm:justify-start w-full overflow-x-auto no-scrollbar select-none">
             <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest mr-2 shrink-0">
               Tahapan:
@@ -745,7 +497,7 @@ export default function QuizPage() {
       {/* ==================== 2. TWO-COLUMN LAYOUT ==================== */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 w-full flex-grow flex flex-col md:flex-row gap-8 items-start relative z-10 pb-28">
         
-        {/* Left Column Sidebar (Multi-Section Exam Tracker & Numbered Navigation) */}
+        {/* Left Column Sidebar */}
         {isSidebarOpen && (
           <aside className="w-full md:w-64 bg-white border border-slate-100/60 rounded-2xl p-5 shadow-xs shrink-0 md:sticky md:top-24 flex flex-col gap-5 self-start">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
@@ -870,7 +622,7 @@ export default function QuizPage() {
               {sectionTitle}
             </h2>
             <p className="text-xs font-semibold text-slate-600 leading-relaxed text-balance">
-              ( ) に なにを いれますか。１・２・３・４から いちばん いい ものを ひとつ えらんでください。
+              ( ) に なに を いれますか。１・２・３・４から いちばん いい ものを ひとつ えらんでください。
             </p>
           </div>
 
@@ -882,7 +634,7 @@ export default function QuizPage() {
                 id={`q-${q.id}`}
                 className="bg-white rounded-3xl p-6 md:p-8 border border-slate-100/50 shadow-sm flex flex-col gap-5 scroll-mt-28 transition-all hover:shadow-md relative overflow-hidden group/card"
               >
-                {/* Dynamic Diagonal Email Watermark Grid (Protects content when unblurred) */}
+                {/* Watermark */}
                 <div className="absolute inset-0 pointer-events-none opacity-[0.02] overflow-hidden select-none z-0 flex flex-wrap gap-8 items-center justify-center rotate-[-15deg] scale-110">
                   {Array.from({ length: 16 }).map((_, i) => (
                     <span key={i} className="text-[9px] font-black tracking-widest uppercase shrink-0">
@@ -892,13 +644,16 @@ export default function QuizPage() {
                 </div>
 
                 {/* Question text & index header */}
-                <div className="flex items-start gap-4 relative z-10">
-                  <span className="w-7 h-7 rounded-lg bg-slate-50 border border-slate-100 flex items-center justify-center font-black text-slate-600 shrink-0 text-sm">
-                    {idx + 1}
-                  </span>
-                  <p className="text-base sm:text-lg font-bold text-slate-800 leading-relaxed text-balance select-none flex-grow">
-                    {q.text}
-                  </p>
+                <div className="flex items-start gap-4 relative z-10 justify-between">
+                  <div className="flex items-start gap-4 flex-grow">
+                    <span className="w-7 h-7 rounded-lg bg-slate-50 border border-slate-100 flex items-center justify-center font-black text-slate-600 shrink-0 text-sm">
+                      {idx + 1}
+                    </span>
+                    <p className="text-base sm:text-lg font-bold text-slate-800 leading-relaxed text-balance select-none flex-grow">
+                      {q.text}
+                    </p>
+                  </div>
+                  <BookmarkButton questionId={q.id} />
                 </div>
 
                 {(q.audioUrl || (q.imageUrls && q.imageUrls.length > 0)) && (
@@ -927,7 +682,7 @@ export default function QuizPage() {
                   </div>
                 )}
 
-                {/* 4 Ovals Options (2 Columns x 2 Rows Grid Layout) */}
+                {/* 4 Options */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 relative z-10">
                   {q.options.map((opt, optIdx) => {
                     const isSelected = selectedAnswers[q.id] === opt;
@@ -942,7 +697,7 @@ export default function QuizPage() {
                             : "border-slate-100 bg-white hover:bg-slate-50/50 hover:border-slate-200"
                         }`}
                       >
-                        {/* Authentic JLPT Option Badge (1, 2, 3, 4) */}
+                        {/* Option Badge */}
                         <div className={`w-6 h-6 rounded-full border flex items-center justify-center shrink-0 transition-all font-black text-[10px] ${
                           isSelected 
                             ? "border-[#F97316] bg-[#F97316] text-white shadow-xs" 
@@ -962,7 +717,7 @@ export default function QuizPage() {
           {/* Sticky Bottom Glassmorphic HUD Bar */}
           <div className="fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-md border-t border-slate-100 shadow-[0_-8px_30px_rgba(0,0,0,0.04)] z-40">
             <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-              {/* Left side: Progress details */}
+              
               <div className="flex flex-col gap-0.5 text-center sm:text-left">
                 <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">
                   Progress Pengisian
@@ -977,9 +732,7 @@ export default function QuizPage() {
                 </div>
               </div>
 
-              {/* Right side: Navigation actions */}
               <div className="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-end">
-                {/* Left: Kembali Button */}
                 {currentStepIndex > 0 ? (
                   <button
                     type="button"
@@ -995,7 +748,6 @@ export default function QuizPage() {
                   <div />
                 )}
 
-                {/* Right: Lanjut / Kumpulkan Button */}
                 <button
                   type="button"
                   onClick={() => setConfirmSubmitOpen(true)}
@@ -1013,7 +765,7 @@ export default function QuizPage() {
         </section>
       </div>
 
-      {/* ==================== 3. CONFIRM SUBMIT / STEP STEP TRANSITION MODAL ==================== */}
+      {/* ==================== 3. CONFIRM SUBMIT MODAL ==================== */}
       {confirmSubmitOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div 
@@ -1021,7 +773,7 @@ export default function QuizPage() {
             className="absolute inset-0 bg-[#111827]/60 backdrop-blur-xs transition-all duration-300 animate-fadeIn" 
           />
           <div className="bg-white rounded-3xl w-full max-w-sm p-6 sm:p-8 shadow-2xl relative z-10 animate-scaleUp flex flex-col gap-5 text-center items-center">
-            {/* Alert Circle Icon */}
+            
             <div className="w-12 h-12 rounded-full bg-[#F97316]/10 text-[#F97316] flex items-center justify-center animate-bounce">
               <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
@@ -1045,13 +797,12 @@ export default function QuizPage() {
               </p>
             </div>
 
-            {/* Action Buttons */}
             <div className="flex items-center gap-3.5 w-full mt-2">
               <button
                 onClick={() => setConfirmSubmitOpen(false)}
                 className="w-1/2 py-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-500 font-extrabold text-xs uppercase tracking-wider transition-colors cursor-pointer"
               >
-                Kembali
+                Batal
               </button>
               <button
                 onClick={handleSubmitStep}
@@ -1064,14 +815,13 @@ export default function QuizPage() {
         </div>
       )}
 
-      {/* ==================== 4. COMPREHENSIVE SUMMARY RESULTS OVERLAY ==================== */}
+      {/* ==================== 4. SUMMARY RESULTS OVERLAY ==================== */}
       {resultsOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-[#111827]/75 backdrop-blur-xs transition-all duration-300 animate-fadeIn" />
           
           <div className="bg-white rounded-3xl w-full max-w-2xl max-h-[85vh] overflow-y-auto shadow-2xl relative z-10 animate-scaleUp flex flex-col">
             
-            {/* Modal Results Header */}
             <div className="sticky top-0 bg-white/95 backdrop-blur-xs px-6 py-5 border-b border-slate-100 flex items-center justify-between z-10">
               <h3 className="text-base sm:text-lg font-black text-slate-800 tracking-tight">
                 Hasil Evaluasi Ujian Kuis
@@ -1084,21 +834,18 @@ export default function QuizPage() {
               </button>
             </div>
 
-            {/* Modal Results Body */}
             <div className="p-6 sm:p-8 space-y-8 flex-grow">
               
               {/* Score Display Card */}
               {(() => {
-                const totalActiveQuestions = questions.filter(q => sections.includes(q.section));
-                const totalCorrect = totalActiveQuestions.filter(q => selectedAnswers[q.id] === q.correctAnswer).length;
-                const scorePercent = totalActiveQuestions.length > 0
-                  ? Math.round((totalCorrect / totalActiveQuestions.length) * 100)
+                const totalCorrect = questions.filter(q => selectedAnswers[q.id] === q.correctAnswer).length;
+                const scorePercent = questions.length > 0
+                  ? Math.round((totalCorrect / questions.length) * 100)
                   : 0;
-                const isPassed = scorePercent >= 60; // 60% Passing mark
+                const isPassed = scorePercent >= 60;
 
                 return (
                   <div className="p-6 bg-slate-50 rounded-2xl border border-slate-100/60 flex flex-col sm:flex-row items-center justify-around gap-6 text-center sm:text-left">
-                    {/* Large circular accuracy indicator */}
                     <div className="relative w-28 h-28 flex flex-col items-center justify-center rounded-full border-8 border-slate-200 bg-white">
                       <span className="text-2xl font-black text-[#F97316]">{scorePercent}%</span>
                       <span className="text-[8px] font-extrabold text-slate-400 uppercase tracking-widest mt-0.5">Akurasi</span>
@@ -1114,14 +861,14 @@ export default function QuizPage() {
                         </span>
                       </div>
                       <p className="text-xs text-slate-400 font-semibold leading-relaxed max-w-sm">
-                        Selamat! Anda telah menyelesaikan evaluasi ujian bertahap. Sistem merekam bahwa Anda menjawab benar sebanyak <strong className="text-slate-700">{totalCorrect}</strong> dari <strong className="text-slate-700">{totalActiveQuestions.length}</strong> total pertanyaan dari bagian kuis (<strong>{sections.join(", ")}</strong>).
+                        Selamat! Anda telah menyelesaikan sesi latihan JLPT. Hasil perekaman sistem menunjukkan Anda berhasil menjawab benar sebanyak <strong className="text-slate-700">{totalCorrect}</strong> dari <strong className="text-slate-700">{questions.length}</strong> total pertanyaan ujian.
                       </p>
                     </div>
                   </div>
                 );
               })()}
 
-              {/* Questions Breakdown List grouped by Section */}
+              {/* Questions Breakdown List */}
               <div className="space-y-6">
                 <h4 className="text-xs font-black text-slate-700 uppercase tracking-widest border-b border-slate-100 pb-2">
                   Detail Jawaban & Pembahasan
@@ -1147,7 +894,6 @@ export default function QuizPage() {
                                   : "bg-red-50/20 border-red-100/40"
                               }`}
                             >
-                              {/* Question Text */}
                               <div className="flex items-start gap-2.5">
                                 <span className={`w-5 h-5 rounded flex items-center justify-center text-[10px] font-black shrink-0 ${
                                   isCorrect 
@@ -1159,7 +905,6 @@ export default function QuizPage() {
                                 <span className="text-xs font-bold text-slate-800 leading-relaxed text-balance">{q.text}</span>
                               </div>
 
-                              {/* Selected & Correct Answers */}
                               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] font-bold">
                                 <div className="flex items-center gap-1.5">
                                   <span className="text-slate-400">Jawaban Anda:</span>
@@ -1175,7 +920,6 @@ export default function QuizPage() {
                                 )}
                               </div>
 
-                              {/* Description/Explanation */}
                               <div className="whitespace-pre-line text-[10px] font-semibold text-slate-500 bg-white/60 p-2.5 rounded-lg border border-slate-100/50 leading-relaxed text-balance">
                                 <strong className="text-slate-700 font-black block mb-0.5">Pembahasan:</strong>
                                 {q.explanation}
@@ -1190,14 +934,14 @@ export default function QuizPage() {
               </div>
             </div>
 
-            {/* Modal Results Footer */}
             <div className="sticky bottom-0 bg-slate-50 border-t border-slate-100 px-6 py-4.5 flex justify-end gap-3.5 z-10">
               <button
                 onClick={() => {
                   setSelectedAnswers({});
                   setCurrentStepIndex(0);
-                  // Recalculate timer duration
-                  setTimeLeft(sections.length * 1200);
+                  setTimeSpent(0);
+                  const totalLimit = sections.length * 1200;
+                  setTimeLeft(totalLimit);
                   setIsTimeUp(false);
                   setResultsOpen(false);
                 }}
@@ -1215,7 +959,8 @@ export default function QuizPage() {
           </div>
         </div>
       )}
-      {/* ==================== 5. SECURITY BLUR OVERLAY (LOCK SCREEN ON FOCUS LOSS) ==================== */}
+
+      {/* ==================== 5. SECURITY BLUR OVERLAY ==================== */}
       {isWindowBlurred && (
         <div 
           onClick={() => setIsWindowBlurred(false)}
