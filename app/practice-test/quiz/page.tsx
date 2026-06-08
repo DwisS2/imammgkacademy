@@ -920,9 +920,9 @@ export default function QuizPage() {
                                 )}
                               </div>
 
-                              <div className="whitespace-pre-line text-[10px] font-semibold text-slate-500 bg-white/60 p-2.5 rounded-lg border border-slate-100/50 leading-relaxed text-balance">
+                              <div className="text-[10px] font-semibold text-slate-500 bg-white/60 p-2.5 rounded-lg border border-slate-100/50 leading-relaxed text-balance">
                                 <strong className="text-slate-700 font-black block mb-0.5">Pembahasan:</strong>
-                                {q.explanation}
+                                <div className="tiptap-preview" dangerouslySetInnerHTML={{ __html: q.explanation }} />
                               </div>
                             </div>
                           );

@@ -1,7 +1,8 @@
 import { router, adminProcedure } from "../trpc";
 import { questions } from "@/db/schema/questions";
+import { jlptQuestions } from "@/db/schema/jlpt_questions";
 import { users } from "@/db/schema/users";
-import { eq, and, like, sql, count, desc } from "drizzle-orm";
+import { eq, and, like, ilike, sql, count, desc } from "drizzle-orm";
 import { z } from "zod";
 import { TRPCError } from "@trpc/server";
 import bcrypt from "bcryptjs";
@@ -284,6 +285,290 @@ export const adminRouter = router({
 
       return { success: true, count: countVal };
     }),
+
+  // ─── JLPT Admin Methods ───────────────────────────────────────────────────
+
+  jlptStats: adminProcedure.query(async ({ ctx }) => {
+    const totalResult = await ctx.db.select({ count: count() }).from(jlptQuestions);
+
+    const byLevel = await ctx.db
+      .select({ level: jlptQuestions.level, count: count() })
+      .from(jlptQuestions)
+      .groupBy(jlptQuestions.level);
+
+    const publishedResult = await ctx.db
+      .select({ count: count() })
+      .from(jlptQuestions)
+      .where(eq(jlptQuestions.status, "published"));
+
+    return {
+      total: totalResult[0]?.count ?? 0,
+      published: publishedResult[0]?.count ?? 0,
+      byLevel,
+    };
+  }),
+
+  jlptListQuestions: adminProcedure
+    .input(
+      z.object({
+        page: z.number().int().min(1).default(1),
+        limit: z.number().int().min(1).max(100).default(15),
+        search: z.string().optional(),
+        level: z.string().optional(),
+        section: z.string().optional(),
+        status: z.string().optional(),
+      })
+    )
+    .query(async ({ ctx, input }) => {
+      const { page, limit, search, level, section, status } = input;
+      const offset = (page - 1) * limit;
+      const conditions = [];
+
+      if (search) {
+        conditions.push(ilike(jlptQuestions.questionText, `%${search}%`));
+      }
+      if (level) {
+        conditions.push(eq(jlptQuestions.level, level));
+      }
+      if (section) {
+        conditions.push(eq(jlptQuestions.section, section));
+      }
+      if (status) {
+        conditions.push(eq(jlptQuestions.status, status));
+      }
+
+      const whereClause = conditions.length > 0 ? and(...conditions) : undefined;
+
+      const items = await ctx.db
+        .select()
+        .from(jlptQuestions)
+        .where(whereClause)
+        .orderBy(desc(jlptQuestions.createdAt))
+        .limit(limit)
+        .offset(offset);
+
+      const totalCountResult = await ctx.db
+        .select({ count: count() })
+        .from(jlptQuestions)
+        .where(whereClause);
+      const total = totalCountResult[0]?.count ?? 0;
+
+      return {
+        items,
+        total,
+        page,
+        limit,
+        totalPages: Math.ceil(total / limit),
+      };
+    }),
+
+  jlptGetQuestion: adminProcedure
+    .input(z.object({ id: z.string() }))
+    .query(async ({ ctx, input }) => {
+      const result = await ctx.db
+        .select()
+        .from(jlptQuestions)
+        .where(eq(jlptQuestions.id, input.id))
+        .limit(1);
+
+      if (result.length === 0) {
+        throw new TRPCError({ code: "NOT_FOUND", message: "Soal tidak ditemukan" });
+      }
+      return result[0];
+    }),
+
+  jlptCreateQuestion: adminProcedure
+    .input(
+      z.object({
+        id: z.string().min(1),
+        level: z.string().min(1),
+        section: z.string().min(1),
+        status: z.enum(["published", "draft", "archived"]).default("published"),
+        questionText: z.string().min(1),
+        options: z.array(z.string()).min(2),
+        correctAnswer: z.string().min(1),
+        explanation: z.string().default(""),
+        course: z.string().optional().nullable(),
+        sourceUrl: z.string().optional().nullable(),
+        audioUrl: z.string().optional().nullable(),
+        imageUrls: z.array(z.string()).optional().nullable(),
+        dataSource: z.string().default("manual"),
+      })
+    )
+    .mutation(async ({ ctx, input }) => {
+      const existing = await ctx.db
+        .select({ id: jlptQuestions.id })
+        .from(jlptQuestions)
+        .where(eq(jlptQuestions.id, input.id))
+        .limit(1);
+
+      if (existing.length > 0) {
+        throw new TRPCError({
+          code: "CONFLICT",
+          message: `ID '${input.id}' sudah digunakan.`,
+        });
+      }
+
+      await ctx.db.insert(jlptQuestions).values({
+        id: input.id,
+        level: input.level,
+        section: input.section,
+        status: input.status,
+        questionText: input.questionText,
+        options: input.options,
+        correctAnswer: input.correctAnswer,
+        explanation: input.explanation,
+        course: input.course ?? null,
+        sourceUrl: input.sourceUrl ?? null,
+        audioUrl: input.audioUrl ?? null,
+        imageUrls: input.imageUrls ?? null,
+        dataSource: input.dataSource,
+      });
+
+      return { success: true };
+    }),
+
+  jlptUpdateQuestion: adminProcedure
+    .input(
+      z.object({
+        targetId: z.string(),
+        data: z.object({
+          id: z.string().min(1),
+          level: z.string().min(1),
+          section: z.string().min(1),
+          status: z.enum(["published", "draft", "archived"]).default("published"),
+          questionText: z.string().min(1),
+          options: z.array(z.string()).min(2),
+          correctAnswer: z.string().min(1),
+          explanation: z.string().default(""),
+          course: z.string().optional().nullable(),
+          sourceUrl: z.string().optional().nullable(),
+          audioUrl: z.string().optional().nullable(),
+          imageUrls: z.array(z.string()).optional().nullable(),
+          dataSource: z.string().default("manual"),
+        }),
+      })
+    )
+    .mutation(async ({ ctx, input }) => {
+      const { targetId, data } = input;
+
+      if (targetId !== data.id) {
+        const existing = await ctx.db
+          .select({ id: jlptQuestions.id })
+          .from(jlptQuestions)
+          .where(eq(jlptQuestions.id, data.id))
+          .limit(1);
+
+        if (existing.length > 0) {
+          throw new TRPCError({ code: "CONFLICT", message: `ID '${data.id}' sudah digunakan.` });
+        }
+      }
+
+      await ctx.db
+        .update(jlptQuestions)
+        .set({
+          id: data.id,
+          level: data.level,
+          section: data.section,
+          status: data.status,
+          questionText: data.questionText,
+          options: data.options,
+          correctAnswer: data.correctAnswer,
+          explanation: data.explanation,
+          course: data.course ?? null,
+          sourceUrl: data.sourceUrl ?? null,
+          audioUrl: data.audioUrl ?? null,
+          imageUrls: data.imageUrls ?? null,
+          dataSource: data.dataSource,
+          updatedAt: new Date(),
+        })
+        .where(eq(jlptQuestions.id, targetId));
+
+      return { success: true };
+    }),
+
+  jlptDeleteQuestion: adminProcedure
+    .input(z.object({ id: z.string() }))
+    .mutation(async ({ ctx, input }) => {
+      await ctx.db.delete(jlptQuestions).where(eq(jlptQuestions.id, input.id));
+      return { success: true };
+    }),
+
+  jlptImportQuestions: adminProcedure
+    .input(
+      z.array(
+        z.object({
+          id: z.string().min(1),
+          level: z.string().min(1),
+          section: z.string().min(1),
+          status: z.enum(["published", "draft", "archived"]).default("published"),
+          questionText: z.string().min(1),
+          options: z.array(z.string()).min(2),
+          correctAnswer: z.string().min(1),
+          explanation: z.string().default(""),
+          course: z.string().optional().nullable(),
+          sourceUrl: z.string().optional().nullable(),
+          audioUrl: z.string().optional().nullable(),
+          imageUrls: z.array(z.string()).optional().nullable(),
+          dataSource: z.string().default("learntowork"),
+        })
+      )
+    )
+    .mutation(async ({ ctx, input }) => {
+      if (input.length === 0) {
+        throw new TRPCError({ code: "BAD_REQUEST", message: "Data impor kosong" });
+      }
+
+      const batchSize = 100;
+      let countVal = 0;
+
+      for (let i = 0; i < input.length; i += batchSize) {
+        const batch = input.slice(i, i + batchSize);
+        const insertData = batch.map((q) => ({
+          id: q.id,
+          level: q.level,
+          section: q.section,
+          status: q.status,
+          questionText: q.questionText,
+          options: q.options,
+          correctAnswer: q.correctAnswer,
+          explanation: q.explanation,
+          course: q.course ?? null,
+          sourceUrl: q.sourceUrl ?? null,
+          audioUrl: q.audioUrl ?? null,
+          imageUrls: q.imageUrls ?? null,
+          dataSource: q.dataSource,
+        }));
+
+        await ctx.db
+          .insert(jlptQuestions)
+          .values(insertData)
+          .onConflictDoUpdate({
+            target: jlptQuestions.id,
+            set: {
+              level: sql`EXCLUDED.level`,
+              section: sql`EXCLUDED.section`,
+              status: sql`EXCLUDED.status`,
+              questionText: sql`EXCLUDED.question_text`,
+              options: sql`EXCLUDED.options`,
+              correctAnswer: sql`EXCLUDED.correct_answer`,
+              explanation: sql`EXCLUDED.explanation`,
+              course: sql`EXCLUDED.course`,
+              sourceUrl: sql`EXCLUDED.source_url`,
+              audioUrl: sql`EXCLUDED.audio_url`,
+              imageUrls: sql`EXCLUDED.image_urls`,
+              dataSource: sql`EXCLUDED.data_source`,
+              updatedAt: new Date(),
+            },
+          });
+
+        countVal += batch.length;
+      }
+
+      return { success: true, count: countVal };
+    }),
+
+  // ─── User Admin Methods ────────────────────────────────────────────────────
 
   listUsers: adminProcedure.query(async ({ ctx }) => {
     const allUsers = await ctx.db

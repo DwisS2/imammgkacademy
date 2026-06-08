@@ -710,9 +710,10 @@ export default function PracticeTestPage() {
 
               <div className="border-t border-slate-100 pt-4 flex flex-col gap-1.5 text-left">
                 <span className="text-[10px] font-black text-[#F97316] uppercase tracking-wider">Pembahasan:</span>
-                <p className="text-xs font-semibold text-slate-600 leading-relaxed bg-orange-50/30 p-3.5 rounded-xl border border-orange-100/30 whitespace-pre-line">
-                  {selectedQuestionForModal.explanation}
-                </p>
+                <div 
+                  className="tiptap-preview text-xs font-semibold text-slate-600 leading-relaxed bg-orange-50/30 p-3.5 rounded-xl border border-orange-100/30"
+                  dangerouslySetInnerHTML={{ __html: selectedQuestionForModal.explanation }}
+                />
               </div>
             </div>
 

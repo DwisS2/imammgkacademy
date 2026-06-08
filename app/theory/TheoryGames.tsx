@@ -549,7 +549,10 @@ function MultipleChoiceGame({
           {answered && (
             <div className="rounded-2xl border border-orange-100 bg-orange-50/50 p-4 animate-fadeIn">
               <h4 className="text-xs font-black uppercase tracking-[0.12em] text-[#F97316]">Penjelasan:</h4>
-              <p className="mt-1 text-xs font-bold leading-relaxed text-slate-700 sm:text-sm">{currentQ.explanation}</p>
+              <div 
+                className="tiptap-preview mt-1 text-xs font-bold leading-relaxed text-slate-700 sm:text-sm"
+                dangerouslySetInnerHTML={{ __html: currentQ.explanation }}
+              />
               {currentQ.item.audioUrl && (
                 <div className="mt-3 flex items-center gap-2">
                   <button

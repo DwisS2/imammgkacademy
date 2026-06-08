@@ -36,6 +36,27 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       ),
     },
     {
+      href: "/admin/jlpt",
+      label: "Bank Soal JLPT",
+      icon: (isActive: boolean) => (
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className={`h-4 w-4 ${isActive ? "text-[#F97316]" : "text-slate-400"}`}
+        >
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+          <line x1="9" y1="9" x2="15" y2="9" />
+          <line x1="9" y1="13" x2="15" y2="13" />
+        </svg>
+      ),
+    },
+    {
       href: "/admin/users",
       label: "Kelola Murid",
       icon: (isActive: boolean) => (
