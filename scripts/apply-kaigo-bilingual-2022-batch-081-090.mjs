@@ -65,7 +65,7 @@ for (const q of questions) {
   if (!e) continue;
   const answer = q.choices.findIndex((choice) => choice.id === q.correctChoiceId) + 1;
   if (answer < 1) throw new Error(`Correct choice not found for ${q.id}`);
-  q.explanation = explanation(e, answer);
+  q.explanationHtml = explanation(e, answer);
   updated += 1;
 }
 if (updated !== Object.keys(content).length) throw new Error(`Expected ${Object.keys(content).length} updates, received ${updated}`);

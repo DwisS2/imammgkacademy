@@ -11,7 +11,7 @@ const failures = [];
 let completed = 0;
 
 for (const question of questions) {
-  const explanation = question.explanation ?? "";
+  const explanation = question.explanationHtml ?? "";
   if (!explanation.includes('class="kaigo-id-explanation kaigo-id-manual"')) {
     failures.push(`${question.id}: missing manual explanation wrapper`);
     continue;

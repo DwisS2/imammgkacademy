@@ -433,7 +433,7 @@ for (const question of questions) {
     throw new Error(`Correct choice not found for ${question.id}`);
   }
 
-  question.explanation = explanation(entry, correctIndex);
+  question.explanationHtml = explanation(entry, correctIndex);
   updated += 1;
 }
 

@@ -63,7 +63,7 @@ for (const q of qs) {
   if (!rows) continue;
   const a = q.choices.findIndex((x) => x.id === q.correctChoiceId);
   if (a < 0) throw new Error(`Correct choice not found for ${q.id}`);
-  q.explanation = `<div class="kaigo-id-explanation kaigo-id-manual">${rows.map((r, i) => p(r, i >= 2 && i <= 6 ? `kaigo-id-choice${i === a + 2 ? " is-correct" : ""}` : i === 7 ? "kaigo-id-point" : "")).join("\n")}</div>`;
+  q.explanationHtml = `<div class="kaigo-id-explanation kaigo-id-manual">${rows.map((r, i) => p(r, i >= 2 && i <= 6 ? `kaigo-id-choice${i === a + 2 ? " is-correct" : ""}` : i === 7 ? "kaigo-id-point" : "")).join("\n")}</div>`;
   n += 1;
 }
 if (n !== 5) throw new Error(`Expected 5 updates, received ${n}`);

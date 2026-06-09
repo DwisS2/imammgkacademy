@@ -163,7 +163,7 @@ for (const question of questions) {
   if (!entry) continue;
   const correctIndex = question.choices.findIndex((choice) => choice.id === question.correctChoiceId) + 1;
   if (correctIndex < 1) throw new Error(`Correct choice not found for ${question.id}`);
-  question.explanation = explanation(entry, correctIndex);
+  question.explanationHtml = explanation(entry, correctIndex);
   updated += 1;
 }
 if (updated !== targetIds.length) throw new Error(`Expected ${targetIds.length} updates, received ${updated}`);

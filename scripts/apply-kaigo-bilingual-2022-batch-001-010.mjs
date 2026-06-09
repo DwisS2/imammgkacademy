@@ -413,7 +413,7 @@ let updated = 0;
 for (const question of questions) {
   const item = content[question.id];
   if (!item) continue;
-  question.explanation = explanation(question, item);
+  question.explanationHtml = explanation(question, item);
   updated += 1;
 }
 
