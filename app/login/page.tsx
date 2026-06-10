@@ -5,11 +5,11 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { signIn, useSession } from "next-auth/react";
+import { signIn, useSession, getSession } from "next-auth/react";
 
 export default function LoginPage() {
   const router = useRouter();
-  const { status } = useSession();
+  const { data: session, status } = useSession();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -18,9 +18,10 @@ export default function LoginPage() {
   // Check if already logged in
   useEffect(() => {
     if (status === "authenticated") {
-      router.push("/kaigofukushi-tryout");
+      const isAdmin = (session?.user as any)?.role === "admin";
+      router.push(isAdmin ? "/admin" : "/kaigofukushi-tryout");
     }
-  }, [status, router]);
+  }, [status, session, router]);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -47,7 +48,16 @@ export default function LoginPage() {
         // Write to localstorage for backwards compatibility with non-migrated pages
         localStorage.setItem("isLoggedIn", "true");
         localStorage.setItem("userEmail", email);
-        router.push("/kaigofukushi-tryout");
+        
+        // Get current session to check user role
+        const currentSession = await getSession();
+        const isAdmin = (currentSession?.user as any)?.role === "admin";
+        
+        // Use window.location.replace instead of router.push to force a full page reload.
+        // This ensures NextAuth session cookies are fully recognized and synced on the target page.
+        const searchParams = new URLSearchParams(window.location.search);
+        const nextUrl = searchParams.get("next") || (isAdmin ? "/admin" : "/kaigofukushi-tryout");
+        window.location.replace(nextUrl);
       }
     } catch (err) {
       setError("Terjadi kesalahan. Silakan coba lagi.");
