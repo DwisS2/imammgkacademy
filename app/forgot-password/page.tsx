@@ -1,33 +1,12 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 export default function ForgotPasswordPage() {
-  const [email, setEmail] = useState("");
-  const [success, setSuccess] = useState("");
-  const [error, setError] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
-
-  const handleReset = (e: React.FormEvent) => {
-    e.preventDefault();
-    setError("");
-    setSuccess("");
-
-    if (!email.trim()) {
-      setError("Email wajib diisi!");
-      return;
-    }
-
-    setIsLoading(true);
-
-    setTimeout(() => {
-      setIsLoading(false);
-      setSuccess("Tautan pemulihan kata sandi telah dikirim ke email Anda!");
-    }, 1500);
-  };
+  const whatsappUrl = "https://wa.me/6285797733331?text=Halo%20Admin%20Imam%20MGK%20Academy%2C%20saya%20lupa%20kata%20sandi%20akun%20saya.%20Mohon%20bantuannya%20untuk%20melakukan%20reset%20kata%20sandi.";
 
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col font-sans select-none text-[#1C1C1C] relative">
@@ -37,75 +16,45 @@ export default function ForgotPasswordPage() {
       {/* Header */}
       <Navbar />
 
-      {/* Main recovery Card Area */}
+      {/* Main recovery Area */}
       <main className="flex-grow flex items-center justify-center pt-24 pb-12 px-4 z-10">
-        <div className="bg-white rounded-3xl w-full max-w-md p-8 md:p-10 shadow-xl shadow-slate-200/50 flex flex-col gap-6 relative overflow-hidden">
+        <div className="bg-white rounded-3xl w-full max-w-md p-8 md:p-10 shadow-xl shadow-slate-200/50 flex flex-col gap-6 relative overflow-hidden text-center">
           {/* Subtle Top Accent line */}
           <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#F97316] to-[#FBBF24]" />
 
           {/* Heading */}
-          <div className="text-center">
-            <h1 className="text-2xl font-black text-slate-800 tracking-tight mb-2">Lupa Kata Sandi</h1>
-            <p className="text-xs font-semibold text-slate-500">
-              Masukkan alamat email Anda untuk menerima tautan pemulihan kata sandi.
+          <div className="flex flex-col items-center gap-3">
+            <div className="w-12 h-12 rounded-full bg-orange-50 flex items-center justify-center text-[#F97316]">
+              <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+            </div>
+            <h1 className="text-xl font-black text-slate-800 tracking-tight">Lupa Kata Sandi?</h1>
+            <p className="text-xs font-semibold text-slate-500 leading-relaxed">
+              Demi keamanan data belajar Anda, pemulihan kata sandi dilakukan secara manual melalui konfirmasi langsung dengan Admin kami.
             </p>
           </div>
 
-          {/* Messages */}
-          {success && (
-            <div className="bg-emerald-50 border border-emerald-100 rounded-xl px-4 py-3 flex items-center gap-3 text-emerald-600 text-xs font-bold animate-fadeIn">
-              <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              <span>{success}</span>
-            </div>
-          )}
+          <div className="h-px bg-slate-100 my-1" />
 
-          {error && (
-            <div className="bg-red-50 border border-red-100 rounded-xl px-4 py-3 flex items-center gap-3 text-red-600 text-xs font-bold animate-fadeIn">
-              <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-              </svg>
-              <span>{error}</span>
-            </div>
-          )}
-
-          {/* Form */}
-          <form onSubmit={handleReset} className="flex flex-col gap-5">
-            <div className="flex flex-col gap-1.5">
-              <label htmlFor="recovery_email" className="text-xs font-black text-slate-700 uppercase tracking-wider">
-                Alamat Email
-              </label>
-              <input
-                type="email"
-                id="recovery_email"
-                placeholder="Masukkan email terdaftar Anda"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-100 focus:border-[#F97316] focus:bg-white text-sm font-semibold transition-all outline-none"
-              />
-            </div>
-
-            {/* Submit Button */}
-            <button
-              type="submit"
-              disabled={isLoading}
-              className="w-full py-3.5 mt-2 rounded-xl bg-[#F97316] hover:bg-[#EA580C] text-white font-extrabold text-xs uppercase tracking-wider shadow-lg shadow-orange-500/15 transition-all duration-300 hover:scale-[1.02] active:scale-98 flex items-center justify-center cursor-pointer"
+          {/* Action Button */}
+          <div className="flex flex-col gap-4">
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full py-3.5 rounded-xl bg-[#25D366] hover:bg-[#20ba5a] text-white font-extrabold text-xs uppercase tracking-wider shadow-lg shadow-emerald-500/15 transition-all duration-300 hover:scale-[1.02] active:scale-98 flex items-center justify-center gap-2 cursor-pointer"
             >
-              {isLoading ? (
-                <svg className="animate-spin h-5 w-5 text-white" fill="none" viewBox="0 0 24 24">
-                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
-                </svg>
-              ) : (
-                "Kirim Tautan Pemulihan"
-              )}
-            </button>
-          </form>
+              <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4" aria-hidden="true">
+                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.458L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.963C16.588 2.019 14.12 1.002 11.99 1.002c-5.439 0-9.867 4.373-9.87 9.802-.001 1.955.513 3.864 1.49 5.567l-1.08 3.947 4.108-1.081z" />
+              </svg>
+              <span>Hubungi Admin via WhatsApp</span>
+            </a>
 
-          {/* Link to Login */}
-          <div className="text-center text-xs font-bold text-slate-600 select-none">
-            <Link href="/login" className="text-[#F97316] hover:underline">
+            <Link
+              href="/login"
+              className="w-full py-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-600 font-extrabold text-xs uppercase tracking-wider transition-all text-center flex items-center justify-center cursor-pointer"
+            >
               Kembali ke Halaman Masuk
             </Link>
           </div>

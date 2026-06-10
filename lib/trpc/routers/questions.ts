@@ -1,10 +1,10 @@
-import { router, publicProcedure } from "../trpc";
+import { router, protectedProcedure } from "../trpc";
 import { questions } from "@/db/schema/questions";
 import { eq, inArray, and } from "drizzle-orm";
 import { z } from "zod";
 
 export const questionsRouter = router({
-  list: publicProcedure
+  list: protectedProcedure
     .input(
       z.object({
         year: z.number().optional(),
@@ -35,7 +35,7 @@ export const questionsRouter = router({
         .where(and(...conditions));
     }),
 
-  byId: publicProcedure
+  byId: protectedProcedure
     .input(z.object({ id: z.string() }))
     .query(async ({ ctx, input }) => {
       const result = await ctx.db
@@ -51,7 +51,7 @@ export const questionsRouter = router({
       return result[0] || null;
     }),
 
-  years: publicProcedure.query(async ({ ctx }) => {
+  years: protectedProcedure.query(async ({ ctx }) => {
     const result = await ctx.db
       .select({
         year: questions.year,
@@ -70,7 +70,7 @@ export const questionsRouter = router({
       .sort((a, b) => b.year - a.year);
   }),
 
-  subjects: publicProcedure.query(async ({ ctx }) => {
+  subjects: protectedProcedure.query(async ({ ctx }) => {
     const result = await ctx.db
       .select({
         id: questions.subjectId,

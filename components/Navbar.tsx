@@ -12,13 +12,14 @@ interface NavbarProps {
 export default function Navbar({ transparentOnTop = false }: NavbarProps) {
   const router = useRouter();
   const pathname = usePathname();
-  const { data: session } = useSession();
+  const { data: session, status } = useSession();
   const [isScrolled, setIsScrolled] = useState(!transparentOnTop);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [userEmail, setUserEmail] = useState("");
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const profileRef = useRef<HTMLDivElement>(null);
+
+  const isLoggedIn = status === "authenticated";
+  const userEmail = session?.user?.email || "";
 
   useEffect(() => {
     if (!transparentOnTop) {
@@ -34,17 +35,6 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
   }, [transparentOnTop]);
 
   useEffect(() => {
-    const logged = localStorage.getItem("isLoggedIn");
-    const email = localStorage.getItem("userEmail");
-    if (logged === "true") {
-      setIsLoggedIn(true);
-      if (email) {
-        setUserEmail(email);
-      }
-    }
-  }, []);
-
-  useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (profileRef.current && !profileRef.current.contains(event.target as Node)) {
         setIsProfileOpen(false);
@@ -58,8 +48,6 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
   const handleLogout = () => {
     localStorage.removeItem("isLoggedIn");
     localStorage.removeItem("userEmail");
-    setIsLoggedIn(false);
-    setUserEmail("");
     setIsProfileOpen(false);
     signOut({ callbackUrl: "/login" });
   };
@@ -156,7 +144,6 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
                 <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
                 </svg>
-                <span className="absolute right-2 top-2 h-2.5 w-2.5 rounded-full border-2 border-white bg-red-500" />
               </button>
 
               <button
@@ -179,15 +166,6 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
                     </span>
                     <span className="mt-1 block truncate font-black text-slate-900">{userEmail}</span>
                   </div>
-                  {["Informasi pribadi", "Riwayat Tes", "Kursus saya", "Kelas saya"].map((item) => (
-                    <Link
-                      key={item}
-                      href="#"
-                      className="mt-1 block rounded-2xl px-4 py-2.5 text-left transition-colors hover:bg-slate-50"
-                    >
-                      {item}
-                    </Link>
-                  ))}
                   <Link
                     href="/ganti-password"
                     onClick={() => setIsProfileOpen(false)}
