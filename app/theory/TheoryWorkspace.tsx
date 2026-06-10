@@ -62,7 +62,7 @@ function AudioButton({ audioUrl, label = "Putar audio" }: { audioUrl?: string; l
         const audio = new Audio(audioUrl);
         void audio.play();
       }}
-      className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 shadow-sm transition hover:border-[#08AFA2] hover:text-[#08AFA2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#08AFA2]"
+      className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-orange-100/30 bg-white text-slate-600 shadow-sm transition hover:border-[#08AFA2] hover:text-[#08AFA2] hover:scale-[1.05] active:scale-90 duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#08AFA2]"
     >
       <SpeakerIcon />
     </button>
@@ -149,7 +149,7 @@ function KanjiStroke({ item, replayKey }: { item: MigiiTheoryItem; replayKey: nu
 
   if (!item.strokeSvg) {
     return (
-      <div className="flex aspect-square w-full items-center justify-center rounded-3xl border border-dashed border-slate-200 bg-slate-50 text-sm font-black text-slate-400">
+      <div className="flex aspect-square w-full items-center justify-center rounded-3xl border border-dashed border-orange-100/30 bg-slate-50/50 text-sm font-black text-slate-400">
         Stroke belum tersedia
       </div>
     );
@@ -170,14 +170,14 @@ function KanjiDetail({ item }: { item: MigiiTheoryItem }) {
   const readingExamples = item.readingExamples;
 
   return (
-    <article className="overflow-hidden rounded-[22px] border border-slate-200 bg-white shadow-[0_18px_50px_rgba(15,23,42,0.06)] sm:rounded-[28px]">
+    <article className="overflow-hidden rounded-[22px] border border-orange-100/20 bg-white shadow-[0_15px_40px_-12px_rgba(127,64,15,0.04)] sm:rounded-[28px]">
       <div className="grid gap-3 p-3 sm:gap-5 sm:p-5 2xl:grid-cols-[300px_minmax(0,1fr)]">
-        <section className="rounded-[18px] border border-slate-100 bg-[linear-gradient(180deg,#ffffff_0%,#f8fafc_100%)] p-3 sm:rounded-[24px] sm:p-4">
+        <section className="rounded-[18px] border border-orange-100/10 bg-[linear-gradient(180deg,#ffffff_0%,#fffaf5_100%)] p-3 sm:rounded-[24px] sm:p-4">
           <KanjiStroke item={item} replayKey={replayKey} />
           <button
             type="button"
             onClick={() => setReplayKey((value) => value + 1)}
-            className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-[#08AFA2] px-4 py-2.5 text-xs font-black text-white shadow-[0_14px_30px_rgba(8,175,162,0.22)] transition hover:-translate-y-0.5 hover:bg-[#078f86] active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#08AFA2] sm:mt-5 sm:rounded-2xl sm:px-5 sm:py-3 sm:text-sm"
+            className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-[#08AFA2] px-4 py-2.5 text-xs font-black text-white shadow-[0_12px_24px_rgba(8,175,162,0.15)] transition duration-200 active:scale-[0.98] hover:bg-[#078f86] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#08AFA2] sm:mt-5 sm:rounded-2xl sm:px-5 sm:py-3 sm:text-sm cursor-pointer"
           >
             <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.4} d="M4 4v6h6M20 20v-6h-6M5.2 16.2A8 8 0 0 0 18.8 8M18.8 7.8A8 8 0 0 0 5.2 16" />
@@ -195,7 +195,7 @@ function KanjiDetail({ item }: { item: MigiiTheoryItem }) {
               ["Goresan", item.strokeCount ? String(item.strokeCount) : "-"],
               ["JLPT", item.level.replace("JLPT ", "")],
             ].map(([label, value]) => (
-              <div key={label} className="grid grid-cols-[62px_minmax(0,1fr)] gap-2 rounded-xl bg-slate-50 px-3 py-2.5 sm:grid-cols-[76px_minmax(0,1fr)] sm:gap-3 sm:rounded-2xl sm:px-4 sm:py-3">
+              <div key={label} className="grid grid-cols-[62px_minmax(0,1fr)] gap-2 rounded-xl bg-slate-50/50 px-3 py-2.5 sm:grid-cols-[76px_minmax(0,1fr)] sm:gap-3 sm:rounded-2xl sm:px-4 sm:py-3">
                 <span className="text-xs font-black text-[#08AFA2] sm:text-sm">{label}</span>
                 <span
                   className={`min-w-0 whitespace-normal break-words font-semibold leading-relaxed text-slate-900 ${
@@ -215,21 +215,21 @@ function KanjiDetail({ item }: { item: MigiiTheoryItem }) {
             ))}
           </div>
 
-          <div className="mt-3 rounded-2xl border border-orange-100 bg-orange-50/80 px-3 py-3 sm:mt-5 sm:rounded-3xl sm:px-5 sm:py-4">
+          <div className="mt-3 rounded-2xl border border-orange-100/30 bg-orange-50/50 px-3 py-3 sm:mt-5 sm:rounded-3xl sm:px-5 sm:py-4">
             <span className="text-xs font-black text-[#F97316] sm:text-sm">Arti:</span>
             <span className="ml-2 text-sm font-bold leading-relaxed text-slate-800 sm:text-base">{item.meaning || "-"}</span>
           </div>
         </section>
       </div>
 
-      <section className="border-t border-slate-100 px-3 py-4 sm:px-5 sm:py-5">
+      <section className="border-t border-orange-100/20 px-3 py-4 sm:px-5 sm:py-5">
         <div className="flex items-center justify-between gap-3">
           <h3 className="text-base font-black text-slate-950 sm:text-lg">Contoh</h3>
           <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-black text-slate-500 sm:px-3 sm:text-[11px]">
             {examples.length} kalimat
           </span>
         </div>
-        <div className="mt-2 divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white sm:mt-3 sm:rounded-2xl">
+        <div className="mt-2 divide-y divide-orange-100/20 rounded-xl border border-orange-100/20 bg-white sm:mt-3 sm:rounded-2xl">
           {examples.length > 0 ? (
             examples.slice(0, 8).map((example, index) => (
               <div key={`${example.id || index}`} className="flex gap-3 px-3 py-3 sm:px-5 sm:py-4">
@@ -249,7 +249,7 @@ function KanjiDetail({ item }: { item: MigiiTheoryItem }) {
       </section>
 
       {readingExamples && (
-        <section className="border-t border-slate-100 px-3 py-4 sm:px-5 sm:py-5">
+        <section className="border-t border-orange-100/20 px-3 py-4 sm:px-5 sm:py-5">
           <h3 className="text-base font-black text-slate-950 sm:text-lg">Contoh klasifikasi berdasarkan metode pembacaan</h3>
           <div className="mt-3 grid gap-4">
             <ReadingExampleGroup title="Kunyomi" items={readingExamples.kunyomi || []} />
@@ -265,9 +265,9 @@ function ReadingExampleGroup({ title, items }: { title: string; items: MigiiTheo
   if (items.length === 0) return null;
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+    <div className="overflow-hidden rounded-2xl border border-orange-100/20 bg-white">
       <div className="bg-[#08AFA2] px-3 py-2 text-sm font-black text-white sm:px-4 sm:text-base">{title}</div>
-      <div className="divide-y divide-slate-100">
+      <div className="divide-y divide-orange-100/10">
         {items.map((item, index) => (
           <div key={`${item.id || item.word}-${index}`} className="grid gap-2 px-3 py-3 sm:grid-cols-[180px_minmax(0,1fr)] sm:px-4">
             <div className="min-w-0">
@@ -295,7 +295,7 @@ function VocabularyDetail({ item }: { item: MigiiTheoryItem }) {
   const relatedWords = item.relatedWords || [];
 
   return (
-    <section className="rounded-[22px] border border-slate-200 bg-white p-4 shadow-[0_18px_50px_rgba(15,23,42,0.06)] sm:rounded-[28px] sm:p-6">
+    <section className="rounded-[22px] border border-orange-100/20 bg-white p-4 shadow-[0_15px_40px_-12px_rgba(127,64,15,0.04)] sm:rounded-[28px] sm:p-6">
       <span className="text-xs font-black uppercase tracking-[0.16em] text-[#F97316]">Kosakata</span>
       <div className="mt-2 flex items-center gap-3 sm:mt-3">
         <h2 className="min-w-0 text-4xl font-black tracking-tight text-slate-950 sm:text-5xl">{item.word || item.title}</h2>
@@ -307,7 +307,7 @@ function VocabularyDetail({ item }: { item: MigiiTheoryItem }) {
       {meanings.length > 0 && (
         <div className="mt-4 grid gap-2 sm:mt-6 sm:gap-3">
           {meanings.map((meaning, index) => (
-            <div key={`${meaning.kind || "meaning"}-${index}`} className="rounded-xl border border-slate-100 bg-slate-50 px-3 py-2.5 sm:rounded-2xl sm:px-4 sm:py-3">
+            <div key={`${meaning.kind || "meaning"}-${index}`} className="rounded-xl border border-orange-100/10 bg-slate-50/50 px-3 py-2.5 sm:rounded-2xl sm:px-4 sm:py-3">
               {meaning.kind && (
                 <span className="mb-1 inline-flex rounded-full bg-white px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.12em] text-slate-500">
                   {meaning.kind}
@@ -321,7 +321,7 @@ function VocabularyDetail({ item }: { item: MigiiTheoryItem }) {
       {examples.length > 0 && (
         <div className="mt-6">
           <h3 className="text-sm font-black text-slate-950 sm:text-base">Contoh</h3>
-          <div className="mt-3 divide-y divide-slate-100 rounded-2xl border border-slate-200">
+          <div className="mt-3 divide-y divide-orange-100/20 rounded-2xl border border-orange-100/20">
             {examples.slice(0, 8).map((example, index) => (
               <div key={`${example.id || example.text || ""}-${index}`} className="flex gap-3 px-3 py-3 sm:px-4">
                 <div className="min-w-0 flex-1">
@@ -350,7 +350,7 @@ function VocabularyDetail({ item }: { item: MigiiTheoryItem }) {
           <h3 className="text-sm font-black text-slate-950 sm:text-base">Kata Terkait</h3>
           <div className="mt-3 grid gap-2">
             {relatedWords.map((word, index) => (
-              <div key={`${word.word}-${index}`} className="rounded-2xl bg-slate-50 px-3 py-2.5">
+              <div key={`${word.word}-${index}`} className="rounded-2xl bg-slate-50/50 px-3 py-2.5">
                 <p className="text-sm font-black text-slate-950">{word.word}</p>
                 {word.reading && <p className="text-xs font-bold text-[#08AFA2]">{word.reading}</p>}
                 {word.meaning && <p className="mt-1 text-xs font-semibold leading-relaxed text-slate-600">{word.meaning}</p>}
@@ -365,7 +365,7 @@ function VocabularyDetail({ item }: { item: MigiiTheoryItem }) {
 
 function VocabularyKanjiCard({ kanji }: { kanji: MigiiTheoryKanjiDetail }) {
   return (
-    <div className="grid grid-cols-[84px_minmax(0,1fr)] gap-3 rounded-2xl border border-slate-100 bg-slate-50 p-3">
+    <div className="grid grid-cols-[84px_minmax(0,1fr)] gap-3 rounded-2xl border border-orange-100/10 bg-slate-50/50 p-3">
       <div className="flex aspect-square items-center justify-center rounded-xl bg-white p-2">
         {kanji.strokeSvg ? (
           <div className="theory-kanji-stroke h-full w-full" dangerouslySetInnerHTML={{ __html: kanji.strokeSvg }} />
@@ -392,7 +392,7 @@ function VocabularyKanjiCard({ kanji }: { kanji: MigiiTheoryKanjiDetail }) {
 
 function GrammarDetail({ item }: { item: MigiiTheoryItem }) {
   return (
-    <section className="rounded-[22px] border border-slate-200 bg-white p-4 shadow-[0_18px_50px_rgba(15,23,42,0.06)] sm:rounded-[28px] sm:p-6">
+    <section className="rounded-[22px] border border-orange-100/20 bg-white p-4 shadow-[0_15px_40px_-12px_rgba(127,64,15,0.04)] sm:rounded-[28px] sm:p-6">
       <span className="text-xs font-black uppercase tracking-[0.16em] text-[#F97316]">Tata Bahasa</span>
       <div className="mt-2 flex items-start gap-3 sm:mt-3">
         <div
@@ -403,7 +403,7 @@ function GrammarDetail({ item }: { item: MigiiTheoryItem }) {
       </div>
       <p className="mt-3 text-base font-bold leading-relaxed text-slate-800 sm:mt-4 sm:text-lg">{item.meaning || "-"}</p>
       {item.structureHtml && (
-        <div className="mt-4 rounded-xl bg-orange-50 px-3 py-2.5 text-sm font-bold leading-relaxed text-slate-800 sm:mt-5 sm:rounded-2xl sm:px-4 sm:py-3" dangerouslySetInnerHTML={{ __html: item.structureHtml }} />
+        <div className="mt-4 rounded-xl bg-orange-50/50 border border-orange-100/20 px-3 py-2.5 text-sm font-bold leading-relaxed text-slate-800 sm:mt-5 sm:rounded-2xl sm:px-4 sm:py-3" dangerouslySetInnerHTML={{ __html: item.structureHtml }} />
       )}
       {item.aboutHtml && (
         <div className="theory-rich-copy mt-4 text-sm font-semibold leading-relaxed text-slate-700 sm:mt-5" dangerouslySetInnerHTML={{ __html: item.aboutHtml }} />
@@ -414,7 +414,7 @@ function GrammarDetail({ item }: { item: MigiiTheoryItem }) {
 
 function EmptyTheoryState() {
   return (
-    <div className="rounded-[22px] border border-dashed border-slate-200 bg-white px-4 py-8 text-center shadow-[0_18px_50px_rgba(15,23,42,0.04)] sm:rounded-[28px] sm:px-6 sm:py-10">
+    <div className="rounded-[22px] border border-dashed border-orange-100/30 bg-white px-4 py-8 text-center shadow-[0_15px_40px_-12px_rgba(127,64,15,0.03)] sm:rounded-[28px] sm:px-6 sm:py-10">
       <h3 className="text-base font-black text-slate-950 sm:text-lg">Materi tidak ditemukan</h3>
       <p className="mx-auto mt-2 max-w-md text-xs font-bold leading-relaxed text-slate-500 sm:text-sm">
         Coba kata kunci lain, atau bersihkan pencarian untuk kembali ke daftar pelajaran ini.
@@ -439,10 +439,10 @@ function ItemButton({
     <button
       type="button"
       onClick={onClick}
-      className={`group min-h-[76px] rounded-[16px] border px-3 py-2.5 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] sm:min-h-[98px] sm:rounded-[20px] sm:px-4 sm:py-3.5 ${
+      className={`group min-h-[76px] rounded-[16px] border px-3 py-2.5 text-left transition duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] sm:min-h-[98px] sm:rounded-[20px] sm:px-4 sm:py-3.5 cursor-pointer ${
         active
-          ? "border-[#F97316] bg-orange-50 shadow-[0_16px_34px_rgba(249,115,22,0.12)]"
-          : "border-slate-200 bg-white hover:border-orange-200 hover:bg-orange-50/40"
+          ? "border-[#F97316] bg-orange-50/80 shadow-[0_12px_24px_rgba(249,115,22,0.08)]"
+          : "border-orange-100/30 bg-white hover:border-[#F97316]/30 hover:bg-orange-50/20"
       }`}
     >
       <span className={`block truncate font-black ${item.type === "kanji" ? "text-[1.75rem] leading-none sm:text-[2.15rem]" : "text-sm sm:text-base"} text-slate-950`}>
@@ -524,22 +524,22 @@ export default function TheoryWorkspace({
   if (!authReady) return <LoadingGate />;
 
   return (
-    <div className="min-h-screen bg-[#f7f7f5] text-slate-950">
+    <div className="min-h-screen bg-[#fffaf5] text-slate-950">
       <Navbar />
       <main className="mx-auto grid w-full max-w-[1500px] gap-4 px-4 pb-10 pt-20 sm:gap-6 sm:px-6 sm:pb-12 sm:pt-24 lg:grid-cols-[280px_1fr] lg:px-8">
         <aside className="hidden lg:block">
           <div className="sticky top-24 space-y-4">
-            <section className="rounded-[28px] border border-slate-200 bg-white p-4 shadow-[0_18px_50px_rgba(15,23,42,0.05)]">
+            <section className="rounded-[28px] border border-orange-100/20 bg-white p-4 shadow-[0_15px_40px_-12px_rgba(127,64,15,0.04)]">
               <span className="px-2 text-[11px] font-black uppercase tracking-[0.18em] text-slate-400">Level</span>
               <div className="mt-3 grid grid-cols-5 gap-2">
                 {levels.map((level) => (
                   <Link
                     key={level.id}
                     href={`/theory/${level.id}/${currentType}`}
-                    className={`rounded-2xl px-3 py-3 text-center text-sm font-black transition ${
+                    className={`rounded-2xl px-3 py-3 text-center text-sm font-black transition duration-200 hover:scale-[1.05] active:scale-95 cursor-pointer ${
                       level.id === currentLevel.id
                         ? "bg-[#F97316] text-white shadow-[0_12px_26px_rgba(249,115,22,0.22)]"
-                        : "bg-slate-50 text-slate-600 hover:bg-orange-50 hover:text-[#EA580C]"
+                        : "bg-slate-50/50 text-slate-600 hover:bg-orange-50 hover:text-[#EA580C]"
                     }`}
                   >
                     {level.label}
@@ -548,7 +548,7 @@ export default function TheoryWorkspace({
               </div>
             </section>
 
-            <section className="rounded-[28px] border border-slate-200 bg-white p-4 shadow-[0_18px_50px_rgba(15,23,42,0.05)]">
+            <section className="rounded-[28px] border border-orange-100/20 bg-white p-4 shadow-[0_15px_40px_-12px_rgba(127,64,15,0.04)]">
               <span className="px-2 text-[11px] font-black uppercase tracking-[0.18em] text-slate-400">Materi</span>
               <div className="mt-3 grid gap-2">
                 {types.map((type) => {
@@ -557,8 +557,8 @@ export default function TheoryWorkspace({
                     <Link
                       key={type.id}
                       href={`/theory/${currentLevel.id}/${type.id}`}
-                      className={`rounded-2xl px-4 py-3 transition ${
-                        type.id === currentType ? "bg-slate-950 text-white" : "bg-slate-50 text-slate-700 hover:bg-orange-50"
+                      className={`rounded-2xl px-4 py-3 transition duration-200 hover:scale-[1.02] active:scale-[0.98] cursor-pointer ${
+                        type.id === currentType ? "bg-slate-950 text-white" : "bg-slate-50/50 text-slate-700 hover:bg-orange-50"
                       }`}
                     >
                       <span className="block text-sm font-black">{type.label}</span>
@@ -571,7 +571,7 @@ export default function TheoryWorkspace({
               </div>
             </section>
 
-            <section className="rounded-[28px] border border-slate-200 bg-white p-4 shadow-[0_18px_50px_rgba(15,23,42,0.05)]">
+            <section className="rounded-[28px] border border-orange-100/20 bg-white p-4 shadow-[0_15px_40px_-12px_rgba(127,64,15,0.04)]">
               <span className="px-2 text-[11px] font-black uppercase tracking-[0.18em] text-slate-400">Pelajaran</span>
               <div className="mt-3 max-h-[42vh] space-y-2 overflow-auto pr-1">
                 {units.map((unit) => (
@@ -583,8 +583,8 @@ export default function TheoryWorkspace({
                       setQuery("");
                       setActiveMode("theory");
                     }}
-                    className={`flex w-full items-center justify-between rounded-2xl px-4 py-3 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] ${
-                      unit.unit === activeUnit ? "bg-orange-50 text-[#EA580C]" : "bg-slate-50 text-slate-700 hover:bg-slate-100"
+                    className={`flex w-full items-center justify-between rounded-2xl px-4 py-3 text-left transition duration-200 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] cursor-pointer ${
+                      unit.unit === activeUnit ? "bg-orange-50/70 text-[#EA580C]" : "bg-slate-50/50 text-slate-700 hover:bg-slate-100/80"
                     }`}
                   >
                     <span className="text-sm font-black">Pelajaran {unit.unit}</span>
@@ -597,14 +597,14 @@ export default function TheoryWorkspace({
         </aside>
 
         <section className="min-w-0">
-          <div className="sticky top-[72px] z-20 -mx-4 border-y border-slate-200 bg-[#f7f7f5]/95 px-4 py-2 backdrop-blur-xl sm:-mx-6 sm:px-6 sm:py-3 lg:hidden">
+          <div className="sticky top-[72px] z-20 -mx-4 border-y border-orange-100/20 bg-[#fffaf5]/95 px-4 py-2 backdrop-blur-xl sm:-mx-6 sm:px-6 sm:py-3 lg:hidden">
             <div className="flex flex-wrap gap-1.5 pb-1.5 sm:gap-2 sm:pb-2">
               {levels.map((level) => (
                 <Link
                   key={level.id}
                   href={`/theory/${level.id}/${currentType}`}
-                  className={`shrink-0 rounded-full px-3.5 py-1.5 text-[11px] font-black sm:px-4 sm:py-2 sm:text-xs ${
-                    level.id === currentLevel.id ? "bg-[#F97316] text-white" : "bg-white text-slate-600"
+                  className={`shrink-0 rounded-full px-3.5 py-1.5 text-[11px] font-black sm:px-4 sm:py-2 sm:text-xs transition duration-200 active:scale-95 ${
+                    level.id === currentLevel.id ? "bg-[#F97316] text-white" : "bg-white text-slate-600 border border-orange-100/10"
                   }`}
                 >
                   {level.label}
@@ -616,8 +616,8 @@ export default function TheoryWorkspace({
                 <Link
                   key={type.id}
                   href={`/theory/${currentLevel.id}/${type.id}`}
-                  className={`shrink-0 rounded-full px-3.5 py-1.5 text-[11px] font-black sm:px-4 sm:py-2 sm:text-xs ${
-                    type.id === currentType ? "bg-slate-950 text-white" : "bg-white text-slate-600"
+                  className={`shrink-0 rounded-full px-3.5 py-1.5 text-[11px] font-black sm:px-4 sm:py-2 sm:text-xs transition duration-200 active:scale-95 ${
+                    type.id === currentType ? "bg-slate-950 text-white" : "bg-white text-slate-600 border border-orange-100/10"
                   }`}
                 >
                   {type.label}
@@ -626,7 +626,7 @@ export default function TheoryWorkspace({
             </div>
           </div>
 
-          <header className="rounded-[22px] border border-slate-200 bg-white p-4 shadow-[0_18px_50px_rgba(15,23,42,0.05)] sm:rounded-[28px] sm:p-6">
+          <header className="rounded-[22px] border border-orange-100/20 bg-white p-4 shadow-[0_15px_40px_-12px_rgba(127,64,15,0.04)] sm:rounded-[28px] sm:p-6">
             <div className="flex flex-col gap-4 sm:gap-5 xl:flex-row xl:items-end xl:justify-between">
               <div>
                 <span className="text-[11px] font-black uppercase tracking-[0.16em] text-[#F97316] sm:text-xs sm:tracking-[0.18em]">Teori JLPT</span>
@@ -638,7 +638,7 @@ export default function TheoryWorkspace({
                 </p>
               </div>
 
-              <label className="flex min-h-11 w-full items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50 px-3 text-slate-500 sm:min-h-12 sm:gap-3 sm:rounded-2xl sm:px-4 xl:max-w-sm">
+              <label className="flex min-h-11 w-full items-center gap-2.5 rounded-xl border border-orange-100/30 bg-slate-50/60 px-3 text-slate-500 sm:min-h-12 sm:gap-3 sm:rounded-2xl sm:px-4 xl:max-w-sm focus-within:border-[#F97316]/50 focus-within:ring-2 focus-within:ring-[#F97316]/5 transition-all duration-300">
                 <SearchIcon />
                 <input
                   aria-label="Cari materi JLPT"
@@ -670,7 +670,7 @@ export default function TheoryWorkspace({
                         setActiveMode(item.id as any);
                         setQuery("");
                       }}
-                      className={`rounded-full px-4 py-2 text-xs font-black transition ${
+                      className={`rounded-full px-4 py-2 text-xs font-black transition duration-200 hover:scale-[1.03] active:scale-95 cursor-pointer ${
                         active
                           ? "bg-[#08AFA2] text-white shadow-[0_12px_26px_rgba(8,175,162,0.22)]"
                           : "bg-slate-50 text-slate-600 hover:bg-slate-100"
@@ -687,7 +687,7 @@ export default function TheoryWorkspace({
                   setActiveMode("unit-test");
                   setQuery("");
                 }}
-                className={`rounded-full px-5 py-2 text-xs font-black transition ${
+                className={`rounded-full px-5 py-2 text-xs font-black transition duration-200 hover:scale-[1.03] active:scale-95 cursor-pointer ${
                   activeMode === "unit-test"
                     ? "bg-[#F97316] text-white shadow-[0_12px_26px_rgba(249,115,22,0.22)]"
                     : "bg-orange-50 text-[#EA580C] hover:bg-orange-100"
@@ -699,7 +699,7 @@ export default function TheoryWorkspace({
           </header>
 
           <div className="mt-3 lg:hidden">
-            <label className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white px-3 py-2 shadow-[0_10px_28px_rgba(15,23,42,0.04)]">
+            <label className="flex items-center gap-3 rounded-2xl border border-orange-100/20 bg-white px-3 py-2 shadow-[0_10px_28px_rgba(15,23,42,0.04)]">
               <span className="shrink-0 text-[11px] font-black uppercase tracking-[0.14em] text-slate-500">Pelajaran</span>
               <select
                 aria-label="Pilih pelajaran teori JLPT"

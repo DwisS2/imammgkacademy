@@ -135,7 +135,7 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-white flex flex-col font-sans select-none text-[#1C1C1C] relative">
+    <div className="min-h-screen bg-[#FFFDFB] flex flex-col font-sans select-none text-[#1C1C1C] relative">
 
       {/* ==================== 1. HEADER (NAVBAR) ==================== */}
       <Navbar />
@@ -439,10 +439,10 @@ export default function Home() {
             {levels.map((level) => (
               <div
                 key={level.code}
-                className="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden flex flex-col transition-all duration-300 hover:shadow-md"
+                className="bg-white rounded-2xl border border-orange-100/10 shadow-[0_4px_20px_rgba(127,64,15,0.03)] overflow-hidden flex flex-col transition-all duration-300 hover:shadow-[0_8px_30px_rgba(127,64,15,0.06)]"
               >
                 {/* Cohesive Header */}
-                <div className="bg-gradient-to-r from-orange-50 to-amber-50/50 px-4 py-3 border-b border-slate-100 flex flex-col items-start gap-1">
+                <div className="bg-gradient-to-r from-orange-50/70 to-amber-50/30 px-4 py-3 border-b border-orange-100/10 flex flex-col items-start gap-1">
                   <span className="text-[9px] font-black text-[#F97316] uppercase tracking-wider">
                     Level Belajar
                   </span>
@@ -478,7 +478,7 @@ export default function Home() {
           <div className="lg:col-span-3 flex flex-col gap-6">
 
             {/* Social Proof Bar (Point 8) */}
-            <div className="bg-slate-50 border border-slate-100/50 rounded-2xl px-5 py-3.5 flex flex-wrap items-center justify-around gap-4 text-slate-500 font-extrabold text-[10px] uppercase tracking-wider shadow-xs">
+            <div className="bg-[#FAF8F5] border border-orange-100/10 rounded-2xl px-5 py-3.5 flex flex-wrap items-center justify-around gap-4 text-slate-500 font-extrabold text-[10px] uppercase tracking-wider shadow-[0_4px_20px_rgba(127,64,15,0.02)]">
               <span className="flex items-center gap-1.5">
                 <span className="text-[#F97316] font-black">★ 4.9/5</span> Rating Ulasan
               </span>
@@ -501,9 +501,9 @@ export default function Home() {
               return (
                 <div
                   key={tier.name}
-                  className={`bg-white rounded-2xl overflow-hidden relative flex flex-col justify-between transition-all duration-300 ${isPopular
-                    ? "border-2 border-[#F97316] shadow-xl shadow-orange-500/10 scale-[1.02] z-10"
-                    : "border border-slate-100/80 shadow-sm"
+                  className={`bg-white rounded-2xl overflow-hidden relative flex flex-col justify-between transition-all duration-300 hover:-translate-y-0.5 ${isPopular
+                    ? "border border-[#F97316]/30 shadow-[0_12px_40px_rgba(249,115,22,0.08)] scale-[1.02] z-10"
+                    : "shadow-[0_8px_30px_rgba(127,64,15,0.03)] hover:shadow-[0_12px_40px_rgba(127,64,15,0.06)]"
                     }`}
                 >
                   {/* Card Main Info Panel */}
@@ -512,7 +512,7 @@ export default function Home() {
                     {/* Header Tag / Badges */}
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <span className="px-2.5 py-1 bg-slate-100 border border-slate-200/50 rounded-lg text-[9px] font-extrabold text-[#6B7280] uppercase tracking-widest">
+                        <span className="px-2.5 py-1 bg-[#F9FAFB] border border-orange-100/10 rounded-lg text-[9px] font-extrabold text-[#6B7280] uppercase tracking-widest">
                           {tier.name} Course
                         </span>
                         {isPopular && (
@@ -572,8 +572,8 @@ export default function Home() {
 
                   {/* Slim & Balanced Bottom Action Bar (Point 2, 3, 4 & 7) */}
                   <div className={`px-6 py-4 sm:px-8 sm:py-4.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-t ${isPopular
-                    ? "bg-orange-50/50 border-orange-200"
-                    : "bg-slate-50 border-slate-100"
+                    ? "bg-orange-50/20 border-orange-100/10"
+                    : "bg-slate-50/50 border-slate-100/20"
                     }`}>
 
                     {/* Left Side: Pricing (Point 4) */}
@@ -595,7 +595,7 @@ export default function Home() {
                     <div className="flex items-center gap-3">
                       <button
                         onClick={() => openCourseDetails(tier.name)}
-                        className="px-5 py-2.5 rounded-xl font-bold text-xs text-slate-600 bg-white border border-slate-200/80 hover:bg-slate-50 hover:text-slate-800 shadow-sm transition-all duration-300 hover:scale-105 active:scale-98 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]"
+                        className="px-5 py-2.5 rounded-xl font-bold text-xs text-slate-600 bg-[#F9FAFB]/75 hover:bg-[#F3F4F6] hover:text-slate-800 shadow-sm transition-all duration-300 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]"
                       >
                         Rincian Kursus
                       </button>
@@ -603,7 +603,7 @@ export default function Home() {
                         href={getWhatsAppLink(tier.name, tier.discountPrice)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="px-5 py-2.5 rounded-xl font-extrabold text-xs text-white bg-gradient-to-r from-[#F97316] to-[#F59E0B] shadow-md shadow-orange-500/10 hover:shadow-orange-500/25 transition-all duration-300 hover:scale-105 active:scale-98 flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-offset-2"
+                        className="px-5 py-2.5 rounded-xl font-extrabold text-xs text-white bg-gradient-to-r from-[#F97316] to-[#F59E0B] shadow-md shadow-orange-500/10 hover:shadow-orange-500/25 transition-all duration-300 hover:scale-105 active:scale-95 flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-offset-2"
                       >
                         <span>Daftar Sekarang</span>
                         <svg className="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
@@ -626,7 +626,7 @@ export default function Home() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
           {/* Left Side: Branded Blue Graphic Banner Container */}
           <div className="flex items-center justify-center">
-            <div className="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm flex items-center justify-center w-full h-full">
+            <div className="bg-white p-5 rounded-3xl shadow-[0_10px_35px_rgba(127,64,15,0.03)] flex items-center justify-center w-full h-full">
               <img
                 src="/what.png"
                 alt="Apa yang KAMU BISA DAPATKAN dari kursus kami?"
@@ -645,7 +645,7 @@ export default function Home() {
               href="https://www.youtube.com/@riki.bahasajepang"
               target="_blank"
               rel="noopener noreferrer"
-              className="group bg-white hover:bg-slate-50/50 p-5 rounded-2xl border border-slate-100/80 hover:border-[#F97316]/20 shadow-sm hover:shadow-md transition-all duration-300 flex items-center gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2"
+              className="group bg-white hover:bg-[#fffcf9] p-5 rounded-2xl shadow-[0_4px_20px_rgba(127,64,15,0.02)] hover:shadow-[0_8px_30px_rgba(127,64,15,0.05)] transition-all duration-300 flex items-center gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2"
             >
               <div className="w-11 h-11 rounded-xl bg-slate-50 text-slate-400 group-hover:bg-red-50 group-hover:text-red-500 flex items-center justify-center shrink-0 transition-all duration-300" aria-hidden="true">
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -662,7 +662,7 @@ export default function Home() {
               href="https://www.tiktok.com/@riki_bahasajepang?is_from_webapp=1&sender_device=pc"
               target="_blank"
               rel="noopener noreferrer"
-              className="group bg-white hover:bg-slate-50/50 p-5 rounded-2xl border border-slate-100/80 hover:border-[#F97316]/20 shadow-sm hover:shadow-md transition-all duration-300 flex items-center gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 focus-visible:ring-offset-2"
+              className="group bg-white hover:bg-[#fffcf9] p-5 rounded-2xl shadow-[0_4px_20px_rgba(127,64,15,0.02)] hover:shadow-[0_8px_30px_rgba(127,64,15,0.05)] transition-all duration-300 flex items-center gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 focus-visible:ring-offset-2"
             >
               <div className="w-11 h-11 rounded-xl bg-slate-50 text-slate-400 group-hover:bg-slate-900 group-hover:text-white flex items-center justify-center shrink-0 transition-all duration-300" aria-hidden="true">
                 <svg className="w-[18px] h-[18px]" fill="currentColor" viewBox="0 0 24 24">
@@ -679,7 +679,7 @@ export default function Home() {
               href="https://rikijepang.com/flashcard/"
               target="_blank"
               rel="noopener noreferrer"
-              className="group bg-orange-50/65 hover:bg-orange-100/40 p-5 rounded-2xl border border-orange-200/50 hover:border-[#F97316]/40 shadow-sm hover:shadow-md transition-all duration-300 flex items-center gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-offset-2"
+              className="group bg-orange-50/40 hover:bg-orange-100/30 p-5 rounded-2xl shadow-[0_4px_20px_rgba(249,115,22,0.04)] hover:shadow-[0_8px_30px_rgba(249,115,22,0.08)] transition-all duration-300 flex items-center gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-offset-2"
             >
               <div className="w-11 h-11 rounded-xl bg-orange-100/60 text-[#F97316] flex items-center justify-center shrink-0 shadow-xs" aria-hidden="true">
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -696,7 +696,7 @@ export default function Home() {
               href="https://rikijepang.com/jlpt"
               target="_blank"
               rel="noopener noreferrer"
-              className="group bg-white hover:bg-slate-50/50 p-5 rounded-2xl border border-slate-100/80 hover:border-[#F97316]/20 shadow-sm hover:shadow-md transition-all duration-300 flex items-center gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+              className="group bg-white hover:bg-[#fffcf9] p-5 rounded-2xl shadow-[0_4px_20px_rgba(127,64,15,0.02)] hover:shadow-[0_8px_30px_rgba(127,64,15,0.05)] transition-all duration-300 flex items-center gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
             >
               <div className="w-11 h-11 rounded-xl bg-slate-50 text-slate-400 group-hover:bg-blue-50 group-hover:text-blue-500 flex items-center justify-center shrink-0 transition-all duration-300" aria-hidden="true">
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -786,7 +786,7 @@ export default function Home() {
           <div className="bg-white rounded-3xl w-full max-w-2xl max-h-[85vh] overflow-y-auto shadow-2xl relative z-10 animate-scaleUp">
 
             {/* Modal Header */}
-            <div className="sticky top-0 bg-white/95 backdrop-blur-xs px-6 py-5 border-b border-neutral-100 flex items-center justify-between">
+            <div className="sticky top-0 bg-white/95 backdrop-blur-xs px-6 py-5 border-b border-orange-100/10 flex items-center justify-between">
               <h3 className="text-lg sm:text-xl font-black text-[#1C1C1C] flex items-center gap-2">
                 <svg className="w-5 h-5 text-[#F97316]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
@@ -809,7 +809,7 @@ export default function Home() {
             <div className="p-6 sm:p-8 space-y-6">
 
               {/* Target & Highlight Section */}
-              <div className="p-4 bg-slate-50 rounded-xl border border-slate-100">
+              <div className="p-4 bg-[#FAF8F5] rounded-2xl">
                 <h4 className="text-xs font-black text-[#F97316] uppercase tracking-wider mb-1">
                   Target Kelulusan
                 </h4>
@@ -820,8 +820,8 @@ export default function Home() {
 
               {/* Grid Information */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="p-4 rounded-xl border border-slate-100 flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-lg bg-orange-50 flex items-center justify-center text-[#F97316]" aria-hidden="true">
+                <div className="p-4 rounded-2xl bg-white shadow-[0_4px_20px_rgba(127,64,15,0.02)] flex items-center gap-3 border border-orange-100/5">
+                  <div className="w-10 h-10 rounded-lg bg-orange-50/50 flex items-center justify-center text-[#F97316]" aria-hidden="true">
                     <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
@@ -832,8 +832,8 @@ export default function Home() {
                   </div>
                 </div>
 
-                <div className="p-4 rounded-xl border border-slate-100 flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-lg bg-orange-50 flex items-center justify-center text-[#F97316]" aria-hidden="true">
+                <div className="p-4 rounded-2xl bg-white shadow-[0_4px_20px_rgba(127,64,15,0.02)] flex items-center gap-3 border border-orange-100/5">
+                  <div className="w-10 h-10 rounded-lg bg-orange-50/50 flex items-center justify-center text-[#F97316]" aria-hidden="true">
                     <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
                     </svg>
@@ -850,11 +850,11 @@ export default function Home() {
                 <h4 className="text-sm font-black text-slate-800 mb-4 flex items-center gap-2">
                   Kurikulum Pembelajaran
                 </h4>
-                <div className="relative border-l-2 border-slate-100 pl-5 ml-2.5 space-y-6">
+                <div className="relative border-l border-orange-100 pl-5 ml-2.5 space-y-6">
                   {selectedCourse.syllabus.map((item, idx) => (
                     <div key={idx} className="relative">
                       {/* Circle Dot Indicator */}
-                      <span className="absolute -left-7.5 top-1.5 w-3.5 h-3.5 rounded-full bg-[#F97316] border-2 border-white ring-4 ring-orange-50 shadow-xs" aria-hidden="true" />
+                      <span className="absolute -left-7.5 top-1.5 w-3 h-3 rounded-full bg-[#F97316] border-2 border-white ring-4 ring-orange-50/60 shadow-xs" aria-hidden="true" />
                       <p className="text-sm font-bold text-slate-700 leading-relaxed text-balance">
                         {item}
                       </p>
@@ -865,7 +865,7 @@ export default function Home() {
             </div>
 
             {/* Modal Footer CTA */}
-            <div className="p-6 bg-slate-50 border-t border-neutral-100 flex items-center justify-end gap-3 rounded-b-3xl">
+            <div className="p-6 bg-[#FAF8F5] border-t border-orange-100/10 flex items-center justify-end gap-3 rounded-b-3xl">
               <button
                 onClick={() => setIsModalOpen(false)}
                 className="px-5 py-2.5 rounded-xl font-bold text-sm text-[#6B7280] hover:text-slate-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]"
@@ -876,7 +876,7 @@ export default function Home() {
                 href={getWhatsAppLink(selectedCourse.name.split(" ")[0], "")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-6 py-2.5 rounded-xl font-extrabold text-sm text-white bg-[#F97316] hover:bg-[#EA580C] shadow-xs active:scale-98 transition-all flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-offset-2"
+                className="px-6 py-2.5 rounded-xl font-extrabold text-sm text-white bg-[#F97316] hover:bg-[#EA580C] shadow-xs active:scale-95 transition-all flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-offset-2"
               >
                 Hubungi Konsultan Sekarang
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">

@@ -134,7 +134,7 @@ export default function ChangePasswordPage() {
 
           {/* Right Column: Change Password Card Form */}
           <div className="flex flex-col gap-6">
-            <div className="bg-white rounded-[32px] p-6 sm:p-10 shadow-xl shadow-slate-200/40 border border-orange-50/50 relative overflow-hidden">
+            <div className="bg-white rounded-[32px] p-6 sm:p-10 shadow-[0_15px_50px_-12px_rgba(127,64,15,0.06)] border border-orange-100/20 relative overflow-hidden">
               {/* Top accent gradient line */}
               <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#F97316] to-[#FBBF24]" />
               
@@ -177,7 +177,7 @@ export default function ChangePasswordPage() {
                     placeholder="Masukkan kata sandi lama Anda"
                     value={currentPassword}
                     onChange={(e) => setCurrentPassword(e.target.value)}
-                    className="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-100 focus:border-[#F97316] focus:bg-white text-sm font-semibold transition-all outline-none"
+                    className="w-full px-4 py-3.5 rounded-2xl bg-slate-50/50 border border-orange-100/50 focus:border-[#F97316] focus:bg-white focus:ring-4 focus:ring-[#F97316]/5 text-sm font-semibold transition-all duration-300 outline-none"
                     autoComplete="current-password"
                   />
                 </div>
@@ -193,7 +193,7 @@ export default function ChangePasswordPage() {
                     placeholder="Minimal 6 karakter"
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
-                    className="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-100 focus:border-[#F97316] focus:bg-white text-sm font-semibold transition-all outline-none"
+                    className="w-full px-4 py-3.5 rounded-2xl bg-slate-50/50 border border-orange-100/50 focus:border-[#F97316] focus:bg-white focus:ring-4 focus:ring-[#F97316]/5 text-sm font-semibold transition-all duration-300 outline-none"
                     autoComplete="new-password"
                   />
                 </div>
@@ -209,7 +209,7 @@ export default function ChangePasswordPage() {
                     placeholder="Ulangi kata sandi baru"
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
-                    className="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-100 focus:border-[#F97316] focus:bg-white text-sm font-semibold transition-all outline-none"
+                    className="w-full px-4 py-3.5 rounded-2xl bg-slate-50/50 border border-orange-100/50 focus:border-[#F97316] focus:bg-white focus:ring-4 focus:ring-[#F97316]/5 text-sm font-semibold transition-all duration-300 outline-none"
                     autoComplete="new-password"
                   />
                 </div>
@@ -219,7 +219,7 @@ export default function ChangePasswordPage() {
                   <button
                     type="submit"
                     disabled={isLoading}
-                    className="flex-grow py-3.5 rounded-2xl bg-[#F97316] hover:bg-[#EA580C] text-white font-extrabold text-xs uppercase tracking-widest shadow-lg shadow-orange-500/15 transition-all duration-300 hover:scale-[1.02] active:scale-98 flex items-center justify-center gap-2 cursor-pointer"
+                    className="flex-grow py-3.5 rounded-2xl bg-[#F97316] hover:bg-[#EA580C] text-white font-extrabold text-xs uppercase tracking-widest shadow-lg shadow-orange-500/15 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer"
                   >
                     {isLoading ? (
                       <svg className="animate-spin h-5 w-5 text-white" fill="none" viewBox="0 0 24 24">
@@ -229,7 +229,7 @@ export default function ChangePasswordPage() {
                     ) : (
                       <>
                         <span>Simpan Perubahan</span>
-                        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
                           <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                         </svg>
                       </>
@@ -238,7 +238,7 @@ export default function ChangePasswordPage() {
 
                   <Link
                     href={cancelHref}
-                    className="px-6 py-3.5 rounded-2xl border border-slate-200/80 bg-white hover:bg-slate-50 text-slate-600 font-extrabold text-xs uppercase tracking-widest transition-all text-center flex items-center justify-center cursor-pointer"
+                    className="px-6 py-3.5 rounded-2xl border border-orange-100/30 bg-white hover:bg-slate-50/50 text-slate-600 font-extrabold text-xs uppercase tracking-widest transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] text-center flex items-center justify-center cursor-pointer"
                   >
                     Batal
                   </Link>

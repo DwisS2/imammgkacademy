@@ -49,7 +49,7 @@ export default function AboutPage() {
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_18%,rgba(251,191,36,0.22),transparent_28%),radial-gradient(circle_at_86%_12%,rgba(249,115,22,0.16),transparent_30%)]" />
           <div className="relative mx-auto grid min-h-[calc(100dvh-72px)] max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[1.04fr_0.96fr] lg:px-8 lg:py-16">
             <div className="max-w-3xl">
-              <p className="mb-5 inline-flex rounded-full border border-orange-200 bg-white/80 px-4 py-2 text-xs font-black uppercase tracking-[0.16em] text-[#EA580C] shadow-sm">
+              <p className="mb-5 inline-flex rounded-full bg-orange-50/50 px-4 py-2 text-xs font-black uppercase tracking-[0.16em] text-[#EA580C] shadow-[0_2px_10px_rgba(127,64,15,0.02)] border border-orange-100/10">
                 Tentang imammgkacademy.com
               </p>
               <h1 className="max-w-4xl text-4xl font-black leading-[1.02] tracking-[-0.04em] text-[#111827] sm:text-6xl lg:text-7xl">
@@ -62,13 +62,13 @@ export default function AboutPage() {
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link
                   href="/#kursus"
-                  className="inline-flex items-center justify-center rounded-2xl bg-[#F97316] px-6 py-4 text-sm font-black uppercase tracking-[0.08em] text-white shadow-[0_16px_34px_rgba(249,115,22,0.26)] transition hover:-translate-y-0.5 hover:bg-[#EA580C] active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-offset-2"
+                  className="inline-flex items-center justify-center rounded-2xl bg-[#F97316] px-6 py-4 text-sm font-black uppercase tracking-[0.08em] text-white shadow-[0_16px_34px_rgba(249,115,22,0.22)] transition hover:-translate-y-0.5 hover:bg-[#EA580C] active:translate-y-0 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-offset-2"
                 >
                   Lihat Kelas
                 </Link>
                 <Link
                   href="/theory"
-                  className="inline-flex items-center justify-center rounded-2xl border border-orange-200 bg-white px-6 py-4 text-sm font-black uppercase tracking-[0.08em] text-slate-800 shadow-sm transition hover:-translate-y-0.5 hover:border-[#F97316]/50 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-offset-2"
+                  className="inline-flex items-center justify-center rounded-2xl border border-orange-100/30 bg-white px-6 py-4 text-sm font-black uppercase tracking-[0.08em] text-slate-800 shadow-sm transition hover:-translate-y-0.5 hover:bg-orange-50/20 active:translate-y-0 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-offset-2"
                 >
                   Buka Teori JLPT
                 </Link>
@@ -78,7 +78,7 @@ export default function AboutPage() {
             <div className="relative mx-auto w-full max-w-[520px]">
               <div className="absolute -left-5 top-8 h-28 w-28 rounded-full bg-[#FBBF24]/35 blur-2xl" />
               <div className="absolute -right-8 bottom-8 h-40 w-40 rounded-full bg-[#F97316]/18 blur-3xl" />
-              <div className="relative rounded-[2rem] border border-orange-100 bg-white p-5 shadow-[0_30px_80px_rgba(127,64,15,0.14)]">
+              <div className="relative rounded-[2rem] border border-orange-100/10 bg-white p-5 shadow-[0_24px_60px_rgba(127,64,15,0.08)]">
                 <div className="rounded-[1.5rem] bg-gradient-to-b from-orange-50 to-white p-6">
                   <Image
                     src="/images/mascot/imam-mgk-fox-mascot.png"
@@ -92,7 +92,7 @@ export default function AboutPage() {
                 </div>
                 <div className="mt-5 grid grid-cols-3 gap-3">
                   {stats.map((item) => (
-                    <div key={item.label} className="rounded-2xl border border-orange-100 bg-[#fffaf5] p-4 text-center">
+                    <div key={item.label} className="rounded-2xl bg-[#FFF9F2] p-4 text-center shadow-[0_4px_16px_rgba(127,64,15,0.02)] border border-orange-100/5">
                       <div className="text-2xl font-black text-[#F97316]">{item.value}</div>
                       <div className="mt-1 text-[11px] font-extrabold uppercase leading-4 tracking-[0.08em] text-slate-500">
                         {item.label}
@@ -105,7 +105,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="bg-white py-16 sm:py-20">
+        <section className="bg-white py-12 sm:py-14">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:items-start">
               <div>
@@ -116,7 +116,7 @@ export default function AboutPage() {
               </div>
               <div className="grid gap-4 sm:grid-cols-3">
                 {principles.map((item) => (
-                  <article key={item.title} className="rounded-3xl border border-slate-100 bg-slate-50/70 p-6">
+                  <article key={item.title} className="rounded-3xl bg-slate-50/40 p-6">
                     <h3 className="text-lg font-black text-[#111827]">{item.title}</h3>
                     <p className="mt-3 text-sm font-semibold leading-7 text-slate-600">{item.copy}</p>
                   </article>
@@ -126,7 +126,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="bg-[#172033] py-16 text-white sm:py-20">
+        <section className="bg-[#172033] py-12 text-white sm:py-14">
           <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_1fr] lg:px-8">
             <div>
               <p className="text-xs font-black uppercase tracking-[0.18em] text-[#FBBF24]">Kenapa rubah?</p>
@@ -137,10 +137,10 @@ export default function AboutPage() {
                 Belajar bahasa Jepang butuh strategi. Rubah ini menjadi pengingat bahwa kemajuan kecil yang konsisten bisa membawa siswa melewati materi yang awalnya terasa sulit.
               </p>
             </div>
-            <div className="rounded-[2rem] border border-white/10 bg-white/[0.06] p-6">
+            <div className="rounded-[2rem] bg-white/[0.04] p-6">
               <ol className="space-y-4">
                 {roadmap.map((item, index) => (
-                  <li key={item} className="flex gap-4 rounded-3xl bg-white/[0.06] p-4">
+                  <li key={item} className="flex gap-4 rounded-3xl bg-white/[0.03] p-4">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#F97316] text-sm font-black text-white">
                       {index + 1}
                     </span>
@@ -152,7 +152,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="bg-white py-16 sm:py-20">
+        <section className="bg-white py-12 sm:py-14">
           <div className="mx-auto max-w-5xl px-4 text-center sm:px-6">
             <h2 className="text-3xl font-black tracking-[-0.03em] text-[#111827] sm:text-5xl">
               Siap belajar dengan arah yang lebih jelas?
@@ -163,13 +163,13 @@ export default function AboutPage() {
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
               <Link
                 href="/#kursus"
-                className="inline-flex items-center justify-center rounded-2xl bg-[#F97316] px-6 py-4 text-sm font-black uppercase tracking-[0.08em] text-white shadow-[0_16px_34px_rgba(249,115,22,0.22)] transition hover:-translate-y-0.5 hover:bg-[#EA580C] active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-offset-2"
+                className="inline-flex items-center justify-center rounded-2xl bg-[#F97316] px-6 py-4 text-sm font-black uppercase tracking-[0.08em] text-white shadow-[0_16px_34px_rgba(249,115,22,0.22)] transition hover:-translate-y-0.5 hover:bg-[#EA580C] active:translate-y-0 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-offset-2"
               >
                 Lihat Kelas
               </Link>
               <Link
                 href="/practice-test"
-                className="inline-flex items-center justify-center rounded-2xl border border-slate-200 bg-white px-6 py-4 text-sm font-black uppercase tracking-[0.08em] text-slate-800 transition hover:-translate-y-0.5 hover:border-[#F97316]/50 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-offset-2"
+                className="inline-flex items-center justify-center rounded-2xl border border-slate-100 bg-white px-6 py-4 text-sm font-black uppercase tracking-[0.08em] text-slate-800 transition hover:-translate-y-0.5 hover:bg-slate-50 active:translate-y-0 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-offset-2"
               >
                 Coba Latihan
               </Link>

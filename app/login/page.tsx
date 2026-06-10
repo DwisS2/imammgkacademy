@@ -56,16 +56,16 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col font-sans select-none text-[#1C1C1C] relative">
+    <div className="min-h-screen bg-[#fffaf5] flex flex-col font-sans select-none text-[#1C1C1C] relative">
       {/* Background Graphic elements */}
-      <div className="absolute inset-0 bg-gradient-to-tr from-[#F97316]/10 to-amber-500/5 pointer-events-none z-0" />
+      <div className="absolute inset-0 bg-gradient-to-tr from-[#F97316]/5 to-amber-500/[0.02] pointer-events-none z-0" />
 
       {/* Header / Navbar */}
       <Navbar />
 
       {/* Main Login Card Area */}
       <main className="flex-grow flex items-center justify-center pt-24 pb-12 px-4 z-10">
-        <div className="bg-white rounded-3xl w-full max-w-md p-8 md:p-10 shadow-xl shadow-slate-200/50 flex flex-col gap-6 relative overflow-hidden">
+        <div className="bg-white rounded-[32px] w-full max-w-md p-8 md:p-10 shadow-[0_15px_50px_-12px_rgba(127,64,15,0.06)] border border-orange-100/20 flex flex-col gap-6 relative overflow-hidden">
           {/* Subtle Top Accent line */}
           <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#F97316] to-[#FBBF24]" />
 
@@ -79,7 +79,7 @@ export default function LoginPage() {
 
           {/* Error Message */}
           {error && (
-            <div className="bg-red-50 border border-red-100 rounded-xl px-4 py-3 flex items-center gap-3 text-red-600 text-xs font-bold animate-fadeIn">
+            <div className="bg-red-50 border border-red-100/50 rounded-2xl px-4 py-3 flex items-center gap-3 text-red-600 text-xs font-bold animate-fadeIn">
               <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
               </svg>
@@ -91,7 +91,7 @@ export default function LoginPage() {
           <form onSubmit={handleLogin} className="flex flex-col gap-5">
             {/* Email Input */}
             <div className="flex flex-col gap-1.5">
-              <label htmlFor="login_email" className="text-xs font-black text-slate-700 uppercase tracking-wider">
+              <label htmlFor="login_email" className="text-[10px] font-black text-slate-500 uppercase tracking-widest">
                 Email / Nomor Telepon
               </label>
               <input
@@ -100,13 +100,13 @@ export default function LoginPage() {
                 placeholder="Masukkan email di sini"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-100 focus:border-[#F97316] focus:bg-white text-sm font-semibold transition-all outline-none"
+                className="w-full px-4 py-3.5 rounded-2xl bg-slate-50/50 border border-orange-100/50 focus:border-[#F97316] focus:bg-white focus:ring-4 focus:ring-[#F97316]/5 text-sm font-semibold transition-all duration-300 outline-none"
               />
             </div>
 
             {/* Password Input */}
             <div className="flex flex-col gap-1.5">
-              <label htmlFor="login_password" className="text-xs font-black text-slate-700 uppercase tracking-wider">
+              <label htmlFor="login_password" className="text-[10px] font-black text-slate-500 uppercase tracking-widest">
                 Kata Sandi
               </label>
               <input
@@ -115,7 +115,7 @@ export default function LoginPage() {
                 placeholder="Masukkan kata sandi di sini"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-100 focus:border-[#F97316] focus:bg-white text-sm font-semibold transition-all outline-none"
+                className="w-full px-4 py-3.5 rounded-2xl bg-slate-50/50 border border-orange-100/50 focus:border-[#F97316] focus:bg-white focus:ring-4 focus:ring-[#F97316]/5 text-sm font-semibold transition-all duration-300 outline-none"
               />
             </div>
 
@@ -127,9 +127,9 @@ export default function LoginPage() {
                   id="__BVID__19"
                   className="rounded text-[#F97316] focus:ring-[#F97316] cursor-pointer"
                 />
-                <span>Ingat kata sandi</span>
+                <span className="text-slate-500 text-[11px]">Ingat kata sandi</span>
               </label>
-              <Link href="/forgot-password" className="text-slate-400 hover:text-[#F97316] transition-colors">
+              <Link href="/forgot-password" className="text-slate-400 hover:text-[#F97316] transition-colors text-[11px]">
                 Lupa Kata Sandi?
               </Link>
             </div>
@@ -138,7 +138,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full py-3.5 mt-2 rounded-xl bg-[#F97316] hover:bg-[#EA580C] text-white font-extrabold text-xs uppercase tracking-wider shadow-lg shadow-orange-500/15 transition-all duration-300 hover:scale-[1.02] active:scale-98 flex items-center justify-center"
+              className="w-full py-3.5 mt-2 rounded-2xl bg-[#F97316] hover:bg-[#EA580C] text-white font-extrabold text-xs uppercase tracking-widest shadow-lg shadow-orange-500/15 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center cursor-pointer"
             >
               {isLoading ? (
                 <svg className="animate-spin h-5 w-5 text-white" fill="none" viewBox="0 0 24 24">

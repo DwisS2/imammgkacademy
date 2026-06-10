@@ -34,10 +34,10 @@ function BookmarkButton({ questionId }: { questionId: string }) {
     <button
       onClick={() => toggleMutation.mutate({ questionId })}
       disabled={toggleMutation.isPending}
-      className={`shrink-0 rounded-lg p-2 transition-all border cursor-pointer ${
+      className={`shrink-0 rounded-lg p-2 transition-all border cursor-pointer active:scale-95 ${
         isBookmarked
-          ? "bg-orange-50 border-orange-200 text-[#F97316]"
-          : "bg-white border-slate-200 text-slate-400 hover:text-slate-600"
+          ? "bg-orange-50 border-orange-200/50 text-[#F97316]"
+          : "bg-white border-orange-100/20 text-slate-400 hover:text-[#F97316]"
       }`}
       title={isBookmarked ? "Hapus dari Bookmark" : "Simpan ke Bookmark"}
     >
@@ -466,7 +466,7 @@ export default function QuizPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col font-sans select-none text-[#1C1C1C] relative">
+    <div className="min-h-screen bg-[#fffaf5] flex flex-col font-sans select-none text-[#1C1C1C] relative">
       {showResumeNotification && (
         <div className="fixed top-20 right-4 z-50 bg-[#111827] text-white rounded-2xl px-4 py-3 shadow-xl flex items-center gap-3 text-xs font-semibold animate-alert-in max-w-sm border border-slate-800">
           <div className="w-5 h-5 rounded-full bg-orange-500 flex items-center justify-center shrink-0 text-white">
@@ -490,7 +490,7 @@ export default function QuizPage() {
       )}
       
       {/* ==================== 1. TOP HEADER (BREADCRUMBS & TIMER) ==================== */}
-      <header className="sticky top-0 bg-white border-b border-slate-100/80 shadow-md z-30 py-3 sm:py-3.5">
+      <header className="sticky top-0 bg-white/95 backdrop-blur-md border-b border-orange-100/10 shadow-[0_4px_30px_rgba(127,64,15,0.02)] z-30 py-3 sm:py-3.5">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col gap-2.5 sm:gap-3">
           
           {/* Breadcrumbs */}
@@ -593,8 +593,8 @@ export default function QuizPage() {
         
         {/* Left Column Sidebar */}
         {isSidebarOpen && (
-          <aside className="w-full md:w-64 bg-white border border-slate-100/60 rounded-2xl p-5 shadow-xs shrink-0 md:sticky md:top-24 flex flex-col gap-5 self-start">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+          <aside className="w-full md:w-64 bg-white border border-orange-100/20 rounded-[24px] p-5 shadow-[0_10px_30px_-10px_rgba(127,64,15,0.03)] shrink-0 md:sticky md:top-24 flex flex-col gap-5 self-start">
+            <div className="flex items-center justify-between border-b border-orange-100/20 pb-3">
               <h4 className="text-[11px] font-black text-slate-800 uppercase tracking-widest">
                 Peta Ujian
               </h4>
@@ -621,10 +621,10 @@ export default function QuizPage() {
                     key={sectionName} 
                     className={`p-3 rounded-xl border transition-all ${
                       isActive 
-                        ? "border-orange-200 bg-orange-50/10 shadow-xs" 
+                        ? "border-orange-200 bg-orange-50/20 shadow-[0_8px_20px_-8px_rgba(249,115,22,0.08)]" 
                         : isCompleted 
-                          ? "border-slate-100 bg-slate-50/20" 
-                          : "border-slate-100/50 bg-slate-50/10 opacity-70"
+                          ? "border-orange-100/10 bg-slate-50/35" 
+                          : "border-orange-100/5 bg-slate-50/10 opacity-70"
                     }`}
                   >
                     {/* Section Title & Status Badge */}
@@ -660,7 +660,7 @@ export default function QuizPage() {
 
                     {/* Render question numbers grid ONLY for active section */}
                     {isActive && (
-                      <div className="mt-3.5 pt-3 border-t border-slate-100/80">
+                      <div className="mt-3.5 pt-3 border-t border-orange-100/15">
                         <div className="grid grid-cols-5 gap-1.5">
                           {sectionQuestions.map((q, qIdx) => {
                             const isAnswered = !!selectedAnswers[q.id];
@@ -668,10 +668,10 @@ export default function QuizPage() {
                               <a
                                 key={q.id}
                                 href={`#q-${q.id}`}
-                                className={`w-8.5 h-8.5 rounded-lg flex items-center justify-center text-[11px] font-black transition-all hover:scale-105 active:scale-95 ${
+                                className={`w-8.5 h-8.5 rounded-lg flex items-center justify-center text-[11px] font-black transition-all hover:scale-105 active:scale-90 ${
                                   isAnswered
                                     ? "bg-[#F97316] text-white shadow-sm border border-[#F97316]"
-                                    : "bg-slate-50 border border-slate-100 text-slate-500 hover:bg-slate-100"
+                                    : "bg-slate-50 border border-orange-100/20 text-slate-500 hover:bg-orange-50"
                                 }`}
                               >
                                 {qIdx + 1}
@@ -711,12 +711,12 @@ export default function QuizPage() {
           )}
 
           {/* Section Japanese Title Card */}
-          <div className="bg-white rounded-2xl p-5 border border-slate-100/60 shadow-xs flex flex-col gap-3">
-            <h2 className="text-xl font-black text-slate-800 tracking-tight">
+          <div className="bg-white rounded-2xl p-5 border border-orange-100/20 shadow-[0_10px_30px_rgba(127,64,15,0.03)] flex flex-col gap-3">
+            <h2 className="text-xl font-black text-slate-800 tracking-tight text-left">
               {sectionTitle}
             </h2>
-            <p className="text-xs font-semibold text-slate-600 leading-relaxed text-balance">
-              ( ) に なに を いれますか。１・２・３・４から いちばん いい ものを ひとつ えらんでください。
+            <p className="text-xs font-semibold text-slate-600 leading-relaxed text-balance text-left">
+              ( ) に なに を いれますか。１・２・３・４から いちばん いい ものaを ひとつ えらんでください。
             </p>
           </div>
 
@@ -726,7 +726,7 @@ export default function QuizPage() {
               <div
                 key={q.id}
                 id={`q-${q.id}`}
-                className="bg-white rounded-3xl p-6 md:p-8 border border-slate-100/50 shadow-sm flex flex-col gap-5 scroll-mt-28 transition-all hover:shadow-md relative overflow-hidden group/card"
+                className="bg-white rounded-[32px] p-6 md:p-8 border border-orange-100/15 shadow-[0_12px_40px_-12px_rgba(127,64,15,0.03)] flex flex-col gap-5 scroll-mt-28 transition-all duration-300 hover:shadow-[0_15px_45px_-8px_rgba(127,64,15,0.06)] relative overflow-hidden group/card text-left"
               >
                 {/* Watermark */}
                 <div className="absolute inset-0 pointer-events-none opacity-[0.02] overflow-hidden select-none z-0 flex flex-wrap gap-8 items-center justify-center rotate-[-15deg] scale-110">
@@ -740,10 +740,10 @@ export default function QuizPage() {
                 {/* Question text & index header */}
                 <div className="flex items-start gap-4 relative z-10 justify-between">
                   <div className="flex items-start gap-4 flex-grow">
-                    <span className="w-7 h-7 rounded-lg bg-slate-50 border border-slate-100 flex items-center justify-center font-black text-slate-600 shrink-0 text-sm">
+                    <span className="w-7 h-7 rounded-lg bg-slate-50 border border-orange-100/20 flex items-center justify-center font-black text-slate-600 shrink-0 text-sm">
                       {idx + 1}
                     </span>
-                    <p className="text-base sm:text-lg font-bold text-slate-800 leading-relaxed text-balance select-none flex-grow">
+                    <p className="text-base sm:text-lg font-bold text-slate-800 leading-relaxed text-balance select-none flex-grow text-left">
                       {q.text}
                     </p>
                   </div>
@@ -751,7 +751,7 @@ export default function QuizPage() {
                 </div>
 
                 {(q.audioUrl || (q.imageUrls && q.imageUrls.length > 0)) && (
-                  <div className="relative z-10 flex flex-col gap-4 rounded-2xl border border-slate-100 bg-slate-50/60 p-4">
+                  <div className="relative z-10 flex flex-col gap-4 rounded-2xl border border-orange-100/15 bg-slate-50/60 p-4">
                     {q.imageUrls && q.imageUrls.length > 0 && (
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         {q.imageUrls.map((imageUrl) => (
@@ -759,7 +759,7 @@ export default function QuizPage() {
                             key={imageUrl}
                             src={imageUrl}
                             alt=""
-                            className="w-full max-h-80 rounded-xl object-contain bg-white border border-slate-100"
+                            className="w-full max-h-80 rounded-xl object-contain bg-white border border-orange-100/15"
                             draggable={false}
                           />
                         ))}
@@ -785,17 +785,17 @@ export default function QuizPage() {
                         key={opt}
                         type="button"
                         onClick={() => handleSelectOption(q.id, opt)}
-                        className={`px-5 py-3.5 rounded-xl flex items-center gap-3.5 text-xs sm:text-sm font-semibold text-slate-700 text-left border cursor-pointer select-none transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xs active:scale-99 ${
+                        className={`px-5 py-3.5 rounded-2xl flex items-center gap-3.5 text-xs sm:text-sm font-semibold text-slate-750 text-left border cursor-pointer select-none transition-all duration-300 active:scale-[0.98] ${
                           isSelected
-                            ? "border-2 border-[#F97316] bg-[#F97316]/5 font-extrabold text-slate-800 shadow-xs"
-                            : "border-slate-100 bg-white hover:bg-slate-50/50 hover:border-slate-200"
+                            ? "border border-[#F97316]/50 bg-[#F97316]/5 font-extrabold text-slate-850 shadow-[0_8px_20px_-8px_rgba(249,115,22,0.1)]"
+                            : "border-orange-100/10 bg-slate-50/50 hover:bg-orange-50/20 hover:border-orange-100/30"
                         }`}
                       >
                         {/* Option Badge */}
                         <div className={`w-6 h-6 rounded-full border flex items-center justify-center shrink-0 transition-all font-black text-[10px] ${
                           isSelected 
                             ? "border-[#F97316] bg-[#F97316] text-white shadow-xs" 
-                            : "border-slate-200 bg-slate-50 text-slate-500"
+                            : "border-orange-100/30 bg-white text-slate-400"
                         }`}>
                           {optIdx + 1}
                         </div>
@@ -809,7 +809,7 @@ export default function QuizPage() {
           </div>
 
           {/* Sticky Bottom Glassmorphic HUD Bar */}
-          <div className="fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-md border-t border-slate-100 shadow-[0_-8px_30px_rgba(0,0,0,0.04)] z-40">
+          <div className="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-orange-100/20 shadow-[0_-8px_30px_rgba(127,64,15,0.03)] z-40">
             <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
               
               <div className="flex flex-col gap-0.5 text-center sm:text-left">
@@ -820,7 +820,7 @@ export default function QuizPage() {
                   <span className="text-xs font-black text-slate-800">
                     {activeSection}: {answeredCount} dari {currentQuestions.length} Terjawab
                   </span>
-                  <span className="text-[10px] px-1.5 py-0.5 bg-orange-50 text-[#F97316] rounded-md font-bold">
+                  <span className="text-[10px] px-1.5 py-0.5 bg-orange-50/60 text-[#F97316] rounded-md font-bold">
                     {progressPercent}%
                   </span>
                 </div>
@@ -834,7 +834,7 @@ export default function QuizPage() {
                       setCurrentStepIndex(prev => prev - 1);
                       window.scrollTo({ top: 0, behavior: "smooth" });
                     }}
-                    className="px-5 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-600 font-extrabold text-xs uppercase tracking-wider flex items-center gap-2 cursor-pointer transition-all active:scale-98"
+                    className="px-5 py-2.5 rounded-xl border border-orange-100/30 bg-white hover:bg-slate-50/50 text-slate-600 font-extrabold text-xs uppercase tracking-widest flex items-center gap-2 cursor-pointer transition-all active:scale-[0.98]"
                   >
                     <span>← Kembali</span>
                   </button>
@@ -866,7 +866,7 @@ export default function QuizPage() {
             onClick={() => setConfirmSubmitOpen(false)} 
             className="absolute inset-0 bg-[#111827]/60 backdrop-blur-xs transition-all duration-300 animate-fadeIn" 
           />
-          <div className="bg-white rounded-3xl w-full max-w-sm p-6 sm:p-8 shadow-2xl relative z-10 animate-scaleUp flex flex-col gap-5 text-center items-center">
+          <div className="bg-white rounded-[32px] w-full max-w-sm p-6 sm:p-8 shadow-[0_20px_60px_rgba(127,64,15,0.1)] border border-orange-100/20 relative z-10 animate-scaleUp flex flex-col gap-5 text-center items-center">
             
             <div className="w-12 h-12 rounded-full bg-[#F97316]/10 text-[#F97316] flex items-center justify-center animate-bounce">
               <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -914,9 +914,9 @@ export default function QuizPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-[#111827]/75 backdrop-blur-xs transition-all duration-300 animate-fadeIn" />
           
-          <div className="bg-white rounded-3xl w-full max-w-2xl max-h-[85vh] overflow-y-auto shadow-2xl relative z-10 animate-scaleUp flex flex-col">
+          <div className="bg-white rounded-[32px] w-full max-w-2xl max-h-[85vh] overflow-y-auto shadow-[0_20px_60px_rgba(127,64,15,0.1)] border border-orange-100/20 relative z-10 animate-scaleUp flex flex-col">
             
-            <div className="sticky top-0 bg-white/95 backdrop-blur-xs px-6 py-5 border-b border-slate-100 flex items-center justify-between z-10">
+            <div className="sticky top-0 bg-white/95 backdrop-blur-xs px-6 py-5 border-b border-orange-100/20 flex items-center justify-between z-10">
               <h3 className="text-base sm:text-lg font-black text-slate-800 tracking-tight">
                 Hasil Evaluasi Ujian Kuis
               </h3>
@@ -939,7 +939,7 @@ export default function QuizPage() {
                 const isPassed = scorePercent >= 60;
 
                 return (
-                  <div className="p-6 bg-slate-50 rounded-2xl border border-slate-100/60 flex flex-col sm:flex-row items-center justify-around gap-6 text-center sm:text-left">
+                  <div className="p-6 bg-slate-50/50 rounded-2xl border border-orange-100/20 flex flex-col sm:flex-row items-center justify-around gap-6 text-center sm:text-left">
                     <div className="relative w-28 h-28 flex flex-col items-center justify-center rounded-full border-8 border-slate-200 bg-white">
                       <span className="text-2xl font-black text-[#F97316]">{scorePercent}%</span>
                       <span className="text-[8px] font-extrabold text-slate-400 uppercase tracking-widest mt-0.5">Akurasi</span>
@@ -964,7 +964,7 @@ export default function QuizPage() {
 
               {/* Questions Breakdown List */}
               <div className="space-y-6">
-                <h4 className="text-xs font-black text-slate-700 uppercase tracking-widest border-b border-slate-100 pb-2">
+                <h4 className="text-xs font-black text-slate-700 uppercase tracking-widest border-b border-orange-100/20 pb-2">
                   Detail Jawaban & Pembahasan
                 </h4>
 
@@ -984,8 +984,8 @@ export default function QuizPage() {
                               key={q.id}
                               className={`p-4.5 rounded-xl border flex flex-col gap-3 transition-colors ${
                                 isCorrect 
-                                  ? "bg-emerald-50/20 border-emerald-100/40" 
-                                  : "bg-red-50/20 border-red-100/40"
+                                  ? "bg-emerald-50/15 border-emerald-200/40" 
+                                  : "bg-red-50/15 border-red-200/40"
                               }`}
                             >
                               <div className="flex items-start gap-2.5">
@@ -996,10 +996,10 @@ export default function QuizPage() {
                                 }`}>
                                   {idx + 1}
                                 </span>
-                                <span className="text-xs font-bold text-slate-800 leading-relaxed text-balance">{q.text}</span>
+                                <span className="text-xs font-bold text-slate-800 leading-relaxed text-balance text-left">{q.text}</span>
                               </div>
 
-                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] font-bold">
+                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] font-bold text-left">
                                 <div className="flex items-center gap-1.5">
                                   <span className="text-slate-400">Jawaban Anda:</span>
                                   <span className={isCorrect ? "text-emerald-600 font-black" : "text-red-500 font-black"}>
@@ -1014,7 +1014,7 @@ export default function QuizPage() {
                                 )}
                               </div>
 
-                              <div className="text-[10px] font-semibold text-slate-500 bg-white/60 p-2.5 rounded-lg border border-slate-100/50 leading-relaxed text-balance">
+                              <div className="text-[10px] font-semibold text-slate-500 bg-white/60 p-2.5 rounded-lg border border-orange-100/25 leading-relaxed text-balance text-left">
                                 <strong className="text-slate-700 font-black block mb-0.5">Pembahasan:</strong>
                                 <div className="tiptap-preview" dangerouslySetInnerHTML={{ __html: q.explanation }} />
                               </div>
@@ -1028,7 +1028,7 @@ export default function QuizPage() {
               </div>
             </div>
 
-            <div className="sticky bottom-0 bg-slate-50 border-t border-slate-100 px-6 py-4.5 flex justify-end gap-3.5 z-10">
+            <div className="sticky bottom-0 bg-slate-50 border-t border-orange-100/20 px-6 py-4.5 flex justify-end gap-3.5 z-10">
               <button
                 onClick={() => {
                   setSelectedAnswers({});
@@ -1039,13 +1039,13 @@ export default function QuizPage() {
                   setIsTimeUp(false);
                   setResultsOpen(false);
                 }}
-                className="px-5 py-2.5 rounded-xl border border-slate-200/80 bg-white hover:bg-slate-50 text-slate-600 font-extrabold text-xs uppercase tracking-wider transition-colors cursor-pointer"
+                className="px-5 py-2.5 rounded-xl border border-slate-200/80 bg-white hover:bg-slate-50 text-slate-600 font-extrabold text-xs uppercase tracking-widest transition-colors cursor-pointer"
               >
                 Ulangi Latihan
               </button>
               <button
                 onClick={() => router.push("/practice-test")}
-                className="px-6 py-2.5 rounded-xl bg-[#F97316] hover:bg-[#EA580C] text-white font-extrabold text-xs uppercase tracking-wider shadow-sm transition-colors cursor-pointer"
+                className="px-6 py-2.5 rounded-xl bg-[#F97316] hover:bg-[#EA580C] text-white font-extrabold text-xs uppercase tracking-widest shadow-sm transition-colors cursor-pointer"
               >
                 Kembali ke Dasbor
               </button>

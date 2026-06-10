@@ -76,8 +76,8 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
   return (
     <header
       className={`fixed left-0 top-0 z-50 w-full transition-all duration-300 ${solid
-        ? "border-b border-orange-100/70 bg-[#fffaf5]/95 shadow-[0_10px_35px_rgba(15,23,42,0.08)] backdrop-blur-xl"
-        : "border-b border-white/10 bg-white/10 backdrop-blur-xl"
+        ? "border-b border-orange-100/20 bg-[#fffaf5]/95 shadow-[0_10px_35px_rgba(15,23,42,0.06)] backdrop-blur-xl"
+        : "border-b border-white/5 bg-white/10 backdrop-blur-xl"
         }`}
     >
       <div
@@ -86,10 +86,10 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
       >
         <Link
           href="/"
-          className="group flex items-center gap-3 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-offset-2"
+          className="group flex items-center gap-3 rounded-2xl active:scale-[0.98] transition-transform duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-offset-2"
           aria-label="Imam MGK Academy home"
         >
-          <span className="relative flex h-10 w-10 items-center justify-center rounded-2xl bg-[#F97316] text-white shadow-[0_12px_28px_rgba(249,115,22,0.24)]">
+          <span className="relative flex h-10 w-10 items-center justify-center rounded-2xl bg-[#F97316] text-white shadow-[0_12px_28px_rgba(249,115,22,0.2)]">
             <span className="text-lg font-black leading-none">学</span>
             <span className="absolute -right-1 -top-1 h-3 w-3 rounded-full border-2 border-[#fffaf5] bg-[#FBBF24]" />
           </span>
@@ -106,8 +106,8 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
 
         <nav
           className={`hidden items-center gap-1 rounded-full p-1.5 text-[11px] font-black uppercase tracking-[0.12em] md:flex ${solid
-            ? "border border-orange-100 bg-white/80 text-slate-700 shadow-inner shadow-orange-50"
-            : "border border-white/15 bg-white/10 text-white/90"
+            ? "border border-orange-100/30 bg-white/80 text-slate-700 shadow-inner shadow-orange-50/50"
+            : "border border-white/10 bg-white/5 text-white/90"
             }`}
           aria-label="Primary navigation"
         >
@@ -118,8 +118,8 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
               <Link
                 key={link.label}
                 href={link.href}
-                className={`rounded-full px-4 py-2.5 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] ${active
-                  ? "bg-[#F97316] text-white shadow-[0_10px_22px_rgba(249,115,22,0.20)]"
+                className={`rounded-full px-4 py-2.5 transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] ${active
+                  ? "bg-[#F97316] text-white shadow-[0_10px_22px_rgba(249,115,22,0.18)]"
                   : solid
                     ? "hover:bg-orange-50 hover:text-[#EA580C]"
                     : "hover:bg-white/15 hover:text-white"
@@ -135,9 +135,9 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
           {isLoggedIn ? (
             <div className="relative flex items-center gap-3" ref={profileRef}>
               <button
-                className={`relative flex h-10 w-10 items-center justify-center rounded-2xl border transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] ${solid
-                  ? "border-orange-100 bg-white text-slate-500 hover:border-orange-200 hover:text-[#F97316]"
-                  : "border-white/15 bg-white/10 text-white/75 hover:bg-white/20 hover:text-white"
+                className={`relative flex h-10 w-10 items-center justify-center rounded-2xl border transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] ${solid
+                  ? "border-orange-100/30 bg-white text-slate-500 hover:border-[#F97316]/20 hover:text-[#F97316]"
+                  : "border-white/10 bg-white/5 text-white/75 hover:bg-white/15 hover:text-white"
                   }`}
                 aria-label="Notifications"
               >
@@ -148,7 +148,7 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
 
               <button
                 onClick={() => setIsProfileOpen(!isProfileOpen)}
-                className="flex h-11 items-center gap-2 rounded-full border border-orange-200 bg-white px-2 py-1 pr-3 shadow-sm transition-all duration-200 hover:border-[#F97316]/50 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]"
+                className="flex h-11 items-center gap-2 rounded-full border border-orange-200/40 bg-white px-2 py-1 pr-3 shadow-[0_2px_12px_rgba(127,64,15,0.03)] transition-all duration-200 active:scale-95 hover:border-[#F97316]/30 hover:shadow-[0_4px_16px_rgba(127,64,15,0.06)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]"
               >
                 <span className="flex h-8 w-8 items-center justify-center rounded-full bg-orange-100 text-sm font-black text-[#F97316]">
                   {userEmail ? userEmail.charAt(0).toUpperCase() : "A"}
@@ -159,7 +159,7 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
               </button>
 
               {isProfileOpen && (
-                <div className="absolute right-0 top-[120%] z-50 w-60 rounded-3xl border border-orange-100 bg-white p-2 text-xs font-bold text-slate-700 shadow-[0_24px_70px_rgba(15,23,42,0.16)] animate-fadeIn">
+                <div className="absolute right-0 top-[120%] z-50 w-60 rounded-3xl border border-orange-100/30 bg-white p-2 text-xs font-bold text-slate-700 shadow-[0_20px_50px_rgba(15,23,42,0.1)] animate-fadeIn">
                   <div className="rounded-2xl bg-orange-50 px-4 py-3 text-left">
                     <span className="text-[10px] font-black uppercase tracking-[0.16em] text-[#F97316]">
                       Akun aktif
@@ -169,13 +169,13 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
                   <Link
                     href="/ganti-password"
                     onClick={() => setIsProfileOpen(false)}
-                    className="mt-1 block rounded-2xl px-4 py-2.5 text-left transition-colors hover:bg-slate-50 text-slate-700"
+                    className="mt-1 block rounded-2xl px-4 py-2.5 text-left transition-colors active:scale-98 hover:bg-slate-50 text-slate-700"
                   >
                     Ganti Password
                   </Link>
                   <button
                     onClick={handleLogout}
-                    className="mt-1 w-full rounded-2xl px-4 py-2.5 text-left font-black text-red-500 transition-colors hover:bg-red-50"
+                    className="mt-1 w-full rounded-2xl px-4 py-2.5 text-left font-black text-red-500 transition-colors active:scale-98 hover:bg-red-50"
                   >
                     Keluar
                   </button>
@@ -185,14 +185,14 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
           ) : (
             <Link
               href="/login"
-              className="rounded-2xl bg-[#F97316] px-5 py-3 text-xs font-black uppercase tracking-[0.08em] text-white shadow-[0_14px_30px_rgba(249,115,22,0.24)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#EA580C] active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-offset-2"
+              className="rounded-2xl bg-[#F97316] px-5 py-3 text-xs font-black uppercase tracking-[0.08em] text-white shadow-[0_14px_30px_rgba(249,115,22,0.18)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#EA580C] hover:shadow-[0_14px_30px_rgba(249,115,22,0.28)] active:translate-y-0 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-offset-2"
             >
               Masuk
             </Link>
           )}
 
           <div
-            className="relative h-7 w-10 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm"
+            className="relative h-7 w-10 overflow-hidden rounded-xl bg-white shadow-sm"
             aria-label="Bahasa Indonesia"
             role="img"
           >
@@ -203,9 +203,9 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
 
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className={`flex h-11 w-11 items-center justify-center rounded-2xl border transition-all duration-200 md:hidden ${solid
-            ? "border-orange-100 bg-white text-slate-700 shadow-sm"
-            : "border-white/15 bg-white/10 text-white"
+          className={`flex h-11 w-11 items-center justify-center rounded-2xl border transition-all duration-200 md:hidden active:scale-95 ${solid
+            ? "border-orange-100/30 bg-white text-slate-700 shadow-sm"
+            : "border-white/10 bg-white/5 text-white"
             } focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]`}
           aria-label="Toggle Menu"
         >
@@ -222,7 +222,7 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
       </div>
 
       {mobileMenuOpen && (
-        <div className="border-t border-orange-100 bg-[#fffaf5]/98 px-4 py-4 shadow-[0_22px_50px_rgba(15,23,42,0.12)] backdrop-blur-xl md:hidden">
+        <div className="border-t border-orange-100/20 bg-[#fffaf5]/98 px-4 py-4 shadow-[0_20px_40px_rgba(15,23,42,0.1)] backdrop-blur-xl md:hidden">
           <nav className="grid gap-2" aria-label="Mobile navigation">
             {navLinks.map((link) => {
               const active = link.match === "/" ? pathname === "/" : pathname === link.match || pathname.startsWith(`${link.match}/`);
@@ -232,7 +232,7 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
                   key={link.label}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`rounded-2xl px-4 py-3 text-sm font-black uppercase tracking-[0.08em] transition-colors ${active
+                  className={`rounded-2xl px-4 py-3 text-sm font-black uppercase tracking-[0.08em] transition-all active:scale-98 ${active
                     ? "bg-[#F97316] text-white"
                     : "bg-white text-slate-800 hover:bg-orange-50 hover:text-[#EA580C]"
                     }`}
@@ -250,7 +250,7 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
                   setMobileMenuOpen(false);
                   handleLogout();
                 }}
-                className="w-full rounded-2xl bg-red-500 py-3 text-sm font-black text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+                className="w-full rounded-2xl bg-red-500 py-3 text-sm font-black text-white active:scale-95 duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
               >
                 Keluar
               </button>
@@ -258,12 +258,12 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
               <Link
                 href="/login"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full rounded-2xl bg-[#F97316] py-3 text-center text-sm font-black text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]"
+                className="w-full rounded-2xl bg-[#F97316] py-3 text-center text-sm font-black text-white active:scale-95 duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]"
               >
                 Masuk
               </Link>
             )}
-            <div className="h-8 w-12 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm" aria-hidden="true">
+            <div className="h-8 w-12 overflow-hidden rounded-xl bg-white shadow-sm" aria-hidden="true">
               <div className="h-1/2 w-full bg-red-600" />
               <div className="h-1/2 w-full bg-white" />
             </div>
