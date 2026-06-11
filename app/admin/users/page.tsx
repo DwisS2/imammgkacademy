@@ -14,6 +14,7 @@ type UserFormData = {
   password?: string;
   role: "user" | "admin";
   allowedMenus: string[];
+  accessExpirationDate: string;
 };
 
 const defaultForm: UserFormData = {
@@ -24,6 +25,34 @@ const defaultForm: UserFormData = {
   password: "",
   role: "user",
   allowedMenus: [], // Default is empty as requested
+  accessExpirationDate: "",
+};
+
+const formatDateForInput = (dateVal: any) => {
+  if (!dateVal) return "";
+  try {
+    const d = new Date(dateVal);
+    const year = d.getFullYear();
+    const month = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${year}-${month}-${day}`;
+  } catch {
+    return "";
+  }
+};
+
+const formatDateString = (dateVal: any) => {
+  if (!dateVal) return "";
+  try {
+    const d = new Date(dateVal);
+    return d.toLocaleDateString("id-ID", {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    });
+  } catch {
+    return "";
+  }
 };
 
 export default function AdminUsersPage() {
@@ -103,6 +132,7 @@ export default function AdminUsersPage() {
       password: "", // Leave blank for edit unless they want to change it
       role: user.role,
       allowedMenus: user.allowedMenus || [],
+      accessExpirationDate: formatDateForInput(user.accessExpirationDate),
     });
     setShowPassword(false);
     setIsFormOpen(true);
@@ -144,6 +174,10 @@ export default function AdminUsersPage() {
       return;
     }
 
+    const accessExpirationDate = formData.accessExpirationDate
+      ? new Date(formData.accessExpirationDate + "T23:59:59")
+      : null;
+
     if (editingUser) {
       updateMutation.mutate({
         id: editingUser.id,
@@ -154,6 +188,7 @@ export default function AdminUsersPage() {
         password: formData.password || null,
         role: formData.role,
         allowedMenus: formData.allowedMenus,
+        accessExpirationDate,
       });
     } else {
       if (!formData.password || formData.password.length < 6) {
@@ -168,6 +203,7 @@ export default function AdminUsersPage() {
         password: formData.password,
         role: formData.role,
         allowedMenus: formData.allowedMenus,
+        accessExpirationDate,
       });
     }
   };
@@ -234,6 +270,7 @@ export default function AdminUsersPage() {
                   <th className="py-4 px-6 rounded-l-2xl">Nama Murid</th>
                   <th className="py-4 px-6">Kontak & Email</th>
                   <th className="py-4 px-6 text-center">Hak Akses (Role)</th>
+                  <th className="py-4 px-6 text-center">Masa Aktif</th>
                   <th className="py-4 px-6">Hak Akses Menu</th>
                   <th className="py-4 px-6 text-right rounded-r-2xl">Aksi</th>
                 </tr>
@@ -276,6 +313,24 @@ export default function AdminUsersPage() {
                         >
                           {user.role}
                         </span>
+                      </td>
+                      <td className="py-4.5 px-6 text-center">
+                        {user.role === "admin" || !user.accessExpirationDate ? (
+                          <span className="inline-flex px-2.5 py-1 rounded-xl text-[9px] font-extrabold uppercase tracking-wider bg-emerald-50 text-emerald-600 border border-emerald-100/50">
+                            Selamanya
+                          </span>
+                        ) : (() => {
+                          const isExpired = new Date() > new Date(user.accessExpirationDate);
+                          return isExpired ? (
+                            <span className="inline-flex px-2.5 py-1 rounded-xl text-[9px] font-extrabold uppercase tracking-wider bg-rose-50 text-rose-600 border border-rose-100/50">
+                              Kedaluwarsa
+                            </span>
+                          ) : (
+                            <span className="inline-flex px-2.5 py-1 rounded-xl text-[9px] font-extrabold uppercase tracking-wider bg-amber-50 text-[#D97706] border border-amber-100/50">
+                              s.d. {formatDateString(user.accessExpirationDate)}
+                            </span>
+                          );
+                        })()}
                       </td>
                       <td className="py-4.5 px-6">
                         {user.role === "admin" ? (
@@ -479,7 +534,13 @@ export default function AdminUsersPage() {
                       <button
                         key={r.role}
                         type="button"
-                        onClick={() => setFormData((p) => ({ ...p, role: r.role as any }))}
+                        onClick={() => {
+                          setFormData((p) => ({ 
+                            ...p, 
+                            role: r.role as any,
+                            accessExpirationDate: r.role === "admin" ? "" : p.accessExpirationDate
+                          }));
+                        }}
                         className={`p-4 rounded-2xl border text-left flex flex-col gap-1.5 transition-all cursor-pointer ${formData.role === r.role
                           ? "bg-orange-50/20 border-orange-500/30 text-slate-850 shadow-sm"
                           : "bg-slate-50/50 border-slate-100 hover:bg-slate-100/55 text-slate-500"
@@ -491,6 +552,88 @@ export default function AdminUsersPage() {
                     ))}
                   </div>
                 </div>
+
+                {/* Section: Masa Aktif Akses */}
+                {formData.role === "user" && (
+                  <div className="space-y-4 pt-2 border-t border-slate-100 animate-fadeIn">
+                    <h4 className="text-[10px] font-black uppercase tracking-widest text-[#F97316]">Masa Aktif Akses Siswa</h4>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div className="flex flex-col gap-1.5">
+                        <label className="text-[10px] font-black text-slate-700 uppercase tracking-wider">Batasan Akses</label>
+                        <div className="grid grid-cols-2 gap-2">
+                          {[
+                            { key: "unlimited", label: "Akses Selamanya" },
+                            { key: "limited", label: "Batasi Masa Aktif" },
+                          ].map((opt) => {
+                            const active = opt.key === "unlimited" ? !formData.accessExpirationDate : !!formData.accessExpirationDate;
+                            return (
+                              <button
+                                key={opt.key}
+                                type="button"
+                                onClick={() => {
+                                  if (opt.key === "unlimited") {
+                                    setFormData(p => ({ ...p, accessExpirationDate: "" }));
+                                  } else {
+                                    const nextMonth = new Date();
+                                    nextMonth.setMonth(nextMonth.getMonth() + 1);
+                                    setFormData(p => ({ ...p, accessExpirationDate: formatDateForInput(nextMonth) }));
+                                  }
+                                }}
+                                className={`py-3 rounded-xl border text-xs font-bold text-center transition-all cursor-pointer ${active
+                                  ? "bg-slate-950 border-slate-950 text-white font-extrabold shadow-sm"
+                                  : "bg-slate-50 border-slate-100 hover:bg-slate-100/60 text-slate-650"
+                                  }`}
+                              >
+                                {opt.label}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+
+                      {formData.accessExpirationDate ? (
+                        <div className="flex flex-col gap-1.5 animate-fadeIn">
+                          <label className="text-[10px] font-black text-slate-700 uppercase tracking-wider">Tanggal Selesai Akses*</label>
+                          <input
+                            type="date"
+                            required
+                            value={formData.accessExpirationDate}
+                            onChange={(e) => setFormData((p) => ({ ...p, accessExpirationDate: e.target.value }))}
+                            className="w-full rounded-xl bg-slate-50 border border-slate-100/80 px-4 py-3 text-xs font-semibold text-slate-800 focus:border-[#F97316] focus:bg-white outline-none transition-all"
+                          />
+                        </div>
+                      ) : (
+                        <div className="flex items-center text-xs font-semibold text-slate-400 leading-relaxed pt-6 pl-2">
+                          Siswa memiliki akses tanpa batasan waktu (lifetime access).
+                        </div>
+                      )}
+                    </div>
+
+                    {formData.accessExpirationDate && (
+                      <div className="flex flex-wrap gap-2 pt-1 animate-fadeIn">
+                        {[
+                          { label: "+1 Bulan", months: 1 },
+                          { label: "+3 Bulan", months: 3 },
+                          { label: "+6 Bulan", months: 6 },
+                          { label: "+1 Tahun", months: 12 },
+                        ].map((preset) => (
+                          <button
+                            key={preset.label}
+                            type="button"
+                            onClick={() => {
+                              const newDate = new Date();
+                              newDate.setMonth(newDate.getMonth() + preset.months);
+                              setFormData(p => ({ ...p, accessExpirationDate: formatDateForInput(newDate) }));
+                            }}
+                            className="px-3 py-1.5 rounded-lg border border-orange-100 bg-[#fff8ef] hover:bg-orange-100/30 text-[10px] font-bold text-[#F97316] cursor-pointer transition-colors"
+                          >
+                            {preset.label}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
 
                 {/* Section: Menu Permissions */}
                 {formData.role === "user" && (

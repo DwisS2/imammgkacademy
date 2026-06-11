@@ -1,4 +1,4 @@
-import { router, protectedProcedure } from "../trpc";
+import { router, activeProcedure } from "../trpc";
 import { studyStreaks } from "@/db/schema/study_streaks";
 import { eq, desc } from "drizzle-orm";
 
@@ -89,7 +89,7 @@ export async function calculateStreak(db: any, userId: string) {
 }
 
 export const studyStreaksRouter = router({
-  getStreakStatus: protectedProcedure.query(async ({ ctx }) => {
+  getStreakStatus: activeProcedure.query(async ({ ctx }) => {
     return calculateStreak(ctx.db, ctx.user.id);
   }),
 });

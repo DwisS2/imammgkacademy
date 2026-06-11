@@ -1,11 +1,20 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 export default function AccessDeniedPage() {
+  const [isExpired, setIsExpired] = useState(false);
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const searchParams = new URLSearchParams(window.location.search);
+      setIsExpired(searchParams.get("expired") === "true");
+    }
+  }, []);
+
   return (
     <div className="min-h-screen bg-[#fffaf5] flex flex-col font-sans select-none text-[#1C1C1C] relative">
       {/* Soft gradient background glow */}
@@ -36,23 +45,29 @@ export default function AccessDeniedPage() {
             <div className="space-y-3">
               <div className="inline-flex items-center gap-2 rounded-full bg-orange-100/60 px-3 py-1.5 text-[10px] font-black uppercase tracking-[0.18em] text-[#F97316] w-fit">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#F97316]" />
-                Akses Dibatasi
+                {isExpired ? "Akses Habis" : "Akses Dibatasi"}
               </div>
               <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-none text-balance">
-                Ups! Kelas ini <br className="hidden sm:inline" />
-                <span className="text-[#F97316]">belum diaktifkan.</span>
+                Ups! {isExpired ? "Masa aktif akses" : "Kelas ini"} <br className="hidden sm:inline" />
+                <span className="text-[#F97316]">{isExpired ? "telah berakhir." : "belum diaktifkan."}</span>
               </h1>
             </div>
 
             <p className="text-sm sm:text-base font-bold text-slate-500 leading-relaxed text-balance">
-              Maaf, akun Anda saat ini tidak memiliki izin untuk membuka menu ini. Silakan hubungi Administrator untuk mendaftarkan akun Anda ke kelas ini.
+              {isExpired
+                ? "Akses Anda ke kelas premium ini sudah selesai. Silakan hubungi Administrator untuk melakukan perpanjangan masa aktif belajar Anda."
+                : "Maaf, akun Anda saat ini tidak memiliki izin untuk membuka menu ini. Silakan hubungi Administrator untuk mendaftarkan akun Anda ke kelas ini."}
             </p>
 
             {/* Custom Info Row (No borders, relies on soft color block contrast) */}
             <div className="p-5 bg-white/70 backdrop-blur-md rounded-2xl shadow-sm space-y-1">
-              <h4 className="text-[10px] font-black uppercase tracking-widest text-[#F97316]">Cara Mengaktifkan:</h4>
+              <h4 className="text-[10px] font-black uppercase tracking-widest text-[#F97316]">
+                {isExpired ? "Cara Memperpanjang Akses:" : "Cara Mengaktifkan:"}
+              </h4>
               <p className="text-xs font-semibold text-slate-500 leading-relaxed">
-                Kirimkan email akun Anda ke pengajar atau hubungi nomor layanan WhatsApp resmi di bawah untuk aktivasi cepat.
+                {isExpired
+                  ? "Hubungi nomor layanan WhatsApp resmi di bawah untuk melakukan konfirmasi pembayaran dan perpanjangan masa aktif kuis."
+                  : "Kirimkan email akun Anda ke pengajar atau hubungi nomor layanan WhatsApp resmi di bawah untuk aktivasi cepat."}
               </p>
             </div>
 

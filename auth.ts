@@ -42,6 +42,7 @@ export const { auth, signIn, signOut, handlers } = NextAuth({
           email: user.email,
           role: user.role,
           allowedMenus: user.allowedMenus,
+          accessExpirationDate: user.accessExpirationDate,
         };
       },
     }),

@@ -1,4 +1,4 @@
-import { router, protectedProcedure } from "../trpc";
+import { router, activeProcedure } from "../trpc";
 import { jlptPracticeSessions } from "@/db/schema/jlpt_practice_sessions";
 import { jlptUserAnswers } from "@/db/schema/jlpt_user_answers";
 import { jlptSessionQuestions } from "@/db/schema/jlpt_session_questions";
@@ -18,7 +18,7 @@ function shuffleArray<T>(array: T[]): T[] {
 }
 
 export const jlptProgressRouter = router({
-  startSession: protectedProcedure
+  startSession: activeProcedure
     .input(
       z.object({
         level: z.string(),
@@ -99,7 +99,7 @@ export const jlptProgressRouter = router({
       return { sessionId };
     }),
 
-  submitAnswer: protectedProcedure
+  submitAnswer: activeProcedure
     .input(
       z.object({
         sessionId: z.string(),
@@ -275,7 +275,7 @@ export const jlptProgressRouter = router({
       return { success: true };
     }),
 
-  completeSession: protectedProcedure
+  completeSession: activeProcedure
     .input(z.object({ sessionId: z.string() }))
     .mutation(async ({ ctx, input }) => {
       const { sessionId } = input;
@@ -308,7 +308,7 @@ export const jlptProgressRouter = router({
       return updatedSession;
     }),
 
-  history: protectedProcedure.query(async ({ ctx }) => {
+  history: activeProcedure.query(async ({ ctx }) => {
     const userId = ctx.user.id;
 
     return ctx.db
@@ -319,7 +319,7 @@ export const jlptProgressRouter = router({
       .limit(20);
   }),
 
-  sessionDetail: protectedProcedure
+  sessionDetail: activeProcedure
     .input(z.object({ sessionId: z.string() }))
     .query(async ({ ctx, input }) => {
       const userId = ctx.user.id;
@@ -363,7 +363,7 @@ export const jlptProgressRouter = router({
       };
     }),
 
-  resumeSession: protectedProcedure
+  resumeSession: activeProcedure
     .input(z.object({ sessionId: z.string() }))
     .query(async ({ ctx, input }) => {
       const userId = ctx.user.id;
@@ -406,7 +406,7 @@ export const jlptProgressRouter = router({
       };
     }),
 
-  leaderboard: protectedProcedure
+  leaderboard: activeProcedure
     .input(z.object({ level: z.string() }))
     .query(async ({ ctx, input }) => {
       const { level } = input;

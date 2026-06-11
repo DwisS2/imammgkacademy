@@ -105,9 +105,13 @@ function useAuthGate() {
 
     const role = (session.user as any)?.role;
     const allowedMenus = (session.user as any)?.allowedMenus || [];
+    const accessExpirationDate = (session.user as any)?.accessExpirationDate;
+    const isExpired = accessExpirationDate
+      ? new Date() > new Date(accessExpirationDate)
+      : false;
 
-    if (role !== "admin" && !allowedMenus.includes("theory")) {
-      window.location.replace("/access-denied");
+    if (role !== "admin" && (isExpired || !allowedMenus.includes("theory"))) {
+      window.location.replace(`/access-denied${isExpired ? "?expired=true" : ""}`);
       return;
     }
 

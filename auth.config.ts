@@ -12,6 +12,7 @@ export const authConfig = {
         token.name = user.name;
         token.role = (user as any).role;
         token.allowedMenus = (user as any).allowedMenus;
+        token.accessExpirationDate = (user as any).accessExpirationDate;
       }
       return token;
     },
@@ -22,6 +23,7 @@ export const authConfig = {
         session.user.name = token.name as string;
         (session.user as any).role = token.role as string;
         (session.user as any).allowedMenus = token.allowedMenus as string[];
+        (session.user as any).accessExpirationDate = token.accessExpirationDate as any;
       }
       return session;
     },

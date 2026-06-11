@@ -1,11 +1,11 @@
-import { router, protectedProcedure } from "../trpc";
+import { router, activeProcedure } from "../trpc";
 import { userAnswers } from "@/db/schema/user_answers";
 import { questions } from "@/db/schema/questions";
 import { eq, and, sql } from "drizzle-orm";
 import { calculateStreak } from "./study_streaks";
 
 export const statsRouter = router({
-  overview: protectedProcedure.query(async ({ ctx }) => {
+  overview: activeProcedure.query(async ({ ctx }) => {
     const userId = ctx.user.id;
 
     const [totalAnswered] = await ctx.db
@@ -42,7 +42,7 @@ export const statsRouter = router({
     };
   }),
 
-  bySubject: protectedProcedure.query(async ({ ctx }) => {
+  bySubject: activeProcedure.query(async ({ ctx }) => {
     const userId = ctx.user.id;
 
     const result = await ctx.db
@@ -70,7 +70,7 @@ export const statsRouter = router({
     });
   }),
 
-  byYear: protectedProcedure.query(async ({ ctx }) => {
+  byYear: activeProcedure.query(async ({ ctx }) => {
     const userId = ctx.user.id;
 
     const result = await ctx.db

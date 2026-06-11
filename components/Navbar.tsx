@@ -54,6 +54,40 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
 
   const userRole = (session?.user as any)?.role;
   const allowedMenus = (session?.user as any)?.allowedMenus || [];
+  const accessExpirationDate = (session?.user as any)?.accessExpirationDate;
+  const isExpired = accessExpirationDate
+    ? new Date() > new Date(accessExpirationDate)
+    : false;
+
+  const getRemainingDays = (dateString: string) => {
+    try {
+      const today = new Date();
+      const todayMidnight = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      const exp = new Date(dateString);
+      const expMidnight = new Date(exp.getFullYear(), exp.getMonth(), exp.getDate());
+      const diffTime = expMidnight.getTime() - todayMidnight.getTime();
+      const diffDays = Math.round(diffTime / (1000 * 60 * 60 * 24));
+      return diffDays;
+    } catch {
+      return -1;
+    }
+  };
+
+  const remainingDays = accessExpirationDate ? getRemainingDays(accessExpirationDate) : -1;
+  const showGraceWarning = isLoggedIn && userRole !== "admin" && remainingDays >= 0 && remainingDays <= 7;
+
+  const formatDate = (dateString: string) => {
+    try {
+      const d = new Date(dateString);
+      return d.toLocaleDateString("id-ID", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+      });
+    } catch {
+      return dateString;
+    }
+  };
 
   const rawLinks = [
     { label: "Tentang Kami", href: "/tentang-kami", match: "/tentang-kami" },
@@ -65,6 +99,7 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
   const navLinks = rawLinks.filter((link) => {
     if (!link.key) return true;
     if (userRole === "admin") return true;
+    if (isExpired) return false;
     if (session) {
       return allowedMenus.includes(link.key);
     }
@@ -80,6 +115,28 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
         : "border-b border-white/5 bg-white/10 backdrop-blur-xl"
         }`}
     >
+      {showGraceWarning && (
+        <div className="bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 text-white py-2 px-4 text-center text-[10px] sm:text-xs font-black uppercase tracking-wider relative z-50 flex flex-wrap items-center justify-center gap-1.5 shadow-sm">
+          <span>
+            {remainingDays === 0
+              ? "Masa aktif belajar Anda akan berakhir HARI INI."
+              : remainingDays === 1
+              ? "Masa aktif belajar Anda akan berakhir BESOK."
+              : `Akses Anda akan berakhir dalam ${remainingDays} hari.`}
+          </span>
+          <a
+            href="https://wa.me/6285797733331?text=Halo%20imammgkacademy.com%2C%20saya%20ingin%20memperpanjang%20masa%20aktif%20akses%20belajar%20saya."
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline hover:text-amber-100 transition-colors flex items-center gap-1"
+          >
+            <span>Perpanjang sekarang</span>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={3} stroke="currentColor" className="w-3.5 h-3.5 inline">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
+          </a>
+        </div>
+      )}
       <div
         className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8"
         style={{ height: "72px" }}
@@ -165,6 +222,11 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
                       Akun aktif
                     </span>
                     <span className="mt-1 block truncate font-black text-slate-900">{userEmail}</span>
+                    {userRole !== "admin" && accessExpirationDate && (
+                      <span className={`mt-1.5 block text-[9px] font-extrabold uppercase tracking-wider ${isExpired ? "text-red-500 animate-pulse" : "text-slate-500"}`}>
+                        {isExpired ? "Akses Kedaluwarsa" : `Akses s.d. ${formatDate(accessExpirationDate)}`}
+                      </span>
+                    )}
                   </div>
                   <Link
                     href="/ganti-password"

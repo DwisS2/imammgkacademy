@@ -110,9 +110,13 @@ export default function PracticeTestPage() {
 
     const role = (session.user as any)?.role;
     const allowedMenus = (session.user as any)?.allowedMenus || [];
+    const accessExpirationDate = (session.user as any)?.accessExpirationDate;
+    const isExpired = accessExpirationDate
+      ? new Date() > new Date(accessExpirationDate)
+      : false;
 
-    if (role !== "admin" && !allowedMenus.includes("practice-test")) {
-      router.push("/access-denied");
+    if (role !== "admin" && (isExpired || !allowedMenus.includes("practice-test"))) {
+      router.push(isExpired ? "/access-denied?expired=true" : "/access-denied");
       return;
     }
 

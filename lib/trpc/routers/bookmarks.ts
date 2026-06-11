@@ -1,11 +1,11 @@
-import { router, protectedProcedure } from "../trpc";
+import { router, activeProcedure } from "../trpc";
 import { bookmarks } from "@/db/schema/bookmarks";
 import { questions } from "@/db/schema/questions";
 import { eq, and } from "drizzle-orm";
 import { z } from "zod";
 
 export const bookmarksRouter = router({
-  toggle: protectedProcedure
+  toggle: activeProcedure
     .input(
       z.object({
         questionId: z.string(),
@@ -37,7 +37,7 @@ export const bookmarksRouter = router({
       }
     }),
 
-  updateNote: protectedProcedure
+  updateNote: activeProcedure
     .input(
       z.object({
         questionId: z.string(),
@@ -56,7 +56,7 @@ export const bookmarksRouter = router({
       return { success: true };
     }),
 
-  list: protectedProcedure.query(async ({ ctx }) => {
+  list: activeProcedure.query(async ({ ctx }) => {
     const userId = ctx.user.id;
     
     return ctx.db
@@ -75,7 +75,7 @@ export const bookmarksRouter = router({
       );
   }),
 
-  isBookmarked: protectedProcedure
+  isBookmarked: activeProcedure
     .input(z.object({ questionId: z.string() }))
     .query(async ({ ctx, input }) => {
       const userId = ctx.user.id;
@@ -87,7 +87,7 @@ export const bookmarksRouter = router({
       return existing.length > 0;
     }),
 
-  getBookmark: protectedProcedure
+  getBookmark: activeProcedure
     .input(z.object({ questionId: z.string() }))
     .query(async ({ ctx, input }) => {
       const userId = ctx.user.id;

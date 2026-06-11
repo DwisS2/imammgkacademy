@@ -9,5 +9,6 @@ export const users = pgTable("users", {
   passwordHash: text("password_hash").notNull(),
   role: text("role").default("user").notNull(),
   allowedMenus: jsonb("allowed_menus").$type<string[]>().default([]).notNull(),
+  accessExpirationDate: timestamp("access_expiration_date"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });

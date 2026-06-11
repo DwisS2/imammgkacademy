@@ -1,10 +1,10 @@
-import { router, protectedProcedure } from "../trpc";
+import { router, activeProcedure } from "../trpc";
 import { questionNotes } from "@/db/schema/question_notes";
 import { eq, and } from "drizzle-orm";
 import { z } from "zod";
 
 export const questionNotesRouter = router({
-  getNote: protectedProcedure
+  getNote: activeProcedure
     .input(z.object({ questionId: z.string() }))
     .query(async ({ ctx, input }) => {
       const userId = ctx.user.id;
@@ -19,7 +19,7 @@ export const questionNotesRouter = router({
       return result[0] || null;
     }),
 
-  upsertNote: protectedProcedure
+  upsertNote: activeProcedure
     .input(
       z.object({
         questionId: z.string(),
@@ -59,7 +59,7 @@ export const questionNotesRouter = router({
       }
     }),
 
-  deleteNote: protectedProcedure
+  deleteNote: activeProcedure
     .input(z.object({ questionId: z.string() }))
     .mutation(async ({ ctx, input }) => {
       const userId = ctx.user.id;

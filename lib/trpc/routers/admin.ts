@@ -580,6 +580,7 @@ export const adminRouter = router({
         gender: users.gender,
         role: users.role,
         allowedMenus: users.allowedMenus,
+        accessExpirationDate: users.accessExpirationDate,
         createdAt: users.createdAt,
       })
       .from(users)
@@ -597,10 +598,11 @@ export const adminRouter = router({
         password: z.string().min(6, "Password minimal 6 karakter"),
         role: z.string().default("user"),
         allowedMenus: z.array(z.string()).default([]),
+        accessExpirationDate: z.coerce.date().optional().nullable(),
       })
     )
     .mutation(async ({ ctx, input }) => {
-      const { name, email, phone, gender, password, role, allowedMenus } = input;
+      const { name, email, phone, gender, password, role, allowedMenus, accessExpirationDate } = input;
 
       // Check if user already exists
       const existing = await ctx.db
@@ -626,6 +628,7 @@ export const adminRouter = router({
         passwordHash,
         role,
         allowedMenus,
+        accessExpirationDate,
       });
 
       return { success: true };
@@ -642,10 +645,11 @@ export const adminRouter = router({
         password: z.string().optional().nullable(),
         role: z.string(),
         allowedMenus: z.array(z.string()),
+        accessExpirationDate: z.coerce.date().optional().nullable(),
       })
     )
     .mutation(async ({ ctx, input }) => {
-      const { id, name, email, phone, gender, password, role, allowedMenus } = input;
+      const { id, name, email, phone, gender, password, role, allowedMenus, accessExpirationDate } = input;
 
       // Check if email taken by someone else
       const existing = await ctx.db
@@ -668,6 +672,7 @@ export const adminRouter = router({
         gender: gender || null,
         role,
         allowedMenus,
+        accessExpirationDate,
       };
 
       if (password && password.trim().length >= 6) {

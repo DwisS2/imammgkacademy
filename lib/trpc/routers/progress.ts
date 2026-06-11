@@ -1,4 +1,4 @@
-import { router, protectedProcedure } from "../trpc";
+import { router, activeProcedure } from "../trpc";
 import { tryoutSessions } from "@/db/schema/tryout_sessions";
 import { userAnswers } from "@/db/schema/user_answers";
 import { questions } from "@/db/schema/questions";
@@ -8,7 +8,7 @@ import { eq, and, desc, sql } from "drizzle-orm";
 import { z } from "zod";
 
 export const progressRouter = router({
-  startSession: protectedProcedure
+  startSession: activeProcedure
     .input(
       z.object({
         title: z.string(),
@@ -47,7 +47,7 @@ export const progressRouter = router({
       return { sessionId };
     }),
 
-  submitAnswer: protectedProcedure
+  submitAnswer: activeProcedure
     .input(
       z.object({
         sessionId: z.string(),
@@ -223,7 +223,7 @@ export const progressRouter = router({
       return { success: true };
     }),
 
-  completeSession: protectedProcedure
+  completeSession: activeProcedure
     .input(z.object({ sessionId: z.string() }))
     .mutation(async ({ ctx, input }) => {
       const { sessionId } = input;
@@ -256,7 +256,7 @@ export const progressRouter = router({
       return updatedSession;
     }),
 
-  history: protectedProcedure.query(async ({ ctx }) => {
+  history: activeProcedure.query(async ({ ctx }) => {
     const userId = ctx.user.id;
 
     return ctx.db
@@ -267,7 +267,7 @@ export const progressRouter = router({
       .limit(20);
   }),
 
-  sessionDetail: protectedProcedure
+  sessionDetail: activeProcedure
     .input(z.object({ sessionId: z.string() }))
     .query(async ({ ctx, input }) => {
       const userId = ctx.user.id;
@@ -297,7 +297,7 @@ export const progressRouter = router({
       };
     }),
 
-  resumeSession: protectedProcedure
+  resumeSession: activeProcedure
     .input(z.object({ sessionId: z.string() }))
     .query(async ({ ctx, input }) => {
       const userId = ctx.user.id;
