@@ -1,6 +1,6 @@
 import { router, protectedProcedure } from "../trpc";
 import { questions } from "@/db/schema/questions";
-import { eq, inArray, and } from "drizzle-orm";
+import { eq, inArray, and, asc } from "drizzle-orm";
 import { z } from "zod";
 
 export const questionsRouter = router({
@@ -32,7 +32,8 @@ export const questionsRouter = router({
       return ctx.db
         .select()
         .from(questions)
-        .where(and(...conditions));
+        .where(and(...conditions))
+        .orderBy(asc(questions.number));
     }),
 
   byId: protectedProcedure
