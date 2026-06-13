@@ -281,12 +281,6 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
               >
                 Masuk
               </Link>
-              <Link
-                href="/login"
-                className="rounded-full bg-[#F97316] px-5 py-2.5 text-xs font-black uppercase tracking-[0.08em] text-white shadow-[0_8px_20px_rgba(249,115,22,0.3)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#EA580C] hover:shadow-[0_12px_25px_rgba(249,115,22,0.4)] active:translate-y-0 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-offset-2"
-              >
-                Daftar Gratis
-              </Link>
             </div>
           )}
         </div>
@@ -351,9 +345,6 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
               <>
                 <Link href="/login" onClick={() => setMobileMenuOpen(false)} className="rounded-2xl border border-slate-300 bg-white py-3 text-center text-sm font-black text-slate-700 active:scale-95 duration-200">
                   Masuk
-                </Link>
-                <Link href="/login" onClick={() => setMobileMenuOpen(false)} className="rounded-2xl bg-[#F97316] py-3 text-center text-sm font-black text-white active:scale-95 duration-200">
-                  Daftar Gratis
                 </Link>
               </>
             )}
