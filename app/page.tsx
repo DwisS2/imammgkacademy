@@ -43,7 +43,7 @@ export default function Home() {
 
             {/* Heading */}
             <h1 className="mb-2 text-4xl font-black leading-tight text-white sm:mb-3 sm:text-5xl lg:text-6xl">
-              Belajar Jepang &<br />
+              Belajar JLPT &<br />
               <span className="text-[#F97316]">Kaigofukushi</span>
             </h1>
 

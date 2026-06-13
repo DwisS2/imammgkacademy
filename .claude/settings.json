@@ -5,7 +5,8 @@
       "Skill(run:*)",
       "Bash(npm run *)",
       "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3099/tentang-kami)",
-      "Bash(node -e ' *)"
+      "Bash(node -e ' *)",
+      "Bash(node -e \"const bcrypt = require\\('bcryptjs'\\); bcrypt.hash\\('ilham072018', 10\\).then\\(h => console.log\\(h\\)\\)\")"
     ]
   }
 }
