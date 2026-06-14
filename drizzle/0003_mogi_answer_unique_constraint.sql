@@ -1,0 +1,1 @@
+ALTER TABLE "mogi_user_answers" ADD CONSTRAINT "mogi_user_answers_session_question_unique" UNIQUE("session_id","question_id");

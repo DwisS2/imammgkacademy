@@ -87,7 +87,7 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
 
   const kaigoItems = [
     { label: "過去問", href: "/kaigofukushi-tryout" },
-    { label: "模擬試験", href: "/kaigofukushi-tryout" },
+    { label: "模擬試験", href: "/kaigofukushi-tryout/mogi" },
   ];
 
   return (

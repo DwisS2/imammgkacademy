@@ -10,6 +10,8 @@ import { adminRouter } from "./admin";
 import { jlptQuestionsRouter } from "./jlpt_questions";
 import { jlptProgressRouter } from "./jlpt_progress";
 import { jlptBookmarksRouter } from "./jlpt_bookmarks";
+import { mogiRouter } from "./mogi";
+import { adminMogiRouter } from "./admin_mogi";
 
 export const appRouter = router({
   questions: questionsRouter,
@@ -23,6 +25,8 @@ export const appRouter = router({
   jlptQuestions: jlptQuestionsRouter,
   jlptProgress: jlptProgressRouter,
   jlptBookmarks: jlptBookmarksRouter,
+  mogi: mogiRouter,
+  adminMogi: adminMogiRouter,
 });
 
 export type AppRouter = typeof appRouter;

@@ -15,6 +15,27 @@
       "when": 1781158699554,
       "tag": "0001_deep_black_crow",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1781369292775,
+      "tag": "0002_cool_alex_power",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1781371240018,
+      "tag": "0003_mogi_answer_unique_constraint",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1781413363757,
+      "tag": "0004_young_iron_fist",
+      "breakpoints": true
     }
   ]
 }

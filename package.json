@@ -13,6 +13,8 @@
     "import:migii-kanji-details": "node scripts/enrich-migii-kanji-details.mjs",
     "enrich:migii-theory": "node scripts/enrich-migii-theory.mjs",
     "db:push": "drizzle-kit push",
+    "db:migrate": "drizzle-kit migrate",
+    "db:seed-mogi": "npx tsx db/seed-mogi.ts",
     "db:studio": "drizzle-kit studio",
     "db:generate": "drizzle-kit generate",
     "start": "next start",

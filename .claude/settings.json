@@ -10,7 +10,12 @@
       "PowerShell(Get-Command ffmpeg -ErrorAction SilentlyContinue)",
       "PowerShell(Get-Command magick -ErrorAction SilentlyContinue)",
       "PowerShell(Get-Command cwebp -ErrorAction SilentlyContinue)",
-      "PowerShell(node -e \"console.log\\('node ok'\\)\")"
+      "PowerShell(node -e \"console.log\\('node ok'\\)\")",
+      "Bash(node -e \"const p = require\\('./d:/Projects/kursus_jepang/package.json'\\); console.log\\(p.dependencies.next || p.devDependencies.next\\)\")",
+      "Bash(mkdir -p \"d:/Projects/kursus_jepang/app/kaigofukushi-tryout/mogi/[id]\")"
+    ],
+    "additionalDirectories": [
+      "d:\\Projects\\kursus_jepang\\app\\kaigofukushi-tryout\\mogi"
     ]
   }
 }

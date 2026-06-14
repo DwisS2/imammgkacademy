@@ -1,0 +1,1 @@
+ALTER TABLE "mogi_questions" ADD CONSTRAINT "mogi_questions_exam_number_unique" UNIQUE("exam_id","number");
