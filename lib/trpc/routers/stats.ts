@@ -1,35 +1,26 @@
-import { router, activeProcedure } from "../trpc";
+import { router, kaigoActiveProcedure } from "../trpc";
 import { userAnswers } from "@/db/schema/user_answers";
 import { questions } from "@/db/schema/questions";
 import { eq, and, sql } from "drizzle-orm";
 import { calculateStreak } from "./study_streaks";
 
 export const statsRouter = router({
-  overview: activeProcedure.query(async ({ ctx }) => {
+  overview: kaigoActiveProcedure.query(async ({ ctx }) => {
     const userId = ctx.user.id;
 
-    const [totalAnswered] = await ctx.db
-      .select({ count: sql<number>`count(*)` })
+    const [counts] = await ctx.db
+      .select({
+        total: sql<number>`count(*)`,
+        correct: sql<number>`count(case when ${userAnswers.isCorrect} = true then 1 end)`,
+      })
       .from(userAnswers)
       .innerJoin(questions, eq(userAnswers.questionId, questions.id))
       .where(and(eq(userAnswers.userId, userId), eq(questions.isVerified, true)));
 
-    const [correctAnswered] = await ctx.db
-      .select({ count: sql<number>`count(*)` })
-      .from(userAnswers)
-      .innerJoin(questions, eq(userAnswers.questionId, questions.id))
-      .where(
-        and(
-          eq(userAnswers.userId, userId),
-          eq(userAnswers.isCorrect, true),
-          eq(questions.isVerified, true)
-        )
-      );
-
     const streak = await calculateStreak(ctx.db, userId);
 
-    const total = Number(totalAnswered?.count || 0);
-    const correct = Number(correctAnswered?.count || 0);
+    const total = Number(counts?.total || 0);
+    const correct = Number(counts?.correct || 0);
     const accuracy = total > 0 ? Math.round((correct / total) * 100) : 0;
 
     return {
@@ -42,7 +33,7 @@ export const statsRouter = router({
     };
   }),
 
-  bySubject: activeProcedure.query(async ({ ctx }) => {
+  bySubject: kaigoActiveProcedure.query(async ({ ctx }) => {
     const userId = ctx.user.id;
 
     const result = await ctx.db
@@ -70,7 +61,7 @@ export const statsRouter = router({
     });
   }),
 
-  byYear: activeProcedure.query(async ({ ctx }) => {
+  byYear: kaigoActiveProcedure.query(async ({ ctx }) => {
     const userId = ctx.user.id;
 
     const result = await ctx.db

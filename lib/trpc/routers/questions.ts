@@ -1,4 +1,4 @@
-import { router, protectedProcedure } from "../trpc";
+import { router, protectedProcedure, kaigoActiveProcedure } from "../trpc";
 import { questions } from "@/db/schema/questions";
 import { eq, inArray, and, asc } from "drizzle-orm";
 import { z } from "zod";
@@ -69,6 +69,22 @@ export const questionsRouter = router({
     return Array.from(distinctMap.entries())
       .map(([year, examRound]) => ({ year, examRound }))
       .sort((a, b) => b.year - a.year);
+  }),
+
+  listSummary: kaigoActiveProcedure.query(async ({ ctx }) => {
+    return ctx.db
+      .select({
+        id: questions.id,
+        year: questions.year,
+        examRound: questions.examRound,
+        subjectId: questions.subjectId,
+        subjectName: questions.subjectName,
+        number: questions.number,
+        promptHtml: questions.promptHtml,
+      })
+      .from(questions)
+      .where(eq(questions.isVerified, true))
+      .orderBy(asc(questions.number));
   }),
 
   subjects: protectedProcedure.query(async ({ ctx }) => {

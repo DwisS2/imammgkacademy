@@ -7,9 +7,13 @@ export default auth((req) => {
   const isLoggedIn = !!req.auth;
   const { nextUrl } = req;
   
-  const isProtectedRoute = nextUrl.pathname.startsWith("/kaigofukushi-tryout") || 
+  const isProtectedRoute = nextUrl.pathname.startsWith("/kaigofukushi-tryout") ||
                            nextUrl.pathname.startsWith("/practice-test") ||
-                           nextUrl.pathname.startsWith("/flashcard");
+                           nextUrl.pathname.startsWith("/flashcard") ||
+                           nextUrl.pathname.startsWith("/jlpt") ||
+                           nextUrl.pathname.startsWith("/mogi") ||
+                           nextUrl.pathname.startsWith("/profile") ||
+                           nextUrl.pathname.startsWith("/dashboard");
   const isAdminRoute = nextUrl.pathname.startsWith("/admin");
 
   if (isAdminRoute) {

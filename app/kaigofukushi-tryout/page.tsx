@@ -3,6 +3,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
+import Image from "next/image";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import Navbar from "@/components/Navbar";
@@ -30,11 +31,23 @@ export default function KaigofukushiTryoutPage() {
   // Bookmark review modal states
   const [selectedQuestionForModal, setSelectedQuestionForModal] = useState<any | null>(null);
   const [isReviewModalOpen, setIsReviewModalOpen] = useState(false);
-  
-  // Load data via tRPC
-  const { data: kaigoQuestions = [], isLoading: isLoadingQuestions } = trpc.questions.list.useQuery();
-  const { data: kaigoYears = [], isLoading: isLoadingYears } = trpc.questions.years.useQuery();
-  const { data: kaigoSubjects = [], isLoading: isLoadingSubjects } = trpc.questions.subjects.useQuery();
+  const [bookmarkToDelete, setBookmarkToDelete] = useState<string | null>(null);
+  const [showAllHistory, setShowAllHistory] = useState(false);
+  const [bookmarkError, setBookmarkError] = useState<string | null>(null);
+
+  // Load data via tRPC — enabled hanya setelah autentikasi selesai
+  const { data: kaigoQuestions = [], isLoading: isLoadingQuestions } = trpc.questions.listSummary.useQuery(
+    undefined,
+    { enabled: isAuthenticated }
+  );
+  const { data: kaigoYears = [], isLoading: isLoadingYears } = trpc.questions.years.useQuery(
+    undefined,
+    { enabled: isAuthenticated }
+  );
+  const { data: kaigoSubjects = [], isLoading: isLoadingSubjects } = trpc.questions.subjects.useQuery(
+    undefined,
+    { enabled: isAuthenticated }
+  );
   const { data: history = [] } = trpc.progress.history.useQuery(undefined, {
     enabled: isAuthenticated,
   });
@@ -53,10 +66,11 @@ export default function KaigofukushiTryoutPage() {
   const toggleBookmarkMutation = trpc.bookmarks.toggle.useMutation({
     onSuccess: () => {
       refetchBookmarks();
+      setBookmarkError(null);
     },
-    onError: (err) => {
-      alert(`Gagal menghapus penanda: ${err.message}`);
-    }
+    onError: () => {
+      setBookmarkError("Gagal mengubah penanda. Coba lagi.");
+    },
   });
 
   const [selectionQuestions, setSelectionQuestions] = useState<any[]>([]);
@@ -86,29 +100,48 @@ export default function KaigofukushiTryoutPage() {
     setIsAuthenticated(true);
   }, [router, session, status]);
 
+  const questionsByYear = useMemo(() => {
+    const map = new Map<number, typeof kaigoQuestions>();
+    for (const q of kaigoQuestions) {
+      if (!map.has(q.year)) map.set(q.year, []);
+      map.get(q.year)!.push(q);
+    }
+    return map;
+  }, [kaigoQuestions]);
+
+  const questionsBySubject = useMemo(() => {
+    const map = new Map<number, typeof kaigoQuestions>();
+    for (const q of kaigoQuestions) {
+      if (!map.has(q.subjectId)) map.set(q.subjectId, []);
+      map.get(q.subjectId)!.push(q);
+    }
+    return map;
+  }, [kaigoQuestions]);
+
   const yearStats = useMemo(
     () =>
-      kaigoYears.map((item) => ({
-        ...item,
-        count: kaigoQuestions.filter((question) => question.year === item.year).length,
-        subjects: new Set(
-          kaigoQuestions.filter((question) => question.year === item.year).map((question) => question.subjectId)
-        ).size,
-      })),
-    [kaigoYears, kaigoQuestions]
+      kaigoYears.map((item) => {
+        const qs = questionsByYear.get(item.year) ?? [];
+        return {
+          ...item,
+          count: qs.length,
+          subjects: new Set(qs.map((q) => q.subjectId)).size,
+        };
+      }),
+    [kaigoYears, questionsByYear]
   );
 
   const subjectStats = useMemo(
     () =>
       kaigoSubjects.map((item) => {
-        const questions = kaigoQuestions.filter((question) => question.subjectId === item.id);
+        const questions = questionsBySubject.get(item.id) ?? [];
         return {
           ...item,
           count: questions.length,
-          years: new Set(questions.map((question) => question.year)).size,
+          years: new Set(questions.map((q) => q.year)).size,
         };
       }),
-    [kaigoSubjects, kaigoQuestions]
+    [kaigoSubjects, questionsBySubject]
   );
 
   const totalYears = useMemo(() => new Set(kaigoQuestions.map((question) => question.year)).size, [kaigoQuestions]);
@@ -143,6 +176,22 @@ export default function KaigofukushiTryoutPage() {
     setShowAbandonConfirm(false);
     setPendingConfig(null);
   };
+
+  useEffect(() => {
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      if (isReviewModalOpen) {
+        setIsReviewModalOpen(false);
+        setSelectedQuestionForModal(null);
+      } else if (showAbandonConfirm) {
+        cancelAbandonSession();
+      } else if (selectionOpen) {
+        setSelectionOpen(false);
+      }
+    };
+    document.addEventListener("keydown", handleEscape);
+    return () => document.removeEventListener("keydown", handleEscape);
+  }, [isReviewModalOpen, showAbandonConfirm, selectionOpen]);
 
   const openSelection = (title: string, questions: typeof kaigoQuestions) => {
     setSelectionTitle(title);
@@ -207,9 +256,12 @@ export default function KaigofukushiTryoutPage() {
                 <p className="text-[9px] font-black uppercase tracking-widest text-orange-200">Mode belajar</p>
                 <p className="mt-1 text-xs font-black">Furigana ON/OFF</p>
               </div>
-              <img
+              <Image
                 src="/images/kaigo/kaigo-study-mascot.png"
                 alt="Maskot belajar kaigofukushishi"
+                width={330}
+                height={330}
+                priority
                 className="absolute bottom-[-18px] right-[-10px] h-[210px] w-auto object-contain sm:h-[285px] lg:h-[330px]"
               />
               <div className="absolute bottom-4 left-4 max-w-[160px] rounded-2xl bg-orange-50 px-3 py-2 ring-1 ring-orange-100/50">
@@ -255,50 +307,44 @@ export default function KaigofukushiTryoutPage() {
 
             <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
                 {mode === "year"
-                  ? yearStats.map((item) => {
-                      const questions = kaigoQuestions.filter((question) => question.year === item.year);
-                      return (
-                        <CatalogRow
-                          key={item.year}
-                          title={`${item.examRound} (${item.year})`}
-                          description="Paket soal penuh sesuai tahun ujian."
-                          count={item.count}
-                          secondaryCount={item.subjects}
-                          secondaryLabel="bidang"
-                          disabled={item.count === 0}
-                          onStart={() =>
-                            startTryout({
-                              mode: "year",
-                              title: `${item.examRound} (${item.year})`,
-                              year: item.year,
-                            })
-                          }
-                          onSelect={() => openSelection(`${item.examRound} (${item.year})`, questions)}
-                        />
-                      );
-                    })
-                  : subjectStats.map((item) => {
-                      const questions = kaigoQuestions.filter((question) => question.subjectId === item.id);
-                      return (
-                        <CatalogRow
-                          key={item.id}
-                          title={item.name}
-                          description={`Bidang ${item.id} dalam struktur ujian kaigofukushishi.`}
-                          count={item.count}
-                          secondaryCount={item.years}
-                          secondaryLabel="tahun"
-                          disabled={item.count === 0}
-                          onStart={() =>
-                            startTryout({
-                              mode: "subject",
-                              title: item.name,
-                              subjectId: item.id,
-                            })
-                          }
-                          onSelect={() => openSelection(item.name, questions)}
-                        />
-                      );
-                    })}
+                  ? yearStats.map((item) => (
+                      <CatalogRow
+                        key={item.year}
+                        title={`${item.examRound} (${item.year})`}
+                        description="Paket soal penuh sesuai tahun ujian."
+                        count={item.count}
+                        secondaryCount={item.subjects}
+                        secondaryLabel="bidang"
+                        disabled={item.count === 0}
+                        onStart={() =>
+                          startTryout({
+                            mode: "year",
+                            title: `${item.examRound} (${item.year})`,
+                            year: item.year,
+                          })
+                        }
+                        onSelect={() => openSelection(`${item.examRound} (${item.year})`, questionsByYear.get(item.year) ?? [])}
+                      />
+                    ))
+                  : subjectStats.map((item) => (
+                      <CatalogRow
+                        key={item.id}
+                        title={item.name}
+                        description={`Latihan soal khusus ${item.name}.`}
+                        count={item.count}
+                        secondaryCount={item.years}
+                        secondaryLabel="tahun"
+                        disabled={item.count === 0}
+                        onStart={() =>
+                          startTryout({
+                            mode: "subject",
+                            title: item.name,
+                            subjectId: item.id,
+                          })
+                        }
+                        onSelect={() => openSelection(item.name, questionsBySubject.get(item.id) ?? [])}
+                      />
+                    ))}
             </div>
 
             {/* Soal yang Ditandai (Bookmarks List) */}
@@ -314,6 +360,18 @@ export default function KaigofukushiTryoutPage() {
                   {dbBookmarks.length} Soal
                 </span>
               </div>
+
+              {bookmarkError && (
+                <div className="flex items-center justify-between gap-3 rounded-xl bg-red-50 border border-red-100 px-4 py-2.5">
+                  <p className="text-xs font-bold text-red-600">{bookmarkError}</p>
+                  <button
+                    onClick={() => setBookmarkError(null)}
+                    className="text-red-400 hover:text-red-600 cursor-pointer shrink-0 text-sm font-black"
+                  >
+                    ×
+                  </button>
+                </div>
+              )}
 
               {dbBookmarks.length === 0 ? (
                 <div className="bg-white/80 border border-orange-100/20 rounded-2xl p-8 flex flex-col items-center justify-center text-center gap-3 shadow-[0_8px_30px_rgba(127,64,15,0.02)]">
@@ -343,7 +401,7 @@ export default function KaigofukushiTryoutPage() {
                             {item.question.subjectName}
                           </span>
                         </div>
-                        <p className="text-xs font-bold text-slate-750 line-clamp-3 leading-relaxed text-left">
+                        <p className="text-xs font-bold text-slate-700 line-clamp-3 leading-relaxed text-left">
                           {stripHtml(item.question.promptHtml)}
                         </p>
                         {item.note && (
@@ -357,17 +415,38 @@ export default function KaigofukushiTryoutPage() {
                           onClick={() => {
                             setSelectedQuestionForModal(item.question);
                             setIsReviewModalOpen(true);
+                            setBookmarkToDelete(null);
                           }}
                           className="px-4 py-2 rounded-xl bg-slate-900 text-white font-extrabold text-[10px] uppercase tracking-wider hover:bg-slate-800 active:scale-[0.98] transition-all cursor-pointer"
                         >
                           Ulas Soal
                         </button>
-                        <button
-                          onClick={() => toggleBookmarkMutation.mutate({ questionId: item.question.id })}
-                          className="px-4 py-2 rounded-xl border border-orange-100/60 hover:bg-orange-50/40 text-slate-650 font-extrabold text-[10px] uppercase tracking-wider active:scale-[0.98] transition-all cursor-pointer"
-                        >
-                          Hapus
-                        </button>
+                        {bookmarkToDelete === item.question.id ? (
+                          <div className="flex items-center gap-1.5">
+                            <button
+                              onClick={() => {
+                                toggleBookmarkMutation.mutate({ questionId: item.question.id });
+                                setBookmarkToDelete(null);
+                              }}
+                              className="px-3 py-2 rounded-xl bg-red-500 text-white font-extrabold text-[10px] uppercase tracking-wider hover:bg-red-600 active:scale-[0.98] transition-all cursor-pointer"
+                            >
+                              Yakin?
+                            </button>
+                            <button
+                              onClick={() => setBookmarkToDelete(null)}
+                              className="px-3 py-2 rounded-xl border border-orange-100/60 hover:bg-orange-50/40 text-slate-600 font-extrabold text-[10px] uppercase tracking-wider active:scale-[0.98] transition-all cursor-pointer"
+                            >
+                              Batal
+                            </button>
+                          </div>
+                        ) : (
+                          <button
+                            onClick={() => setBookmarkToDelete(item.question.id)}
+                            className="px-4 py-2 rounded-xl border border-orange-100/60 hover:bg-orange-50/40 text-slate-600 font-extrabold text-[10px] uppercase tracking-wider active:scale-[0.98] transition-all cursor-pointer"
+                          >
+                            Hapus
+                          </button>
+                        )}
                       </div>
                     </div>
                   ))}
@@ -377,55 +456,91 @@ export default function KaigofukushiTryoutPage() {
           </div>
 
           <aside className="space-y-3 sm:space-y-4">
-            <div className="relative overflow-hidden rounded-2xl border border-orange-100/30 bg-white p-4 shadow-[0_8px_30px_rgba(127,64,15,0.03)] text-left">
+            <button
+              onClick={() => {
+                const shuffled = [...kaigoQuestions].sort(() => Math.random() - 0.5).slice(0, 10);
+                startTryout({
+                  mode: "selection",
+                  title: "10 Soal Acak",
+                  questionIds: shuffled.map((q) => q.id),
+                });
+              }}
+              disabled={kaigoQuestions.length === 0}
+              className="relative overflow-hidden rounded-2xl border border-orange-100/30 bg-white p-4 shadow-[0_8px_30px_rgba(127,64,15,0.03)] text-left w-full hover:border-orange-200/60 hover:shadow-[0_12px_45px_rgba(127,64,15,0.06)] hover:-translate-y-0.5 transition-all duration-300 active:scale-[0.99] cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
+            >
               <div className="relative z-10 max-w-[62%]">
                 <p className="text-[10px] font-black uppercase tracking-[0.18em] text-[#F97316]">Saran latihan</p>
                 <h2 className="mt-2 text-lg font-black leading-6 text-slate-950">Mulai dari 10 soal pendek.</h2>
                 <p className="mt-2 text-xs font-bold leading-5 text-slate-500">
                   Lebih mudah konsisten kalau sesi pertama tidak terlalu panjang.
                 </p>
+                <span className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-[#F97316] px-3 py-1.5 text-[10px] font-black uppercase tracking-wider text-white">
+                  Mulai sekarang →
+                </span>
               </div>
-              <img
+              <Image
                 src="/images/kaigo/kaigo-study-mascot.png"
                 alt=""
+                width={170}
+                height={170}
                 className="absolute bottom-[-18px] right-[-28px] h-[170px] w-auto object-contain"
               />
-            </div>
+            </button>
 
-            {statsOverview && statsOverview.total > 0 && (
-              <div className="rounded-xl sm:rounded-2xl border border-orange-100/20 bg-white p-4 sm:p-5 shadow-[0_8px_30px_rgba(127,64,15,0.03)] animate-fadeIn text-left">
-                <div className="flex items-center justify-between gap-3 border-b border-orange-100/20 pb-3">
-                  <h2 className="text-sm font-black text-slate-900">Statistik Belajar</h2>
-                </div>
-                <div className="mt-4 grid grid-cols-2 gap-2 text-center">
-                  <div className="rounded-xl bg-orange-50 p-3">
-                    <span className="block text-[10px] font-black uppercase tracking-widest text-[#F97316]">Akurasi</span>
-                    <span className="mt-1 block text-xl font-black text-[#F97316]">{statsOverview.accuracy}%</span>
+            <div className="rounded-xl sm:rounded-2xl border border-orange-100/20 bg-white p-4 sm:p-5 shadow-[0_8px_30px_rgba(127,64,15,0.03)] text-left">
+              <div className="flex items-center justify-between gap-3 border-b border-orange-100/20 pb-3">
+                <h2 className="text-sm font-black text-slate-900">Statistik Belajar</h2>
+              </div>
+              {!statsOverview || statsOverview.total === 0 ? (
+                <div className="py-6 text-left">
+                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-orange-50 text-lg font-black text-[#F97316]">
+                    —
                   </div>
-                  <div className="rounded-xl bg-[#fffaf5] p-3 border border-orange-100/10">
-                    <span className="block text-[10px] font-black uppercase tracking-widest text-slate-500">Total Soal</span>
-                    <span className="mt-1 block text-xl font-black text-slate-900">{statsOverview.total}</span>
-                  </div>
+                  <p className="mt-3 text-sm font-black text-slate-700">Belum ada statistik.</p>
+                  <p className="mt-1 text-xs font-semibold leading-6 text-slate-400">
+                    Akurasi dan progres per bidang akan muncul setelah Anda mengerjakan soal.
+                  </p>
                 </div>
-                {statsBySubject.length > 0 && (
-                  <div className="mt-4 space-y-2">
-                    <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Akurasi per Bidang</p>
-                    <div className="max-h-[160px] overflow-y-auto pr-1 space-y-1.5">
-                      {statsBySubject.map((subj) => (
-                        <div key={subj.subjectId} className="flex justify-between items-center text-xs font-bold text-slate-700 bg-[#fffaf5]/50 rounded-lg p-2 border border-orange-100/10">
-                          <span className="truncate max-w-[70%]">{subj.subjectName}</span>
-                          <span className="text-[#F97316] shrink-0 font-extrabold">{subj.accuracy}% ({subj.total} soal)</span>
-                        </div>
-                      ))}
+              ) : (
+                <>
+                  <div className="mt-4 grid grid-cols-2 gap-2 text-center">
+                    <div className="rounded-xl bg-orange-50 p-3">
+                      <span className="block text-[10px] font-black uppercase tracking-widest text-[#F97316]">Akurasi</span>
+                      <span className="mt-1 block text-xl font-black text-[#F97316]">{statsOverview.accuracy}%</span>
+                    </div>
+                    <div className="rounded-xl bg-[#fffaf5] p-3 border border-orange-100/10">
+                      <span className="block text-[10px] font-black uppercase tracking-widest text-slate-500">Total Soal</span>
+                      <span className="mt-1 block text-xl font-black text-slate-900">{statsOverview.total}</span>
                     </div>
                   </div>
-                )}
-              </div>
-            )}
+                  {statsBySubject.length > 0 && (
+                    <div className="mt-4 space-y-2">
+                      <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Akurasi per Bidang</p>
+                      <div className="max-h-[160px] overflow-y-auto pr-1 space-y-1.5">
+                        {statsBySubject.map((subj) => (
+                          <div key={subj.subjectId} className="flex justify-between items-center text-xs font-bold text-slate-700 bg-[#fffaf5]/50 rounded-lg p-2 border border-orange-100/10">
+                            <span className="truncate max-w-[70%]">{subj.subjectName}</span>
+                            <span className="text-[#F97316] shrink-0 font-extrabold">{subj.accuracy}% ({subj.total} soal)</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </>
+              )}
+            </div>
 
             <div className="rounded-xl sm:rounded-2xl border border-orange-100/20 bg-white p-4 sm:p-5 shadow-[0_8px_30px_rgba(127,64,15,0.03)] text-left">
               <div className="flex items-center justify-between gap-3 border-b border-orange-100/20 pb-3">
                 <h2 className="text-sm font-black text-slate-900">Riwayat Ujian</h2>
+                {history.length > 5 && (
+                  <button
+                    onClick={() => setShowAllHistory((prev) => !prev)}
+                    className="text-[10px] font-black uppercase tracking-wider text-[#F97316] hover:text-[#EA580C] cursor-pointer"
+                  >
+                    {showAllHistory ? "Sembunyikan" : `Lihat semua (${history.length})`}
+                  </button>
+                )}
               </div>
 
               {history.length === 0 ? (
@@ -440,7 +555,7 @@ export default function KaigofukushiTryoutPage() {
                 </div>
               ) : (
                 <div className="mt-4 space-y-3">
-                  {history.slice(0, 5).map((entry) => (
+                  {(showAllHistory ? history : history.slice(0, 5)).map((entry) => (
                     <div key={entry.id} className="rounded-xl border border-orange-100/15 p-3 bg-white/40">
                       <div className="flex items-start justify-between gap-3">
                         <h3 className="text-xs font-black leading-5 text-slate-800">{entry.title}</h3>
@@ -472,18 +587,22 @@ export default function KaigofukushiTryoutPage() {
 
       {selectionOpen && (
         <div className="fixed inset-0 z-[80] flex items-end justify-center p-0 sm:items-center sm:p-4">
-          <button
-            aria-label="Tutup pilihan soal"
+          <div
             onClick={() => setSelectionOpen(false)}
-            className="absolute inset-0 bg-slate-950/60 backdrop-blur-sm cursor-default"
+            className="absolute inset-0 bg-slate-950/60 backdrop-blur-sm cursor-pointer"
           />
-          <div className="relative flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-t-2xl bg-white shadow-[0_24px_60px_rgba(127,64,15,0.08)] border border-orange-100/20 sm:max-h-[84vh] sm:rounded-2xl animate-scaleUp">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="selection-modal-title"
+            className="relative flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-t-2xl bg-white shadow-[0_24px_60px_rgba(127,64,15,0.08)] border border-orange-100/20 sm:max-h-[84vh] sm:rounded-2xl animate-scaleUp"
+          >
             <div className="flex items-center justify-between gap-4 border-b border-orange-100/20 px-4 py-3 sm:px-5 sm:py-4">
               <div className="text-left">
                 <p className="text-[10px] font-black uppercase tracking-widest text-[#F97316]">
                   Pilih Soal
                 </p>
-                <h3 className="mt-1 text-sm sm:text-base font-black text-slate-900">{selectionTitle}</h3>
+                <h3 id="selection-modal-title" className="mt-1 text-sm sm:text-base font-black text-slate-900">{selectionTitle}</h3>
               </div>
               <button
                 onClick={() => setSelectionOpen(false)}
@@ -497,12 +616,22 @@ export default function KaigofukushiTryoutPage() {
               <span className="text-xs font-black text-slate-600">
                 {selectedQuestionIds.length} dari {selectionQuestions.length} soal dipilih
               </span>
-              <button
-                onClick={() => setSelectedQuestionIds(selectionQuestions.map((question) => question.id))}
-                className="text-xs font-black uppercase tracking-wider text-[#F97316] hover:text-[#EA580C] cursor-pointer"
-              >
-                Pilih semua
-              </button>
+              <div className="flex items-center gap-3">
+                <button
+                  onClick={() => setSelectedQuestionIds(selectionQuestions.map((question) => question.id))}
+                  className="text-xs font-black uppercase tracking-wider text-[#F97316] hover:text-[#EA580C] cursor-pointer"
+                >
+                  Pilih semua
+                </button>
+                {selectedQuestionIds.length > 0 && (
+                  <button
+                    onClick={() => setSelectedQuestionIds([])}
+                    className="text-xs font-black uppercase tracking-wider text-slate-400 hover:text-slate-600 cursor-pointer"
+                  >
+                    Hapus semua
+                  </button>
+                )}
+              </div>
             </div>
 
             <div className="overflow-y-auto p-2 sm:p-3">
@@ -563,12 +692,16 @@ export default function KaigofukushiTryoutPage() {
 
       {showAbandonConfirm && (
         <div className="fixed inset-0 z-[90] flex items-end justify-center p-0 sm:items-center sm:p-4">
-          <button
-            aria-label="Tutup konfirmasi"
+          <div
             onClick={cancelAbandonSession}
-            className="absolute inset-0 bg-slate-950/60 backdrop-blur-sm cursor-default"
+            className="absolute inset-0 bg-slate-950/60 backdrop-blur-sm cursor-pointer"
           />
-          <div className="relative flex w-full max-w-md flex-col overflow-hidden rounded-t-2xl bg-white p-5 shadow-[0_24px_60px_rgba(127,64,15,0.08)] border border-orange-100/20 sm:rounded-2xl animate-scaleUp">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="abandon-modal-title"
+            className="relative flex w-full max-w-md flex-col overflow-hidden rounded-t-2xl bg-white p-5 shadow-[0_24px_60px_rgba(127,64,15,0.08)] border border-orange-100/20 sm:rounded-2xl animate-scaleUp"
+          >
             <div className="flex flex-col gap-3 text-left">
               <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-orange-50 text-[#F97316]">
                 <svg
@@ -586,7 +719,7 @@ export default function KaigofukushiTryoutPage() {
                 </svg>
               </div>
               <div>
-                <h3 className="text-base font-black text-slate-950">Sesi Aktif Terdeteksi</h3>
+                <h3 id="abandon-modal-title" className="text-base font-black text-slate-950">Sesi Aktif Terdeteksi</h3>
                 <p className="mt-2 text-xs font-bold leading-5 text-slate-500">
                   Anda memiliki sesi latihan yang sedang berjalan. Apakah Anda ingin melanjutkan sesi tersebut atau memulai latihan baru?
                 </p>
@@ -598,20 +731,20 @@ export default function KaigofukushiTryoutPage() {
 
             <div className="mt-6 flex flex-col gap-2">
               <button
+                onClick={confirmAbandonSession}
+                className="w-full rounded-xl bg-[#F97316] py-3 text-xs font-black uppercase tracking-wider text-white shadow-sm hover:bg-[#EA580C] active:scale-[0.98] transition-all cursor-pointer text-center"
+              >
+                Mulai Baru
+              </button>
+              <button
                 onClick={() => {
                   setShowAbandonConfirm(false);
                   setPendingConfig(null);
                   router.push("/kaigofukushi-tryout/quiz");
                 }}
-                className="w-full rounded-xl bg-[#F97316] py-3 text-xs font-black uppercase tracking-wider text-white shadow-sm hover:bg-[#EA580C] active:scale-[0.98] transition-all cursor-pointer text-center"
-              >
-                Lanjutkan Sesi Lama
-              </button>
-              <button
-                onClick={confirmAbandonSession}
                 className="w-full rounded-xl bg-slate-900 py-3 text-xs font-black uppercase tracking-wider text-white shadow-sm hover:bg-slate-800 active:scale-[0.98] transition-all cursor-pointer text-center"
               >
-                Mulai Baru
+                Lanjutkan Sesi Lama
               </button>
               <button
                 onClick={cancelAbandonSession}
@@ -627,25 +760,33 @@ export default function KaigofukushiTryoutPage() {
       {/* ==================== BOOKMARK REVIEW MODAL ==================== */}
       {isReviewModalOpen && selectedQuestionForModal && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
-          <div 
+          <div
             onClick={() => {
               setIsReviewModalOpen(false);
               setSelectedQuestionForModal(null);
-            }} 
-            className="absolute inset-0 bg-[#111827]/60 backdrop-blur-xs transition-all duration-300 animate-fadeIn" 
+            }}
+            className="absolute inset-0 bg-[#111827]/60 backdrop-blur-xs transition-all duration-300 animate-fadeIn cursor-pointer"
           />
-          <div className="bg-white rounded-3xl w-full max-w-2xl p-6 sm:p-8 shadow-[0_24px_60px_rgba(127,64,15,0.08)] border border-orange-100/20 relative z-10 animate-scaleUp flex flex-col gap-5">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="review-modal-title"
+            className="bg-white rounded-3xl w-full max-w-2xl p-6 sm:p-8 shadow-[0_24px_60px_rgba(127,64,15,0.08)] border border-orange-100/20 relative z-10 animate-scaleUp flex flex-col gap-5"
+          >
             <div className="flex items-center justify-between border-b border-orange-100/20 pb-4">
-              <div className="flex items-center gap-2">
-                <span className="px-2 py-0.5 bg-[#F97316]/10 text-[#F97316] rounded-md text-[9px] font-black uppercase tracking-wider">
-                  {selectedQuestionForModal.examRound}
-                </span>
-                <span className="px-2 py-0.5 bg-slate-100 text-slate-600 rounded-md text-[9px] font-black uppercase tracking-wider">
-                  No. {selectedQuestionForModal.number}
-                </span>
-                <span className="px-2 py-0.5 bg-orange-50 text-[#F97316] rounded-md text-[9px] font-black uppercase tracking-wider">
-                  {selectedQuestionForModal.subjectName}
-                </span>
+              <div className="flex flex-col gap-1.5">
+                <h2 id="review-modal-title" className="text-sm font-black text-slate-900 sr-only">Ulas Soal</h2>
+                <div className="flex items-center gap-2">
+                  <span className="px-2 py-0.5 bg-[#F97316]/10 text-[#F97316] rounded-md text-[9px] font-black uppercase tracking-wider">
+                    {selectedQuestionForModal.examRound}
+                  </span>
+                  <span className="px-2 py-0.5 bg-slate-100 text-slate-600 rounded-md text-[9px] font-black uppercase tracking-wider">
+                    No. {selectedQuestionForModal.number}
+                  </span>
+                  <span className="px-2 py-0.5 bg-orange-50 text-[#F97316] rounded-md text-[9px] font-black uppercase tracking-wider">
+                    {selectedQuestionForModal.subjectName}
+                  </span>
+                </div>
               </div>
               <button
                 onClick={() => {
@@ -703,14 +844,24 @@ export default function KaigofukushiTryoutPage() {
                 <div className="border-t border-orange-100/20 pt-4 flex flex-col gap-1.5 text-left">
                   <span className="text-[10px] font-black text-[#F97316] uppercase tracking-wider">Pembahasan:</span>
                   <div 
-                    className="kaigo-rich-text text-xs font-semibold text-slate-650 leading-relaxed bg-orange-50/30 p-3.5 rounded-xl border border-orange-100/30"
+                    className="kaigo-rich-text text-xs font-semibold text-slate-600 leading-relaxed bg-orange-50/30 p-3.5 rounded-xl border border-orange-100/30"
                     dangerouslySetInnerHTML={{ __html: selectedQuestionForModal.explanationHtml }}
                   />
                 </div>
               )}
             </div>
 
-            <div className="border-t border-orange-100/20 pt-4 flex justify-end">
+            <div className="border-t border-orange-100/20 pt-4 flex items-center justify-between gap-3">
+              <button
+                onClick={() => {
+                  toggleBookmarkMutation.mutate({ questionId: selectedQuestionForModal.id });
+                  setIsReviewModalOpen(false);
+                  setSelectedQuestionForModal(null);
+                }}
+                className="px-4 py-2.5 rounded-xl border border-red-100 hover:bg-red-50 active:scale-[0.98] transition-all text-red-500 font-extrabold text-xs uppercase tracking-wider cursor-pointer"
+              >
+                Hapus Penanda
+              </button>
               <button
                 onClick={() => {
                   setIsReviewModalOpen(false);
@@ -765,13 +916,10 @@ function CatalogRow({
       }`}
     >
       <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#F97316] via-[#FBBF24] to-slate-800" />
-      <div className="flex items-start justify-between gap-3">
+      <div className="flex items-start gap-3">
         <div className="min-w-0 text-left">
           <h3 className="text-base font-black leading-6 text-slate-950">{title}</h3>
           <p className="mt-1 text-xs font-semibold leading-5 text-slate-500">{description}</p>
-        </div>
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-orange-50 text-sm font-black text-[#F97316] ring-1 ring-orange-100">
-          {count}
         </div>
       </div>
 
@@ -792,6 +940,7 @@ function CatalogRow({
         <button
           onClick={onSelect}
           disabled={disabled}
+          aria-label={`Pilih soal dari ${title}`}
           className="rounded-xl border border-orange-100/60 px-3 py-3 text-[10px] font-black uppercase tracking-wider text-slate-700 hover:bg-orange-50/40 active:scale-[0.98] transition-all disabled:cursor-not-allowed cursor-pointer"
         >
           Pilih
@@ -799,6 +948,7 @@ function CatalogRow({
         <button
           onClick={onStart}
           disabled={disabled}
+          aria-label={`Mulai semua soal ${title}`}
           className="rounded-xl bg-[#F97316] px-4 py-3 text-[10px] font-black uppercase tracking-wider text-white shadow-sm hover:bg-[#EA580C] active:scale-[0.98] transition-all disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed cursor-pointer"
         >
           Mulai

@@ -1,4 +1,4 @@
-import { router, activeProcedure } from "../trpc";
+import { router, kaigoActiveProcedure } from "../trpc";
 import { tryoutSessions } from "@/db/schema/tryout_sessions";
 import { userAnswers } from "@/db/schema/user_answers";
 import { questions } from "@/db/schema/questions";
@@ -8,7 +8,7 @@ import { eq, and, desc, sql } from "drizzle-orm";
 import { z } from "zod";
 
 export const progressRouter = router({
-  startSession: activeProcedure
+  startSession: kaigoActiveProcedure
     .input(
       z.object({
         title: z.string(),
@@ -47,7 +47,7 @@ export const progressRouter = router({
       return { sessionId };
     }),
 
-  submitAnswer: activeProcedure
+  submitAnswer: kaigoActiveProcedure
     .input(
       z.object({
         sessionId: z.string(),
@@ -76,6 +76,7 @@ export const progressRouter = router({
         .from(userAnswers)
         .where(
           and(
+            eq(userAnswers.userId, userId),
             eq(userAnswers.sessionId, sessionId),
             eq(userAnswers.questionId, questionId)
           )
@@ -138,7 +139,7 @@ export const progressRouter = router({
         await ctx.db
           .update(tryoutSessions)
           .set(setClause)
-          .where(eq(tryoutSessions.id, sessionId));
+          .where(and(eq(tryoutSessions.id, sessionId), eq(tryoutSessions.userId, userId)));
       } else {
         // Insert new answer
         await ctx.db.insert(userAnswers).values({
@@ -173,7 +174,7 @@ export const progressRouter = router({
         await ctx.db
           .update(tryoutSessions)
           .set(setClause)
-          .where(eq(tryoutSessions.id, sessionId));
+          .where(and(eq(tryoutSessions.id, sessionId), eq(tryoutSessions.userId, userId)));
       }
 
       // Upsert daily streak status
@@ -223,15 +224,16 @@ export const progressRouter = router({
       return { success: true };
     }),
 
-  completeSession: activeProcedure
+  completeSession: kaigoActiveProcedure
     .input(z.object({ sessionId: z.string() }))
     .mutation(async ({ ctx, input }) => {
+      const userId = ctx.user.id;
       const { sessionId } = input;
 
       const sessionResult = await ctx.db
         .select()
         .from(tryoutSessions)
-        .where(eq(tryoutSessions.id, sessionId))
+        .where(and(eq(tryoutSessions.id, sessionId), eq(tryoutSessions.userId, userId)))
         .limit(1);
 
       const session = sessionResult[0];
@@ -250,13 +252,13 @@ export const progressRouter = router({
           completedAt: new Date(),
           lastActivityAt: new Date(),
         })
-        .where(eq(tryoutSessions.id, sessionId))
+        .where(and(eq(tryoutSessions.id, sessionId), eq(tryoutSessions.userId, userId)))
         .returning();
 
       return updatedSession;
     }),
 
-  history: activeProcedure.query(async ({ ctx }) => {
+  history: kaigoActiveProcedure.query(async ({ ctx }) => {
     const userId = ctx.user.id;
 
     return ctx.db
@@ -267,7 +269,7 @@ export const progressRouter = router({
       .limit(20);
   }),
 
-  sessionDetail: activeProcedure
+  sessionDetail: kaigoActiveProcedure
     .input(z.object({ sessionId: z.string() }))
     .query(async ({ ctx, input }) => {
       const userId = ctx.user.id;
@@ -297,7 +299,7 @@ export const progressRouter = router({
       };
     }),
 
-  resumeSession: activeProcedure
+  resumeSession: kaigoActiveProcedure
     .input(z.object({ sessionId: z.string() }))
     .query(async ({ ctx, input }) => {
       const userId = ctx.user.id;

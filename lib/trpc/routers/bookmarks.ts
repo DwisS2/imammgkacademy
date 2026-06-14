@@ -1,11 +1,11 @@
-import { router, activeProcedure } from "../trpc";
+import { router, kaigoActiveProcedure } from "../trpc";
 import { bookmarks } from "@/db/schema/bookmarks";
 import { questions } from "@/db/schema/questions";
 import { eq, and } from "drizzle-orm";
 import { z } from "zod";
 
 export const bookmarksRouter = router({
-  toggle: activeProcedure
+  toggle: kaigoActiveProcedure
     .input(
       z.object({
         questionId: z.string(),
@@ -37,7 +37,7 @@ export const bookmarksRouter = router({
       }
     }),
 
-  updateNote: activeProcedure
+  updateNote: kaigoActiveProcedure
     .input(
       z.object({
         questionId: z.string(),
@@ -56,7 +56,7 @@ export const bookmarksRouter = router({
       return { success: true };
     }),
 
-  list: activeProcedure.query(async ({ ctx }) => {
+  list: kaigoActiveProcedure.query(async ({ ctx }) => {
     const userId = ctx.user.id;
     
     return ctx.db
@@ -75,7 +75,7 @@ export const bookmarksRouter = router({
       );
   }),
 
-  isBookmarked: activeProcedure
+  isBookmarked: kaigoActiveProcedure
     .input(z.object({ questionId: z.string() }))
     .query(async ({ ctx, input }) => {
       const userId = ctx.user.id;
@@ -87,7 +87,7 @@ export const bookmarksRouter = router({
       return existing.length > 0;
     }),
 
-  getBookmark: activeProcedure
+  getBookmark: kaigoActiveProcedure
     .input(z.object({ questionId: z.string() }))
     .query(async ({ ctx, input }) => {
       const userId = ctx.user.id;
