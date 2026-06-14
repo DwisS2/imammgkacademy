@@ -218,31 +218,33 @@ export default function AdminUsersPage() {
   return (
     <div className="space-y-6">
       {/* Toast Notifications */}
-      <div className="fixed top-6 right-6 z-[120] flex flex-col gap-3 w-full max-w-sm">
+      <div className="fixed top-6 right-6 z-[100] flex flex-col gap-3 w-full max-w-sm pointer-events-none">
         {toasts.map((t) => (
-          <Alert
-            key={t.id}
-            variant={t.variant}
-            styleType="glass"
-            title={t.title}
-            description={t.description}
-            onClose={() => setToasts((prev) => prev.filter((p) => p.id !== t.id))}
-          />
+          <div key={t.id} className="pointer-events-auto shadow-xl">
+            <Alert
+              variant={t.variant}
+              styleType="glass"
+              title={t.title}
+              description={t.description}
+              onClose={() => setToasts((prev) => prev.filter((p) => p.id !== t.id))}
+            />
+          </div>
         ))}
       </div>
 
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-black tracking-tight text-slate-950">Kelola Akun Murid</h1>
-          <p className="text-xs font-semibold text-slate-500">
+          <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#F97316]">Admin Panel · 管理</p>
+          <h1 className="mt-0.5 text-2xl font-black tracking-tight text-slate-950">Kelola Akun Murid</h1>
+          <p className="text-xs font-semibold text-slate-500 mt-0.5">
             Tambah akun murid, atur kata sandi, serta kontrol izin akses menu secara individual
           </p>
         </div>
         <div>
           <button
             onClick={handleAdd}
-            className="rounded-xl bg-[#F97316] px-5 py-3 text-xs font-black uppercase tracking-wider text-white shadow-lg shadow-orange-500/15 hover:bg-[#EA580C] hover:scale-[1.02] active:scale-98 transition-all cursor-pointer flex items-center gap-2"
+            className="rounded-xl bg-[#F97316] px-4 py-2.5 text-xs font-black uppercase tracking-wider text-white shadow-sm hover:bg-[#EA580C] active:scale-[0.98] transition-all cursor-pointer flex items-center gap-2"
           >
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-4 h-4">
               <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
@@ -253,8 +255,7 @@ export default function AdminUsersPage() {
       </div>
 
       {/* Main Table Card */}
-      <div className="bg-white rounded-3xl p-6 shadow-xl shadow-slate-100/40 border-0 overflow-hidden relative">
-        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-orange-500 to-amber-400" />
+      <div className="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-100 overflow-hidden">
         
         {isLoading ? (
           <div className="py-20 flex flex-col items-center justify-center gap-3">
@@ -268,12 +269,12 @@ export default function AdminUsersPage() {
             <table className="w-full text-left text-xs font-bold text-slate-700">
               <thead>
                 <tr className="bg-slate-50/50 text-slate-400 text-[10px] font-black uppercase tracking-widest border-b border-slate-100/50">
-                  <th className="py-4 px-6 rounded-l-2xl">Nama Murid</th>
-                  <th className="py-4 px-6">Kontak & Email</th>
-                  <th className="py-4 px-6 text-center">Hak Akses (Role)</th>
-                  <th className="py-4 px-6 text-center">Masa Aktif</th>
-                  <th className="py-4 px-6">Hak Akses Menu</th>
-                  <th className="py-4 px-6 text-right rounded-r-2xl">Aksi</th>
+                  <th className="py-3 px-4 rounded-l-xl">Nama Murid</th>
+                  <th className="py-3 px-4">Kontak & Email</th>
+                  <th className="py-3 px-4 text-center">Hak Akses (Role)</th>
+                  <th className="py-3 px-4 text-center">Masa Aktif</th>
+                  <th className="py-3 px-4">Hak Akses Menu</th>
+                  <th className="py-3 px-4 text-right rounded-r-xl">Aksi</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100/50">
@@ -283,7 +284,7 @@ export default function AdminUsersPage() {
 
                   return (
                     <tr key={user.id} className="hover:bg-slate-50/40 transition-colors group">
-                      <td className="py-4.5 px-6">
+                      <td className="py-4 px-4">
                         <div className="flex items-center gap-3">
                           <div className="h-10 w-10 rounded-2xl bg-orange-50 text-[#F97316] font-black text-sm flex items-center justify-center shrink-0 shadow-sm border border-orange-100/30">
                             {user.name ? user.name.charAt(0).toUpperCase() : "M"}
@@ -301,11 +302,11 @@ export default function AdminUsersPage() {
                           </div>
                         </div>
                       </td>
-                      <td className="py-4.5 px-6 font-semibold text-slate-600">
+                      <td className="py-4 px-4 font-semibold text-slate-600">
                         <div className="text-slate-700 font-bold">{user.email}</div>
                         <div className="text-[10px] text-slate-400 mt-0.5">{user.phone || "No Telepon: -"}</div>
                       </td>
-                      <td className="py-4.5 px-6 text-center">
+                      <td className="py-4 px-4 text-center">
                         <span
                           className={`inline-flex px-2.5 py-1 rounded-xl text-[9px] font-extrabold uppercase tracking-wider ${user.role === "admin"
                             ? "bg-slate-950 text-white"
@@ -315,7 +316,7 @@ export default function AdminUsersPage() {
                           {user.role}
                         </span>
                       </td>
-                      <td className="py-4.5 px-6 text-center">
+                      <td className="py-4 px-4 text-center">
                         {user.role === "admin" || !user.accessExpirationDate ? (
                           <span className="inline-flex px-2.5 py-1 rounded-xl text-[9px] font-extrabold uppercase tracking-wider bg-emerald-50 text-emerald-600 border border-emerald-100/50">
                             Selamanya
@@ -333,7 +334,7 @@ export default function AdminUsersPage() {
                           );
                         })()}
                       </td>
-                      <td className="py-4.5 px-6">
+                      <td className="py-4 px-4">
                         {user.role === "admin" ? (
                           <span className="text-[10px] font-extrabold text-emerald-600 uppercase tracking-wider flex items-center gap-1">
                             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
@@ -360,7 +361,7 @@ export default function AdminUsersPage() {
                           </div>
                         )}
                       </td>
-                      <td className="py-4.5 px-6 text-right whitespace-nowrap">
+                      <td className="py-4 px-4 text-right whitespace-nowrap">
                         <div className="flex items-center justify-end gap-1.5 opacity-80 group-hover:opacity-100 transition-opacity">
                           <button
                             onClick={() => handleEdit(user)}

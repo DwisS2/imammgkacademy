@@ -319,20 +319,27 @@ export default function AdminKaigofukushiPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-black tracking-tight text-slate-950">Manajemen Bank Soal</h1>
-          <p className="text-xs font-semibold text-slate-500">Kelola database bank soal 過去問 (Kaigofukushishi)</p>
+          <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#F97316]">Admin Panel · 過去問</p>
+          <h1 className="mt-0.5 text-2xl font-black tracking-tight text-slate-950">Manajemen Bank Soal</h1>
+          <p className="text-xs font-semibold text-slate-500 mt-0.5">Kelola database bank soal 過去問 (Kaigofukushi)</p>
         </div>
         <div className="flex items-center gap-2">
           <button
             onClick={handleExportJSON}
-            className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-black uppercase tracking-wider text-slate-700 hover:bg-slate-50 cursor-pointer shadow-sm"
+            className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-black uppercase tracking-wider text-slate-700 hover:bg-slate-50 active:scale-[0.98] transition-all cursor-pointer shadow-sm flex items-center gap-2"
           >
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" className="w-3.5 h-3.5">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+            </svg>
             Ekspor JSON
           </button>
           <button
             onClick={handleAdd}
-            className="rounded-xl bg-[#F97316] px-4 py-2.5 text-xs font-black uppercase tracking-wider text-white shadow-sm hover:bg-[#EA580C] cursor-pointer"
+            className="rounded-xl bg-[#F97316] px-4 py-2.5 text-xs font-black uppercase tracking-wider text-white shadow-sm hover:bg-[#EA580C] active:scale-[0.98] transition-all cursor-pointer flex items-center gap-2"
           >
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2.5" stroke="currentColor" className="w-3.5 h-3.5">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+            </svg>
             Tambah Soal
           </button>
         </div>
@@ -891,7 +898,7 @@ export default function AdminKaigofukushiPage() {
       />
 
       {/* Floating Toast Notification Stack */}
-      <div className="fixed bottom-6 right-6 z-[200] flex flex-col gap-3 max-w-sm w-full pointer-events-none">
+      <div className="fixed top-6 right-6 z-[100] flex flex-col gap-3 w-full max-w-sm pointer-events-none">
         {toasts.map((toast) => (
           <div key={toast.id} className="pointer-events-auto shadow-xl">
             <Alert

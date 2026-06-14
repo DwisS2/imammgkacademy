@@ -808,17 +808,17 @@ export default function AdminJlptPage() {
     <div className="min-h-full">
 
       {/* ── Toast Notifications ── */}
-      <div className="fixed top-4 right-4 z-[100] space-y-2 w-80">
+      <div className="fixed top-6 right-6 z-[100] flex flex-col gap-3 w-full max-w-sm pointer-events-none">
         {toasts.map((t) => (
-          <Alert
-            key={t.id}
-            variant={t.variant}
-            styleType="accent-left"
-            title={t.title}
-            description={t.description}
-            showIcon
-            onClose={() => setToasts((prev) => prev.filter((x) => x.id !== t.id))}
-          />
+          <div key={t.id} className="pointer-events-auto shadow-xl">
+            <Alert
+              variant={t.variant}
+              styleType="glass"
+              title={t.title}
+              description={t.description}
+              onClose={() => setToasts((prev) => prev.filter((x) => x.id !== t.id))}
+            />
+          </div>
         ))}
       </div>
 
@@ -847,69 +847,55 @@ export default function AdminJlptPage() {
       )}
 
       {/* ── Page Header ── */}
-      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 mb-6 p-6">
-        {/* Decorative kanji */}
-        <div className="absolute right-6 top-1/2 -translate-y-1/2 text-[120px] font-black text-white/[0.04] select-none leading-none pointer-events-none" aria-hidden>
-          問
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+        <div>
+          <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#F97316]">Admin Panel · 日本語能力試験</p>
+          <h1 className="mt-0.5 text-2xl font-black tracking-tight text-slate-950">Bank Soal JLPT</h1>
+          <p className="text-xs font-semibold text-slate-500 mt-0.5">
+            {stats ? `${Number(stats.total).toLocaleString()} soal · ${Number(stats.published).toLocaleString()} published` : "Kelola database bank soal latihan JLPT N5–N1"}
+          </p>
         </div>
-        <div className="absolute left-1/2 top-0 -translate-x-1/2 text-[80px] font-black text-white/[0.025] select-none leading-none pointer-events-none" aria-hidden>
-          語
+        <div className="flex items-center gap-2">
+          <button
+            onClick={() => { setImportState("idle"); setImportData([]); fileInputRef.current?.click(); }}
+            className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-black uppercase tracking-wider text-slate-700 hover:bg-slate-50 active:scale-[0.98] transition-all cursor-pointer shadow-sm flex items-center gap-2"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" className="w-3.5 h-3.5">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+            </svg>
+            Import JSON
+          </button>
+          <input ref={fileInputRef} type="file" accept=".json" className="hidden" onChange={handleFileImport} />
+          <button
+            onClick={openAddModal}
+            className="rounded-xl bg-[#F97316] px-4 py-2.5 text-xs font-black uppercase tracking-wider text-white shadow-sm hover:bg-[#EA580C] active:scale-[0.98] transition-all cursor-pointer flex items-center gap-2"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2.5" stroke="currentColor" className="w-3.5 h-3.5">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+            </svg>
+            Tambah Soal
+          </button>
         </div>
-
-        <div className="relative flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div>
-            <div className="flex items-center gap-2 mb-2">
-              <span className="text-[10px] font-black uppercase tracking-[0.3em] text-[#F97316]">Admin Panel</span>
-              <span className="text-white/20">·</span>
-              <span className="text-[10px] font-black uppercase tracking-[0.3em] text-white/40">日本語能力試験</span>
-            </div>
-            <h1 className="text-xl font-black text-white tracking-tight">Bank Soal JLPT</h1>
-            <p className="text-xs text-slate-400 mt-1 font-medium">
-              {stats ? `${Number(stats.total).toLocaleString()} soal · ${Number(stats.published).toLocaleString()} published` : "Memuat data..."}
-            </p>
-          </div>
-          <div className="flex items-center gap-2">
-            <button
-              onClick={() => { setImportState("idle"); setImportData([]); fileInputRef.current?.click(); }}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-black uppercase tracking-wider transition-all cursor-pointer border border-white/10"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" className="w-3.5 h-3.5">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
-              </svg>
-              Import JSON
-            </button>
-            <input ref={fileInputRef} type="file" accept=".json" className="hidden" onChange={handleFileImport} />
-            <button
-              onClick={openAddModal}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#F97316] hover:bg-orange-600 text-white text-xs font-black uppercase tracking-wider transition-all cursor-pointer shadow-lg shadow-orange-900/30"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2.5" stroke="currentColor" className="w-3.5 h-3.5">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
-              </svg>
-              Tambah Soal
-            </button>
-          </div>
-        </div>
-
-        {/* Level stats mini bar */}
-        {stats && (
-          <div className="relative mt-5 flex items-center gap-3 flex-wrap">
-            {JLPT_LEVELS.map((level) => {
-              const cnt = levelCountMap[level] ?? 0;
-              const pct = stats.total > 0 ? Math.round((cnt / Number(stats.total)) * 100) : 0;
-              const c = LEVEL_COLORS[level];
-              return (
-                <div key={level} className="flex items-center gap-1.5">
-                  <span className={`h-2 w-2 rounded-full ${c.dot}`} />
-                  <span className="text-[10px] font-black text-white/60">{LEVEL_SHORT[level]}</span>
-                  <span className="text-[10px] font-bold text-white/40">{cnt.toLocaleString()}</span>
-                  <span className="text-[10px] text-white/20">({pct}%)</span>
-                </div>
-              );
-            })}
-          </div>
-        )}
       </div>
+
+      {/* Level stats mini bar */}
+      {stats && (
+        <div className="mb-6 flex items-center gap-3 flex-wrap">
+          {JLPT_LEVELS.map((level) => {
+            const cnt = levelCountMap[level] ?? 0;
+            const pct = stats.total > 0 ? Math.round((cnt / Number(stats.total)) * 100) : 0;
+            const c = LEVEL_COLORS[level];
+            return (
+              <div key={level} className="flex items-center gap-1.5">
+                <span className={`h-2 w-2 rounded-full ${c.dot}`} />
+                <span className="text-[10px] font-black text-slate-600">{LEVEL_SHORT[level]}</span>
+                <span className="text-[10px] font-bold text-slate-400">{cnt.toLocaleString()}</span>
+                <span className="text-[10px] text-slate-300">({pct}%)</span>
+              </div>
+            );
+          })}
+        </div>
+      )}
 
       {/* ── Import Preview Banner ── */}
       {importState !== "idle" && (

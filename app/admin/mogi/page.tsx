@@ -450,14 +450,15 @@ export default function AdminMogiPage() {
   return (
     <div className="max-w-6xl space-y-6">
       {/* ── Header ────────────────────────────────────────────────────────────── */}
-      <div className="flex items-start justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#F97316]">Admin Panel</p>
-          <h1 className="mt-0.5 text-2xl font-black text-slate-900">模擬試験 — Bank Soal</h1>
+          <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#F97316]">Admin Panel · 模擬試験</p>
+          <h1 className="mt-0.5 text-2xl font-black tracking-tight text-slate-950">模擬試験 — Bank Soal</h1>
+          <p className="text-xs font-semibold text-slate-500 mt-0.5">Kelola ujian simulasi nasional dan bank soal tryout kaigofukushishi</p>
         </div>
         <button
           onClick={() => setExamModal({ mode: "create" })}
-          className="flex items-center gap-2 rounded-xl bg-[#F97316] px-4 py-2.5 text-xs font-black text-white hover:bg-[#EA580C] active:scale-[0.98] transition-all cursor-pointer shadow-sm"
+          className="flex items-center gap-2 rounded-xl bg-[#F97316] px-4 py-2.5 text-xs font-black uppercase tracking-wider text-white shadow-sm hover:bg-[#EA580C] active:scale-[0.98] transition-all cursor-pointer"
         >
           <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 4v16m8-8H4" /></svg>
           Ujian Baru
