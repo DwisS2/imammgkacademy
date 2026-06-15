@@ -6,6 +6,7 @@ import { useSession } from "next-auth/react";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import { trpc } from "@/lib/trpc/client";
+import { addKaigoFuriganaAsync, KAIGO_FURIGANA_STORAGE_KEY } from "@/lib/kaigofukushi/helpers";
 
 type Phase = "quiz" | "results";
 
@@ -28,6 +29,8 @@ export default function MogiExamPage() {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [serverScore, setServerScore] = useState<{ correct: number } | null>(null);
   const [highlightedQuestion, setHighlightedQuestion] = useState<number | null>(null);
+  const [furiganaEnabled, setFuriganaEnabled] = useState(true);
+  const [furiganaHtml, setFuriganaHtml] = useState<Record<string, string>>({});
   const hasInited = useRef(false);
   const saveAnswerTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const highlightTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -65,6 +68,8 @@ export default function MogiExamPage() {
     if (role !== "admin" && (isExpired || !allowedMenus.includes("kaigofukushi-mogi"))) {
       router.push(isExpired ? "/access-denied?expired=true" : "/access-denied"); return;
     }
+    const savedFurigana = localStorage.getItem(KAIGO_FURIGANA_STORAGE_KEY);
+    setFuriganaEnabled(savedFurigana !== "false");
     setIsAuthenticated(true);
   }, [router, session, status]);
 
@@ -212,6 +217,54 @@ export default function MogiExamPage() {
 
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
 
+  const toggleFurigana = () => {
+    setFuriganaEnabled((prev) => {
+      const next = !prev;
+      localStorage.setItem(KAIGO_FURIGANA_STORAGE_KEY, String(next));
+      return next;
+    });
+  };
+
+  // Process furigana for the current quiz question
+  useEffect(() => {
+    if (!furiganaEnabled || !currentQ || phase !== "quiz") return;
+    let canceled = false;
+    const opts = currentQ.options as Array<{ no: number; text_ja: string }>;
+    const texts: [string, string][] = [
+      [`${currentQ.number}:question`, currentQ.questionJa],
+      ...opts.map((opt) => [`${currentQ.number}:opt:${opt.no}`, opt.text_ja] as [string, string]),
+    ];
+    if (currentQ.caseStudy) texts.push([`${currentQ.number}:case`, currentQ.caseStudy]);
+    const unprocessed = texts.filter(([key]) => !furiganaHtml[key]);
+    if (unprocessed.length === 0) return;
+    Promise.all(unprocessed.map(async ([key, text]) => [key, await addKaigoFuriganaAsync(text)] as [string, string])).then((entries) => {
+      if (canceled) return;
+      setFuriganaHtml((prev) => ({ ...prev, ...Object.fromEntries(entries) }));
+    });
+    return () => { canceled = true; };
+  }, [currentQ, furiganaEnabled, phase]);
+
+  // Process furigana for results view when a section is expanded
+  useEffect(() => {
+    if (!furiganaEnabled || !expandedSection || phase !== "results" || questionsWithAnswers.length === 0) return;
+    let canceled = false;
+    const secQs = questionsWithAnswers.filter((q) => q.sectionId === expandedSection);
+    const texts: [string, string][] = [];
+    secQs.forEach((q) => {
+      texts.push([`${q.number}:question`, q.questionJa]);
+      if (q.caseStudy) texts.push([`${q.number}:case`, q.caseStudy]);
+      const opts = q.options as Array<{ no: number; text_ja: string }>;
+      opts.forEach((opt) => texts.push([`${q.number}:opt:${opt.no}`, opt.text_ja]));
+    });
+    const unprocessed = texts.filter(([key]) => !furiganaHtml[key]);
+    if (unprocessed.length === 0) return;
+    Promise.all(unprocessed.map(async ([key, text]) => [key, await addKaigoFuriganaAsync(text)] as [string, string])).then((entries) => {
+      if (canceled) return;
+      setFuriganaHtml((prev) => ({ ...prev, ...Object.fromEntries(entries) }));
+    });
+    return () => { canceled = true; };
+  }, [expandedSection, furiganaEnabled, questionsWithAnswers, phase]);
+
   // ── Loading / error states ─────────────────────────────────────────────────
   if (!isAuthenticated || !sessionId || examLoading || questionsLoading) {
     const msg = !isAuthenticated
@@ -249,9 +302,20 @@ export default function MogiExamPage() {
 
           {/* ── Score Hero ── */}
           <section className="mt-5 rounded-2xl sm:rounded-3xl overflow-hidden bg-[#0c1827] p-5 sm:p-8">
-            <p className="text-[10px] font-black uppercase tracking-[0.2em] text-orange-300 mb-4">
-              Hasil 模擬試験 · {exam.round}
-            </p>
+            <div className="flex items-center justify-between mb-4">
+              <p className="text-[10px] font-black uppercase tracking-[0.2em] text-orange-300">
+                Hasil 模擬試験 · {exam.round}
+              </p>
+              <button onClick={toggleFurigana}
+                className={`flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-[9px] font-black uppercase tracking-wider transition-all cursor-pointer ${
+                  furiganaEnabled
+                    ? "border-orange-400/50 bg-[#F97316]/15 text-orange-300"
+                    : "border-white/10 bg-white/5 text-white/40 hover:bg-white/10"
+                }`}>
+                <span>ふ</span>
+                <span>Furigana {furiganaEnabled ? "ON" : "OFF"}</span>
+              </button>
+            </div>
             <div className="flex items-center justify-between gap-4">
               <div>
                 <div className="flex items-end gap-2">
@@ -412,10 +476,18 @@ export default function MogiExamPage() {
                                     {q.caseStudy && (
                                       <div className="mt-2 rounded-xl bg-slate-50 border border-slate-100 p-3">
                                         <span className="text-[9px] font-black uppercase tracking-widest text-[#F97316] block mb-1">事例</span>
-                                        <p className="text-[11px] font-semibold leading-relaxed text-slate-600">{q.caseStudy}</p>
+                                        {furiganaEnabled && furiganaHtml[`${q.number}:case`] ? (
+                                          <p className="kaigo-rich-text text-[11px] font-semibold leading-relaxed text-slate-600" dangerouslySetInnerHTML={{ __html: furiganaHtml[`${q.number}:case`] }} />
+                                        ) : (
+                                          <p className="text-[11px] font-semibold leading-relaxed text-slate-600">{q.caseStudy}</p>
+                                        )}
                                       </div>
                                     )}
-                                    <p className="mt-1.5 text-xs font-bold leading-relaxed text-slate-800">{q.questionJa}</p>
+                                    {furiganaEnabled && furiganaHtml[`${q.number}:question`] ? (
+                                      <p className="kaigo-rich-text mt-1.5 text-xs font-bold leading-relaxed text-slate-800" dangerouslySetInnerHTML={{ __html: furiganaHtml[`${q.number}:question`] }} />
+                                    ) : (
+                                      <p className="mt-1.5 text-xs font-bold leading-relaxed text-slate-800">{q.questionJa}</p>
+                                    )}
                                     <p className="mt-0.5 text-[11px] font-semibold text-slate-500 leading-relaxed">{q.questionTranslationId}</p>
                                   </div>
                                 </div>
@@ -434,9 +506,15 @@ export default function MogiExamPage() {
                                           isUserChoice ? "bg-red-400 text-white" : "bg-slate-200 text-slate-500"
                                         }`}>{opt.no}</div>
                                         <div className="flex-1 min-w-0">
-                                          <p className={`text-[11px] font-semibold leading-relaxed ${
-                                            isRightAnswer ? "text-emerald-800 font-bold" : isUserChoice ? "text-red-700" : "text-slate-600"
-                                          }`}>{opt.text_ja}</p>
+                                          {furiganaEnabled && furiganaHtml[`${q.number}:opt:${opt.no}`] ? (
+                                            <p className={`kaigo-rich-text text-[11px] font-semibold leading-relaxed ${
+                                              isRightAnswer ? "text-emerald-800 font-bold" : isUserChoice ? "text-red-700" : "text-slate-600"
+                                            }`} dangerouslySetInnerHTML={{ __html: furiganaHtml[`${q.number}:opt:${opt.no}`] }} />
+                                          ) : (
+                                            <p className={`text-[11px] font-semibold leading-relaxed ${
+                                              isRightAnswer ? "text-emerald-800 font-bold" : isUserChoice ? "text-red-700" : "text-slate-600"
+                                            }`}>{opt.text_ja}</p>
+                                          )}
                                           {(isUserChoice || isRightAnswer) && opt.explanation_id && (
                                             <p className="mt-1 text-[10px] font-semibold text-slate-500 leading-relaxed">→ {opt.explanation_id}</p>
                                           )}
@@ -578,6 +656,15 @@ export default function MogiExamPage() {
           </div>
 
           <div className="flex items-center gap-1.5 shrink-0">
+            <button onClick={toggleFurigana}
+              className={`h-9 rounded-xl border px-2 text-[9px] font-black uppercase tracking-wider transition-all cursor-pointer flex items-center gap-1 ${
+                furiganaEnabled
+                  ? "border-orange-400/50 bg-[#F97316]/15 text-orange-300"
+                  : "border-white/10 bg-white/5 text-white/40 hover:bg-white/10"
+              }`}>
+              <span>ふ</span>
+              <span>{furiganaEnabled ? "ON" : "OFF"}</span>
+            </button>
             <button onClick={() => setShowNavPanel(true)}
               className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white/60 hover:bg-white/10 transition-all cursor-pointer">
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -621,11 +708,19 @@ export default function MogiExamPage() {
             {currentQ.caseStudy && (
               <div className="mb-4 rounded-xl bg-white/5 border border-white/10 p-4">
                 <p className="text-[9px] font-black uppercase tracking-widest text-[#F97316] mb-2">事例</p>
-                <p className="text-sm font-semibold leading-relaxed text-white/80">{currentQ.caseStudy}</p>
+                {furiganaEnabled && furiganaHtml[`${currentQ.number}:case`] ? (
+                  <p className="kaigo-rich-text text-sm font-semibold leading-relaxed text-white/80" dangerouslySetInnerHTML={{ __html: furiganaHtml[`${currentQ.number}:case`] }} />
+                ) : (
+                  <p className="text-sm font-semibold leading-relaxed text-white/80">{currentQ.caseStudy}</p>
+                )}
               </div>
             )}
 
-            <p className="text-sm sm:text-base font-bold leading-relaxed text-white">{currentQ.questionJa}</p>
+            {furiganaEnabled && furiganaHtml[`${currentQ.number}:question`] ? (
+              <p className="kaigo-rich-text text-sm sm:text-base font-bold leading-relaxed text-white" dangerouslySetInnerHTML={{ __html: furiganaHtml[`${currentQ.number}:question`] }} />
+            ) : (
+              <p className="text-sm sm:text-base font-bold leading-relaxed text-white">{currentQ.questionJa}</p>
+            )}
             <p className="mt-2 text-xs sm:text-sm font-semibold leading-relaxed text-white/40">{currentQ.questionTranslationId}</p>
 
             <div className="mt-5 space-y-2">
@@ -641,9 +736,14 @@ export default function MogiExamPage() {
                     <div className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border text-xs font-black transition-all ${
                       isSelected ? "border-[#F97316] bg-[#F97316] text-white" : "border-white/20 text-white/40"
                     }`}>{opt.no}</div>
-                    <p className={`text-sm font-semibold leading-relaxed pt-0.5 ${isSelected ? "text-white" : "text-white/65"}`}>
-                      {opt.text_ja}
-                    </p>
+                    {furiganaEnabled && furiganaHtml[`${currentQ.number}:opt:${opt.no}`] ? (
+                      <p className={`kaigo-rich-text text-sm font-semibold leading-relaxed pt-0.5 ${isSelected ? "text-white" : "text-white/65"}`}
+                         dangerouslySetInnerHTML={{ __html: furiganaHtml[`${currentQ.number}:opt:${opt.no}`] }} />
+                    ) : (
+                      <p className={`text-sm font-semibold leading-relaxed pt-0.5 ${isSelected ? "text-white" : "text-white/65"}`}>
+                        {opt.text_ja}
+                      </p>
+                    )}
                   </button>
                 );
               })}
