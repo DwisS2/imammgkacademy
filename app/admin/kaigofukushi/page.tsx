@@ -853,6 +853,7 @@ export default function AdminKaigofukushiPage() {
                         value={formData.explanationHtml}
                         onChange={(val) => setFormData((p) => ({ ...p, explanationHtml: val }))}
                         placeholder="Masukkan pembahasan bilingual..."
+                        enableImageUpload
                       />
                     </div>
                   </div>

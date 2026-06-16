@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useRef, useState, useEffect } from "react";
 import { useEditor, EditorContent, Editor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import { Underline } from "@tiptap/extension-underline";
@@ -10,16 +10,20 @@ import { Table } from "@tiptap/extension-table";
 import { TableRow } from "@tiptap/extension-table-row";
 import { TableCell } from "@tiptap/extension-table-cell";
 import { TableHeader } from "@tiptap/extension-table-header";
+import TiptapImage from "@tiptap/extension-image";
 
 type TiptapEditorProps = {
   value: string;
   onChange: (value: string) => void;
   placeholder?: string;
+  enableImageUpload?: boolean;
 };
 
-export default function TiptapEditor({ value, onChange, placeholder }: TiptapEditorProps) {
+export default function TiptapEditor({ value, onChange, placeholder, enableImageUpload = false }: TiptapEditorProps) {
   const [isCodeMode, setIsCodeMode] = useState(false);
   const [htmlValue, setHtmlValue] = useState(value);
+  const [isUploading, setIsUploading] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Sync internal state when external value changes
   useEffect(() => {
@@ -32,11 +36,12 @@ export default function TiptapEditor({ value, onChange, placeholder }: TiptapEdi
   }, [value]);
 
   const editor = useEditor({
+    immediatelyRender: false,
     extensions: [
       StarterKit.configure({
-        heading: {
-          levels: [2, 3],
-        },
+        heading: { levels: [2, 3] },
+        link: false,
+        underline: false,
       }),
       Underline,
       Link.configure({
@@ -64,6 +69,22 @@ export default function TiptapEditor({ value, onChange, placeholder }: TiptapEdi
           class: "border border-slate-200 p-2 bg-slate-50 font-bold text-xs text-slate-600",
         },
       }),
+      TiptapImage.extend({
+        addNodeView() {
+          return ({ node }) => {
+            const dom = document.createElement("img");
+            dom.src = node.attrs.src ?? "";
+            dom.alt = node.attrs.alt ?? "";
+            dom.style.maxWidth = "100%";
+            dom.style.borderRadius = "0.75rem";
+            dom.style.margin = "0.5rem 0";
+            dom.style.border = "1px solid #e2e8f0";
+            dom.style.display = "block";
+            dom.style.cursor = "default";
+            return { dom };
+          };
+        },
+      }),
     ],
     content: value,
     onUpdate: ({ editor }) => {
@@ -77,6 +98,26 @@ export default function TiptapEditor({ value, onChange, placeholder }: TiptapEdi
       },
     },
   });
+
+  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file || !editor) return;
+    e.target.value = "";
+
+    setIsUploading(true);
+    try {
+      const fd = new FormData();
+      fd.append("file", file);
+      const res = await fetch("/api/upload", { method: "POST", body: fd });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error ?? "Upload gagal");
+      editor.chain().focus().setImage({ src: data.url, alt: file.name }).run();
+    } catch (err) {
+      alert(err instanceof Error ? err.message : "Upload gagal");
+    } finally {
+      setIsUploading(false);
+    }
+  };
 
   // Handle switching to HTML Code mode
   const handleSwitchToCode = () => {
@@ -197,6 +238,16 @@ export default function TiptapEditor({ value, onChange, placeholder }: TiptapEdi
           font-size: 0.55em;
           color: #64748b;
           font-weight: normal;
+        }
+        .tiptap img {
+          max-width: 100%;
+          border-radius: 0.75rem;
+          margin: 0.5rem 0;
+          border: 1px solid #e2e8f0;
+        }
+        .tiptap img.ProseMirror-selectednode {
+          outline: 2px solid #f97316;
+          outline-offset: 2px;
         }
       `}</style>
 
@@ -391,6 +442,37 @@ export default function TiptapEditor({ value, onChange, placeholder }: TiptapEdi
                   <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
                 </svg>
               </ToolbarButton>
+
+              {/* Image Upload */}
+              {enableImageUpload && (
+                <>
+                  <div className="w-px h-4 bg-slate-200 mx-1" />
+                  <ToolbarButton
+                    onClick={() => fileInputRef.current?.click()}
+                    disabled={isUploading}
+                    title="Upload Gambar"
+                  >
+                    {isUploading ? (
+                      <svg className="w-3.5 h-3.5 animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                        <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+                      </svg>
+                    ) : (
+                      <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <rect x="3" y="3" width="18" height="18" rx="2" />
+                        <circle cx="8.5" cy="8.5" r="1.5" />
+                        <path d="M21 15l-5-5L5 21" />
+                      </svg>
+                    )}
+                  </ToolbarButton>
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp,image/gif"
+                    className="hidden"
+                    onChange={handleImageUpload}
+                  />
+                </>
+              )}
 
               <div className="w-px h-4 bg-slate-200 mx-1" />
 

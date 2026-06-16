@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { trpc } from "@/lib/trpc/client";
 import type { MogiOption, MogiExplanation } from "@/db/schema/mogi_questions";
+import TiptapEditor from "@/components/admin/TiptapEditor";
 
 interface DbQuestion {
   id: string;
@@ -191,6 +192,168 @@ function ExamModal({ state, onClose, onSuccess }: { state: ExamModalState; onClo
   );
 }
 
+// ─── Question Preview ─────────────────────────────────────────────────────────
+
+function QuestionPreview({ form }: { form: QuestionFormData }) {
+  const keywords = form.explanation.keyword_kokushi
+    .split(",").map((s) => s.trim()).filter(Boolean);
+
+  return (
+    <div className="space-y-4">
+      {/* Quiz view */}
+      <div>
+        <p className="text-[9px] font-black uppercase tracking-widest text-slate-400 mb-2">Tampilan Saat Mengerjakan</p>
+        <div className="rounded-2xl bg-[#0c1827] p-4 space-y-4">
+          <div className="flex items-center gap-2">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F97316] text-sm font-black text-white shadow-[0_4px_14px_rgba(249,115,22,0.45)]">
+              {form.number}
+            </div>
+            <span className="text-[10px] font-black uppercase tracking-widest text-white/25">問題</span>
+            {form.theme && (
+              <span className="text-[9px] font-black uppercase tracking-wider text-white/30 bg-white/5 rounded px-1.5 py-0.5">{form.theme}</span>
+            )}
+          </div>
+
+          {form.caseStudy && (
+            <div className="rounded-xl bg-white/5 border border-white/10 p-3">
+              <p className="text-[9px] font-black uppercase tracking-widest text-[#F97316] mb-1.5">事例</p>
+              <div className="kaigo-rich-text text-sm font-semibold leading-relaxed text-white/80"
+                dangerouslySetInnerHTML={{ __html: form.caseStudy }} />
+            </div>
+          )}
+
+          <div className="kaigo-rich-text text-sm font-bold leading-relaxed text-white"
+            dangerouslySetInnerHTML={{ __html: form.questionJa }} />
+
+          {form.questionTranslationId && (
+            <div className="kaigo-rich-text text-xs font-semibold leading-relaxed text-white/40"
+              dangerouslySetInnerHTML={{ __html: form.questionTranslationId }} />
+          )}
+
+          <div className="space-y-2">
+            {form.options.map((opt) => (
+              <div key={opt.no} className="w-full flex items-start gap-3 rounded-xl border border-white/8 bg-white/4 px-3.5 py-3">
+                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/20 text-[11px] font-black text-white/60">
+                  {opt.no}
+                </div>
+                <p className="text-sm font-semibold leading-relaxed text-white/80 pt-0.5">{opt.text_ja}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Results view */}
+      <div>
+        <p className="text-[9px] font-black uppercase tracking-widest text-slate-400 mb-2">Tampilan Setelah Selesai (Pembahasan)</p>
+        <div className="rounded-2xl border border-slate-100 bg-white divide-y divide-slate-50 overflow-hidden">
+          <div className="p-4">
+            <div className="flex items-start gap-3">
+              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[10px] font-black bg-slate-100 text-slate-500">
+                {form.number}
+              </div>
+              <div className="flex-1 min-w-0">
+                {form.theme && <p className="text-[10px] font-black uppercase tracking-wider text-slate-400">{form.theme}</p>}
+
+                {form.caseStudy && (
+                  <div className="mt-2 rounded-xl bg-slate-50 border border-slate-100 p-3">
+                    <span className="text-[9px] font-black uppercase tracking-widest text-[#F97316] block mb-1">事例</span>
+                    <div className="kaigo-rich-text text-[11px] font-semibold leading-relaxed text-slate-600"
+                      dangerouslySetInnerHTML={{ __html: form.caseStudy }} />
+                  </div>
+                )}
+
+                <div className="kaigo-rich-text mt-1.5 text-xs font-bold leading-relaxed text-slate-800"
+                  dangerouslySetInnerHTML={{ __html: form.questionJa }} />
+
+                {form.questionTranslationId && (
+                  <div className="kaigo-rich-text mt-0.5 text-[11px] font-semibold text-slate-500 leading-relaxed"
+                    dangerouslySetInnerHTML={{ __html: form.questionTranslationId }} />
+                )}
+              </div>
+            </div>
+
+            <div className="mt-3 space-y-1.5 pl-10">
+              {form.options.map((opt) => {
+                const isCorrect = opt.no === form.answer;
+                return (
+                  <div key={opt.no} className={`rounded-xl px-3 py-2.5 flex items-start gap-2.5 ${
+                    isCorrect ? "bg-emerald-50 border border-emerald-200/60" : "bg-slate-50 border border-slate-100"
+                  }`}>
+                    <div className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[9px] font-black ${
+                      isCorrect ? "bg-emerald-500 text-white" : "bg-slate-200 text-slate-500"
+                    }`}>{opt.no}</div>
+                    <div className="flex-1 min-w-0">
+                      <p className={`text-[11px] font-semibold leading-relaxed ${isCorrect ? "text-emerald-800 font-bold" : "text-slate-600"}`}>
+                        {opt.text_ja}
+                      </p>
+                      {isCorrect && opt.explanation_id && (
+                        <div className="kaigo-rich-text mt-1 text-[10px] font-semibold text-slate-500 leading-relaxed"
+                          dangerouslySetInnerHTML={{ __html: `→ ${opt.explanation_id}` }} />
+                      )}
+                    </div>
+                    {isCorrect && (
+                      <span className="shrink-0 rounded-full bg-emerald-100 px-2 py-0.5 text-[9px] font-black text-emerald-700 uppercase tracking-wider whitespace-nowrap">BENAR</span>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="mt-3 ml-10 rounded-xl bg-[#fffaf5] border border-orange-100/40 p-3 space-y-2">
+              <p className="text-[10px] font-black uppercase tracking-widest text-[#F97316]">Pembahasan</p>
+              <div className="kaigo-rich-text text-[11px] font-semibold leading-relaxed text-slate-600"
+                dangerouslySetInnerHTML={{ __html: form.explanation.penjelasan_id || "<em class='text-slate-300'>Belum ada penjelasan</em>" }} />
+              {form.explanation.cara_cepat && (
+                <div className="rounded-lg bg-amber-50 border border-amber-100/60 px-2.5 py-2">
+                  <span className="text-[9px] font-black uppercase tracking-widest text-amber-600">Cara Cepat</span>
+                  <div className="kaigo-rich-text mt-0.5 text-[10px] font-semibold text-amber-800"
+                    dangerouslySetInnerHTML={{ __html: form.explanation.cara_cepat }} />
+                </div>
+              )}
+              {form.explanation.inti_soal && (
+                <div className="rounded-lg bg-blue-50 border border-blue-100/60 px-2.5 py-2">
+                  <span className="text-[9px] font-black uppercase tracking-widest text-blue-600">Inti Soal</span>
+                  <div className="kaigo-rich-text mt-0.5 text-[10px] font-semibold text-blue-800"
+                    dangerouslySetInnerHTML={{ __html: form.explanation.inti_soal }} />
+                </div>
+              )}
+              {form.explanation.jebakan_soal && (
+                <div className="rounded-lg bg-red-50 border border-red-100/60 px-2.5 py-2">
+                  <span className="text-[9px] font-black uppercase tracking-widest text-red-500">Jebakan Soal</span>
+                  <div className="kaigo-rich-text mt-0.5 text-[10px] font-semibold text-red-700"
+                    dangerouslySetInnerHTML={{ __html: form.explanation.jebakan_soal }} />
+                </div>
+              )}
+              {form.explanation.penjelasan_ja && (
+                <div className="rounded-lg bg-slate-50 border border-slate-100 px-2.5 py-2">
+                  <span className="text-[9px] font-black uppercase tracking-widest text-slate-500">Penjelasan 日本語</span>
+                  <div className="kaigo-rich-text mt-0.5 text-[10px] font-semibold text-slate-700"
+                    dangerouslySetInnerHTML={{ __html: form.explanation.penjelasan_ja }} />
+                </div>
+              )}
+              {form.explanation.hafalan_10detik && (
+                <div className="rounded-lg bg-violet-50 border border-violet-100/60 px-2.5 py-2">
+                  <span className="text-[9px] font-black uppercase tracking-widest text-violet-600">Hafalan 10 Detik</span>
+                  <div className="kaigo-rich-text mt-0.5 text-[10px] font-semibold text-violet-800"
+                    dangerouslySetInnerHTML={{ __html: form.explanation.hafalan_10detik }} />
+                </div>
+              )}
+              {keywords.length > 0 && (
+                <div className="flex flex-wrap gap-1 pt-1">
+                  {keywords.map((kw) => (
+                    <span key={kw} className="rounded-full bg-[#0c1827] px-2 py-0.5 text-[9px] font-black text-orange-300">{kw}</span>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 // ─── Question Edit Modal ───────────────────────────────────────────────────────
 
 function QuestionModal({ question, sectionLabel, onClose, onSuccess }: {
@@ -198,6 +361,7 @@ function QuestionModal({ question, sectionLabel, onClose, onSuccess }: {
 }) {
   const [form, setForm] = useState<QuestionFormData>(question);
   const [explOpen, setExplOpen] = useState(false);
+  const [view, setView] = useState<"edit" | "preview">("edit");
   const updateQuestion = trpc.adminMogi.updateQuestion.useMutation({ onSuccess });
 
   const setField = <K extends keyof QuestionFormData>(k: K, v: QuestionFormData[K]) => setForm((p) => ({ ...p, [k]: v }));
@@ -221,22 +385,36 @@ function QuestionModal({ question, sectionLabel, onClose, onSuccess }: {
       <button onClick={onClose} className="absolute inset-0 bg-black/40 backdrop-blur-sm cursor-default" />
       <div className="relative w-full max-w-2xl rounded-3xl bg-white border border-slate-100 shadow-[0_24px_60px_rgba(0,0,0,0.15)] flex flex-col max-h-[92vh]">
         {/* Header */}
-        <div className="flex items-center gap-3 p-5 border-b border-slate-100 shrink-0">
-          <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#0c1827] shrink-0">
-            <span className="text-sm font-black text-[#F97316]">{form.number}</span>
+        <div className="shrink-0 border-b border-slate-100">
+          <div className="flex items-center gap-3 px-5 pt-5 pb-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#0c1827] shrink-0">
+              <span className="text-sm font-black text-[#F97316]">{form.number}</span>
+            </div>
+            <div className="flex-1 min-w-0">
+              <h2 className="text-sm font-black text-slate-900">Edit Soal</h2>
+              <p className="text-[10px] font-bold text-slate-400 truncate">{sectionLabel}</p>
+            </div>
+            <button onClick={onClose} className="h-8 w-8 rounded-xl bg-slate-100 flex items-center justify-center text-slate-400 hover:bg-slate-200 hover:text-slate-600 transition-all cursor-pointer shrink-0">
+              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" /></svg>
+            </button>
           </div>
-          <div className="flex-1 min-w-0">
-            <h2 className="text-sm font-black text-slate-900">Edit Soal</h2>
-            <p className="text-[10px] font-bold text-slate-400 truncate">{sectionLabel}</p>
+          <div className="flex px-5 gap-0">
+            {(["edit", "preview"] as const).map((v) => (
+              <button key={v} type="button" onClick={() => setView(v)}
+                className={`relative px-4 py-2 text-[10px] font-black uppercase tracking-wider transition-all cursor-pointer ${
+                  view === v ? "text-[#F97316]" : "text-slate-400 hover:text-slate-600"
+                }`}>
+                {v === "edit" ? "Edit" : "Preview"}
+                {view === v && <span className="absolute inset-x-0 bottom-0 h-0.5 bg-[#F97316] rounded-full" />}
+              </button>
+            ))}
           </div>
-          <button onClick={onClose} className="h-8 w-8 rounded-xl bg-slate-100 flex items-center justify-center text-slate-400 hover:bg-slate-200 hover:text-slate-600 transition-all cursor-pointer shrink-0">
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" /></svg>
-          </button>
         </div>
 
         {/* Scrollable body */}
         <div className="overflow-y-auto flex-1 p-5">
-          <form id="q-form" onSubmit={handleSubmit} className="space-y-5">
+          {view === "preview" && <QuestionPreview form={form} />}
+          <form id="q-form" onSubmit={handleSubmit} className={`space-y-5 ${view === "preview" ? "hidden" : ""}`}>
             {/* Theme + Answer */}
             <div className="grid grid-cols-3 gap-3">
               <div className="col-span-2">
@@ -252,15 +430,15 @@ function QuestionModal({ question, sectionLabel, onClose, onSuccess }: {
             </div>
 
             <Field label="Studi Kasus 事例 — kosongkan jika tidak ada">
-              <textarea className={textareaCls} rows={2} value={form.caseStudy} onChange={(e) => setField("caseStudy", e.target.value)} placeholder="（任意）" />
+              <TiptapEditor value={form.caseStudy} onChange={(v) => setField("caseStudy", v)} placeholder="（任意）" />
             </Field>
 
             <Field label="Teks Soal 日本語">
-              <textarea className={textareaCls} rows={3} value={form.questionJa} onChange={(e) => setField("questionJa", e.target.value)} required />
+              <TiptapEditor value={form.questionJa} onChange={(v) => setField("questionJa", v)} />
             </Field>
 
             <Field label="Terjemahan Indonesia">
-              <textarea className={textareaCls} rows={2} value={form.questionTranslationId} onChange={(e) => setField("questionTranslationId", e.target.value)} />
+              <TiptapEditor value={form.questionTranslationId} onChange={(v) => setField("questionTranslationId", v)} />
             </Field>
 
             {/* Options */}
@@ -283,7 +461,7 @@ function QuestionModal({ question, sectionLabel, onClose, onSuccess }: {
                       </div>
                       <div className="space-y-2">
                         <input className={inputCls} value={opt.text_ja} onChange={(e) => setOption(i, "text_ja", e.target.value)} placeholder="Teks pilihan (日本語)" required />
-                        <input className={`${inputCls} bg-white/60`} value={opt.explanation_id} onChange={(e) => setOption(i, "explanation_id", e.target.value)} placeholder="Penjelasan singkat (Indonesia)" />
+                        <TiptapEditor value={opt.explanation_id} onChange={(v) => setOption(i, "explanation_id", v)} placeholder="Penjelasan singkat (Indonesia)" />
                       </div>
                     </div>
                   );
@@ -309,27 +487,25 @@ function QuestionModal({ question, sectionLabel, onClose, onSuccess }: {
               {explOpen && (
                 <div className="p-4 space-y-3 bg-white">
                   <Field label="Penjelasan Indonesia">
-                    <textarea className={textareaCls} rows={3} value={form.explanation.penjelasan_id} onChange={(e) => setExpl("penjelasan_id", e.target.value)} />
+                    <TiptapEditor value={form.explanation.penjelasan_id} onChange={(v) => setExpl("penjelasan_id", v)} enableImageUpload />
                   </Field>
                   <Field label="Cara Cepat">
-                    <textarea className={textareaCls} rows={2} value={form.explanation.cara_cepat} onChange={(e) => setExpl("cara_cepat", e.target.value)} />
+                    <TiptapEditor value={form.explanation.cara_cepat} onChange={(v) => setExpl("cara_cepat", v)} enableImageUpload />
                   </Field>
                   <Field label="Keyword 国家試験 (pisah koma)">
                     <input className={inputCls} value={form.explanation.keyword_kokushi} onChange={(e) => setExpl("keyword_kokushi", e.target.value)} placeholder="介護, 認知症, 自立" />
                   </Field>
-                  <div className="grid grid-cols-2 gap-3">
-                    <Field label="Inti Soal">
-                      <input className={inputCls} value={form.explanation.inti_soal} onChange={(e) => setExpl("inti_soal", e.target.value)} />
-                    </Field>
-                    <Field label="Jebakan Soal">
-                      <input className={inputCls} value={form.explanation.jebakan_soal} onChange={(e) => setExpl("jebakan_soal", e.target.value)} />
-                    </Field>
-                  </div>
+                  <Field label="Inti Soal">
+                    <TiptapEditor value={form.explanation.inti_soal} onChange={(v) => setExpl("inti_soal", v)} enableImageUpload />
+                  </Field>
+                  <Field label="Jebakan Soal">
+                    <TiptapEditor value={form.explanation.jebakan_soal} onChange={(v) => setExpl("jebakan_soal", v)} enableImageUpload />
+                  </Field>
                   <Field label="Penjelasan 日本語">
-                    <textarea className={textareaCls} rows={2} value={form.explanation.penjelasan_ja} onChange={(e) => setExpl("penjelasan_ja", e.target.value)} />
+                    <TiptapEditor value={form.explanation.penjelasan_ja} onChange={(v) => setExpl("penjelasan_ja", v)} enableImageUpload />
                   </Field>
                   <Field label="Hafalan 10 Detik">
-                    <input className={inputCls} value={form.explanation.hafalan_10detik} onChange={(e) => setExpl("hafalan_10detik", e.target.value)} />
+                    <TiptapEditor value={form.explanation.hafalan_10detik} onChange={(v) => setExpl("hafalan_10detik", v)} enableImageUpload />
                   </Field>
                 </div>
               )}
@@ -350,10 +526,17 @@ function QuestionModal({ question, sectionLabel, onClose, onSuccess }: {
             className="flex-1 rounded-xl border border-slate-200 py-3 text-xs font-black text-slate-500 hover:bg-slate-50 active:scale-[0.98] transition-all cursor-pointer">
             Batal
           </button>
-          <button form="q-form" type="submit" disabled={updateQuestion.isPending}
-            className="flex-1 rounded-xl bg-[#F97316] py-3 text-xs font-black text-white hover:bg-[#EA580C] active:scale-[0.98] transition-all disabled:opacity-60 cursor-pointer">
-            {updateQuestion.isPending ? "Menyimpan..." : "Simpan Perubahan"}
-          </button>
+          {view === "preview" ? (
+            <button type="button" onClick={() => setView("edit")}
+              className="flex-1 rounded-xl bg-slate-800 py-3 text-xs font-black text-white hover:bg-slate-700 active:scale-[0.98] transition-all cursor-pointer">
+              Kembali Edit
+            </button>
+          ) : (
+            <button form="q-form" type="submit" disabled={updateQuestion.isPending}
+              className="flex-1 rounded-xl bg-[#F97316] py-3 text-xs font-black text-white hover:bg-[#EA580C] active:scale-[0.98] transition-all disabled:opacity-60 cursor-pointer">
+              {updateQuestion.isPending ? "Menyimpan..." : "Simpan Perubahan"}
+            </button>
+          )}
         </div>
       </div>
     </div>

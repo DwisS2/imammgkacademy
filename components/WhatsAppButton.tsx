@@ -14,7 +14,7 @@ export default function WhatsAppButton() {
 
       {/* Floating Button Green Sphere */}
       <a
-        href="https://wa.me/6285797733331?text=Halo%20imammgkacademy.com%2C%20saya%20tertarik%20mengenai%20info%20kursus%20persiapan%20ujian%20JLPT%2FJFT%20online."
+        href="https://wa.me/6285780123448?text=Halo%20imammgkacademy.com%2C%20saya%20tertarik%20mengenai%20info%20kursus%20persiapan%20ujian%20JLPT%2FJFT%20online."
         target="_blank"
         rel="noopener noreferrer"
         className="w-12 h-12 rounded-full bg-[#25D366] hover:bg-[#20ba5a] text-white flex items-center justify-center shadow-lg hover:shadow-2xl active:scale-95 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2"

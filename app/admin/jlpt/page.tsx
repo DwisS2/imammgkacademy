@@ -520,6 +520,7 @@ function QuestionFormModal({
                 value={data.explanation}
                 onChange={(val) => setData({ ...data, explanation: val })}
                 placeholder="Tulis penjelasan jawaban di sini..."
+                enableImageUpload
               />
             </>
           )}
