@@ -736,6 +736,7 @@ export default function AdminKaigofukushiPage() {
                         value={formData.promptHtml}
                         onChange={(val) => setFormData((p) => ({ ...p, promptHtml: val }))}
                         placeholder="Masukkan isi soal..."
+                        enableImageUpload
                       />
                     </div>
                   </div>

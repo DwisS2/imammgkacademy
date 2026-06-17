@@ -430,15 +430,15 @@ function QuestionModal({ question, sectionLabel, onClose, onSuccess }: {
             </div>
 
             <Field label="Studi Kasus 事例 — kosongkan jika tidak ada">
-              <TiptapEditor value={form.caseStudy} onChange={(v) => setField("caseStudy", v)} placeholder="（任意）" />
+              <TiptapEditor value={form.caseStudy} onChange={(v) => setField("caseStudy", v)} placeholder="（任意）" enableImageUpload />
             </Field>
 
             <Field label="Teks Soal 日本語">
-              <TiptapEditor value={form.questionJa} onChange={(v) => setField("questionJa", v)} />
+              <TiptapEditor value={form.questionJa} onChange={(v) => setField("questionJa", v)} enableImageUpload />
             </Field>
 
             <Field label="Terjemahan Indonesia">
-              <TiptapEditor value={form.questionTranslationId} onChange={(v) => setField("questionTranslationId", v)} />
+              <TiptapEditor value={form.questionTranslationId} onChange={(v) => setField("questionTranslationId", v)} enableImageUpload />
             </Field>
 
             {/* Options */}
@@ -461,7 +461,7 @@ function QuestionModal({ question, sectionLabel, onClose, onSuccess }: {
                       </div>
                       <div className="space-y-2">
                         <input className={inputCls} value={opt.text_ja} onChange={(e) => setOption(i, "text_ja", e.target.value)} placeholder="Teks pilihan (日本語)" required />
-                        <TiptapEditor value={opt.explanation_id} onChange={(v) => setOption(i, "explanation_id", v)} placeholder="Penjelasan singkat (Indonesia)" />
+                        <TiptapEditor value={opt.explanation_id} onChange={(v) => setOption(i, "explanation_id", v)} placeholder="Penjelasan singkat (Indonesia)" enableImageUpload />
                       </div>
                     </div>
                   );

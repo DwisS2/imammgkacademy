@@ -447,6 +447,7 @@ function QuestionFormModal({
                   value={data.questionText}
                   onChange={(val) => setData({ ...data, questionText: val })}
                   placeholder="Tulis soal di sini..."
+                  enableImageUpload
                 />
               </div>
 
