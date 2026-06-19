@@ -213,6 +213,7 @@ export default function AdminUsersPage() {
     { key: "practice-test", label: "Latihan JLPT", desc: "Akses bank soal latihan simulasi JLPT N5-N1." },
     { key: "kaigofukushi-tryout", label: "過去問 (Kakomon)", desc: "Membuka latihan soal ujian negara dari tahun-tahun sebelumnya." },
     { key: "kaigofukushi-mogi", label: "模擬試験 (Tryout)", desc: "Akses ujian simulasi nasional kaigofukushishi dengan analisis lengkap." },
+    { key: "video-learning", label: "動画 (Video Belajar)", desc: "Membuka akses ke video pembelajaran mandiri dari instruktur." },
   ];
 
   return (

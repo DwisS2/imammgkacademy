@@ -122,7 +122,7 @@ export default function Home() {
       </section>
 
       {/* ── PROGRAMS ────────────────────────────────────────────────────── */}
-      <section className="bg-white py-1 px-2 sm:py-10 sm:px-6 lg:px-8">
+      <section className="bg-white py-4 px-4 sm:py-10 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <Image
             src="/program.webp"
@@ -136,7 +136,7 @@ export default function Home() {
       </section>
 
       {/* ── SISTEM BELAJAR SKS ───────────────────────────────────────────── */}
-      <section className="bg-white py-1 px-2 sm:py-10 sm:px-6 lg:px-8">
+      <section className="bg-white py-4 px-4 sm:py-10 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <Image
             src="/sistem_belajar.webp"
@@ -149,7 +149,7 @@ export default function Home() {
       </section>
 
       {/* ── FITUR UNGGULAN ──────────────────────────────────────────────── */}
-      <section className="bg-white py-1 px-2 sm:py-10 sm:px-6 lg:px-8">
+      <section className="bg-white py-4 px-4 sm:py-10 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <Image
             src="/fitur_unggulan.webp"
@@ -162,7 +162,7 @@ export default function Home() {
       </section>
 
       {/* ── KATEGORI + LEVEL JLPT + STATISTIK ──────────────────────────── */}
-      <section className="bg-white py-1 px-2 sm:py-10 sm:px-6 lg:px-8">
+      <section className="bg-white py-4 px-4 sm:py-10 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <Image
             src="/kategori.webp"

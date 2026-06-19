@@ -25,7 +25,7 @@ export default function LoadingScreen({ message = "Halo" }: LoadingScreenProps) 
         </div>
 
         <div className="h-5 w-full max-w-sm overflow-hidden rounded-full bg-slate-100">
-          <div className="loading-progress h-full rounded-full bg-[#38C7C9]" />
+          <div className="loading-progress h-full rounded-full bg-[#F97316]" />
         </div>
       </div>
     </div>

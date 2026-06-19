@@ -9,15 +9,18 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   
-  /* Upgraded Brand Color Palette (Warm Orange/Yellow) */
+  /* Brand Color Palette (Warm Orange) */
   --color-brand-primary: #F97316;   /* orange-500 */
   --color-brand-accent: #FBBF24;    /* yellow-400 */
-  --color-brand-dark: #111827;      /* black neutral */
-  --color-brand-gray: #F9FAFB;      /* gray neutral */
+  --color-brand-dark: #111827;      /* near-black neutral */
+  --color-brand-gray: #F9FAFB;      /* warm off-white */
   --color-brand-muted: #6B7280;     /* muted text */
-  --color-brand-secondary: #007BFF; /* helper blue */
   
   --font-sans: var(--font-outfit);
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
@@ -25,6 +28,8 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans), sans-serif;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 .kaigo-rich-text ruby {

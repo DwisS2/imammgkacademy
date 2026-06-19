@@ -1,0 +1,228 @@
+import { router, videoActiveProcedure } from "../trpc";
+import { videoPlaylists } from "@/db/schema/video_playlists";
+import { videos } from "@/db/schema/videos";
+import { videoProgress } from "@/db/schema/video_progress";
+import { videoNotes } from "@/db/schema/video_notes";
+import { videoComments } from "@/db/schema/video_comments";
+import { users } from "@/db/schema/users";
+import { eq, and, asc, sql, inArray } from "drizzle-orm";
+import { z } from "zod";
+import { TRPCError } from "@trpc/server";
+
+export const videoRouter = router({
+
+  // ── Playlists ─────────────────────────────────────────────────────────────
+
+  listPlaylists: videoActiveProcedure.query(async ({ ctx }) => {
+    const userId = ctx.user.id;
+
+    const playlists = await ctx.db
+      .select()
+      .from(videoPlaylists)
+      .where(eq(videoPlaylists.status, "published"))
+      .orderBy(asc(videoPlaylists.orderIndex), asc(videoPlaylists.createdAt));
+
+    const videoList = await ctx.db
+      .select({ id: videos.id, playlistId: videos.playlistId })
+      .from(videos);
+
+    const progressList = await ctx.db
+      .select({ videoId: videoProgress.videoId, isCompleted: videoProgress.isCompleted })
+      .from(videoProgress)
+      .where(eq(videoProgress.userId, userId));
+
+    return playlists.map((p) => {
+      const playlistVideos = videoList.filter((v) => v.playlistId === p.id);
+      const totalVideos = playlistVideos.length;
+      const completedVideos = playlistVideos.filter((v) =>
+        progressList.find((pr) => pr.videoId === v.id && pr.isCompleted)
+      ).length;
+      return { ...p, totalVideos, completedVideos };
+    });
+  }),
+
+  // ── Playlist detail ───────────────────────────────────────────────────────
+
+  getPlaylist: videoActiveProcedure
+    .input(z.object({ playlistId: z.string().uuid() }))
+    .query(async ({ ctx, input }) => {
+      const userId = ctx.user.id;
+
+      const [playlist] = await ctx.db
+        .select()
+        .from(videoPlaylists)
+        .where(and(eq(videoPlaylists.id, input.playlistId), eq(videoPlaylists.status, "published")))
+        .limit(1);
+
+      if (!playlist) throw new TRPCError({ code: "NOT_FOUND", message: "Playlist tidak ditemukan" });
+
+      const videoList = await ctx.db
+        .select()
+        .from(videos)
+        .where(eq(videos.playlistId, input.playlistId))
+        .orderBy(asc(videos.orderIndex), asc(videos.createdAt));
+
+      const progressList = videoList.length > 0
+        ? await ctx.db
+            .select()
+            .from(videoProgress)
+            .where(and(
+              eq(videoProgress.userId, userId),
+              inArray(videoProgress.videoId, videoList.map((v) => v.id))
+            ))
+        : [];
+
+      return {
+        ...playlist,
+        videos: videoList.map((v) => ({
+          ...v,
+          isCompleted: progressList.find((p) => p.videoId === v.id)?.isCompleted ?? false,
+          hasAttachment: !!v.attachmentUrl,
+        })),
+      };
+    }),
+
+  // ── Single video ──────────────────────────────────────────────────────────
+
+  getVideo: videoActiveProcedure
+    .input(z.object({ videoId: z.string().uuid() }))
+    .query(async ({ ctx, input }) => {
+      const userId = ctx.user.id;
+
+      const [video] = await ctx.db
+        .select()
+        .from(videos)
+        .where(eq(videos.id, input.videoId))
+        .limit(1);
+
+      if (!video) throw new TRPCError({ code: "NOT_FOUND", message: "Video tidak ditemukan" });
+
+      const [playlist] = await ctx.db
+        .select()
+        .from(videoPlaylists)
+        .where(and(eq(videoPlaylists.id, video.playlistId), eq(videoPlaylists.status, "published")))
+        .limit(1);
+
+      if (!playlist) throw new TRPCError({ code: "NOT_FOUND", message: "Playlist tidak ditemukan" });
+
+      const [progress] = await ctx.db
+        .select()
+        .from(videoProgress)
+        .where(and(eq(videoProgress.userId, userId), eq(videoProgress.videoId, input.videoId)))
+        .limit(1);
+
+      const [note] = await ctx.db
+        .select()
+        .from(videoNotes)
+        .where(and(eq(videoNotes.userId, userId), eq(videoNotes.videoId, input.videoId)))
+        .limit(1);
+
+      const comments = await ctx.db
+        .select({
+          id: videoComments.id,
+          content: videoComments.content,
+          adminReply: videoComments.adminReply,
+          adminRepliedAt: videoComments.adminRepliedAt,
+          createdAt: videoComments.createdAt,
+          isOwn: sql<boolean>`${videoComments.userId} = ${userId}`,
+          userName: users.name,
+        })
+        .from(videoComments)
+        .leftJoin(users, eq(videoComments.userId, users.id))
+        .where(eq(videoComments.videoId, input.videoId))
+        .orderBy(asc(videoComments.createdAt));
+
+      return {
+        ...video,
+        hasAttachment: !!video.attachmentUrl,
+        attachmentUrl: undefined,
+        playlist,
+        isCompleted: progress?.isCompleted ?? false,
+        note: note?.content ?? null,
+        comments,
+      };
+    }),
+
+  // ── Mark complete ─────────────────────────────────────────────────────────
+
+  markComplete: videoActiveProcedure
+    .input(z.object({ videoId: z.string().uuid(), isCompleted: z.boolean() }))
+    .mutation(async ({ ctx, input }) => {
+      const userId = ctx.user.id;
+
+      await ctx.db
+        .insert(videoProgress)
+        .values({
+          userId,
+          videoId: input.videoId,
+          isCompleted: input.isCompleted,
+          completedAt: input.isCompleted ? new Date() : null,
+        })
+        .onConflictDoUpdate({
+          target: [videoProgress.userId, videoProgress.videoId],
+          set: {
+            isCompleted: input.isCompleted,
+            completedAt: input.isCompleted ? new Date() : null,
+          },
+        });
+
+      return { success: true };
+    }),
+
+  // ── Notes ─────────────────────────────────────────────────────────────────
+
+  saveNote: videoActiveProcedure
+    .input(z.object({ videoId: z.string().uuid(), content: z.string() }))
+    .mutation(async ({ ctx, input }) => {
+      const userId = ctx.user.id;
+
+      if (!input.content.trim()) {
+        await ctx.db
+          .delete(videoNotes)
+          .where(and(eq(videoNotes.userId, userId), eq(videoNotes.videoId, input.videoId)));
+        return { success: true };
+      }
+
+      await ctx.db
+        .insert(videoNotes)
+        .values({ userId, videoId: input.videoId, content: input.content })
+        .onConflictDoUpdate({
+          target: [videoNotes.userId, videoNotes.videoId],
+          set: { content: input.content, updatedAt: new Date() },
+        });
+
+      return { success: true };
+    }),
+
+  // ── Comments ──────────────────────────────────────────────────────────────
+
+  addComment: videoActiveProcedure
+    .input(z.object({ videoId: z.string().uuid(), content: z.string().min(1).max(1000) }))
+    .mutation(async ({ ctx, input }) => {
+      const userId = ctx.user.id;
+
+      const [comment] = await ctx.db
+        .insert(videoComments)
+        .values({ userId, videoId: input.videoId, content: input.content })
+        .returning();
+
+      return comment;
+    }),
+
+  deleteComment: videoActiveProcedure
+    .input(z.object({ commentId: z.string().uuid() }))
+    .mutation(async ({ ctx, input }) => {
+      const userId = ctx.user.id;
+
+      const [comment] = await ctx.db
+        .select()
+        .from(videoComments)
+        .where(and(eq(videoComments.id, input.commentId), eq(videoComments.userId, userId)))
+        .limit(1);
+
+      if (!comment) throw new TRPCError({ code: "NOT_FOUND", message: "Komentar tidak ditemukan" });
+
+      await ctx.db.delete(videoComments).where(eq(videoComments.id, input.commentId));
+      return { success: true };
+    }),
+});

@@ -12,6 +12,8 @@ import { jlptProgressRouter } from "./jlpt_progress";
 import { jlptBookmarksRouter } from "./jlpt_bookmarks";
 import { mogiRouter } from "./mogi";
 import { adminMogiRouter } from "./admin_mogi";
+import { videoRouter } from "./video";
+import { adminVideoRouter } from "./admin_video";
 
 export const appRouter = router({
   questions: questionsRouter,
@@ -27,6 +29,8 @@ export const appRouter = router({
   jlptBookmarks: jlptBookmarksRouter,
   mogi: mogiRouter,
   adminMogi: adminMogiRouter,
+  video: videoRouter,
+  adminVideo: adminVideoRouter,
 });
 
 export type AppRouter = typeof appRouter;

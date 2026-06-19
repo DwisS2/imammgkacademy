@@ -18,3 +18,8 @@ export * from "./mogi_sections";
 export * from "./mogi_questions";
 export * from "./mogi_sessions";
 export * from "./mogi_user_answers";
+export * from "./video_playlists";
+export * from "./videos";
+export * from "./video_progress";
+export * from "./video_notes";
+export * from "./video_comments";

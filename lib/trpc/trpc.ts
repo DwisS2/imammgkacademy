@@ -97,51 +97,48 @@ const isActive = middleware(async ({ next, ctx }) => {
   });
 });
 
-const isKaigoActive = middleware(async ({ next, ctx }) => {
-  if (!ctx.session?.user) {
-    throw new TRPCError({
-      code: "UNAUTHORIZED",
-      message: "Anda harus login terlebih dahulu",
-    });
-  }
+function makeMenuMiddleware(menuKey: string) {
+  return middleware(async ({ next, ctx }) => {
+    if (!ctx.session?.user) {
+      throw new TRPCError({ code: "UNAUTHORIZED", message: "Anda harus login terlebih dahulu" });
+    }
 
-  const role = (ctx.session.user as any)?.role;
-  if (role === "admin") {
+    const role = (ctx.session.user as any)?.role;
+    if (role === "admin") {
+      return next({ ctx: { session: ctx.session, user: ctx.session.user } });
+    }
+
+    const allowedMenus: string[] = (ctx.session.user as any)?.allowedMenus ?? [];
+    if (!allowedMenus.includes(menuKey)) {
+      throw new TRPCError({ code: "FORBIDDEN", message: "Anda tidak memiliki akses ke fitur ini" });
+    }
+
+    const userId = ctx.session.user.id;
+    const result = await ctx.db
+      .select({ accessExpirationDate: users.accessExpirationDate })
+      .from(users)
+      .where(eq(users.id, userId))
+      .limit(1);
+
+    const user = result[0];
+    if (!user) {
+      throw new TRPCError({ code: "NOT_FOUND", message: "User tidak ditemukan" });
+    }
+
+    if (user.accessExpirationDate && new Date() > new Date(user.accessExpirationDate)) {
+      throw new TRPCError({
+        code: "FORBIDDEN",
+        message: "Masa aktif akses belajar Anda telah berakhir. Silakan hubungi Administrator untuk memperpanjang.",
+      });
+    }
+
     return next({ ctx: { session: ctx.session, user: ctx.session.user } });
-  }
-
-  const allowedMenus: string[] = (ctx.session.user as any)?.allowedMenus ?? [];
-  if (!allowedMenus.includes("kaigofukushi-tryout")) {
-    throw new TRPCError({
-      code: "FORBIDDEN",
-      message: "Anda tidak memiliki akses ke fitur ini",
-    });
-  }
-
-  const userId = ctx.session.user.id;
-  const result = await ctx.db
-    .select({ accessExpirationDate: users.accessExpirationDate })
-    .from(users)
-    .where(eq(users.id, userId))
-    .limit(1);
-
-  const user = result[0];
-  if (!user) {
-    throw new TRPCError({ code: "NOT_FOUND", message: "User tidak ditemukan" });
-  }
-
-  if (user.accessExpirationDate && new Date() > new Date(user.accessExpirationDate)) {
-    throw new TRPCError({
-      code: "FORBIDDEN",
-      message: "Masa aktif akses belajar Anda telah berakhir. Silakan hubungi Administrator untuk memperpanjang.",
-    });
-  }
-
-  return next({ ctx: { session: ctx.session, user: ctx.session.user } });
-});
+  });
+}
 
 export const protectedProcedure = t.procedure.use(isAuthed);
 export const activeProcedure = t.procedure.use(isActive);
 export const adminProcedure = t.procedure.use(isAdmin);
-export const kaigoActiveProcedure = t.procedure.use(isKaigoActive);
+export const kaigoActiveProcedure = t.procedure.use(makeMenuMiddleware("kaigofukushi-tryout"));
+export const videoActiveProcedure = t.procedure.use(makeMenuMiddleware("video-learning"));
 

@@ -28,6 +28,7 @@
     "db:push": "drizzle-kit push",
     "db:migrate": "drizzle-kit migrate",
     "db:seed-mogi": "npx tsx db/seed-mogi.ts",
+    "db:seed-video": "node scripts/seed-video.mjs",
     "db:studio": "drizzle-kit studio",
     "db:generate": "drizzle-kit generate",
     "start": "next start",
