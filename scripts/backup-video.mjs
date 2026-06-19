@@ -130,7 +130,7 @@ async function main() {
     for (const row of progress) {
       const cols = ["id", "user_id", "video_id", "is_completed", "completed_at", "created_at"];
       const vals = cols.map(col => escapeSqlValue(row[col === "is_completed" ? "is_completed" : col])).join(", ");
-      sqlContent += `INSERT INTO video_progress (${cols.map(c => `"${c}"`).join(", ")}) VALUES (${vals}) ON CONFLICT (user_id, video_id) DO UPDATE SET ` +
+      sqlContent += `INSERT INTO video_progress (${cols.map(c => `"${c}"`).join(", ")}) SELECT ${vals} WHERE EXISTS (SELECT 1 FROM users WHERE id = ${escapeSqlValue(row.user_id)}) ON CONFLICT (user_id, video_id) DO UPDATE SET ` +
         `is_completed = EXCLUDED.is_completed, completed_at = EXCLUDED.completed_at;\n`;
     }
     sqlContent += `\n`;
@@ -142,7 +142,7 @@ async function main() {
     for (const row of notes) {
       const cols = ["id", "user_id", "video_id", "content", "created_at", "updated_at"];
       const vals = cols.map(col => escapeSqlValue(row[col])).join(", ");
-      sqlContent += `INSERT INTO video_notes (${cols.map(c => `"${c}"`).join(", ")}) VALUES (${vals}) ON CONFLICT (user_id, video_id) DO UPDATE SET ` +
+      sqlContent += `INSERT INTO video_notes (${cols.map(c => `"${c}"`).join(", ")}) SELECT ${vals} WHERE EXISTS (SELECT 1 FROM users WHERE id = ${escapeSqlValue(row.user_id)}) ON CONFLICT (user_id, video_id) DO UPDATE SET ` +
         `content = EXCLUDED.content, updated_at = EXCLUDED.updated_at;\n`;
     }
     sqlContent += `\n`;
@@ -154,7 +154,7 @@ async function main() {
     for (const row of comments) {
       const cols = ["id", "video_id", "user_id", "content", "admin_reply", "admin_replied_at", "created_at"];
       const vals = cols.map(col => escapeSqlValue(row[col])).join(", ");
-      sqlContent += `INSERT INTO video_comments (${cols.map(c => `"${c}"`).join(", ")}) VALUES (${vals}) ON CONFLICT (id) DO UPDATE SET ` +
+      sqlContent += `INSERT INTO video_comments (${cols.map(c => `"${c}"`).join(", ")}) SELECT ${vals} WHERE EXISTS (SELECT 1 FROM users WHERE id = ${escapeSqlValue(row.user_id)}) ON CONFLICT (id) DO UPDATE SET ` +
         `content = EXCLUDED.content, admin_reply = EXCLUDED.admin_reply, admin_replied_at = EXCLUDED.admin_replied_at;\n`;
     }
     sqlContent += `\n`;
