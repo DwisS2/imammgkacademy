@@ -516,7 +516,7 @@ export default function MogiExamPage() {
                                             }`}>{opt.text_ja}</p>
                                           )}
                                           {(isUserChoice || isRightAnswer) && opt.explanation_id && (
-                                            <p className="mt-1 text-[10px] font-semibold text-slate-500 leading-relaxed">→ {opt.explanation_id}</p>
+                                            <p className="mt-1 text-[10px] font-semibold text-slate-500 leading-relaxed kaigo-rich-text" dangerouslySetInnerHTML={{ __html: `→ ${opt.explanation_id}` }} />
                                           )}
                                         </div>
                                         {isRightAnswer && (
@@ -533,35 +533,35 @@ export default function MogiExamPage() {
                                 {expl && (
                                   <div className="mt-3 ml-10 rounded-xl bg-[#fffaf5] border border-orange-100/40 p-3 space-y-2">
                                     <p className="text-[10px] font-black uppercase tracking-widest text-[#F97316]">Pembahasan</p>
-                                    <p className="text-[11px] font-semibold leading-relaxed text-slate-600">{expl.penjelasan_id}</p>
+                                    <p className="text-[11px] font-semibold leading-relaxed text-slate-600 kaigo-rich-text" dangerouslySetInnerHTML={{ __html: expl.penjelasan_id }} />
                                     {expl.cara_cepat && (
                                       <div className="rounded-lg bg-amber-50 border border-amber-100/60 px-2.5 py-2">
                                         <span className="text-[9px] font-black uppercase tracking-widest text-amber-600">Cara Cepat</span>
-                                        <p className="mt-0.5 text-[10px] font-semibold text-amber-800">{expl.cara_cepat}</p>
+                                        <p className="mt-0.5 text-[10px] font-semibold text-amber-800 kaigo-rich-text" dangerouslySetInnerHTML={{ __html: expl.cara_cepat }} />
                                       </div>
                                     )}
                                     {expl.inti_soal && (
                                       <div className="rounded-lg bg-blue-50 border border-blue-100/60 px-2.5 py-2">
                                         <span className="text-[9px] font-black uppercase tracking-widest text-blue-600">Inti Soal</span>
-                                        <p className="mt-0.5 text-[10px] font-semibold text-blue-800">{expl.inti_soal}</p>
+                                        <p className="mt-0.5 text-[10px] font-semibold text-blue-800 kaigo-rich-text" dangerouslySetInnerHTML={{ __html: expl.inti_soal }} />
                                       </div>
                                     )}
                                     {expl.jebakan_soal && (
                                       <div className="rounded-lg bg-red-50 border border-red-100/60 px-2.5 py-2">
                                         <span className="text-[9px] font-black uppercase tracking-widest text-red-500">Jebakan Soal</span>
-                                        <p className="mt-0.5 text-[10px] font-semibold text-red-700">{expl.jebakan_soal}</p>
+                                        <p className="mt-0.5 text-[10px] font-semibold text-red-700 kaigo-rich-text" dangerouslySetInnerHTML={{ __html: expl.jebakan_soal }} />
                                       </div>
                                     )}
                                     {expl.penjelasan_ja && (
                                       <div className="rounded-lg bg-slate-50 border border-slate-100 px-2.5 py-2">
                                         <span className="text-[9px] font-black uppercase tracking-widest text-slate-500">Penjelasan 日本語</span>
-                                        <p className="mt-0.5 text-[10px] font-semibold text-slate-700">{expl.penjelasan_ja}</p>
+                                        <p className="mt-0.5 text-[10px] font-semibold text-slate-700 kaigo-rich-text" dangerouslySetInnerHTML={{ __html: expl.penjelasan_ja }} />
                                       </div>
                                     )}
                                     {expl.hafalan_10detik && (
                                       <div className="rounded-lg bg-violet-50 border border-violet-100/60 px-2.5 py-2">
                                         <span className="text-[9px] font-black uppercase tracking-widest text-violet-600">Hafalan 10 Detik</span>
-                                        <p className="mt-0.5 text-[10px] font-semibold text-violet-800">{expl.hafalan_10detik}</p>
+                                        <p className="mt-0.5 text-[10px] font-semibold text-violet-800 kaigo-rich-text" dangerouslySetInnerHTML={{ __html: expl.hafalan_10detik }} />
                                       </div>
                                     )}
                                     {expl.keyword_kokushi?.length > 0 && (
