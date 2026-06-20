@@ -36,10 +36,6 @@ export default function KaigofukushiTryoutPage() {
   const [bookmarkError, setBookmarkError] = useState<string | null>(null);
 
   // Load data via tRPC — enabled hanya setelah autentikasi selesai
-  const { data: kaigoQuestions = [], isLoading: isLoadingQuestions } = trpc.questions.listSummary.useQuery(
-    undefined,
-    { enabled: isAuthenticated }
-  );
   const { data: kaigoYears = [], isLoading: isLoadingYears } = trpc.questions.years.useQuery(
     undefined,
     { enabled: isAuthenticated }
@@ -73,8 +69,24 @@ export default function KaigofukushiTryoutPage() {
     },
   });
 
-  const [selectionQuestions, setSelectionQuestions] = useState<any[]>([]);
+  // Selection list query on-demand
+  const [selectionFilter, setSelectionFilter] = useState<{ year?: number; subjectId?: number } | null>(null);
+  const { data: selectionQuestions = [], isLoading: isLoadingSelectionQuestions } = trpc.questions.listSummary.useQuery(
+    selectionFilter ?? undefined,
+    { enabled: isAuthenticated && selectionFilter !== null }
+  );
   const [selectedQuestionIds, setSelectedQuestionIds] = useState<string[]>([]);
+
+  // Mutation to fetch random questions on-demand
+  const getRandomIdsMutation = trpc.questions.randomIds.useMutation({
+    onSuccess: (ids) => {
+      startTryout({
+        mode: "selection",
+        title: "10 Soal Acak",
+        questionIds: ids,
+      });
+    },
+  });
 
   useEffect(() => {
     if (status === "loading") return;
@@ -100,52 +112,12 @@ export default function KaigofukushiTryoutPage() {
     setIsAuthenticated(true);
   }, [router, session, status]);
 
-  const questionsByYear = useMemo(() => {
-    const map = new Map<number, typeof kaigoQuestions>();
-    for (const q of kaigoQuestions) {
-      if (!map.has(q.year)) map.set(q.year, []);
-      map.get(q.year)!.push(q);
-    }
-    return map;
-  }, [kaigoQuestions]);
-
-  const questionsBySubject = useMemo(() => {
-    const map = new Map<number, typeof kaigoQuestions>();
-    for (const q of kaigoQuestions) {
-      if (!map.has(q.subjectId)) map.set(q.subjectId, []);
-      map.get(q.subjectId)!.push(q);
-    }
-    return map;
-  }, [kaigoQuestions]);
-
-  const yearStats = useMemo(
-    () =>
-      kaigoYears.map((item) => {
-        const qs = questionsByYear.get(item.year) ?? [];
-        return {
-          ...item,
-          count: qs.length,
-          subjects: new Set(qs.map((q) => q.subjectId)).size,
-        };
-      }),
-    [kaigoYears, questionsByYear]
+  const totalQuestions = useMemo(
+    () => kaigoYears.reduce((sum, item) => sum + (item.count || 0), 0),
+    [kaigoYears]
   );
-
-  const subjectStats = useMemo(
-    () =>
-      kaigoSubjects.map((item) => {
-        const questions = questionsBySubject.get(item.id) ?? [];
-        return {
-          ...item,
-          count: questions.length,
-          years: new Set(questions.map((q) => q.year)).size,
-        };
-      }),
-    [kaigoSubjects, questionsBySubject]
-  );
-
-  const totalYears = useMemo(() => new Set(kaigoQuestions.map((question) => question.year)).size, [kaigoQuestions]);
-  const totalSubjects = useMemo(() => new Set(kaigoQuestions.map((question) => question.subjectId)).size, [kaigoQuestions]);
+  const totalYears = kaigoYears.length;
+  const totalSubjects = kaigoSubjects.length;
 
   const startTryout = (config: KaigoTryoutConfig) => {
     const prevSessionId = localStorage.getItem("kaigofukushi_active_session_id");
@@ -193,12 +165,18 @@ export default function KaigofukushiTryoutPage() {
     return () => document.removeEventListener("keydown", handleEscape);
   }, [isReviewModalOpen, showAbandonConfirm, selectionOpen]);
 
-  const openSelection = (title: string, questions: typeof kaigoQuestions) => {
+  const openSelection = (title: string, filter: { year?: number; subjectId?: number }) => {
     setSelectionTitle(title);
-    setSelectionQuestions(questions);
-    setSelectedQuestionIds(questions.map((question) => question.id));
+    setSelectionFilter(filter);
+    setSelectedQuestionIds([]);
     setSelectionOpen(true);
   };
+
+  useEffect(() => {
+    if (selectionQuestions.length > 0 && selectionOpen) {
+      setSelectedQuestionIds(selectionQuestions.map((q) => q.id));
+    }
+  }, [selectionQuestions, selectionOpen]);
 
   const startSelectedQuestions = () => {
     if (selectedQuestionIds.length === 0) return;
@@ -210,7 +188,7 @@ export default function KaigofukushiTryoutPage() {
     });
   };
 
-  if (!isAuthenticated || isLoadingQuestions || isLoadingYears || isLoadingSubjects) {
+  if (!isAuthenticated || isLoadingYears || isLoadingSubjects) {
     return (
       <div className="min-h-screen bg-[#fffaf5] flex items-center justify-center font-sans">
         <span className="text-xs font-black uppercase tracking-widest text-[#F97316] animate-pulse">
@@ -245,7 +223,7 @@ export default function KaigofukushiTryoutPage() {
               </p>
 
               <div className="mt-5 grid grid-cols-3 gap-2 sm:max-w-xl">
-                <Metric label="Soal" value={kaigoQuestions.length.toLocaleString("id-ID")} />
+                <Metric label="Soal" value={totalQuestions.toLocaleString("id-ID")} />
                 <Metric label="Tahun" value={String(totalYears)} />
                 <Metric label="Bidang" value={String(totalSubjects)} />
               </div>
@@ -307,7 +285,7 @@ export default function KaigofukushiTryoutPage() {
 
             <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
                 {mode === "year"
-                  ? yearStats.map((item) => (
+                  ? kaigoYears.map((item) => (
                       <CatalogRow
                         key={item.year}
                         title={`${item.examRound} (${item.year})`}
@@ -323,10 +301,10 @@ export default function KaigofukushiTryoutPage() {
                             year: item.year,
                           })
                         }
-                        onSelect={() => openSelection(`${item.examRound} (${item.year})`, questionsByYear.get(item.year) ?? [])}
+                        onSelect={() => openSelection(`${item.examRound} (${item.year})`, { year: item.year })}
                       />
                     ))
-                  : subjectStats.map((item) => (
+                  : kaigoSubjects.map((item) => (
                       <CatalogRow
                         key={item.id}
                         title={item.name}
@@ -342,7 +320,7 @@ export default function KaigofukushiTryoutPage() {
                             subjectId: item.id,
                           })
                         }
-                        onSelect={() => openSelection(item.name, questionsBySubject.get(item.id) ?? [])}
+                        onSelect={() => openSelection(item.name, { subjectId: item.id })}
                       />
                     ))}
             </div>
@@ -458,14 +436,9 @@ export default function KaigofukushiTryoutPage() {
           <aside className="space-y-3 sm:space-y-4">
             <button
               onClick={() => {
-                const shuffled = [...kaigoQuestions].sort(() => Math.random() - 0.5).slice(0, 10);
-                startTryout({
-                  mode: "selection",
-                  title: "10 Soal Acak",
-                  questionIds: shuffled.map((q) => q.id),
-                });
+                getRandomIdsMutation.mutate({ limit: 10 });
               }}
-              disabled={kaigoQuestions.length === 0}
+              disabled={getRandomIdsMutation.isPending}
               className="relative overflow-hidden rounded-2xl border border-orange-100/30 bg-white p-4 shadow-[0_8px_30px_rgba(127,64,15,0.03)] text-left w-full hover:border-orange-200/60 hover:shadow-[0_12px_45px_rgba(127,64,15,0.06)] hover:-translate-y-0.5 transition-all duration-300 active:scale-[0.99] cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
             >
               <div className="relative z-10 max-w-[62%]">
@@ -634,41 +607,53 @@ export default function KaigofukushiTryoutPage() {
               </div>
             </div>
 
-            <div className="overflow-y-auto p-2 sm:p-3">
-              <div className="divide-y divide-orange-100/10 rounded-xl border border-orange-100/20 bg-white">
-                {selectionQuestions.map((question) => {
-                  const selected = selectedQuestionIds.includes(question.id);
-                  return (
-                    <button
-                      key={question.id}
-                      onClick={() =>
-                        setSelectedQuestionIds((current) =>
-                          selected ? current.filter((id) => id !== question.id) : [...current, question.id]
-                        )
-                      }
-                      className="w-full px-3 py-3 sm:px-4 text-left transition-all hover:bg-orange-50/25 active:scale-[0.99] cursor-pointer"
-                    >
-                      <div className="grid grid-cols-[28px_1fr] gap-3">
-                        <span
-                          className={`mt-0.5 flex h-5 w-5 items-center justify-center rounded border text-[10px] font-black ${
-                            selected ? "border-[#F97316] bg-[#F97316] text-white" : "border-orange-200 text-transparent bg-white"
-                          }`}
-                        >
-                          ✓
-                        </span>
-                        <div>
-                          <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">
-                            No. {question.number} / {question.subjectName}
-                          </p>
-                          <p className="mt-1 line-clamp-2 text-xs font-bold leading-5 text-slate-700">
-                            {stripHtml(question.promptHtml)}
-                          </p>
+            <div className="overflow-y-auto p-2 sm:p-3 min-h-[250px] flex flex-col justify-center">
+              {isLoadingSelectionQuestions ? (
+                <div className="flex items-center justify-center py-12">
+                  <span className="text-xs font-black uppercase tracking-widest text-[#F97316] animate-pulse">
+                    Memuat daftar soal...
+                  </span>
+                </div>
+              ) : selectionQuestions.length === 0 ? (
+                <div className="flex flex-col items-center justify-center py-12 text-slate-400">
+                  <span className="text-xs font-bold">Tidak ada soal yang tersedia.</span>
+                </div>
+              ) : (
+                <div className="divide-y divide-orange-100/10 rounded-xl border border-orange-100/20 bg-white">
+                  {selectionQuestions.map((question) => {
+                    const selected = selectedQuestionIds.includes(question.id);
+                    return (
+                      <button
+                        key={question.id}
+                        onClick={() =>
+                          setSelectedQuestionIds((current) =>
+                            selected ? current.filter((id) => id !== question.id) : [...current, question.id]
+                          )
+                        }
+                        className="w-full px-3 py-3 sm:px-4 text-left transition-all hover:bg-orange-50/25 active:scale-[0.99] cursor-pointer"
+                      >
+                        <div className="grid grid-cols-[28px_1fr] gap-3">
+                          <span
+                            className={`mt-0.5 flex h-5 w-5 items-center justify-center rounded border text-[10px] font-black ${
+                              selected ? "border-[#F97316] bg-[#F97316] text-white" : "border-orange-200 text-transparent bg-white"
+                            }`}
+                          >
+                            ✓
+                          </span>
+                          <div>
+                            <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">
+                              No. {question.number} / {question.subjectName}
+                            </p>
+                            <p className="mt-1 line-clamp-2 text-xs font-bold leading-5 text-slate-700">
+                              {stripHtml(question.promptHtml)}
+                            </p>
+                          </div>
                         </div>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
             </div>
 
             <div className="grid grid-cols-2 gap-2 border-t border-orange-100/20 bg-white px-4 py-3 sm:flex sm:justify-end sm:gap-3 sm:px-5 sm:py-4">
