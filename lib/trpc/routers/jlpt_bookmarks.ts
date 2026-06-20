@@ -1,11 +1,11 @@
-import { router, activeProcedure } from "../trpc";
+import { router, jlptActiveProcedure } from "../trpc";
 import { jlptBookmarks } from "@/db/schema/jlpt_bookmarks";
 import { jlptQuestions } from "@/db/schema/jlpt_questions";
 import { eq, and } from "drizzle-orm";
 import { z } from "zod";
 
 export const jlptBookmarksRouter = router({
-  toggle: activeProcedure
+  toggle: jlptActiveProcedure
     .input(
       z.object({
         questionId: z.string(),
@@ -47,7 +47,7 @@ export const jlptBookmarksRouter = router({
       }
     }),
 
-  updateNote: activeProcedure
+  updateNote: jlptActiveProcedure
     .input(
       z.object({
         questionId: z.string(),
@@ -71,7 +71,7 @@ export const jlptBookmarksRouter = router({
       return { success: true };
     }),
 
-  list: activeProcedure.query(async ({ ctx }) => {
+  list: jlptActiveProcedure.query(async ({ ctx }) => {
     const userId = ctx.user.id;
 
     return ctx.db
@@ -90,7 +90,7 @@ export const jlptBookmarksRouter = router({
       );
   }),
 
-  isBookmarked: activeProcedure
+  isBookmarked: jlptActiveProcedure
     .input(z.object({ questionId: z.string() }))
     .query(async ({ ctx, input }) => {
       const userId = ctx.user.id;
@@ -107,7 +107,7 @@ export const jlptBookmarksRouter = router({
       return existing.length > 0;
     }),
 
-  getBookmark: activeProcedure
+  getBookmark: jlptActiveProcedure
     .input(z.object({ questionId: z.string() }))
     .query(async ({ ctx, input }) => {
       const userId = ctx.user.id;

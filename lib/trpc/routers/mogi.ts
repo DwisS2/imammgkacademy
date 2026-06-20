@@ -1,4 +1,4 @@
-import { router, publicProcedure, activeProcedure, protectedProcedure } from "../trpc";
+import { router, publicProcedure, activeProcedure, protectedProcedure, mogiActiveProcedure } from "../trpc";
 import { mogiExams } from "@/db/schema/mogi_exams";
 import { mogiSections } from "@/db/schema/mogi_sections";
 import { mogiQuestions } from "@/db/schema/mogi_questions";
@@ -20,7 +20,7 @@ export const mogiRouter = router({
   }),
 
   // ── Get exam detail + sections ─────────────────────────────────────────────
-  getExamDetail: activeProcedure
+  getExamDetail: mogiActiveProcedure
     .input(z.object({ examId: z.string() }))
     .query(async ({ ctx, input }) => {
       const exam = await ctx.db
@@ -41,10 +41,10 @@ export const mogiRouter = router({
     }),
 
   // ── Get all questions for an exam (answer field excluded — security) ─────────
-  getQuestions: activeProcedure
+  getQuestions: mogiActiveProcedure
     .input(z.object({ examId: z.string() }))
     .query(async ({ ctx, input }) => {
-      return ctx.db
+      const result = await ctx.db
         .select({
           id: mogiQuestions.id,
           examId: mogiQuestions.examId,
@@ -56,18 +56,33 @@ export const mogiRouter = router({
           questionJa: mogiQuestions.questionJa,
           questionTranslationId: mogiQuestions.questionTranslationId,
           options: mogiQuestions.options,
-          answerCircle: mogiQuestions.answerCircle,
-          explanation: mogiQuestions.explanation,
           createdAt: mogiQuestions.createdAt,
           updatedAt: mogiQuestions.updatedAt,
         })
         .from(mogiQuestions)
         .where(eq(mogiQuestions.examId, input.examId))
         .orderBy(asc(mogiQuestions.number));
+
+      return result.map((q) => {
+        // Strip verdict, explanation_ja, and explanation_id from options
+        const sanitizedOptions = Array.isArray(q.options)
+          ? q.options.map((opt: any) => ({
+              no: opt.no,
+              text_ja: opt.text_ja,
+            }))
+          : [];
+
+        return {
+          ...q,
+          options: sanitizedOptions,
+          explanation: null,
+          answerCircle: "",
+        };
+      });
     }),
 
   // ── Get questions WITH answer — only if user owns a completed session ──────
-  getQuestionsWithAnswers: activeProcedure
+  getQuestionsWithAnswers: mogiActiveProcedure
     .input(z.object({ examId: z.string(), sessionId: z.string().uuid() }))
     .query(async ({ ctx, input }) => {
       const userId = ctx.user.id;
@@ -86,7 +101,7 @@ export const mogiRouter = router({
     }),
 
   // ── Get sections + question counts for active exam (catalog hero) ─────────
-  getActiveSections: protectedProcedure.query(async ({ ctx }) => {
+  getActiveSections: mogiActiveProcedure.query(async ({ ctx }) => {
     const [exam] = await ctx.db
       .select({ id: mogiExams.id })
       .from(mogiExams)
@@ -114,7 +129,7 @@ export const mogiRouter = router({
   }),
 
   // ── Latest session per exam for catalog progress display ──────────────────
-  getMyExamProgress: protectedProcedure.query(async ({ ctx }) => {
+  getMyExamProgress: mogiActiveProcedure.query(async ({ ctx }) => {
     const userId = ctx.user.id;
     const sessions = await ctx.db
       .select({
@@ -141,9 +156,7 @@ export const mogiRouter = router({
   }),
 
   // ── Start / resume session ─────────────────────────────────────────────────
-  // Returns existing session (active or completed) if one exists and forceNew=false.
-  // Otherwise creates a new session (abandoning any current active one).
-  startSession: activeProcedure
+  startSession: mogiActiveProcedure
     .input(z.object({ examId: z.string(), forceNew: z.boolean().optional().default(false) }))
     .mutation(async ({ ctx, input }) => {
       const userId = ctx.user.id;
@@ -218,7 +231,7 @@ export const mogiRouter = router({
     }),
 
   // ── Save / update a single answer (atomic transaction + upsert) ───────────
-  saveAnswer: activeProcedure
+  saveAnswer: mogiActiveProcedure
     .input(z.object({
       sessionId: z.string().uuid(),
       questionId: z.string().uuid(),
@@ -300,7 +313,7 @@ export const mogiRouter = router({
     }),
 
   // ── Submit session: finalize score (atomic) ────────────────────────────────
-  submitSession: activeProcedure
+  submitSession: mogiActiveProcedure
     .input(z.object({ sessionId: z.string().uuid() }))
     .mutation(async ({ ctx, input }) => {
       const userId = ctx.user.id;
@@ -336,7 +349,7 @@ export const mogiRouter = router({
     }),
 
   // ── Get completed session results ──────────────────────────────────────────
-  getResults: protectedProcedure
+  getResults: mogiActiveProcedure
     .input(z.object({ sessionId: z.string().uuid() }))
     .query(async ({ ctx, input }) => {
       const userId = ctx.user.id;

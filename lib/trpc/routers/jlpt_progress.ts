@@ -1,4 +1,4 @@
-import { router, activeProcedure } from "../trpc";
+import { router, jlptActiveProcedure } from "../trpc";
 import { jlptPracticeSessions } from "@/db/schema/jlpt_practice_sessions";
 import { jlptUserAnswers } from "@/db/schema/jlpt_user_answers";
 import { jlptSessionQuestions } from "@/db/schema/jlpt_session_questions";
@@ -18,7 +18,7 @@ function shuffleArray<T>(array: T[]): T[] {
 }
 
 export const jlptProgressRouter = router({
-  startSession: activeProcedure
+  startSession: jlptActiveProcedure
     .input(
       z.object({
         level: z.string(),
@@ -99,7 +99,7 @@ export const jlptProgressRouter = router({
       return { sessionId };
     }),
 
-  submitAnswer: activeProcedure
+  submitAnswer: jlptActiveProcedure
     .input(
       z.object({
         sessionId: z.string(),
@@ -117,11 +117,24 @@ export const jlptProgressRouter = router({
         sessionId,
         questionId,
         chosenAnswer,
-        isCorrect,
         isSkipped = false,
         timeSpentSeconds,
         totalTimeSpentSeconds,
       } = input;
+
+      // 1. Fetch correct answer from DB to verify securely
+      const qResult = await ctx.db
+        .select({ correctAnswer: jlptQuestions.correctAnswer })
+        .from(jlptQuestions)
+        .where(eq(jlptQuestions.id, questionId))
+        .limit(1);
+
+      const dbQuestion = qResult[0];
+      if (!dbQuestion) {
+        throw new Error("Pertanyaan tidak ditemukan");
+      }
+
+      const computedIsCorrect = chosenAnswer === dbQuestion.correctAnswer;
 
       const existing = await ctx.db
         .select()
@@ -143,7 +156,7 @@ export const jlptProgressRouter = router({
           .update(jlptUserAnswers)
           .set({
             chosenAnswer,
-            isCorrect,
+            isCorrect: computedIsCorrect,
             isSkipped,
             timeSpentSeconds: timeSpentSeconds !== undefined ? timeSpentSeconds : oldAnswer.timeSpentSeconds,
             answeredAt: new Date(),
@@ -155,9 +168,9 @@ export const jlptProgressRouter = router({
         let answeredDiff = 0;
         let skippedDiff = 0;
 
-        if (oldAnswer.isCorrect && !isCorrect) {
+        if (oldAnswer.isCorrect && !computedIsCorrect) {
           correctDiff = -1;
-        } else if (!oldAnswer.isCorrect && isCorrect) {
+        } else if (!oldAnswer.isCorrect && computedIsCorrect) {
           correctDiff = 1;
         }
 
@@ -198,7 +211,7 @@ export const jlptProgressRouter = router({
           sessionId,
           questionId,
           chosenAnswer,
-          isCorrect,
+          isCorrect: computedIsCorrect,
           isSkipped,
           timeSpentSeconds: timeSpentSeconds ?? null,
         });
@@ -214,7 +227,7 @@ export const jlptProgressRouter = router({
           setClause.answered = sql`${jlptPracticeSessions.answered} + 1`;
         }
 
-        if (isCorrect) {
+        if (computedIsCorrect) {
           setClause.correct = sql`${jlptPracticeSessions.correct} + 1`;
         }
 
@@ -237,20 +250,20 @@ export const jlptProgressRouter = router({
             userId,
             studyDate,
             questionsDone: 1,
-            correct: isCorrect ? 1 : 0,
+            correct: computedIsCorrect ? 1 : 0,
           })
           .onConflictDoUpdate({
             target: [studyStreaks.userId, studyStreaks.studyDate],
             set: {
               questionsDone: sql`${studyStreaks.questionsDone} + 1`,
-              correct: isCorrect ? sql`${studyStreaks.correct} + 1` : studyStreaks.correct,
+              correct: computedIsCorrect ? sql`${studyStreaks.correct} + 1` : studyStreaks.correct,
             },
           });
       } else {
         let correctDiff = 0;
-        if (oldAnswer.isCorrect && !isCorrect) {
+        if (oldAnswer.isCorrect && !computedIsCorrect) {
           correctDiff = -1;
-        } else if (!oldAnswer.isCorrect && isCorrect) {
+        } else if (!oldAnswer.isCorrect && computedIsCorrect) {
           correctDiff = 1;
         }
 
@@ -275,7 +288,7 @@ export const jlptProgressRouter = router({
       return { success: true };
     }),
 
-  completeSession: activeProcedure
+  completeSession: jlptActiveProcedure
     .input(z.object({ sessionId: z.string() }))
     .mutation(async ({ ctx, input }) => {
       const { sessionId } = input;
@@ -308,7 +321,7 @@ export const jlptProgressRouter = router({
       return updatedSession;
     }),
 
-  history: activeProcedure.query(async ({ ctx }) => {
+  history: jlptActiveProcedure.query(async ({ ctx }) => {
     const userId = ctx.user.id;
 
     return ctx.db
@@ -319,7 +332,7 @@ export const jlptProgressRouter = router({
       .limit(20);
   }),
 
-  sessionDetail: activeProcedure
+  sessionDetail: jlptActiveProcedure
     .input(z.object({ sessionId: z.string() }))
     .query(async ({ ctx, input }) => {
       const userId = ctx.user.id;
@@ -357,13 +370,27 @@ export const jlptProgressRouter = router({
         .where(eq(jlptSessionQuestions.sessionId, sessionId))
         .orderBy(jlptSessionQuestions.orderIndex);
 
+      const isCompleted = session.status === "completed";
+
+      const sanitizedAnswers = answersResult.map((r) => {
+        const q = r.question;
+        return {
+          ...r,
+          question: {
+            ...q,
+            correctAnswer: isCompleted ? q.correctAnswer : "",
+            explanation: isCompleted ? q.explanation : "",
+          },
+        };
+      });
+
       return {
         session,
-        answers: answersResult,
+        answers: sanitizedAnswers,
       };
     }),
 
-  resumeSession: activeProcedure
+  resumeSession: jlptActiveProcedure
     .input(z.object({ sessionId: z.string() }))
     .query(async ({ ctx, input }) => {
       const userId = ctx.user.id;
@@ -399,14 +426,25 @@ export const jlptProgressRouter = router({
         .from(jlptUserAnswers)
         .where(eq(jlptUserAnswers.sessionId, sessionId));
 
+      const isCompleted = session.status === "completed";
+
+      const sanitizedQuestions = sessionQuestionsResult.map((r) => {
+        const q = r.question;
+        return {
+          ...q,
+          correctAnswer: isCompleted ? q.correctAnswer : "",
+          explanation: isCompleted ? q.explanation : "",
+        };
+      });
+
       return {
         session,
-        questions: sessionQuestionsResult.map((r) => r.question),
+        questions: sanitizedQuestions,
         answers: answersResult,
       };
     }),
 
-  leaderboard: activeProcedure
+  leaderboard: jlptActiveProcedure
     .input(z.object({ level: z.string() }))
     .query(async ({ ctx, input }) => {
       const { level } = input;

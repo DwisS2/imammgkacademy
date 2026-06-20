@@ -141,4 +141,6 @@ export const activeProcedure = t.procedure.use(isActive);
 export const adminProcedure = t.procedure.use(isAdmin);
 export const kaigoActiveProcedure = t.procedure.use(makeMenuMiddleware("kaigofukushi-tryout"));
 export const videoActiveProcedure = t.procedure.use(makeMenuMiddleware("video-learning"));
+export const mogiActiveProcedure = t.procedure.use(makeMenuMiddleware("kaigofukushi-mogi"));
+export const jlptActiveProcedure = t.procedure.use(makeMenuMiddleware("practice-test"));
 

@@ -1,10 +1,10 @@
-import { router, protectedProcedure } from "../trpc";
+import { router, jlptActiveProcedure } from "../trpc";
 import { jlptQuestions } from "@/db/schema/jlpt_questions";
 import { eq, and, inArray } from "drizzle-orm";
 import { z } from "zod";
 
 export const jlptQuestionsRouter = router({
-  list: protectedProcedure
+  list: jlptActiveProcedure
     .input(
       z.object({
         level: z.string().optional(),
@@ -29,13 +29,20 @@ export const jlptQuestionsRouter = router({
         conditions.push(inArray(jlptQuestions.id, input.ids));
       }
 
-      return ctx.db
+      // Secure list query to strip correctAnswer and explanation to prevent cheat leak
+      const result = await ctx.db
         .select()
         .from(jlptQuestions)
         .where(and(...conditions));
+
+      return result.map((q) => ({
+        ...q,
+        correctAnswer: "",
+        explanation: "",
+      }));
     }),
 
-  byId: protectedProcedure
+  byId: jlptActiveProcedure
     .input(z.object({ id: z.string() }))
     .query(async ({ ctx, input }) => {
       const result = await ctx.db
@@ -48,10 +55,19 @@ export const jlptQuestionsRouter = router({
           )
         )
         .limit(1);
-      return result[0] || null;
+      
+      const q = result[0];
+      if (!q) return null;
+
+      // Secure byId query to strip correctAnswer and explanation to prevent cheat leak
+      return {
+        ...q,
+        correctAnswer: "",
+        explanation: "",
+      };
     }),
 
-  sections: protectedProcedure
+  sections: jlptActiveProcedure
     .input(z.object({ level: z.string() }))
     .query(async ({ ctx, input }) => {
       const result = await ctx.db

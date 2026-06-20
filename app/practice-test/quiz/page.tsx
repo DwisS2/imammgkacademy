@@ -156,8 +156,9 @@ export default function QuizPage() {
   // Mutations
   const submitAnswerMutation = trpc.jlptProgress.submitAnswer.useMutation();
   const completeSessionMutation = trpc.jlptProgress.completeSession.useMutation({
-    onSuccess: () => {
+    onSuccess: async () => {
       localStorage.removeItem("jlpt_active_session_id");
+      await refetchResume();
       setResultsOpen(true);
     },
     onError: (err) => {
