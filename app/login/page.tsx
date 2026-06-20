@@ -160,6 +160,20 @@ export default function LoginPage() {
               )}
             </button>
           </form>
+
+          <div className="h-px bg-orange-100/20 my-1" />
+
+          <div className="text-center text-xs font-bold text-slate-600 select-none">
+            <span className="text-[11px] text-slate-400">Untuk akses login, silakan </span>
+            <a
+              href="https://wa.me/6285780123448?text=Halo%20Admin%20Imam%20MGK%20Academy%2C%20saya%20butuh%20bantuan%20untuk%20akses%20login%20akun%20saya."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#F97316] hover:text-[#EA580C] hover:underline transition-colors text-[11px] font-extrabold"
+            >
+              Hubungi WA Admin
+            </a>
+          </div>
         </div>
       </main>
 

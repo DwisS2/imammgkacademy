@@ -108,7 +108,7 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
               : `Akses Anda akan berakhir dalam ${remainingDays} hari.`}
           </span>
           <a
-            href="https://wa.me/6285797733331?text=Halo%20imammgkacademy.com%2C%20saya%20ingin%20memperpanjang%20masa%20aktif%20akses%20belajar%20saya."
+            href="https://wa.me/6285780123448?text=Halo%20imammgkacademy.com%2C%20saya%20ingin%20memperpanjang%20masa%20aktif%20akses%20belajar%20saya."
             target="_blank"
             rel="noopener noreferrer"
             className="underline hover:text-amber-100 transition-colors flex items-center gap-1"
