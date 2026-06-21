@@ -1,0 +1,220 @@
+"use client";
+
+import { useSession } from "next-auth/react";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
+import Link from "next/link";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import { trpc } from "@/lib/trpc/client";
+import { getColor } from "@/lib/kokushi-navi/colors";
+
+function SkeletonCard() {
+  return (
+    <div className="bg-white rounded-3xl p-5 border border-slate-100 animate-pulse space-y-4">
+      <div className="h-12 w-12 rounded-2xl bg-slate-100" />
+      <div className="space-y-2">
+        <div className="h-4 bg-slate-100 rounded-lg w-3/4" />
+        <div className="h-3 bg-slate-100 rounded-md w-full" />
+        <div className="h-3 bg-slate-100 rounded-md w-2/3" />
+      </div>
+      <div className="h-3 bg-slate-100 rounded-md w-1/3" />
+    </div>
+  );
+}
+
+export default function KokushiNaviPage() {
+  const { data: session, status } = useSession();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (status === "unauthenticated") router.replace("/login");
+  }, [status, router]);
+
+  const allowedMenus: string[] = (session?.user as any)?.allowedMenus ?? [];
+  const role = (session?.user as any)?.role;
+  const hasAccess = role === "admin" || allowedMenus.includes("kokushi-navi");
+
+  const { data: subjects = [], isLoading } = trpc.kokushi.listSubjects.useQuery(undefined, {
+    enabled: status === "authenticated" && hasAccess,
+    staleTime: 5 * 60 * 1000,
+  });
+
+  if (status === "loading") {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-white">
+        <div className="h-1.5 w-32 bg-slate-100 rounded-full overflow-hidden">
+          <div className="loading-progress h-full rounded-full bg-[#F97316]" />
+        </div>
+      </div>
+    );
+  }
+
+  if (!hasAccess) {
+    return (
+      <>
+        <Navbar transparentOnTop={true} />
+        <div className="min-h-[70vh] flex flex-col items-center justify-center gap-5 px-4 text-center pt-[84px]">
+          <div className="h-20 w-20 rounded-3xl bg-slate-100 flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-9 w-9 text-slate-400">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+          </div>
+          <div className="space-y-1.5">
+            <h2 className="text-xl font-black text-slate-900">Akses belum diaktifkan</h2>
+            <p className="text-sm text-slate-500 font-semibold max-w-xs leading-relaxed">
+              Fitur 国試ナビ belum tersedia untuk akun Anda. Hubungi instruktur untuk mengaktifkan akses.
+            </p>
+          </div>
+        </div>
+        <Footer />
+      </>
+    );
+  }
+
+  const totalPdfs = subjects.reduce((acc, s) => acc + s.pdfCount, 0);
+
+  return (
+    <>
+      <Navbar transparentOnTop={true} />
+
+      <div className="min-h-screen bg-[#fffaf5] bg-[url('/bghero.webp')] bg-cover bg-right-bottom bg-no-repeat pt-[84px] pb-20">
+
+        {/* ── Hero ─────────────────────────────────────────────────── */}
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+
+            <div className="space-y-5">
+              <div className="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-[#F97316] bg-orange-50 border border-orange-100 rounded-full px-3 py-1.5 shadow-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="h-3 w-3">
+                  <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                </svg>
+                国試ナビ — Materi Belajar
+              </div>
+
+              <div>
+                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 leading-[1.15] tracking-tight">
+                  Kuasai Semua Bidang<br />
+                  <span className="text-[#F97316]">介護福祉士国家試験</span>
+                </h1>
+                <p className="mt-3 text-sm sm:text-base text-slate-500 font-semibold max-w-lg leading-relaxed">
+                  Materi ringkas & terstruktur untuk semua bidang ujian nasional. Baca kapan saja, langsung di browser.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap gap-3 pt-1">
+                <div className="flex items-center gap-3 bg-white/90 backdrop-blur-sm rounded-2xl px-4 py-3 border border-orange-100/30 shadow-sm">
+                  <div className="h-9 w-9 rounded-xl bg-orange-50 flex items-center justify-center text-[#F97316] shrink-0">
+                    <svg className="h-4.5 w-4.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                      <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div className="text-base font-black text-slate-900 leading-none">{subjects.length}</div>
+                    <div className="text-[10px] text-slate-400 font-bold mt-0.5">Bidang Ujian</div>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-3 bg-white/90 backdrop-blur-sm rounded-2xl px-4 py-3 border border-orange-100/30 shadow-sm">
+                  <div className="h-9 w-9 rounded-xl bg-orange-50 flex items-center justify-center text-[#F97316] shrink-0">
+                    <svg className="h-4.5 w-4.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div className="text-base font-black text-slate-900 leading-none">{totalPdfs}</div>
+                    <div className="text-[10px] text-slate-400 font-bold mt-0.5">Dokumen Materi</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:shrink-0 bg-white rounded-3xl p-5 border border-orange-100/30 shadow-[0_12px_40px_rgba(249,115,22,0.04)] max-w-xs w-full">
+              <div className="flex items-start gap-3">
+                <div className="h-10 w-10 rounded-xl bg-blue-50 flex items-center justify-center shrink-0 mt-0.5">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-5 w-5 text-blue-500">
+                    <circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" />
+                  </svg>
+                </div>
+                <div>
+                  <p className="text-xs font-black text-slate-800">Cara Baca Materi</p>
+                  <p className="text-[11px] text-slate-500 font-semibold mt-1 leading-relaxed">
+                    Pilih bidang ujian → pilih dokumen → baca langsung di halaman ini. Dokumen tidak bisa diunduh.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* ── Subject Grid ─────────────────────────────────────────── */}
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-6 flex items-center justify-between">
+            <h2 className="text-base font-black text-slate-700">Pilih Bidang Ujian</h2>
+            {!isLoading && <span className="text-[11px] font-bold text-slate-400">{subjects.length} bidang</span>}
+          </div>
+
+          {isLoading ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {Array.from({ length: 6 }).map((_, i) => <SkeletonCard key={i} />)}
+            </div>
+          ) : subjects.length === 0 ? (
+            <div className="text-center py-24 bg-white rounded-3xl border border-slate-100/50">
+              <p className="text-base font-black text-slate-800">Materi segera hadir</p>
+              <p className="text-sm text-slate-400 font-semibold mt-1">Instruktur sedang menyiapkan materi. Pantau terus!</p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {subjects.map((subject, idx) => {
+                const color = getColor(subject.colorKey);
+                return (
+                  <Link
+                    key={subject.id}
+                    href={`/kokushi-navi/${subject.id}`}
+                    className="group relative bg-white rounded-3xl p-5 border border-slate-100/70 hover:border-orange-100 hover:shadow-[0_8px_30px_rgba(249,115,22,0.06)] transition-all duration-300 flex flex-col gap-4 overflow-hidden"
+                  >
+                    <div className="absolute top-4 right-4 text-[10px] font-black text-slate-300 tabular-nums">
+                      {String(idx + 1).padStart(2, "0")}
+                    </div>
+
+                    <div className={`h-12 w-12 rounded-2xl ${color.bg} flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110`}>
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={`h-6 w-6 ${color.text}`}>
+                        <path d={subject.iconPath} />
+                      </svg>
+                    </div>
+
+                    <div className="flex-grow space-y-1.5 pr-6">
+                      <h3 className={`text-sm font-black text-slate-900 group-hover:${color.text} transition-colors leading-snug`}>
+                        {subject.name}
+                      </h3>
+                      <p className="text-[11px] font-bold text-slate-500 leading-snug">{subject.nameId}</p>
+                      <p className="text-[11px] text-slate-400 font-semibold leading-relaxed line-clamp-2">
+                        {subject.description}
+                      </p>
+                    </div>
+
+                    <div className="flex items-center justify-between pt-2 border-t border-slate-50">
+                      <div className="flex items-center gap-1.5">
+                        <svg className="h-3.5 w-3.5 text-slate-300" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" />
+                        </svg>
+                        <span className="text-[11px] font-black text-slate-400">{subject.pdfCount} Dokumen</span>
+                      </div>
+                      <div className={`h-6 w-6 rounded-full ${color.bg} flex items-center justify-center ${color.text} opacity-0 group-hover:opacity-100 transition-all duration-300 translate-x-1 group-hover:translate-x-0`}>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="h-3 w-3">
+                          <polyline points="9 18 15 12 9 6" />
+                        </svg>
+                      </div>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      </div>
+
+      <Footer />
+    </>
+  );
+}

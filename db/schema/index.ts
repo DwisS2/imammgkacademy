@@ -23,3 +23,5 @@ export * from "./videos";
 export * from "./video_progress";
 export * from "./video_notes";
 export * from "./video_comments";
+export * from "./kokushi_subjects";
+export * from "./kokushi_pdfs";

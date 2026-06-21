@@ -43,6 +43,13 @@
       "when": 1781713812949,
       "tag": "0005_melted_paibok",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1782022698567,
+      "tag": "0006_zippy_nekra",
+      "breakpoints": true
     }
   ]
 }

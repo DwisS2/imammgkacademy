@@ -14,6 +14,8 @@ import { mogiRouter } from "./mogi";
 import { adminMogiRouter } from "./admin_mogi";
 import { videoRouter } from "./video";
 import { adminVideoRouter } from "./admin_video";
+import { kokushiRouter } from "./kokushi";
+import { adminKokushiRouter } from "./admin_kokushi";
 
 export const appRouter = router({
   questions: questionsRouter,
@@ -31,6 +33,8 @@ export const appRouter = router({
   adminMogi: adminMogiRouter,
   video: videoRouter,
   adminVideo: adminVideoRouter,
+  kokushi: kokushiRouter,
+  adminKokushi: adminKokushiRouter,
 });
 
 export type AppRouter = typeof appRouter;

@@ -20,6 +20,17 @@ Pertanyaan atau komentar yang ditulis murid pada sebuah Video. Hanya admin yang 
 **VideoAttachment**
 File PDF yang di-attach admin ke sebuah Video. Disimpan di Cloudflare R2. Murid hanya bisa membaca via embedded viewer di browser — URL R2 tidak diekspos dan tombol download tidak tersedia.
 
+## 国試ナビ (Kokushi Navi)
+
+**KokushiSubject**
+Salah satu dari 13 bidang ujian 介護福祉士国家試験 (contoh: 認知症の理解, 生活支援技術). Setiap bidang memiliki satu atau lebih KokushiPdf. Diidentifikasi dengan slug string (contoh: `"ninchisho"`).
+
+**KokushiPdf**
+Dokumen PDF materi belajar yang merupakan bagian dari satu KokushiSubject. Disimpan di Cloudflare R2. Pengguna hanya bisa membaca via embedded viewer di browser — URL R2 tidak diekspos dan tombol download tidak tersedia.
+
+**`"kokushi-navi"` menu key**
+String yang ditambahkan ke `allowedMenus` user untuk memberikan akses ke fitur 国試ナビ. Independen dari menu key lain (`"video-learning"`, `"kaigofukushi-tryout"`).
+
 ## Access Control
 
 **`"video-learning"` menu key**

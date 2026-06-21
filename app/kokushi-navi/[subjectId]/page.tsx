@@ -1,0 +1,196 @@
+"use client";
+
+import { use } from "react";
+import { useSession } from "next-auth/react";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
+import Link from "next/link";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import { trpc } from "@/lib/trpc/client";
+import { getColor } from "@/lib/kokushi-navi/colors";
+
+export default function KokushiSubjectPage({
+  params,
+}: {
+  params: Promise<{ subjectId: string }>;
+}) {
+  const { subjectId } = use(params);
+  const { data: session, status } = useSession();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (status === "unauthenticated") router.replace("/login");
+  }, [status, router]);
+
+  const allowedMenus: string[] = (session?.user as any)?.allowedMenus ?? [];
+  const role = (session?.user as any)?.role;
+  const hasAccess = role === "admin" || allowedMenus.includes("kokushi-navi");
+
+  const { data, isLoading } = trpc.kokushi.getSubject.useQuery(
+    { subjectId },
+    { enabled: status === "authenticated" && hasAccess, staleTime: 5 * 60 * 1000 }
+  );
+
+  if (status === "loading" || isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-white">
+        <div className="h-1.5 w-32 bg-slate-100 rounded-full overflow-hidden">
+          <div className="loading-progress h-full rounded-full bg-[#F97316]" />
+        </div>
+      </div>
+    );
+  }
+
+  if (!hasAccess) {
+    return (
+      <>
+        <Navbar transparentOnTop={true} />
+        <div className="min-h-[70vh] flex flex-col items-center justify-center gap-5 px-4 text-center pt-[84px]">
+          <div className="h-20 w-20 rounded-3xl bg-slate-100 flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-9 w-9 text-slate-400">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+          </div>
+          <div className="space-y-1.5">
+            <h2 className="text-xl font-black text-slate-900">Akses belum diaktifkan</h2>
+            <p className="text-sm text-slate-500 font-semibold max-w-xs leading-relaxed">
+              Fitur 国試ナビ belum tersedia untuk akun Anda.
+            </p>
+          </div>
+        </div>
+        <Footer />
+      </>
+    );
+  }
+
+  if (!data) {
+    return (
+      <>
+        <Navbar transparentOnTop={true} />
+        <div className="min-h-[60vh] flex items-center justify-center pt-[84px]">
+          <p className="text-slate-500 font-semibold text-sm">Bidang tidak ditemukan.</p>
+        </div>
+        <Footer />
+      </>
+    );
+  }
+
+  const color = getColor(data.colorKey);
+
+  return (
+    <>
+      <Navbar transparentOnTop={true} />
+
+      <div className="min-h-screen bg-[#fffaf5] bg-[url('/bghero.webp')] bg-cover bg-right-bottom bg-no-repeat pt-[84px] pb-20">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+          {/* Breadcrumb */}
+          <nav className="flex items-center gap-2 text-[11px] font-bold text-slate-400 mb-8 flex-wrap">
+            <Link href="/kokushi-navi" className="hover:text-[#F97316] transition-colors">国試ナビ</Link>
+            <span className="text-slate-300">/</span>
+            <span className="text-slate-600 font-black">{data.name}</span>
+          </nav>
+
+          {/* Subject header */}
+          <div className="mb-8">
+            <div className={`inline-flex items-center gap-2.5 ${color.bg} ${color.text} rounded-2xl px-4 py-2.5 mb-5`}>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5 shrink-0">
+                <path d={data.iconPath} />
+              </svg>
+              <span className="text-xs font-black">{data.nameId}</span>
+            </div>
+
+            <h1 className="text-2xl sm:text-3xl font-black text-slate-900 mb-2 leading-snug">{data.name}</h1>
+            {data.description && (
+              <p className="text-sm text-slate-500 font-semibold leading-relaxed max-w-2xl">{data.description}</p>
+            )}
+          </div>
+
+          {/* Section label */}
+          <div className="mb-4">
+            <h2 className="text-[11px] font-black uppercase tracking-widest text-slate-400">
+              Daftar Dokumen — {data.pdfs.length} materi
+            </h2>
+          </div>
+
+          {/* PDF list */}
+          {data.pdfs.length === 0 ? (
+            <div className="text-center py-20 bg-white rounded-3xl border border-slate-100/50">
+              <p className="text-base font-black text-slate-800">Materi segera hadir</p>
+              <p className="text-sm text-slate-400 font-semibold mt-1">Instruktur sedang menyiapkan dokumen.</p>
+            </div>
+          ) : (
+            <div className="space-y-3">
+              {data.pdfs.map((pdf, idx) => (
+                <Link
+                  key={pdf.id}
+                  href={`/kokushi-navi/${subjectId}/${pdf.id}`}
+                  className="group flex items-center gap-4 bg-white rounded-2xl p-4 sm:p-5 border border-slate-100/70 hover:border-orange-100 hover:shadow-[0_6px_24px_rgba(249,115,22,0.05)] transition-all duration-300"
+                >
+                  <div className={`shrink-0 h-10 w-10 rounded-xl ${color.bg} flex items-center justify-center`}>
+                    <span className={`text-xs font-black tabular-nums ${color.text}`}>
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                  </div>
+
+                  <div className="flex-grow min-w-0">
+                    <h3 className="text-sm font-black text-slate-900 group-hover:text-[#F97316] transition-colors leading-snug">
+                      {pdf.title}
+                    </h3>
+                    <p className="text-[11px] font-bold text-slate-500 mt-0.5">{pdf.titleId}</p>
+                    {pdf.description && (
+                      <p className="text-[11px] text-slate-400 font-semibold mt-1 leading-relaxed line-clamp-1">
+                        {pdf.description}
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="shrink-0 flex flex-col items-end gap-2">
+                    {pdf.pageCount && (
+                      <div className="flex items-center gap-1.5 text-[10px] font-black text-slate-300">
+                        <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                          <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                        {pdf.pageCount} hal
+                      </div>
+                    )}
+                    {pdf.hasFile ? (
+                      <div className={`flex items-center gap-1.5 ${color.bg} ${color.text} rounded-lg px-2.5 py-1.5 text-[10px] font-black`}>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="h-3 w-3">
+                          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" /><circle cx="12" cy="12" r="3" />
+                        </svg>
+                        Baca
+                      </div>
+                    ) : (
+                      <div className="flex items-center gap-1.5 bg-slate-50 text-slate-300 rounded-lg px-2.5 py-1.5 text-[10px] font-black">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="h-3 w-3">
+                          <circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" />
+                        </svg>
+                        Segera hadir
+                      </div>
+                    )}
+                  </div>
+                </Link>
+              ))}
+            </div>
+          )}
+
+          <div className="mt-10 pt-8 border-t border-slate-100">
+            <Link
+              href="/kokushi-navi"
+              className="inline-flex items-center gap-2 text-sm font-black text-slate-400 hover:text-[#F97316] transition-colors"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="h-4 w-4">
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
+              Kembali ke 国試ナビ
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      <Footer />
+    </>
+  );
+}

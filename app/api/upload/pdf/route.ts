@@ -1,16 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
-import { S3Client, PutObjectCommand } from "@aws-sdk/client-s3";
+import { Upload } from "@aws-sdk/lib-storage";
 import { randomUUID } from "crypto";
 import { auth } from "@/auth";
-
-const r2 = new S3Client({
-  region: "auto",
-  endpoint: `https://${process.env.R2_ACCOUNT_ID}.r2.cloudflarestorage.com`,
-  credentials: {
-    accessKeyId: process.env.R2_ACCESS_KEY_ID!,
-    secretAccessKey: process.env.R2_SECRET_ACCESS_KEY!,
-  },
-});
+import { r2 } from "@/lib/r2";
 
 const MAX_SIZE = 20 * 1024 * 1024; // 20MB
 
@@ -32,14 +24,19 @@ export async function POST(req: NextRequest) {
   if (!baseUrl) return NextResponse.json({ error: "NEXT_PUBLIC_R2_URL tidak dikonfigurasi" }, { status: 500 });
 
   const key = `admin/attachments/${randomUUID()}.pdf`;
-  const buffer = Buffer.from(await file.arrayBuffer());
 
-  await r2.send(new PutObjectCommand({
-    Bucket: process.env.R2_BUCKET_NAME!,
-    Key: key,
-    Body: buffer,
-    ContentType: "application/pdf",
-  }));
+  // L-5: stream upload to R2 instead of buffering entire file in memory
+  const upload = new Upload({
+    client: r2,
+    params: {
+      Bucket: process.env.R2_BUCKET_NAME!,
+      Key: key,
+      Body: file.stream(),
+      ContentType: "application/pdf",
+    },
+  });
+
+  await upload.done();
 
   return NextResponse.json({ url: `https://${baseUrl}/${key}` });
 }

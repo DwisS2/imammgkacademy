@@ -1,0 +1,201 @@
+"use client";
+
+import { useState, useCallback } from "react";
+import { Document, Page, pdfjs } from "react-pdf";
+import "react-pdf/dist/Page/AnnotationLayer.css";
+import "react-pdf/dist/Page/TextLayer.css";
+
+pdfjs.GlobalWorkerOptions.workerSrc = new URL(
+  "pdfjs-dist/build/pdf.worker.min.mjs",
+  import.meta.url
+).toString();
+
+type Props = {
+  fileUrl: string;
+  title: string;
+};
+
+export default function KokushiPdfViewer({ fileUrl, title }: Props) {
+  const [numPages, setNumPages] = useState<number>(0);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [scale, setScale] = useState(1.2);
+  const [isLoading, setIsLoading] = useState(true);
+  const [pageInput, setPageInput] = useState("1");
+
+  function onDocumentLoadSuccess({ numPages }: { numPages: number }) {
+    setNumPages(numPages);
+    setIsLoading(false);
+  }
+
+  function goToPage(page: number) {
+    const clamped = Math.max(1, Math.min(page, numPages));
+    setCurrentPage(clamped);
+    setPageInput(String(clamped));
+    document.getElementById(`pdf-page-${clamped}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  const handleZoomIn = useCallback(() => setScale((s) => Math.min(s + 0.2, 3)), []);
+  const handleZoomOut = useCallback(() => setScale((s) => Math.max(s - 0.2, 0.6)), []);
+  const handleZoomReset = useCallback(() => setScale(1.2), []);
+
+  function handlePageInputKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
+    if (e.key === "Enter") {
+      const n = parseInt(pageInput, 10);
+      if (!isNaN(n)) goToPage(n);
+    }
+  }
+
+  return (
+    <div className="flex flex-col h-full bg-[#1a1a2e]">
+
+      {/* ── Toolbar ──────────────────────────────────────────────── */}
+      <div className="shrink-0 flex items-center justify-between gap-3 px-4 py-3 bg-[#16213e] border-b border-white/5">
+
+        {/* Left: page navigation */}
+        <div className="flex items-center gap-1.5">
+          <button
+            onClick={() => goToPage(currentPage - 1)}
+            disabled={currentPage <= 1}
+            className="h-7 w-7 rounded-lg bg-white/5 hover:bg-white/10 disabled:opacity-30 flex items-center justify-center text-white/70 hover:text-white transition-all duration-150 cursor-pointer disabled:cursor-not-allowed"
+            aria-label="Halaman sebelumnya"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="h-3.5 w-3.5">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
+
+          <div className="flex items-center gap-1.5 bg-white/5 rounded-lg px-2.5 py-1">
+            <input
+              type="text"
+              value={pageInput}
+              onChange={(e) => setPageInput(e.target.value)}
+              onKeyDown={handlePageInputKeyDown}
+              onBlur={() => {
+                const n = parseInt(pageInput, 10);
+                if (!isNaN(n)) goToPage(n);
+                else setPageInput(String(currentPage));
+              }}
+              className="w-8 bg-transparent text-center text-[11px] font-black text-white focus:outline-none"
+              aria-label="Nomor halaman"
+            />
+            <span className="text-[11px] text-white/30 font-bold">/ {numPages || "—"}</span>
+          </div>
+
+          <button
+            onClick={() => goToPage(currentPage + 1)}
+            disabled={currentPage >= numPages}
+            className="h-7 w-7 rounded-lg bg-white/5 hover:bg-white/10 disabled:opacity-30 flex items-center justify-center text-white/70 hover:text-white transition-all duration-150 cursor-pointer disabled:cursor-not-allowed"
+            aria-label="Halaman berikutnya"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="h-3.5 w-3.5">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
+        </div>
+
+        {/* Center: title */}
+        <div className="hidden sm:block flex-1 min-w-0 px-4">
+          <p className="text-[11px] font-black text-white/50 truncate text-center">{title}</p>
+        </div>
+
+        {/* Right: zoom controls */}
+        <div className="flex items-center gap-1.5">
+          <button
+            onClick={handleZoomOut}
+            disabled={scale <= 0.6}
+            className="h-7 w-7 rounded-lg bg-white/5 hover:bg-white/10 disabled:opacity-30 flex items-center justify-center text-white/70 hover:text-white transition-all duration-150 cursor-pointer disabled:cursor-not-allowed"
+            aria-label="Perkecil"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="h-3.5 w-3.5">
+              <circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /><line x1="8" y1="11" x2="14" y2="11" />
+            </svg>
+          </button>
+
+          <button
+            onClick={handleZoomReset}
+            className="h-7 px-2.5 rounded-lg bg-white/5 hover:bg-white/10 text-[10px] font-black text-white/60 hover:text-white transition-all duration-150 cursor-pointer tabular-nums min-w-[44px] text-center"
+            aria-label="Reset zoom"
+          >
+            {Math.round(scale * 100)}%
+          </button>
+
+          <button
+            onClick={handleZoomIn}
+            disabled={scale >= 3}
+            className="h-7 w-7 rounded-lg bg-white/5 hover:bg-white/10 disabled:opacity-30 flex items-center justify-center text-white/70 hover:text-white transition-all duration-150 cursor-pointer disabled:cursor-not-allowed"
+            aria-label="Perbesar"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="h-3.5 w-3.5">
+              <circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /><line x1="11" y1="8" x2="11" y2="14" /><line x1="8" y1="11" x2="14" y2="11" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      {/* ── PDF Canvas ───────────────────────────────────────────── */}
+      <div className="flex-grow overflow-y-auto overflow-x-auto bg-[#1a1a2e]">
+        <div className="flex flex-col items-center gap-4 py-6 px-4">
+
+          {isLoading && (
+            <div className="flex flex-col items-center justify-center py-20 gap-4">
+              <div className="h-10 w-10 rounded-full border-2 border-[#F97316]/30 border-t-[#F97316] animate-spin" />
+              <p className="text-xs font-bold text-white/30">Memuat dokumen…</p>
+            </div>
+          )}
+
+          <Document
+            file={fileUrl}
+            onLoadSuccess={onDocumentLoadSuccess}
+            onLoadError={(err) => {
+              console.error("PDF load error:", err);
+              setIsLoading(false);
+            }}
+            loading={null}
+            className="flex flex-col items-center gap-4"
+          >
+            {/* M-5: virtualized rendering — only pages within ±2 of current page are mounted */}
+            {Array.from({ length: numPages }, (_, i) => {
+              const page = i + 1;
+              const isNear = Math.abs(page - currentPage) <= 2;
+              return (
+                <div
+                  key={page}
+                  id={`pdf-page-${page}`}
+                  className="shadow-[0_4px_32px_rgba(0,0,0,0.4)] rounded-sm overflow-hidden"
+                  style={isNear ? undefined : { minHeight: "1056px", width: "816px", background: "#1a1a2e" }}
+                >
+                  {isNear && (
+                    <Page
+                      pageNumber={page}
+                      scale={scale}
+                      renderTextLayer={true}
+                      renderAnnotationLayer={true}
+                      onRenderSuccess={() => {
+                        if (i === 0) setIsLoading(false);
+                      }}
+                    />
+                  )}
+                </div>
+              );
+            })}
+          </Document>
+        </div>
+      </div>
+
+      {/* ── Bottom progress bar ──────────────────────────────────── */}
+      {numPages > 0 && (
+        <div className="shrink-0 px-4 py-2 bg-[#16213e] border-t border-white/5">
+          <div className="h-1 w-full bg-white/10 rounded-full overflow-hidden">
+            <div
+              className="h-full bg-[#F97316] rounded-full transition-all duration-300"
+              style={{ width: `${(currentPage / numPages) * 100}%` }}
+            />
+          </div>
+          <p className="text-center text-[9px] font-bold text-white/20 mt-1">
+            Halaman {currentPage} dari {numPages}
+          </p>
+        </div>
+      )}
+    </div>
+  );
+}

@@ -25,6 +25,8 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
   const isLoggedIn = status === "authenticated";
   const userEmail = session?.user?.email || "";
   const userRole = (session?.user as any)?.role;
+  const allowedMenus: string[] = (session?.user as any)?.allowedMenus ?? [];
+  const hasKokushiNavi = userRole === "admin" || allowedMenus.includes("kokushi-navi");
 
   const accessExpirationDate = (session?.user as any)?.accessExpirationDate;
   const isExpired = accessExpirationDate ? new Date() > new Date(accessExpirationDate) : false;
@@ -237,6 +239,20 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
             </Link>
           )}
 
+          {/* 国試ナビ — hanya untuk user yang punya akses */}
+          {hasKokushiNavi && (
+            <Link
+              href="/kokushi-navi"
+              className={`rounded-full px-4 py-2.5 transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] ${
+                pathname.startsWith("/kokushi-navi")
+                  ? "bg-[#F97316] text-white shadow-[0_10px_22px_rgba(249,115,22,0.18)]"
+                  : solid ? "hover:bg-orange-50 hover:text-[#EA580C]" : "hover:bg-white/15 hover:text-white"
+              }`}
+            >
+              国試ナビ
+            </Link>
+          )}
+
           {/* Tentang Kami */}
           <Link
             href="/tentang-kami"
@@ -349,6 +365,11 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
             {isLoggedIn && (
               <Link href="/video" onClick={() => setMobileMenuOpen(false)} className={`rounded-2xl px-4 py-3 text-sm font-black uppercase tracking-[0.08em] transition-all active:scale-98 ${pathname.startsWith("/video") ? "bg-[#F97316] text-white" : "bg-white text-slate-800 hover:bg-orange-50"}`}>
                 Video Belajar
+              </Link>
+            )}
+            {hasKokushiNavi && (
+              <Link href="/kokushi-navi" onClick={() => setMobileMenuOpen(false)} className={`rounded-2xl px-4 py-3 text-sm font-black uppercase tracking-[0.08em] transition-all active:scale-98 ${pathname.startsWith("/kokushi-navi") ? "bg-[#F97316] text-white" : "bg-white text-slate-800 hover:bg-orange-50"}`}>
+                国試ナビ
               </Link>
             )}
             <Link href="/tentang-kami" onClick={() => setMobileMenuOpen(false)} className={`rounded-2xl px-4 py-3 text-sm font-black uppercase tracking-[0.08em] transition-all active:scale-98 ${pathname === "/tentang-kami" ? "bg-[#F97316] text-white" : "bg-white text-slate-800 hover:bg-orange-50"}`}>
