@@ -214,6 +214,7 @@ export default function AdminUsersPage() {
     { key: "kaigofukushi-tryout", label: "過去問 (Kakomon)", desc: "Membuka latihan soal ujian negara dari tahun-tahun sebelumnya." },
     { key: "kaigofukushi-mogi", label: "模擬試験 (Tryout)", desc: "Akses ujian simulasi nasional kaigofukushishi dengan analisis lengkap." },
     { key: "video-learning", label: "動画 (Video Belajar)", desc: "Membuka akses ke video pembelajaran mandiri dari instruktur." },
+    { key: "kokushi-navi", label: "Kokushi Navi", desc: "Membuka akses materi PDF Kokushi Navi untuk persiapan ujian nasional." },
   ];
 
   return (
