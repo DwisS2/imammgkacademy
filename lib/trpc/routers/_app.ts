@@ -16,6 +16,7 @@ import { videoRouter } from "./video";
 import { adminVideoRouter } from "./admin_video";
 import { kokushiRouter } from "./kokushi";
 import { adminKokushiRouter } from "./admin_kokushi";
+import { theoryRouter, adminTheoryRouter } from "./theory";
 
 export const appRouter = router({
   questions: questionsRouter,
@@ -35,6 +36,8 @@ export const appRouter = router({
   adminVideo: adminVideoRouter,
   kokushi: kokushiRouter,
   adminKokushi: adminKokushiRouter,
+  theory: theoryRouter,
+  adminTheory: adminTheoryRouter,
 });
 
 export type AppRouter = typeof appRouter;

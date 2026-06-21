@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useSession } from "next-auth/react";
 import Navbar from "@/components/Navbar";
 import TheoryGames from "./TheoryGames";
+import { trpc } from "@/lib/trpc/client";
 import type {
   JlptTheoryOverviewItem,
   JlptTheoryUnitSummary,
@@ -98,7 +99,7 @@ function useAuthGate() {
   useEffect(() => {
     if (status === "loading") return;
 
-    if (!session || localStorage.getItem("isLoggedIn") !== "true") {
+    if (!session) {
       window.location.replace(`/login?next=${encodeURIComponent(pathname)}`);
       return;
     }
@@ -197,7 +198,7 @@ function KanjiDetail({ item }: { item: MigiiTheoryItem }) {
               ["Kun", item.kunyomi || "-"],
               ["On", item.onyomi || "-"],
               ["Goresan", item.strokeCount ? String(item.strokeCount) : "-"],
-              ["JLPT", item.level.replace("JLPT ", "")],
+              ["JLPT", item.level.replace("JLPT ", "").toUpperCase()],
             ].map(([label, value]) => (
               <div key={label} className="grid grid-cols-[62px_minmax(0,1fr)] gap-2 rounded-xl bg-slate-50/50 px-3 py-2.5 sm:grid-cols-[76px_minmax(0,1fr)] sm:gap-3 sm:rounded-2xl sm:px-4 sm:py-3">
                 <span className="text-xs font-black text-[#08AFA2] sm:text-sm">{label}</span>
@@ -380,7 +381,7 @@ function VocabularyKanjiCard({ kanji }: { kanji: MigiiTheoryKanjiDetail }) {
       <div className="min-w-0">
         <div className="flex items-center gap-2">
           <span className="text-2xl font-black leading-none text-slate-950">{kanji.kanji}</span>
-          {kanji.level && <span className="rounded-full bg-white px-2 py-0.5 text-[10px] font-black text-slate-500">{kanji.level.replace("JLPT ", "")}</span>}
+          {kanji.level && <span className="rounded-full bg-white px-2 py-0.5 text-[10px] font-black text-slate-500">{kanji.level.replace("JLPT ", "").toUpperCase()}</span>}
         </div>
         {kanji.meaning && <p className="mt-2 text-xs font-bold leading-relaxed text-slate-700">{kanji.meaning}</p>}
         {(kanji.kunyomi || kanji.onyomi) && (
@@ -473,6 +474,41 @@ export default function TheoryWorkspace({
   const [activeMode, setActiveMode] = useState<"theory" | "match-word" | "multiple-choice" | "speaking" | "writing" | "unit-test">("theory");
   const detailRef = useRef<HTMLElement>(null);
   const typeLabel = types.find((item) => item.id === currentType)?.label || "Teori";
+  const utils = trpc.useUtils();
+
+  const levelId = currentLevel.id as "n1" | "n2" | "n3" | "n4" | "n5";
+  const typeId = currentType as "kanji" | "javi" | "grammar";
+
+  const { data: bookmarkedIds = [] } = trpc.theory.getBookmarkedIds.useQuery(
+    { level: levelId, type: typeId },
+    { enabled: authReady }
+  );
+
+  const { data: unitProgressList = [] } = trpc.theory.getProgress.useQuery(
+    { level: levelId, type: typeId },
+    { enabled: authReady }
+  );
+
+  const completedUnits = new Set(unitProgressList.map((p) => p.unit));
+  const bookmarkedSet = new Set(bookmarkedIds);
+
+  const toggleBookmark = trpc.theory.toggleBookmark.useMutation({
+    onSuccess: () => {
+      void utils.theory.getBookmarkedIds.invalidate({ level: levelId, type: typeId });
+    },
+  });
+
+  const markUnitComplete = trpc.theory.markUnitComplete.useMutation({
+    onSuccess: () => {
+      void utils.theory.getProgress.invalidate({ level: levelId, type: typeId });
+    },
+  });
+
+  const unmarkUnitComplete = trpc.theory.unmarkUnitComplete.useMutation({
+    onSuccess: () => {
+      void utils.theory.getProgress.invalidate({ level: levelId, type: typeId });
+    },
+  });
 
   useEffect(() => {
     setActiveUnit(units[0]?.unit || 1);
@@ -578,23 +614,46 @@ export default function TheoryWorkspace({
             <section className="rounded-[28px] border border-orange-100/20 bg-white p-4 shadow-[0_15px_40px_-12px_rgba(127,64,15,0.04)]">
               <span className="px-2 text-[11px] font-black uppercase tracking-[0.18em] text-slate-400">Pelajaran</span>
               <div className="mt-3 max-h-[42vh] space-y-2 overflow-auto pr-1">
-                {units.map((unit) => (
-                  <button
-                    key={unit.unit}
-                    type="button"
-                    onClick={() => {
-                      setActiveUnit(unit.unit);
-                      setQuery("");
-                      setActiveMode("theory");
-                    }}
-                    className={`flex w-full items-center justify-between rounded-2xl px-4 py-3 text-left transition duration-200 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] cursor-pointer ${
-                      unit.unit === activeUnit ? "bg-orange-50/70 text-[#EA580C]" : "bg-slate-50/50 text-slate-700 hover:bg-slate-100/80"
-                    }`}
-                  >
-                    <span className="text-sm font-black">Pelajaran {unit.unit}</span>
-                    <span className="rounded-full bg-white px-2 py-1 text-[10px] font-black text-slate-500">{unit.total}</span>
-                  </button>
-                ))}
+                {units.map((unit) => {
+                  const isDone = completedUnits.has(unit.unit);
+                  return (
+                    <div key={unit.unit} className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setActiveUnit(unit.unit);
+                          setQuery("");
+                          setActiveMode("theory");
+                        }}
+                        className={`flex flex-1 items-center justify-between rounded-2xl px-4 py-3 text-left transition duration-200 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] cursor-pointer ${
+                          unit.unit === activeUnit ? "bg-orange-50/70 text-[#EA580C]" : "bg-slate-50/50 text-slate-700 hover:bg-slate-100/80"
+                        }`}
+                      >
+                        <span className="text-sm font-black">Pelajaran {unit.unit}</span>
+                        <span className="rounded-full bg-white px-2 py-1 text-[10px] font-black text-slate-500">{unit.total}</span>
+                      </button>
+                      <button
+                        type="button"
+                        aria-label={isDone ? "Tandai belum selesai" : "Tandai selesai"}
+                        title={isDone ? "Tandai belum selesai" : "Tandai selesai"}
+                        onClick={() => {
+                          if (isDone) {
+                            unmarkUnitComplete.mutate({ level: levelId, type: typeId, unit: unit.unit });
+                          } else {
+                            markUnitComplete.mutate({ level: levelId, type: typeId, unit: unit.unit, completedVia: "manual" });
+                          }
+                        }}
+                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl transition duration-200 active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#08AFA2] ${
+                          isDone ? "bg-[#08AFA2] text-white" : "bg-slate-100 text-slate-400 hover:bg-[#08AFA2]/10 hover:text-[#08AFA2]"
+                        }`}
+                      >
+                        <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
+                        </svg>
+                      </button>
+                    </div>
+                  );
+                })}
               </div>
             </section>
           </div>
@@ -760,13 +819,31 @@ export default function TheoryWorkspace({
                 {selectedItem && currentType === "grammar" && <GrammarDetail item={selectedItem} />}
                 {!selectedItem && <EmptyTheoryState />}
                 {selectedItem && (
-                  <Link
-                    href={`/theory/${currentLevel.id}/${currentType}`}
-                    className="mt-5 inline-flex items-center gap-2 text-xs font-black uppercase tracking-[0.12em] text-[#F97316]"
-                  >
-                    Tetap di {currentLevel.label} {typeLabel}
-                    <ArrowIcon />
-                  </Link>
+                  <div className="mt-4 flex items-center justify-between sm:mt-5">
+                    <Link
+                      href={`/theory/${currentLevel.id}/${currentType}`}
+                      className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-[0.12em] text-[#F97316]"
+                    >
+                      Tetap di {currentLevel.label} {typeLabel}
+                      <ArrowIcon />
+                    </Link>
+                    <button
+                      type="button"
+                      aria-label={bookmarkedSet.has(selectedItem.id) ? "Hapus bookmark" : "Simpan bookmark"}
+                      title={bookmarkedSet.has(selectedItem.id) ? "Hapus bookmark" : "Simpan bookmark"}
+                      onClick={() => toggleBookmark.mutate({ itemId: selectedItem.id })}
+                      className={`inline-flex h-9 items-center gap-1.5 rounded-xl px-3 text-xs font-black transition duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] ${
+                        bookmarkedSet.has(selectedItem.id)
+                          ? "bg-orange-50 text-[#F97316]"
+                          : "bg-slate-50 text-slate-500 hover:bg-orange-50 hover:text-[#F97316]"
+                      }`}
+                    >
+                      <svg className="h-4 w-4" fill={bookmarkedSet.has(selectedItem.id) ? "currentColor" : "none"} viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+                      </svg>
+                      {bookmarkedSet.has(selectedItem.id) ? "Tersimpan" : "Simpan"}
+                    </button>
+                  </div>
                 )}
               </section>
             </div>
@@ -780,6 +857,11 @@ export default function TheoryWorkspace({
                 levelLabel={currentLevel.label}
                 onBack={() => setActiveMode("theory")}
                 initialMode={activeMode as any}
+                onUnitTestComplete={(passed) => {
+                  if (passed) {
+                    markUnitComplete.mutate({ level: levelId, type: typeId, unit: activeUnit, completedVia: "unit_test" });
+                  }
+                }}
               />
             </div>
           )}

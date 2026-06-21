@@ -1,5 +1,6 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
+import postgres from "postgres";
 
 const BASE_WEB_URL = "https://jlpt.migii.net";
 const BASE_API_URL = "https://jlpt.migii.net/api";
@@ -17,6 +18,8 @@ const INCLUDE_DETAILS = process.env.MIGII_INCLUDE_DETAILS !== "false";
 const INCLUDE_AUDIO = process.env.MIGII_INCLUDE_AUDIO === "true";
 const FINAL_OUTPUT_PATH = process.env.MIGII_OUTPUT_PATH || OUTPUT_PATH;
 const REQUEST_DELAY_MS = Number(process.env.MIGII_REQUEST_DELAY_MS || "250");
+const OUTPUT_DB = process.env.MIGII_OUTPUT_DB === "true";
+const DEFAULT_DATABASE_URL = "postgresql://postgres:root@localhost:5432/kursus_jepang";
 const MAX_RETRIES = Number(process.env.MIGII_MAX_RETRIES || "4");
 const AUDIO_LINK_URL = "https://audio.eupgroup.net/audio/getLink";
 const AUDIO_BASE_URL = "https://audio.eupgroup.net/audios/";
@@ -560,6 +563,67 @@ function dedupeBy(items, keyFn) {
 const allTheory = [];
 const summary = [];
 
+let _sql = null;
+function getSql() {
+  if (!_sql) _sql = postgres(process.env.DATABASE_URL ?? DEFAULT_DATABASE_URL);
+  return _sql;
+}
+
+function buildDataJsonb(item) {
+  const {
+    id, remoteId, source, sourceUrl, level, levelNumber,
+    type, typeLabel, unit, itemId, title, reading, meaning, audioUrl,
+    ...rest
+  } = item;
+  return rest;
+}
+
+async function upsertToDb(items) {
+  const sql = getSql();
+  const BATCH_SIZE = 50;
+  let count = 0;
+  for (let i = 0; i < items.length; i += BATCH_SIZE) {
+    const batch = items.slice(i, i + BATCH_SIZE).map((item) => ({
+      id: item.id,
+      remote_id: item.remoteId ?? null,
+      source: item.source ?? "migii",
+      source_url: item.sourceUrl ?? "",
+      level: item.level,
+      level_number: item.levelNumber,
+      type: item.type,
+      type_label: item.typeLabel ?? item.type,
+      unit: item.unit,
+      item_id: item.itemId ?? null,
+      title: item.title,
+      reading: item.reading ?? null,
+      meaning: item.meaning ?? null,
+      audio_url: item.audioUrl ?? null,
+      data: JSON.stringify(buildDataJsonb(item)),
+      updated_at: new Date(),
+    }));
+    await sql`
+      INSERT INTO theory_items ${sql(batch)}
+      ON CONFLICT (id) DO UPDATE SET
+        remote_id = EXCLUDED.remote_id,
+        source_url = EXCLUDED.source_url,
+        level = EXCLUDED.level,
+        level_number = EXCLUDED.level_number,
+        type = EXCLUDED.type,
+        type_label = EXCLUDED.type_label,
+        unit = EXCLUDED.unit,
+        item_id = EXCLUDED.item_id,
+        title = EXCLUDED.title,
+        reading = EXCLUDED.reading,
+        meaning = EXCLUDED.meaning,
+        audio_url = EXCLUDED.audio_url,
+        data = EXCLUDED.data,
+        updated_at = EXCLUDED.updated_at
+    `;
+    count += batch.length;
+  }
+  return count;
+}
+
 async function saveTheory() {
   const validTheory = dedupeBy(
     allTheory.filter((item) => item.id && item.title && item.level && item.type),
@@ -568,6 +632,11 @@ async function saveTheory() {
 
   await mkdir(dirname(FINAL_OUTPUT_PATH), { recursive: true });
   await writeFile(FINAL_OUTPUT_PATH, `${JSON.stringify(validTheory, null, 2)}\n`, "utf8");
+
+  if (OUTPUT_DB) {
+    await upsertToDb(validTheory);
+  }
+
   return validTheory.length;
 }
 
@@ -600,3 +669,6 @@ for (const item of summary) {
   console.log(`- ${item.level} / ${TYPE_CONFIG[item.type].label}: ${item.units} units, ${item.total} listed items`);
 }
 console.log(`Imported ${finalCount} theory items to ${FINAL_OUTPUT_PATH}`);
+if (OUTPUT_DB) console.log(`  + upserted to database (MIGII_OUTPUT_DB=true)`);
+
+if (_sql) await _sql.end();

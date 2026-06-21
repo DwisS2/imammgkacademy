@@ -1,5 +1,3 @@
-import importedTheory from "./imported-theory.json";
-
 export type MigiiTheoryType = "kanji" | "javi" | "grammar";
 
 export interface MigiiTheoryExample {
@@ -98,17 +96,6 @@ export const jlptTheoryTypes = [
   { id: "grammar", label: "Tata Bahasa" },
 ] as const;
 
-export const jlptTheory: MigiiTheoryItem[] = (importedTheory as MigiiTheoryItem[]).filter(
-  (item) =>
-    item.id &&
-    item.source === "migii" &&
-    item.level &&
-    Number.isInteger(item.levelNumber) &&
-    item.type &&
-    item.unit &&
-    item.title
-);
-
 export const jlptTheoryLevels = [
   { id: "n5", label: "N5", levelNumber: 5 },
   { id: "n4", label: "N4", levelNumber: 4 },
@@ -129,10 +116,6 @@ export interface JlptTheoryOverviewItem {
   units: number;
 }
 
-export function getTheoryByLevelType(levelNumber: number, type: MigiiTheoryType): MigiiTheoryItem[] {
-  return jlptTheory.filter((item) => item.levelNumber === levelNumber && item.type === type);
-}
-
 export function getTheoryUnitSummaries(items: MigiiTheoryItem[]): JlptTheoryUnitSummary[] {
   const unitMap = new Map<number, number>();
 
@@ -145,10 +128,10 @@ export function getTheoryUnitSummaries(items: MigiiTheoryItem[]): JlptTheoryUnit
     .sort((a, b) => a.unit - b.unit);
 }
 
-export function getTheoryOverview(): JlptTheoryOverviewItem[] {
+export function buildTheoryOverview(items: MigiiTheoryItem[]): JlptTheoryOverviewItem[] {
   const overviewMap = new Map<string, JlptTheoryOverviewItem & { unitSet: Set<number> }>();
 
-  for (const item of jlptTheory) {
+  for (const item of items) {
     const key = `${item.levelNumber}-${item.type}`;
     const current =
       overviewMap.get(key) ||

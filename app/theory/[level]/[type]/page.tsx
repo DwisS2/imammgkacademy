@@ -1,13 +1,15 @@
 import { redirect } from "next/navigation";
 import TheoryWorkspace from "../../TheoryWorkspace";
 import {
-  getTheoryByLevelType,
-  getTheoryOverview,
-  getTheoryUnitSummaries,
   jlptTheoryLevels,
   jlptTheoryTypes,
   type MigiiTheoryType,
 } from "@/lib/jlpt/theory";
+import {
+  getTheoryItemsFromDb,
+  getTheoryUnitSummariesFromDb,
+  getTheoryOverviewFromDb,
+} from "@/lib/jlpt/theory-db";
 
 const VALID_TYPES = new Set<MigiiTheoryType>(["kanji", "javi", "grammar"]);
 
@@ -18,14 +20,7 @@ interface TheoryPageProps {
   }>;
 }
 
-export function generateStaticParams() {
-  return jlptTheoryLevels.flatMap((level) =>
-    jlptTheoryTypes.map((type) => ({
-      level: level.id,
-      type: type.id,
-    }))
-  );
-}
+export const dynamic = "force-dynamic";
 
 export default async function TheoryPage({ params }: TheoryPageProps) {
   const { level, type } = await params;
@@ -37,8 +32,11 @@ export default async function TheoryPage({ params }: TheoryPageProps) {
     redirect("/theory/n5/kanji");
   }
 
-  const items = getTheoryByLevelType(levelConfig.levelNumber, normalizedType);
-  const units = getTheoryUnitSummaries(items);
+  const [items, units, overview] = await Promise.all([
+    getTheoryItemsFromDb(levelConfig.levelNumber, normalizedType),
+    getTheoryUnitSummariesFromDb(levelConfig.levelNumber, normalizedType),
+    getTheoryOverviewFromDb(),
+  ]);
 
   if (items.length === 0 || units.length === 0) {
     redirect("/theory/n5/kanji");
@@ -48,7 +46,7 @@ export default async function TheoryPage({ params }: TheoryPageProps) {
     <TheoryWorkspace
       items={items}
       units={units}
-      overview={getTheoryOverview()}
+      overview={overview}
       levels={[...jlptTheoryLevels]}
       types={[...jlptTheoryTypes]}
       currentLevel={levelConfig}

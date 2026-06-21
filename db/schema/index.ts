@@ -25,3 +25,7 @@ export * from "./video_notes";
 export * from "./video_comments";
 export * from "./kokushi_subjects";
 export * from "./kokushi_pdfs";
+export * from "./theory_items";
+export * from "./theory_overrides";
+export * from "./theory_bookmarks";
+export * from "./theory_unit_progress";

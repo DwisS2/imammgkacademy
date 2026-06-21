@@ -11,6 +11,7 @@ interface TheoryGamesProps {
   levelLabel: string;
   onBack: () => void;
   initialMode: "match-word" | "multiple-choice" | "speaking" | "writing" | "unit-test";
+  onUnitTestComplete?: (passed: boolean) => void;
 }
 
 function SpeakerIcon() {
@@ -75,6 +76,7 @@ export default function TheoryGames({
   levelLabel,
   onBack,
   initialMode,
+  onUnitTestComplete,
 }: TheoryGamesProps) {
   const [mode, setMode] = useState(initialMode);
 
@@ -155,7 +157,7 @@ export default function TheoryGames({
           <WritingGame unitItems={unitItems} />
         )}
         {mode === "unit-test" && (
-          <UnitTestGame unitItems={unitItems} allTypeItems={allTypeItems} currentType={currentType} />
+          <UnitTestGame unitItems={unitItems} allTypeItems={allTypeItems} currentType={currentType} onComplete={onUnitTestComplete} />
         )}
       </main>
     </div>
@@ -909,10 +911,12 @@ function UnitTestGame({
   unitItems,
   allTypeItems,
   currentType,
+  onComplete,
 }: {
   unitItems: MigiiTheoryItem[];
   allTypeItems: MigiiTheoryItem[];
   currentType: "kanji" | "javi" | "grammar";
+  onComplete?: (passed: boolean) => void;
 }) {
   const [questions, setQuestions] = useState<QuizQuestion[]>([]);
   const [curIdx, setCurIdx] = useState(0);
@@ -1034,6 +1038,14 @@ function UnitTestGame({
       setShowResult(true);
     }
   };
+
+  useEffect(() => {
+    if (showResult && questions.length > 0) {
+      const passed = score / questions.length >= 0.6;
+      onComplete?.(passed);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [showResult]);
 
   if (questions.length === 0) return null;
 

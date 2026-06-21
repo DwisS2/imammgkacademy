@@ -31,6 +31,26 @@ Dokumen PDF materi belajar yang merupakan bagian dari satu KokushiSubject. Disim
 **`"kokushi-navi"` menu key**
 String yang ditambahkan ke `allowedMenus` user untuk memberikan akses ke fitur 国試ナビ. Independen dari menu key lain (`"video-learning"`, `"kaigofukushi-tryout"`).
 
+## Teori JLPT
+
+**TheoryItem**
+Satu entri materi belajar JLPT — bisa berupa Kanji, Kosakata (javi), atau Tata Bahasa (grammar). Dikelompokkan berdasarkan level JLPT (N1–N5) dan unit. Data core disimpan sebagai kolom flat di DB; data nested (contoh kalimat, makna, detail kanji) disimpan sebagai JSONB. Sumber asli dari Migii API.
+
+**TheoryType**
+Enum tiga nilai: `"kanji"` | `"javi"` | `"grammar"`. Menentukan struktur detail JSONB sebuah TheoryItem.
+
+**TheoryOverride**
+Koreksi manual yang dibuat admin terhadap field-field tertentu sebuah TheoryItem. Tidak menggantikan data asli — disimpan terpisah dan di-merge saat serve ke client. Memungkinkan koreksi tanpa re-import.
+
+**TheoryBookmark**
+Tanda bahwa seorang user menyimpan sebuah TheoryItem untuk referensi. Satu user bisa bookmark banyak item; satu item bisa di-bookmark banyak user.
+
+**TheoryUnitProgress**
+Rekaman progress user per unit dalam satu level+type combo. Status `complete` dicapai via: (a) lulus unit-test, atau (b) user manual mark. Kedua cara bisa coexist — field `completedVia` menyimpan `"unit_test"` | `"manual"`.
+
+**`"theory"` menu key**
+String yang ditambahkan ke `allowedMenus` user untuk memberikan akses ke fitur Teori JLPT. Akses juga tunduk pada `accessExpirationDate`.
+
 ## Access Control
 
 **`"video-learning"` menu key**

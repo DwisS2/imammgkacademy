@@ -30,6 +30,7 @@
     "db:seed-mogi": "npx tsx db/seed-mogi.ts",
     "db:seed-video": "node scripts/seed-video.mjs",
     "db:seed-kokushi": "node scripts/seed-kokushi-navi.mjs",
+    "db:seed-theory": "node scripts/seed-theory.mjs",
     "db:studio": "drizzle-kit studio",
     "db:generate": "drizzle-kit generate",
     "start": "next start",

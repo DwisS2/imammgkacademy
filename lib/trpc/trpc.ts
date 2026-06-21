@@ -144,4 +144,5 @@ export const videoActiveProcedure = t.procedure.use(makeMenuMiddleware("video-le
 export const mogiActiveProcedure = t.procedure.use(makeMenuMiddleware("kaigofukushi-mogi"));
 export const jlptActiveProcedure = t.procedure.use(makeMenuMiddleware("practice-test"));
 export const kokushiActiveProcedure = t.procedure.use(makeMenuMiddleware("kokushi-navi"));
+export const theoryActiveProcedure = t.procedure.use(makeMenuMiddleware("theory"));
 
