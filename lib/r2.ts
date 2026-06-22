@@ -8,8 +8,8 @@ export const r2 = new S3Client({
     secretAccessKey: process.env.R2_SECRET_ACCESS_KEY!,
   },
   // Disable automatic checksum — keeps presigned URLs clean for browser direct upload
-  requestChecksumCalculation: "when_required",
-  responseChecksumValidation: "when_required",
+  requestChecksumCalculation: "WHEN_REQUIRED",
+  responseChecksumValidation: "WHEN_REQUIRED",
 });
 
 export function r2KeyFromUrl(fileUrl: string): string | null {
