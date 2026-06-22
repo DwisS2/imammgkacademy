@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect, useRef } from "react";
 import { Document, Page, pdfjs } from "react-pdf";
 import "react-pdf/dist/Page/AnnotationLayer.css";
 import "react-pdf/dist/Page/TextLayer.css";
@@ -22,6 +22,11 @@ export default function KokushiPdfViewer({ fileUrl, title }: Props) {
   const [isLoading, setIsLoading] = useState(true);
   const [pageInput, setPageInput] = useState("1");
 
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const observerRef = useRef<IntersectionObserver | null>(null);
+  // Track latest intersection ratio per page across observer batches
+  const ratiosRef = useRef<Map<number, number>>(new Map());
+
   function onDocumentLoadSuccess({ numPages }: { numPages: number }) {
     setNumPages(numPages);
     setIsLoading(false);
@@ -33,6 +38,42 @@ export default function KokushiPdfViewer({ fileUrl, title }: Props) {
     setPageInput(String(clamped));
     document.getElementById(`pdf-page-${clamped}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
+
+  // Set up IntersectionObserver to track which page is most visible while scrolling
+  useEffect(() => {
+    if (numPages === 0) return;
+    const root = scrollContainerRef.current;
+    if (!root) return;
+
+    observerRef.current?.disconnect();
+    ratiosRef.current.clear();
+
+    observerRef.current = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const page = parseInt(entry.target.id.replace("pdf-page-", ""), 10);
+          ratiosRef.current.set(page, entry.intersectionRatio);
+        }
+        let maxRatio = 0;
+        let maxPage = 1;
+        ratiosRef.current.forEach((ratio, page) => {
+          if (ratio > maxRatio) { maxRatio = ratio; maxPage = page; }
+        });
+        if (maxRatio > 0) {
+          setCurrentPage(maxPage);
+          setPageInput(String(maxPage));
+        }
+      },
+      { root, threshold: [0, 0.25, 0.5, 0.75, 1.0] }
+    );
+
+    for (let i = 1; i <= numPages; i++) {
+      const el = document.getElementById(`pdf-page-${i}`);
+      if (el) observerRef.current.observe(el);
+    }
+
+    return () => observerRef.current?.disconnect();
+  }, [numPages]);
 
   const handleZoomIn = useCallback(() => setScale((s) => Math.min(s + 0.2, 3)), []);
   const handleZoomOut = useCallback(() => setScale((s) => Math.max(s - 0.2, 0.6)), []);
@@ -133,7 +174,7 @@ export default function KokushiPdfViewer({ fileUrl, title }: Props) {
       </div>
 
       {/* ── PDF Canvas ───────────────────────────────────────────── */}
-      <div className="flex-grow overflow-y-auto overflow-x-auto bg-[#1a1a2e]">
+      <div ref={scrollContainerRef} className="flex-grow overflow-y-auto overflow-x-auto bg-[#1a1a2e]">
         <div className="flex flex-col items-center gap-4 py-6 px-4">
 
           {isLoading && (
@@ -153,7 +194,6 @@ export default function KokushiPdfViewer({ fileUrl, title }: Props) {
             loading={null}
             className="flex flex-col items-center gap-4"
           >
-            {/* M-5: virtualized rendering — only pages within ±2 of current page are mounted */}
             {Array.from({ length: numPages }, (_, i) => {
               const page = i + 1;
               const isNear = Math.abs(page - currentPage) <= 2;
