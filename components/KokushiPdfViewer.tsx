@@ -18,7 +18,8 @@ type Props = {
 export default function KokushiPdfViewer({ fileUrl, title }: Props) {
   const [numPages, setNumPages] = useState<number>(0);
   const [currentPage, setCurrentPage] = useState(1);
-  const [scale, setScale] = useState(1.2);
+  const [userScale, setUserScale] = useState(1.0);
+  const [containerWidth, setContainerWidth] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
   const [pageInput, setPageInput] = useState("1");
 
@@ -26,6 +27,20 @@ export default function KokushiPdfViewer({ fileUrl, title }: Props) {
   const observerRef = useRef<IntersectionObserver | null>(null);
   // Track latest intersection ratio per page across observer batches
   const ratiosRef = useRef<Map<number, number>>(new Map());
+
+  // Measure container width so PDF always fits the viewport at 100% zoom
+  useEffect(() => {
+    const el = scrollContainerRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver((entries) => {
+      for (const entry of entries) setContainerWidth(entry.contentRect.width);
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  // pageWidth = available width × user zoom; 32px padding accounts for py/px gutters
+  const pageWidth = containerWidth > 0 ? Math.max(80, (containerWidth - 32) * userScale) : 0;
 
   function onDocumentLoadSuccess({ numPages }: { numPages: number }) {
     setNumPages(numPages);
@@ -75,9 +90,9 @@ export default function KokushiPdfViewer({ fileUrl, title }: Props) {
     return () => observerRef.current?.disconnect();
   }, [numPages]);
 
-  const handleZoomIn = useCallback(() => setScale((s) => Math.min(s + 0.2, 3)), []);
-  const handleZoomOut = useCallback(() => setScale((s) => Math.max(s - 0.2, 0.6)), []);
-  const handleZoomReset = useCallback(() => setScale(1.2), []);
+  const handleZoomIn = useCallback(() => setUserScale((s: number) => Math.min(s + 0.2, 3)), []);
+  const handleZoomOut = useCallback(() => setUserScale((s: number) => Math.max(s - 0.2, 0.3)), []);
+  const handleZoomReset = useCallback(() => setUserScale(1.0), []);
 
   function handlePageInputKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
     if (e.key === "Enter") {
@@ -143,7 +158,7 @@ export default function KokushiPdfViewer({ fileUrl, title }: Props) {
         <div className="flex items-center gap-1.5">
           <button
             onClick={handleZoomOut}
-            disabled={scale <= 0.6}
+            disabled={userScale <= 0.3}
             className="h-7 w-7 rounded-lg bg-white/5 hover:bg-white/10 disabled:opacity-30 flex items-center justify-center text-white/70 hover:text-white transition-all duration-150 cursor-pointer disabled:cursor-not-allowed"
             aria-label="Perkecil"
           >
@@ -157,12 +172,12 @@ export default function KokushiPdfViewer({ fileUrl, title }: Props) {
             className="h-7 px-2.5 rounded-lg bg-white/5 hover:bg-white/10 text-[10px] font-black text-white/60 hover:text-white transition-all duration-150 cursor-pointer tabular-nums min-w-[44px] text-center"
             aria-label="Reset zoom"
           >
-            {Math.round(scale * 100)}%
+            {Math.round(userScale * 100)}%
           </button>
 
           <button
             onClick={handleZoomIn}
-            disabled={scale >= 3}
+            disabled={userScale >= 3}
             className="h-7 w-7 rounded-lg bg-white/5 hover:bg-white/10 disabled:opacity-30 flex items-center justify-center text-white/70 hover:text-white transition-all duration-150 cursor-pointer disabled:cursor-not-allowed"
             aria-label="Perbesar"
           >
@@ -197,17 +212,23 @@ export default function KokushiPdfViewer({ fileUrl, title }: Props) {
             {Array.from({ length: numPages }, (_, i) => {
               const page = i + 1;
               const isNear = Math.abs(page - currentPage) <= 2;
+              // Placeholder height uses A4 ratio (1.414) so scroll estimation is accurate
+              const placeholderHeight = pageWidth > 0 ? pageWidth * 1.414 : 800;
               return (
                 <div
                   key={page}
                   id={`pdf-page-${page}`}
                   className="shadow-[0_4px_32px_rgba(0,0,0,0.4)] rounded-sm overflow-hidden"
-                  style={isNear ? undefined : { minHeight: "1056px", width: "816px", background: "#1a1a2e" }}
+                  style={
+                    isNear && pageWidth > 0
+                      ? undefined
+                      : { minHeight: placeholderHeight, width: pageWidth || "100%", background: "#1a1a2e" }
+                  }
                 >
-                  {isNear && (
+                  {isNear && pageWidth > 0 && (
                     <Page
                       pageNumber={page}
-                      scale={scale}
+                      width={pageWidth}
                       renderTextLayer={true}
                       renderAnnotationLayer={true}
                       onRenderSuccess={() => {
