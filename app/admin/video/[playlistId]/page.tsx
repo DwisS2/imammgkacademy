@@ -91,16 +91,25 @@ export default function AdminVideoPlaylistPage({ params }: { params: Promise<{ p
     if (file.size > 20 * 1024 * 1024) { alert("Ukuran file maksimal 20MB"); return; }
 
     setUploadingPdf(true);
-    const fd = new FormData();
-    fd.append("file", file);
     try {
-      const res = await fetch("/api/upload/pdf", { method: "POST", body: fd });
-      const json = await res.json();
-      if (json.url) {
-        setForm((f) => ({ ...f, attachmentUrl: json.url, attachmentName: file.name }));
-      } else {
-        alert(json.error || "Gagal upload");
-      }
+      // 1. Get presigned URL from server
+      const presignRes = await fetch("/api/upload/presign-pdf", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ size: file.size, folder: "admin/attachments" }),
+      });
+      const presignJson = await presignRes.json();
+      if (!presignRes.ok) { alert(presignJson.error || "Gagal mendapatkan upload URL"); return; }
+
+      // 2. Upload directly from browser to R2 (no VPS bottleneck)
+      const putRes = await fetch(presignJson.uploadUrl, {
+        method: "PUT",
+        headers: { "Content-Type": "application/pdf" },
+        body: file,
+      });
+      if (!putRes.ok) { alert("Upload ke storage gagal"); return; }
+
+      setForm((f) => ({ ...f, attachmentUrl: presignJson.publicUrl, attachmentName: file.name }));
     } finally {
       setUploadingPdf(false);
     }

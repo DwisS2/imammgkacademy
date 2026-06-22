@@ -188,12 +188,24 @@ export default function AdminKokushiSubjectPage({
     setIsUploading(true);
     setUploadError("");
     try {
-      const fd = new FormData();
-      fd.append("file", file);
-      const res = await fetch("/api/upload/pdf", { method: "POST", body: fd });
-      const json = await res.json();
-      if (!res.ok) throw new Error(json.error ?? "Upload gagal");
-      setForm((f) => ({ ...f, fileUrl: json.url, fileName: file.name }));
+      // 1. Get presigned URL from server
+      const presignRes = await fetch("/api/upload/presign-pdf", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ size: file.size, folder: "admin/attachments" }),
+      });
+      const presignJson = await presignRes.json();
+      if (!presignRes.ok) throw new Error(presignJson.error ?? "Gagal mendapatkan upload URL");
+
+      // 2. Upload directly from browser to R2 (no VPS bottleneck)
+      const putRes = await fetch(presignJson.uploadUrl, {
+        method: "PUT",
+        headers: { "Content-Type": "application/pdf" },
+        body: file,
+      });
+      if (!putRes.ok) throw new Error("Upload ke storage gagal");
+
+      setForm((f) => ({ ...f, fileUrl: presignJson.publicUrl, fileName: file.name }));
     } catch (err: any) {
       setUploadError(err.message);
     } finally {
