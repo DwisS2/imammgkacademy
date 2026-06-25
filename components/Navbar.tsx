@@ -239,6 +239,20 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
             </Link>
           )}
 
+          {/* Flashcard — hanya untuk user yang login */}
+          {isLoggedIn && (
+            <Link
+              href="/flashcards"
+              className={`rounded-full px-4 py-2.5 transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] ${
+                pathname.startsWith("/flashcards")
+                  ? "bg-[#F97316] text-white shadow-[0_10px_22px_rgba(249,115,22,0.18)]"
+                  : solid ? "hover:bg-orange-50 hover:text-[#EA580C]" : "hover:bg-white/15 hover:text-white"
+              }`}
+            >
+              Flashcard
+            </Link>
+          )}
+
           {/* 国試ナビ — hanya untuk user yang punya akses */}
           {hasKokushiNavi && (
             <Link
@@ -365,6 +379,11 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
             {isLoggedIn && (
               <Link href="/video" onClick={() => setMobileMenuOpen(false)} className={`rounded-2xl px-4 py-3 text-sm font-black uppercase tracking-[0.08em] transition-all active:scale-98 ${pathname.startsWith("/video") ? "bg-[#F97316] text-white" : "bg-white text-slate-800 hover:bg-orange-50"}`}>
                 Video Belajar
+              </Link>
+            )}
+            {isLoggedIn && (
+              <Link href="/flashcards" onClick={() => setMobileMenuOpen(false)} className={`rounded-2xl px-4 py-3 text-sm font-black uppercase tracking-[0.08em] transition-all active:scale-98 ${pathname.startsWith("/flashcards") ? "bg-[#F97316] text-white" : "bg-white text-slate-800 hover:bg-orange-50"}`}>
+                Flashcard
               </Link>
             )}
             {hasKokushiNavi && (

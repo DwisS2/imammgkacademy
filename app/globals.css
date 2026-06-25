@@ -336,6 +336,29 @@ body {
   animation: modal-panel-in 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+/* Flashcard 3D flip */
+.flashcard-scene {
+  perspective: 1400px;
+}
+
+.flashcard-card {
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.flashcard-card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flashcard-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flashcard-back {
+  transform: rotateY(180deg);
+}
+
 /* Tiptap preview styles (Bilingual Rich Text rendering) */
 .tiptap-preview p {
   margin-bottom: 0.5rem;

@@ -29,3 +29,5 @@ export * from "./theory_items";
 export * from "./theory_overrides";
 export * from "./theory_bookmarks";
 export * from "./theory_unit_progress";
+export * from "./flashcard_sets";
+export * from "./flashcard_cards";

@@ -20,7 +20,7 @@ export default defineConfig({
     video: "retain-on-failure",
   },
   webServer: {
-    command: `npm run db:seed-video && npm run dev -- --hostname localhost --port ${PORT}`,
+    command: `npm run db:seed-video && npm run db:seed-flashcards && npm run dev -- --hostname localhost --port ${PORT}`,
     url: baseURL,
     reuseExistingServer: false,
     timeout: 120_000,
