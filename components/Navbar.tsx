@@ -225,47 +225,38 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
             )}
           </div>
 
-          {/* Video Belajar — hanya untuk user yang login */}
-          {isLoggedIn && (
-            <Link
-              href="/video"
-              className={`rounded-full px-4 py-2.5 transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] ${
-                pathname.startsWith("/video")
-                  ? "bg-[#F97316] text-white shadow-[0_10px_22px_rgba(249,115,22,0.18)]"
-                  : solid ? "hover:bg-orange-50 hover:text-[#EA580C]" : "hover:bg-white/15 hover:text-white"
-              }`}
-            >
-              Video
-            </Link>
-          )}
+          <Link
+            href="/video"
+            className={`rounded-full px-4 py-2.5 transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] ${
+              pathname.startsWith("/video")
+                ? "bg-[#F97316] text-white shadow-[0_10px_22px_rgba(249,115,22,0.18)]"
+                : solid ? "hover:bg-orange-50 hover:text-[#EA580C]" : "hover:bg-white/15 hover:text-white"
+            }`}
+          >
+            Video
+          </Link>
 
-          {/* Flashcard — hanya untuk user yang login */}
-          {isLoggedIn && (
-            <Link
-              href="/flashcards"
-              className={`rounded-full px-4 py-2.5 transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] ${
-                pathname.startsWith("/flashcards")
-                  ? "bg-[#F97316] text-white shadow-[0_10px_22px_rgba(249,115,22,0.18)]"
-                  : solid ? "hover:bg-orange-50 hover:text-[#EA580C]" : "hover:bg-white/15 hover:text-white"
-              }`}
-            >
-              Flashcard
-            </Link>
-          )}
+          <Link
+            href="/flashcards"
+            className={`rounded-full px-4 py-2.5 transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] ${
+              pathname.startsWith("/flashcards")
+                ? "bg-[#F97316] text-white shadow-[0_10px_22px_rgba(249,115,22,0.18)]"
+                : solid ? "hover:bg-orange-50 hover:text-[#EA580C]" : "hover:bg-white/15 hover:text-white"
+            }`}
+          >
+            Flashcard
+          </Link>
 
-          {/* 国試ナビ — hanya untuk user yang punya akses */}
-          {hasKokushiNavi && (
-            <Link
-              href="/kokushi-navi"
-              className={`rounded-full px-4 py-2.5 transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] ${
-                pathname.startsWith("/kokushi-navi")
-                  ? "bg-[#F97316] text-white shadow-[0_10px_22px_rgba(249,115,22,0.18)]"
-                  : solid ? "hover:bg-orange-50 hover:text-[#EA580C]" : "hover:bg-white/15 hover:text-white"
-              }`}
-            >
-              国試ナビ
-            </Link>
-          )}
+          <Link
+            href="/kokushi-navi"
+            className={`rounded-full px-4 py-2.5 transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] ${
+              pathname.startsWith("/kokushi-navi")
+                ? "bg-[#F97316] text-white shadow-[0_10px_22px_rgba(249,115,22,0.18)]"
+                : solid ? "hover:bg-orange-50 hover:text-[#EA580C]" : "hover:bg-white/15 hover:text-white"
+            }`}
+          >
+            国試ナビ
+          </Link>
 
           {/* Tentang Kami */}
           <Link
@@ -376,21 +367,15 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
                 ))}
               </div>
             </div>
-            {isLoggedIn && (
-              <Link href="/video" onClick={() => setMobileMenuOpen(false)} className={`rounded-2xl px-4 py-3 text-sm font-black uppercase tracking-[0.08em] transition-all active:scale-98 ${pathname.startsWith("/video") ? "bg-[#F97316] text-white" : "bg-white text-slate-800 hover:bg-orange-50"}`}>
-                Video Belajar
-              </Link>
-            )}
-            {isLoggedIn && (
-              <Link href="/flashcards" onClick={() => setMobileMenuOpen(false)} className={`rounded-2xl px-4 py-3 text-sm font-black uppercase tracking-[0.08em] transition-all active:scale-98 ${pathname.startsWith("/flashcards") ? "bg-[#F97316] text-white" : "bg-white text-slate-800 hover:bg-orange-50"}`}>
-                Flashcard
-              </Link>
-            )}
-            {hasKokushiNavi && (
-              <Link href="/kokushi-navi" onClick={() => setMobileMenuOpen(false)} className={`rounded-2xl px-4 py-3 text-sm font-black uppercase tracking-[0.08em] transition-all active:scale-98 ${pathname.startsWith("/kokushi-navi") ? "bg-[#F97316] text-white" : "bg-white text-slate-800 hover:bg-orange-50"}`}>
-                国試ナビ
-              </Link>
-            )}
+            <Link href="/video" onClick={() => setMobileMenuOpen(false)} className={`rounded-2xl px-4 py-3 text-sm font-black uppercase tracking-[0.08em] transition-all active:scale-98 ${pathname.startsWith("/video") ? "bg-[#F97316] text-white" : "bg-white text-slate-800 hover:bg-orange-50"}`}>
+              Video Belajar
+            </Link>
+            <Link href="/flashcards" onClick={() => setMobileMenuOpen(false)} className={`rounded-2xl px-4 py-3 text-sm font-black uppercase tracking-[0.08em] transition-all active:scale-98 ${pathname.startsWith("/flashcards") ? "bg-[#F97316] text-white" : "bg-white text-slate-800 hover:bg-orange-50"}`}>
+              Flashcard
+            </Link>
+            <Link href="/kokushi-navi" onClick={() => setMobileMenuOpen(false)} className={`rounded-2xl px-4 py-3 text-sm font-black uppercase tracking-[0.08em] transition-all active:scale-98 ${pathname.startsWith("/kokushi-navi") ? "bg-[#F97316] text-white" : "bg-white text-slate-800 hover:bg-orange-50"}`}>
+              国試ナビ
+            </Link>
             <Link href="/tentang-kami" onClick={() => setMobileMenuOpen(false)} className={`rounded-2xl px-4 py-3 text-sm font-black uppercase tracking-[0.08em] transition-all active:scale-98 ${pathname === "/tentang-kami" ? "bg-[#F97316] text-white" : "bg-white text-slate-800 hover:bg-orange-50"}`}>
               Tentang Kami
             </Link>
