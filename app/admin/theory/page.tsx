@@ -1,7 +1,19 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import dynamic from "next/dynamic";
 import { trpc } from "@/lib/trpc/client";
+
+const TiptapEditor = dynamic(() => import("@/components/admin/TiptapEditor"), {
+  ssr: false,
+  loading: () => (
+    <div className="h-[200px] flex items-center justify-center bg-slate-50/50 rounded-2xl border border-slate-100 animate-pulse">
+      <span className="text-[10px] font-black uppercase tracking-wider text-slate-400">
+        Memuat Editor...
+      </span>
+    </div>
+  ),
+});
 
 // ── Constants ──────────────────────────────────────────────────────────────
 
@@ -415,13 +427,13 @@ function GrammarFormSection({
     <>
       <SectionTitle>Data Tata Bahasa</SectionTitle>
       <Field label="Title HTML (pola)">
-        <textarea className={textareaCls} rows={2} value={form.titleHtml} onChange={(e) => set({ titleHtml: e.target.value })} placeholder="〜ている" />
+        <TiptapEditor value={form.titleHtml} onChange={(val) => set({ titleHtml: val })} enableImageUpload={false} placeholder="〜ている" />
       </Field>
       <Field label="Struktur HTML">
-        <textarea className={textareaCls} rows={3} value={form.structureHtml} onChange={(e) => set({ structureHtml: e.target.value })} placeholder="<p>V-て + いる</p>" />
+        <TiptapEditor value={form.structureHtml} onChange={(val) => set({ structureHtml: val })} enableImageUpload={false} placeholder="<p>V-て + いる</p>" />
       </Field>
       <Field label="Keterangan (About HTML)">
-        <textarea className={textareaCls} rows={4} value={form.aboutHtml} onChange={(e) => set({ aboutHtml: e.target.value })} placeholder="<p>Digunakan untuk...</p>" />
+        <TiptapEditor value={form.aboutHtml} onChange={(val) => set({ aboutHtml: val })} enableImageUpload={false} placeholder="<p>Digunakan untuk...</p>" />
       </Field>
       <SectionTitle>Contoh Kalimat</SectionTitle>
       <ArraySection
