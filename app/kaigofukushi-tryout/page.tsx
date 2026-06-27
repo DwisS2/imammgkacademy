@@ -4,6 +4,7 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import Navbar from "@/components/Navbar";
@@ -21,6 +22,7 @@ type CatalogMode = "year" | "subject";
 export default function KaigofukushiTryoutPage() {
   const { data: session, status } = useSession();
   const router = useRouter();
+  const isGuest = status === "unauthenticated";
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [mode, setMode] = useState<CatalogMode>("year");
   const [selectionOpen, setSelectionOpen] = useState(false);
@@ -90,6 +92,7 @@ export default function KaigofukushiTryoutPage() {
 
   useEffect(() => {
     if (status === "loading") return;
+    if (isGuest) return;
 
     const isLoggedIn = localStorage.getItem("isLoggedIn");
     if (isLoggedIn !== "true" || !session) {
@@ -110,7 +113,7 @@ export default function KaigofukushiTryoutPage() {
     }
 
     setIsAuthenticated(true);
-  }, [router, session, status]);
+  }, [router, session, status, isGuest]);
 
   const totalQuestions = useMemo(
     () => kaigoYears.reduce((sum, item) => sum + (item.count || 0), 0),
@@ -187,6 +190,82 @@ export default function KaigofukushiTryoutPage() {
       questionIds: selectedQuestionIds,
     });
   };
+
+  if (status === "loading") {
+    return (
+      <div className="min-h-screen bg-[#fffaf5] flex items-center justify-center font-sans">
+        <span className="text-xs font-black uppercase tracking-widest text-[#F97316] animate-pulse">
+          Memeriksa autentikasi...
+        </span>
+      </div>
+    );
+  }
+
+  if (isGuest) {
+    return (
+      <div className="min-h-screen bg-[#fffaf5] flex flex-col font-sans text-slate-900 relative">
+        <div className="absolute inset-0 bg-gradient-to-tr from-[#F97316]/5 to-amber-500/[0.02] pointer-events-none z-0" />
+        <Navbar />
+        <main className="flex-grow w-full max-w-7xl mx-auto px-3 sm:px-6 pt-20 sm:pt-24 pb-10 sm:pb-14 z-10">
+          <div className="mb-4 flex items-center gap-3 rounded-2xl border border-orange-100 bg-orange-50/60 px-4 py-3">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4 text-[#F97316] shrink-0">
+              <circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" />
+            </svg>
+            <p className="text-xs font-bold text-slate-700">
+              <span className="font-black text-[#F97316]">Mode Percobaan</span> — Coba 5 soal gratis tanpa login. <Link href="/register" className="underline text-[#F97316] font-black">Daftar</Link> untuk akses penuh.
+            </p>
+          </div>
+
+          <section className="relative overflow-hidden rounded-[28px] border border-orange-100/40 bg-[#fff8ef] shadow-[0_8px_30px_rgba(127,64,15,0.02)]">
+            <div className="absolute inset-x-0 top-0 h-1 bg-[#F97316]" />
+            <div className="grid grid-cols-1 gap-4 px-4 py-5 sm:px-7 sm:py-7 lg:grid-cols-[1fr_330px] lg:items-end">
+              <div className="relative z-10 max-w-3xl">
+                <div className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-[10px] font-black uppercase tracking-[0.18em] text-[#F97316] shadow-sm ring-1 ring-orange-100/50">
+                  <span className="h-2 w-2 rounded-full bg-[#F97316]" />
+                  過去問
+                </div>
+                <h1 className="mt-4 text-[1.85rem] leading-[1.05] sm:text-5xl sm:leading-[1.02] font-black tracking-tight text-slate-950">
+                  Latihan ujian kaigo yang lebih ringan dibuka setiap hari.
+                </h1>
+                <p className="mt-3 max-w-2xl text-[13px] sm:text-[15px] font-bold leading-6 sm:leading-7 text-slate-600">
+                  Coba 5 soal gratis sekarang. Daftar untuk akses ke ribuan soal latihan kaigofukushishi.
+                </p>
+                <div className="mt-6 flex flex-col sm:flex-row gap-3">
+                  <Link
+                    href="/kaigofukushi-tryout/quiz"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#F97316] px-6 py-3.5 text-sm font-black text-white shadow-sm hover:bg-[#EA580C] active:scale-[0.98] transition-all"
+                  >
+                    Coba 5 Soal Gratis →
+                  </Link>
+                  <Link
+                    href="/register"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-orange-200 bg-white px-6 py-3.5 text-sm font-black text-[#F97316] hover:bg-orange-50 active:scale-[0.98] transition-all"
+                  >
+                    Daftar Sekarang
+                  </Link>
+                </div>
+              </div>
+              <div className="relative min-h-[170px] overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-orange-100/50 sm:min-h-[230px] lg:min-h-[280px]">
+                <div className="absolute left-4 top-4 z-10 rounded-2xl bg-slate-950 px-3 py-2 text-white shadow-sm">
+                  <p className="text-[9px] font-black uppercase tracking-widest text-orange-200">Mode belajar</p>
+                  <p className="mt-1 text-xs font-black">Furigana ON/OFF</p>
+                </div>
+                <Image
+                  src="/images/kaigo/kaigo-study-mascot.png"
+                  alt="Maskot belajar kaigofukushishi"
+                  width={330}
+                  height={330}
+                  priority
+                  className="absolute bottom-[-18px] right-[-10px] h-[210px] w-auto object-contain sm:h-[285px] lg:h-[330px]"
+                />
+              </div>
+            </div>
+          </section>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
 
   if (!isAuthenticated || isLoadingYears || isLoadingSubjects) {
     return (

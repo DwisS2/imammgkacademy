@@ -1,4 +1,4 @@
-import { router, kokushiActiveProcedure } from "../trpc";
+import { router, publicProcedure, kokushiActiveProcedure } from "../trpc";
 import { kokushiSubjects } from "@/db/schema/kokushi_subjects";
 import { kokushiPdfs } from "@/db/schema/kokushi_pdfs";
 import { eq, asc, and, count, sql } from "drizzle-orm";
@@ -85,5 +85,51 @@ export const kokushiRouter = router({
       }
 
       return pdf;
+    }),
+
+  guestListSubjects: publicProcedure.query(async ({ ctx }) => {
+    const rows = await ctx.db
+      .select({
+        ...getTableColumns(kokushiSubjects),
+        pdfCount: sql<number>`COUNT(${kokushiPdfs.id})::int`,
+      })
+      .from(kokushiSubjects)
+      .leftJoin(
+        kokushiPdfs,
+        and(
+          eq(kokushiPdfs.subjectId, kokushiSubjects.id),
+          eq(kokushiPdfs.status, "published")
+        )
+      )
+      .where(eq(kokushiSubjects.status, "published"))
+      .groupBy(kokushiSubjects.id)
+      .orderBy(asc(kokushiSubjects.orderIndex), asc(kokushiSubjects.createdAt));
+
+    return rows;
+  }),
+
+  guestGetSubject: publicProcedure
+    .input(z.object({ subjectId: z.string().uuid() }))
+    .query(async ({ ctx, input }) => {
+      const [subject] = await ctx.db
+        .select()
+        .from(kokushiSubjects)
+        .where(eq(kokushiSubjects.id, input.subjectId))
+        .limit(1);
+
+      if (!subject || subject.status !== "published") {
+        throw new TRPCError({ code: "NOT_FOUND", message: "Bidang tidak ditemukan" });
+      }
+
+      const pdfs = await ctx.db
+        .select(PDF_COLS)
+        .from(kokushiPdfs)
+        .where(and(
+          eq(kokushiPdfs.subjectId, input.subjectId),
+          eq(kokushiPdfs.status, "published")
+        ))
+        .orderBy(asc(kokushiPdfs.orderIndex), asc(kokushiPdfs.createdAt));
+
+      return { ...subject, pdfs };
     }),
 });

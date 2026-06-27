@@ -1,4 +1,4 @@
-import { router, jlptActiveProcedure } from "../trpc";
+import { router, publicProcedure, jlptActiveProcedure } from "../trpc";
 import { jlptQuestions } from "@/db/schema/jlpt_questions";
 import { eq, and, inArray } from "drizzle-orm";
 import { z } from "zod";
@@ -84,5 +84,35 @@ export const jlptQuestionsRouter = router({
         .groupBy(jlptQuestions.section);
 
       return result.map((r) => r.section);
+    }),
+
+  guestList: publicProcedure
+    .input(
+      z.object({
+        level: z.string().optional(),
+        section: z.string().optional(),
+      }).optional()
+    )
+    .query(async ({ ctx, input }) => {
+      const conditions = [eq(jlptQuestions.status, "published")];
+
+      if (input?.level) {
+        conditions.push(eq(jlptQuestions.level, input.level));
+      }
+      if (input?.section) {
+        conditions.push(eq(jlptQuestions.section, input.section));
+      }
+
+      const result = await ctx.db
+        .select()
+        .from(jlptQuestions)
+        .where(and(...conditions))
+        .limit(5);
+
+      return result.map((q) => ({
+        ...q,
+        correctAnswer: "",
+        explanation: "",
+      }));
     }),
 });

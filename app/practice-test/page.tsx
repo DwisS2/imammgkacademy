@@ -12,6 +12,7 @@ import { trpc } from "@/lib/trpc/client";
 export default function PracticeTestPage() {
   const { data: session, status } = useSession();
   const router = useRouter();
+  const isGuest = status === "unauthenticated";
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [userEmail, setUserEmail] = useState("");
 
@@ -101,6 +102,7 @@ export default function PracticeTestPage() {
   // Authenticate
   useEffect(() => {
     if (status === "loading") return;
+    if (isGuest) return;
 
     const isLoggedIn = localStorage.getItem("isLoggedIn");
     if (isLoggedIn !== "true" || !session) {
@@ -122,7 +124,7 @@ export default function PracticeTestPage() {
 
     setIsAuthenticated(true);
     setUserEmail(localStorage.getItem("userEmail") || "user@domain.com");
-  }, [router, session, status]);
+  }, [router, session, status, isGuest]);
 
   // Auto-select all sections when loaded
   useEffect(() => {
@@ -130,6 +132,72 @@ export default function PracticeTestPage() {
       setPrepSections(sectionsList.map(s => s.id));
     }
   }, [sectionsList, prepLevel]);
+
+  if (status === "loading") {
+    return (
+      <div className="min-h-screen bg-[#fffaf5] flex items-center justify-center font-sans">
+        <div className="flex flex-col items-center gap-3">
+          <svg className="animate-spin h-8 w-8 text-[#F97316]" fill="none" viewBox="0 0 24 24">
+            <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+            <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+          </svg>
+          <span className="text-xs font-bold text-slate-500">Memeriksa autentikasi...</span>
+        </div>
+      </div>
+    );
+  }
+
+  if (isGuest) {
+    return (
+      <>
+        <Navbar />
+        <div className="min-h-screen bg-[#fffaf5] flex flex-col font-sans pt-20 sm:pt-24 pb-16">
+          <div className="w-full max-w-4xl mx-auto px-4 sm:px-6">
+            <div className="mb-4 flex items-center gap-3 rounded-2xl border border-orange-100 bg-orange-50/60 px-4 py-3">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4 text-[#F97316] shrink-0">
+                <circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" />
+              </svg>
+              <p className="text-xs font-bold text-slate-700">
+                <span className="font-black text-[#F97316]">Mode Percobaan</span> — Coba 5 soal JLPT gratis tanpa login. <Link href="/register" className="underline text-[#F97316] font-black">Daftar</Link> untuk akses penuh.
+              </p>
+            </div>
+
+            <div className="rounded-3xl border border-orange-100/40 bg-white p-6 sm:p-8 shadow-sm">
+              <div className="flex items-center gap-3 mb-5">
+                <div className="h-12 w-12 rounded-2xl bg-orange-50 flex items-center justify-center text-[#F97316] shrink-0">
+                  <svg className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                  </svg>
+                </div>
+                <div>
+                  <h1 className="text-xl font-black text-slate-900">Latihan JLPT</h1>
+                  <p className="text-xs font-semibold text-slate-500">Soal latihan resmi JLPT multi-level</p>
+                </div>
+              </div>
+              <p className="text-sm font-semibold text-slate-600 leading-relaxed mb-6">
+                Coba 5 soal JLPT gratis sekarang. Daftar untuk akses ke ratusan soal latihan per level (N5–N1).
+              </p>
+              <div className="flex flex-col sm:flex-row gap-3">
+                <Link
+                  href="/practice-test/quiz"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#F97316] px-6 py-3.5 text-sm font-black text-white shadow-sm hover:bg-[#EA580C] active:scale-[0.98] transition-all"
+                >
+                  Coba 5 Soal Gratis →
+                </Link>
+                <Link
+                  href="/register"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-orange-200 bg-white px-6 py-3.5 text-sm font-black text-[#F97316] hover:bg-orange-50 active:scale-[0.98] transition-all"
+                >
+                  Daftar Sekarang
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+        <Footer />
+      </>
+    );
+  }
 
   if (!isAuthenticated) {
     return (

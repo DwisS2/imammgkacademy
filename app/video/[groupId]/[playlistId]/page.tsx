@@ -2,12 +2,11 @@
 
 import { use } from "react";
 import { useSession } from "next-auth/react";
-import { useRouter } from "next/navigation";
-import { useEffect } from "react";
 import { trpc } from "@/lib/trpc/client";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import GuestBlurOverlay from "@/components/GuestBlurOverlay";
 
 function VideoItemSkeleton() {
   return (
@@ -25,16 +24,20 @@ function VideoItemSkeleton() {
 export default function PlaylistPage({ params }: { params: Promise<{ groupId: string; playlistId: string }> }) {
   const { groupId, playlistId } = use(params);
   const { status } = useSession();
-  const router = useRouter();
+  const isGuest = status === "unauthenticated";
 
-  useEffect(() => {
-    if (status === "unauthenticated") router.replace("/login");
-  }, [status, router]);
-
-  const { data, isLoading } = trpc.video.getPlaylist.useQuery(
+  const { data: authData, isLoading: isLoadingAuth } = trpc.video.getPlaylist.useQuery(
     { playlistId },
     { enabled: status === "authenticated" }
   );
+
+  const { data: guestData, isLoading: isLoadingGuest } = trpc.video.guestGetPlaylist.useQuery(
+    { playlistId },
+    { enabled: isGuest }
+  );
+
+  const data = isGuest ? guestData : authData;
+  const isLoading = isGuest ? isLoadingGuest : isLoadingAuth;
 
   if (status === "loading") {
     return (
@@ -130,11 +133,13 @@ export default function PlaylistPage({ params }: { params: Promise<{ groupId: st
               const mockDurations = ["10:15", "12:40", "09:30", "15:20", "08:45", "11:10"];
               const videoDuration = mockDurations[i % mockDurations.length];
               const displayTitle = v.title.match(/^\d+/) ? v.title : `${String(i + 1).padStart(2, "0")} - ${v.title}`;
+              const isLocked = isGuest && (v as any).isLocked === true;
 
-              return (
+              const videoCard = (
                 <Link
                   key={v.id}
-                  href={`/video/${groupId}/${playlistId}/${v.id}`}
+                  href={isLocked ? "#" : `/video/${groupId}/${playlistId}/${v.id}`}
+                  onClick={isLocked ? (e) => e.preventDefault() : undefined}
                   className="group flex items-center justify-between gap-4 rounded-3xl p-5 border border-slate-100/50 hover:border-orange-100 hover:shadow-[0_8px_30px_rgba(249,115,22,0.04)] transition-all duration-300 bg-white"
                 >
                   <div className="flex flex-1 gap-4 items-center min-w-0">
@@ -175,6 +180,12 @@ export default function PlaylistPage({ params }: { params: Promise<{ groupId: st
                     </svg>
                   </div>
                 </Link>
+              );
+
+              return (
+                <GuestBlurOverlay key={v.id} isLocked={isLocked} featureName="1 video gratis">
+                  {videoCard}
+                </GuestBlurOverlay>
               );
             })
           )}

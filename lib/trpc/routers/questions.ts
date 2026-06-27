@@ -1,4 +1,4 @@
-import { router, protectedProcedure, kaigoActiveProcedure } from "../trpc";
+import { router, publicProcedure, protectedProcedure, kaigoActiveProcedure } from "../trpc";
 import { questions } from "@/db/schema/questions";
 import { eq, inArray, and, asc, desc, sql } from "drizzle-orm";
 import { z } from "zod";
@@ -133,6 +133,38 @@ export const questionsRouter = router({
         .limit(input.limit);
 
       return result.map((r) => r.id);
+    }),
+
+  guestList: publicProcedure
+    .input(
+      z.object({
+        year: z.number().optional(),
+        subjectId: z.number().optional(),
+      }).optional()
+    )
+    .query(async ({ ctx, input }) => {
+      const conditions = [eq(questions.isVerified, true)];
+
+      if (input?.year !== undefined) {
+        conditions.push(eq(questions.year, input.year));
+      }
+      if (input?.subjectId !== undefined) {
+        conditions.push(eq(questions.subjectId, input.subjectId));
+      }
+
+      const result = await ctx.db
+        .select()
+        .from(questions)
+        .where(and(...conditions))
+        .orderBy(asc(questions.number))
+        .limit(5);
+
+      return result.map((q) => ({
+        ...q,
+        correctChoiceId: "",
+        explanationHtml: "",
+        explanationId: "",
+      }));
     }),
 });
 

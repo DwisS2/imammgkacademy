@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { auth } from "@/auth";
 import TheoryWorkspace from "../../TheoryWorkspace";
 import {
   jlptTheoryLevels,
@@ -32,25 +33,31 @@ export default async function TheoryPage({ params }: TheoryPageProps) {
     redirect("/theory/n5/kanji");
   }
 
-  const [items, units, overview] = await Promise.all([
+  const session = await auth();
+  const isGuest = !session?.user;
+
+  const [allItems, units, overview] = await Promise.all([
     getTheoryItemsFromDb(levelConfig.levelNumber, normalizedType),
     getTheoryUnitSummariesFromDb(levelConfig.levelNumber, normalizedType),
     getTheoryOverviewFromDb(),
   ]);
 
-  if (items.length === 0 || units.length === 0) {
+  if (allItems.length === 0 || units.length === 0) {
     redirect("/theory/n5/kanji");
   }
+
+  const items = isGuest ? allItems.slice(0, 5) : allItems;
 
   return (
     <TheoryWorkspace
       items={items}
-      units={units}
+      units={isGuest ? units.slice(0, 1) : units}
       overview={overview}
       levels={[...jlptTheoryLevels]}
       types={[...jlptTheoryTypes]}
       currentLevel={levelConfig}
       currentType={normalizedType}
+      isGuest={isGuest}
     />
   );
 }

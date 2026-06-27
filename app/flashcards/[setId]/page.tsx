@@ -2,6 +2,7 @@
 
 import { use } from "react";
 import Link from "next/link";
+import { useSession } from "next-auth/react";
 import { trpc } from "@/lib/trpc/client";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -33,7 +34,20 @@ export default function FlashcardGroupPage({
 }) {
   // folder is [setId] but at this depth it's the groupId
   const { setId: groupId } = use(params);
-  const { data: sets, isLoading } = trpc.flashcard.listSets.useQuery({ groupId });
+  const { status } = useSession();
+  const isGuest = status === "unauthenticated";
+
+  const { data: authSets, isLoading: isLoadingAuth } = trpc.flashcard.listSets.useQuery(
+    { groupId },
+    { enabled: status === "authenticated" }
+  );
+  const { data: guestSets, isLoading: isLoadingGuest } = trpc.flashcard.guestListSets.useQuery(
+    { groupId },
+    { enabled: isGuest }
+  );
+
+  const sets = isGuest ? guestSets : authSets;
+  const isLoading = isGuest ? isLoadingGuest : isLoadingAuth;
 
   return (
     <>
@@ -54,6 +68,16 @@ export default function FlashcardGroupPage({
 
           {/* Sets */}
           <div className="space-y-4">
+            {isGuest && (
+              <div className="flex items-center gap-3 rounded-2xl border border-orange-100 bg-orange-50/60 px-4 py-3">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4 text-[#F97316] shrink-0">
+                  <circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" />
+                </svg>
+                <p className="text-xs font-bold text-slate-700 leading-relaxed">
+                  <span className="font-black text-[#F97316]">Mode Percobaan</span> — Pilih set untuk mencoba 5 kartu gratis. <a href="/register" className="underline text-[#F97316] font-black">Daftar</a> untuk akses penuh.
+                </p>
+              </div>
+            )}
             {isLoading ? (
               <><SetSkeleton /><SetSkeleton /></>
             ) : !sets || sets.length === 0 ? (

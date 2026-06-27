@@ -7,11 +7,13 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { trpc } from "@/lib/trpc/client";
+import GuestLimitModal from "@/components/GuestLimitModal";
 
 
 export default function MogiCatalogPage() {
   const { data: session, status } = useSession();
   const router = useRouter();
+  const isGuest = status === "unauthenticated";
   const [isAuthenticated, setIsAuthenticated] = useState(false);
 
   const { data: exams = [], isLoading: examsLoading } = trpc.mogi.getExams.useQuery(undefined, {
@@ -28,6 +30,7 @@ export default function MogiCatalogPage() {
 
   useEffect(() => {
     if (status === "loading") return;
+    if (isGuest) return;
     const isLoggedIn = localStorage.getItem("isLoggedIn");
     if (isLoggedIn !== "true" || !session) { router.push("/login"); return; }
 
@@ -42,6 +45,18 @@ export default function MogiCatalogPage() {
 
     setIsAuthenticated(true);
   }, [router, session, status]);
+
+  if (isGuest) {
+    return (
+      <>
+        <Navbar />
+        <div className="min-h-screen bg-[#fffaf5] flex flex-col items-center justify-center pt-[84px] pb-16 px-4">
+          <GuestLimitModal isOpen={true} featureName="模擬試験 (Ujian Simulasi)" />
+        </div>
+        <Footer />
+      </>
+    );
+  }
 
   if (!isAuthenticated || examsLoading) {
     return (

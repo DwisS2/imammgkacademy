@@ -2,9 +2,11 @@
 
 import { use, useState } from "react";
 import Link from "next/link";
+import { useSession } from "next-auth/react";
 import { trpc } from "@/lib/trpc/client";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import GuestLimitModal from "@/components/GuestLimitModal";
 
 type StudyFilter = "semua" | "belum_dipelajari" | "masih_dipelajari" | "dikuasai" | "berbintang";
 
@@ -103,8 +105,25 @@ export default function FlashcardSetDetailPage({
 }) {
   const { setId: groupId, studyId } = use(params);
   const [listFilter, setListFilter] = useState<StudyFilter>("semua");
+  const [showGuestModal, setShowGuestModal] = useState(false);
+  const { status } = useSession();
+  const isGuest = status === "unauthenticated";
 
-  const { data, isLoading, error } = trpc.flashcard.getSetDetail.useQuery({ id: studyId });
+  const { data: authData, isLoading: isLoadingAuth, error: authError } = trpc.flashcard.getSetDetail.useQuery(
+    { id: studyId },
+    { enabled: status === "authenticated" }
+  );
+  const { data: guestData, isLoading: isLoadingGuest, error: guestError } = trpc.flashcard.guestGetSet.useQuery(
+    { id: studyId },
+    { enabled: isGuest }
+  );
+
+  const data = isGuest
+    ? guestData ? { ...guestData, cards: guestData.cards.map((c) => ({ ...c, status: "belum_dipelajari" as const, isBookmarked: false })), counts: { total: guestData.cards.length, belum: guestData.cards.length, masih: 0, dikuasai: 0 } } : undefined
+    : authData;
+  const isLoading = isGuest ? isLoadingGuest : isLoadingAuth;
+  const error = isGuest ? guestError : authError;
+
   const utils = trpc.useUtils();
 
   const toggleBookmark = trpc.flashcard.toggleBookmark.useMutation({
@@ -188,34 +207,53 @@ export default function FlashcardSetDetailPage({
 
           {/* Category rows */}
           <div className="space-y-3 mb-8">
-            {(
+            {!isGuest && (
               [
                 { filter: "belum_dipelajari" as const, label: "Belum Dipelajari", count: counts.belum, color: STATUS_COLORS.belum_dipelajari },
                 { filter: "masih_dipelajari" as const, label: "Masih Dipelajari", count: counts.masih, color: STATUS_COLORS.masih_dipelajari },
                 { filter: "dikuasai" as const, label: "Dikuasai", count: counts.dikuasai, color: STATUS_COLORS.dikuasai },
-              ]
-            ).map(({ filter, label, count, color }) => (
-              <Link
-                key={filter}
-                href={studyHref(filter)}
-                className="group flex items-center gap-4 bg-white rounded-2xl px-5 py-4 border border-slate-100/60 hover:border-slate-200 hover:shadow-sm transition-all"
-              >
-                <RingGauge count={count} total={counts.total} color={color} />
-                <span className="flex-1 text-sm font-black text-slate-700 group-hover:text-slate-900 transition-colors">{label}</span>
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="h-4 w-4 text-slate-300 group-hover:text-slate-500 transition-colors shrink-0">
-                  <polyline points="9 18 15 12 9 6" />
-                </svg>
-              </Link>
-            ))}
+              ].map(({ filter, label, count, color }) => (
+                <Link
+                  key={filter}
+                  href={studyHref(filter)}
+                  className="group flex items-center gap-4 bg-white rounded-2xl px-5 py-4 border border-slate-100/60 hover:border-slate-200 hover:shadow-sm transition-all"
+                >
+                  <RingGauge count={count} total={counts.total} color={color} />
+                  <span className="flex-1 text-sm font-black text-slate-700 group-hover:text-slate-900 transition-colors">{label}</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="h-4 w-4 text-slate-300 group-hover:text-slate-500 transition-colors shrink-0">
+                    <polyline points="9 18 15 12 9 6" />
+                  </svg>
+                </Link>
+              ))
+            )}
 
-            {/* Study all */}
-            <Link
-              href={studyHref("semua")}
-              className="flex items-center justify-center gap-2 w-full rounded-2xl bg-[#F97316] py-3.5 text-sm font-black text-white hover:bg-[#EA580C] transition active:scale-[0.98]"
-            >
-              Mulai Belajar Semua
-            </Link>
+            {isGuest ? (
+              <>
+                <div className="flex items-center gap-3 rounded-2xl border border-orange-100 bg-orange-50/60 px-4 py-3">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4 text-[#F97316] shrink-0">
+                    <circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" />
+                  </svg>
+                  <p className="text-xs font-bold text-slate-700">
+                    <span className="font-black text-[#F97316]">Mode Percobaan</span> — Menampilkan {counts.total} kartu pertama.
+                  </p>
+                </div>
+                <button
+                  onClick={() => setShowGuestModal(true)}
+                  className="flex items-center justify-center gap-2 w-full rounded-2xl bg-[#F97316] py-3.5 text-sm font-black text-white hover:bg-[#EA580C] transition active:scale-[0.98]"
+                >
+                  Daftar untuk Akses Penuh →
+                </button>
+              </>
+            ) : (
+              <Link
+                href={studyHref("semua")}
+                className="flex items-center justify-center gap-2 w-full rounded-2xl bg-[#F97316] py-3.5 text-sm font-black text-white hover:bg-[#EA580C] transition active:scale-[0.98]"
+              >
+                Mulai Belajar Semua
+              </Link>
+            )}
           </div>
+          <GuestLimitModal isOpen={showGuestModal} onClose={() => setShowGuestModal(false)} featureName="5 kartu percobaan" />
 
           {/* Card list header */}
           <div className="flex items-center justify-between mb-3">
@@ -273,12 +311,14 @@ export default function FlashcardSetDetailPage({
                           <AudioIcon />
                         </button>
                       )}
-                      <button
-                        onClick={() => toggleBookmark.mutate({ cardId: card.id })}
-                        className={`flex h-8 w-8 items-center justify-center rounded-xl transition ${card.isBookmarked ? "text-amber-400 bg-amber-50" : "text-slate-300 hover:text-amber-400 hover:bg-amber-50"}`}
-                      >
-                        <StarIcon filled={card.isBookmarked} />
-                      </button>
+                      {!isGuest && (
+                        <button
+                          onClick={() => toggleBookmark.mutate({ cardId: card.id })}
+                          className={`flex h-8 w-8 items-center justify-center rounded-xl transition ${card.isBookmarked ? "text-amber-400 bg-amber-50" : "text-slate-300 hover:text-amber-400 hover:bg-amber-50"}`}
+                        >
+                          <StarIcon filled={card.isBookmarked} />
+                        </button>
+                      )}
                     </div>
                   </div>
                 </div>

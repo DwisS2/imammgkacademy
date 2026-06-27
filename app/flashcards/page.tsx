@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useSession } from "next-auth/react";
 import { trpc } from "@/lib/trpc/client";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -22,7 +23,18 @@ function GroupSkeleton() {
 }
 
 export default function FlashcardsPage() {
-  const { data: groups, isLoading } = trpc.flashcard.listGroups.useQuery();
+  const { status } = useSession();
+  const isGuest = status === "unauthenticated";
+
+  const { data: authGroups, isLoading: isLoadingAuth } = trpc.flashcard.listGroups.useQuery(undefined, {
+    enabled: status === "authenticated",
+  });
+  const { data: guestGroups, isLoading: isLoadingGuest } = trpc.flashcard.guestListGroups.useQuery(undefined, {
+    enabled: isGuest,
+  });
+
+  const groups = isGuest ? guestGroups : authGroups;
+  const isLoading = isGuest ? isLoadingGuest : isLoadingAuth;
 
   const totalSets = groups?.reduce((acc, g) => acc + g.setCount, 0) ?? 0;
 
@@ -80,6 +92,16 @@ export default function FlashcardsPage() {
 
         {/* Groups list */}
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+          {isGuest && (
+            <div className="flex items-center gap-3 rounded-2xl border border-orange-100 bg-orange-50/60 px-4 py-3">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4 text-[#F97316] shrink-0">
+                <circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" />
+              </svg>
+              <p className="text-xs font-bold text-slate-700 leading-relaxed">
+                <span className="font-black text-[#F97316]">Mode Percobaan</span> — Pilih kategori & set, lalu coba 5 kartu gratis. <a href="/register" className="underline text-[#F97316] font-black">Daftar</a> untuk akses penuh.
+              </p>
+            </div>
+          )}
           {isLoading ? (
             <><GroupSkeleton /><GroupSkeleton /></>
           ) : !groups || groups.length === 0 ? (

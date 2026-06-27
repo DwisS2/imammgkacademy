@@ -1,4 +1,4 @@
-import { router, adminProcedure, theoryActiveProcedure } from "../trpc";
+import { router, publicProcedure, adminProcedure, theoryActiveProcedure } from "../trpc";
 import { theoryItems } from "@/db/schema/theory_items";
 import { theoryOverrides } from "@/db/schema/theory_overrides";
 import { theoryBookmarks } from "@/db/schema/theory_bookmarks";
@@ -212,6 +212,39 @@ export const theoryRouter = router({
         );
 
       return { success: true };
+    }),
+
+  guestGetItems: publicProcedure
+    .input(z.object({ level: levelSchema, type: typeSchema }))
+    .query(async ({ ctx, input }) => {
+      const levelNumber = toLevelNumber(input.level);
+
+      const items = await ctx.db
+        .select()
+        .from(theoryItems)
+        .where(
+          and(
+            eq(theoryItems.levelNumber, levelNumber),
+            eq(theoryItems.type, input.type)
+          )
+        )
+        .orderBy(theoryItems.unit, theoryItems.itemId)
+        .limit(5);
+
+      if (items.length === 0) return [];
+
+      const overrides = await ctx.db
+        .select()
+        .from(theoryOverrides)
+        .where(inArray(theoryOverrides.itemId, items.map((i) => i.id)));
+
+      const overrideMap = new Map(
+        overrides.map((o) => [o.itemId, o.fields as Record<string, unknown>])
+      );
+
+      return items.map((item) =>
+        mergeOverride(item as Record<string, unknown>, overrideMap.get(item.id) ?? null)
+      );
     }),
 });
 

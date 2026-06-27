@@ -1,8 +1,6 @@
 "use client";
 
 import { useSession } from "next-auth/react";
-import { useRouter } from "next/navigation";
-import { useEffect } from "react";
 import { trpc } from "@/lib/trpc/client";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
@@ -24,20 +22,25 @@ function SkeletonCard() {
 
 export default function VideoPage() {
   const { data: session, status } = useSession();
-  const router = useRouter();
-
-  useEffect(() => {
-    if (status === "unauthenticated") router.replace("/login");
-  }, [status, router]);
 
   const allowedMenus: string[] = (session?.user as any)?.allowedMenus ?? [];
   const role = (session?.user as any)?.role;
   const hasAccess = role === "admin" || allowedMenus.includes("video-learning");
+  const isGuest = status === "unauthenticated";
+  const isLoggedInWithAccess = status === "authenticated" && hasAccess;
 
-  const { data: groups = [], isLoading } = trpc.video.listGroups.useQuery(undefined, {
-    enabled: status === "authenticated" && hasAccess,
+  const { data: authGroups = [], isLoading: isLoadingAuth } = trpc.video.listGroups.useQuery(undefined, {
+    enabled: isLoggedInWithAccess,
     staleTime: 5 * 60 * 1000,
   });
+
+  const { data: guestGroups = [], isLoading: isLoadingGuest } = trpc.video.guestListGroups.useQuery(undefined, {
+    enabled: isGuest,
+    staleTime: 5 * 60 * 1000,
+  });
+
+  const groups = isGuest ? guestGroups : authGroups;
+  const isLoading = isGuest ? isLoadingGuest : isLoadingAuth;
 
   if (status === "loading") {
     return (
@@ -49,7 +52,7 @@ export default function VideoPage() {
     );
   }
 
-  if (!hasAccess) {
+  if (status === "authenticated" && !hasAccess) {
     return (
       <>
         <Navbar transparentOnTop={true} />
@@ -73,6 +76,17 @@ export default function VideoPage() {
 
   const totalVideos = groups.reduce((acc, g) => acc + g.totalVideos, 0);
   const totalCompleted = groups.reduce((acc, g) => acc + g.completedVideos, 0);
+
+  const trialBanner = isGuest ? (
+    <div className="mb-6 flex items-center gap-3 rounded-2xl border border-orange-100 bg-orange-50/60 px-4 py-3">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4 text-[#F97316] shrink-0">
+        <circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" />
+      </svg>
+      <p className="text-xs font-bold text-slate-700 leading-relaxed">
+        <span className="font-black text-[#F97316]">Mode Percobaan</span> — Anda dapat melihat 1 video per playlist. <a href="/register" className="underline text-[#F97316] font-black">Daftar</a> untuk akses penuh.
+      </p>
+    </div>
+  ) : null;
 
   return (
     <>
@@ -163,6 +177,7 @@ export default function VideoPage() {
 
         {/* ── Group Grid ───────────────────────────────────────────── */}
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          {trialBanner}
           <div className="mb-6 flex items-center justify-between">
             <h2 className="text-base font-black text-slate-700">Pilih Bidang</h2>
             {!isLoading && <span className="text-[11px] font-bold text-slate-400">{groups.length} bidang</span>}

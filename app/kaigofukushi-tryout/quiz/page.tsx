@@ -13,6 +13,7 @@ import {
   KAIGO_FURIGANA_STORAGE_KEY,
 } from "@/lib/kaigofukushi/helpers";
 import type { KaigoTryoutConfig } from "@/lib/kaigofukushi/types";
+import GuestLimitModal from "@/components/GuestLimitModal";
 
 
 type AnswerMap = Record<string, string | null>;
@@ -31,8 +32,10 @@ function keepOriginalExplanationOpen(html: string, isOpen: boolean) {
 export default function KaigofukushiQuizPage() {
   const router = useRouter();
   const { data: session, status } = useSession();
+  const isGuest = status === "unauthenticated";
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [config, setConfig] = useState<KaigoTryoutConfig | null>(null);
+  const [showGuestModal, setShowGuestModal] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answers, setAnswers] = useState<AnswerMap>({});
   const [revealed, setRevealed] = useState<Record<string, boolean>>({});
@@ -48,6 +51,13 @@ export default function KaigofukushiQuizPage() {
 
   useEffect(() => {
     if (status === "loading") return;
+
+    if (isGuest) {
+      const savedFurigana = localStorage.getItem(KAIGO_FURIGANA_STORAGE_KEY);
+      setFuriganaEnabled(savedFurigana !== "false");
+      setIsAuthenticated(true);
+      return;
+    }
 
     if (!session) {
       router.push("/login");
@@ -77,7 +87,7 @@ export default function KaigofukushiQuizPage() {
       setActiveSessionId(savedSessionId);
     }
     setIsAuthenticated(true);
-  }, [router, session, status]);
+  }, [router, session, status, isGuest]);
 
   // Query to resume session if activeSessionId is present
   const { data: resumedData, isLoading: isLoadingResume, error: resumeError, refetch: refetchResume } = trpc.progress.resumeSession.useQuery(
@@ -98,12 +108,18 @@ export default function KaigofukushiQuizPage() {
         }
       : undefined,
     {
-      enabled: !!config && !activeSessionId,
+      enabled: !isGuest && !!config && !activeSessionId,
     }
   );
 
-  const questions = resumedData?.questions || loadedQuestions;
-  const isPageLoading = isLoadingQuestions || (!!activeSessionId && isLoadingResume);
+  // Guest questions (no auth needed, limited to 5)
+  const { data: guestQuestions = [], isLoading: isLoadingGuestQuestions } = trpc.questions.guestList.useQuery(
+    undefined,
+    { enabled: isGuest && isAuthenticated }
+  );
+
+  const questions = isGuest ? guestQuestions : (resumedData?.questions || loadedQuestions);
+  const isPageLoading = isGuest ? isLoadingGuestQuestions : (isLoadingQuestions || (!!activeSessionId && isLoadingResume));
 
   const startSessionMutation = trpc.progress.startSession.useMutation({
     onSuccess: (data) => {
@@ -267,6 +283,10 @@ export default function KaigofukushiQuizPage() {
   };
 
   const finishTryout = () => {
+    if (isGuest) {
+      setShowGuestModal(true);
+      return;
+    }
     if (sessionId) {
       completeSessionMutation.mutate({ sessionId });
     } else {
@@ -486,7 +506,7 @@ export default function KaigofukushiQuizPage() {
                 </p>
               </div>
               <div className="flex items-center gap-2">
-                <BookmarkButton questionId={currentQuestion.id} />
+                {!isGuest && <BookmarkButton questionId={currentQuestion.id} />}
                 <span className="shrink-0 rounded-lg bg-[#fffaf5]/70 px-2.5 py-1.5 text-[11px] sm:text-xs font-black text-slate-700 ring-1 ring-orange-100/20 shadow-2xs">
                   問題 {currentQuestion.number}
                 </span>
@@ -659,6 +679,8 @@ export default function KaigofukushiQuizPage() {
           </button>
         </div>
       </footer>
+
+      <GuestLimitModal isOpen={showGuestModal} onClose={() => setShowGuestModal(false)} featureName="5 soal percobaan" />
     </div>
   );
 }

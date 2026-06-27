@@ -2,8 +2,6 @@
 
 import { use } from "react";
 import { useSession } from "next-auth/react";
-import { useRouter } from "next/navigation";
-import { useEffect } from "react";
 import { trpc } from "@/lib/trpc/client";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
@@ -28,20 +26,24 @@ function PlaylistSkeleton() {
 export default function VideoGroupPage({ params }: { params: Promise<{ groupId: string }> }) {
   const { groupId } = use(params);
   const { data: session, status } = useSession();
-  const router = useRouter();
-
-  useEffect(() => {
-    if (status === "unauthenticated") router.replace("/login");
-  }, [status, router]);
+  const isGuest = status === "unauthenticated";
 
   const allowedMenus: string[] = (session?.user as any)?.allowedMenus ?? [];
   const role = (session?.user as any)?.role;
   const hasAccess = role === "admin" || allowedMenus.includes("video-learning");
 
-  const { data: playlists = [], isLoading } = trpc.video.listPlaylists.useQuery(
+  const { data: authPlaylists = [], isLoading: isLoadingAuth } = trpc.video.listPlaylists.useQuery(
     { groupId },
     { enabled: status === "authenticated" && hasAccess }
   );
+
+  const { data: guestPlaylists = [], isLoading: isLoadingGuest } = trpc.video.guestListPlaylists.useQuery(
+    { groupId },
+    { enabled: isGuest }
+  );
+
+  const playlists = isGuest ? guestPlaylists : authPlaylists;
+  const isLoading = isGuest ? isLoadingGuest : isLoadingAuth;
 
   if (status === "loading") {
     return (
@@ -123,6 +125,16 @@ export default function VideoGroupPage({ params }: { params: Promise<{ groupId: 
 
         {/* Playlist List */}
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+          {isGuest && (
+            <div className="flex items-center gap-3 rounded-2xl border border-orange-100 bg-orange-50/60 px-4 py-3">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4 text-[#F97316] shrink-0">
+                <circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" />
+              </svg>
+              <p className="text-xs font-bold text-slate-700 leading-relaxed">
+                <span className="font-black text-[#F97316]">Mode Percobaan</span> — Pilih playlist untuk mencoba 1 video gratis. <a href="/register" className="underline text-[#F97316] font-black">Daftar</a> untuk akses penuh.
+              </p>
+            </div>
+          )}
           {isLoading ? (
             <>
               <PlaylistSkeleton />

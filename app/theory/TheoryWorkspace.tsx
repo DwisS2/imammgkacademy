@@ -24,6 +24,7 @@ interface TheoryWorkspaceProps {
   types: readonly { id: MigiiTheoryType; label: string }[];
   currentLevel: { id: string; label: string; levelNumber: number };
   currentType: MigiiTheoryType;
+  isGuest?: boolean;
 }
 
 function SearchIcon() {
@@ -91,7 +92,7 @@ function overviewFor(
   return overview.find((item) => item.levelNumber === levelNumber && item.type === type);
 }
 
-function useAuthGate() {
+function useAuthGate(isGuest?: boolean) {
   const pathname = usePathname();
   const [ready, setReady] = useState(false);
   const { data: session, status } = useSession();
@@ -100,6 +101,10 @@ function useAuthGate() {
     if (status === "loading") return;
 
     if (!session) {
+      if (isGuest) {
+        setReady(true);
+        return;
+      }
       window.location.replace(`/login?next=${encodeURIComponent(pathname)}`);
       return;
     }
@@ -117,7 +122,7 @@ function useAuthGate() {
     }
 
     setReady(true);
-  }, [session, status, pathname]);
+  }, [session, status, pathname, isGuest]);
 
   return ready;
 }
@@ -466,8 +471,9 @@ export default function TheoryWorkspace({
   types,
   currentLevel,
   currentType,
+  isGuest,
 }: TheoryWorkspaceProps) {
-  const authReady = useAuthGate();
+  const authReady = useAuthGate(isGuest);
   const [activeUnit, setActiveUnit] = useState(units[0]?.unit || 1);
   const [query, setQuery] = useState("");
   const [selectedId, setSelectedId] = useState(items[0]?.id || "");
@@ -770,6 +776,18 @@ export default function TheoryWorkspace({
               </button>
             </div>
           </header>
+
+          {isGuest && (
+            <div className="mt-3 flex items-center gap-3 rounded-2xl border border-orange-100 bg-orange-50/60 px-4 py-3">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4 text-[#F97316] shrink-0">
+                <circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" />
+              </svg>
+              <p className="text-xs font-bold text-slate-700 leading-relaxed">
+                <span className="font-black text-[#F97316]">Mode Percobaan</span> — Menampilkan 5 materi pertama saja.{" "}
+                <a href="/register" className="underline text-[#F97316] font-black">Daftar</a> untuk akses penuh.
+              </p>
+            </div>
+          )}
 
           <div className="mt-3 lg:hidden">
             <label className="flex items-center gap-3 rounded-2xl border border-orange-100/20 bg-white px-3 py-2 shadow-[0_10px_28px_rgba(15,23,42,0.04)]">

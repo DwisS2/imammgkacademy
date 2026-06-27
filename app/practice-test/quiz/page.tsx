@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useSession } from "next-auth/react";
 import { trpc } from "@/lib/trpc/client";
+import GuestLimitModal from "@/components/GuestLimitModal";
 
 interface Question {
   id: string;
@@ -55,8 +56,10 @@ function BookmarkButton({ questionId }: { questionId: string }) {
 export default function QuizPage() {
   const router = useRouter();
   const { data: session, status } = useSession();
+  const isGuest = status === "unauthenticated";
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [sessionId, setSessionId] = useState<string | null>(null);
+  const [showGuestModal, setShowGuestModal] = useState(false);
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
   const [userEmail, setUserEmail] = useState("user@domain.com");
 
@@ -78,6 +81,14 @@ export default function QuizPage() {
   // Load active session from URL or localStorage
   useEffect(() => {
     if (status === "loading") return;
+
+    if (isGuest) {
+      setIsAuthenticated(true);
+      if (typeof window !== "undefined" && window.innerWidth < 768) {
+        setIsSidebarOpen(false);
+      }
+      return;
+    }
 
     if (!session) {
       router.push("/login");
@@ -117,18 +128,24 @@ export default function QuizPage() {
     if (typeof window !== "undefined" && window.innerWidth < 768) {
       setIsSidebarOpen(false);
     }
-  }, [router, session, status]);
+  }, [router, session, status, isGuest]);
 
   // Query to resume session
   const { data: resumedData, isLoading: isLoadingResume, error: resumeError, refetch: refetchResume } = trpc.jlptProgress.resumeSession.useQuery(
     { sessionId: sessionId! },
     {
-      enabled: !!sessionId,
+      enabled: !isGuest && !!sessionId,
       retry: false,
     }
   );
 
-  const questions: Question[] = useMemo(() => {
+  // Guest questions (no auth needed, limited to 5)
+  const { data: rawGuestQuestions = [], isLoading: isLoadingGuestQuestions } = trpc.jlptQuestions.guestList.useQuery(
+    undefined,
+    { enabled: isGuest && isAuthenticated }
+  );
+
+  const authQuestions: Question[] = useMemo(() => {
     if (!resumedData) return [];
     return resumedData.questions.map((q) => ({
       id: q.id,
@@ -146,12 +163,31 @@ export default function QuizPage() {
     }));
   }, [resumedData]);
 
-  const level = resumedData?.session.level || "JLPT N3";
-  const sections = useMemo(() => {
-    return (resumedData?.session.sections as string[]) || ["Kosakata"];
-  }, [resumedData]);
+  const guestQuestionsFormatted: Question[] = useMemo(() => {
+    return rawGuestQuestions.map((q) => ({
+      id: q.id,
+      level: q.level,
+      text: q.questionText,
+      options: (q.options ?? []) as string[],
+      correctAnswer: q.correctAnswer,
+      explanation: q.explanation,
+      section: "Demo",
+      course: (q as any).course ?? undefined,
+      sourceUrl: (q as any).sourceUrl ?? undefined,
+      audioUrl: (q as any).audioUrl ?? undefined,
+      imageUrls: ((q as any).imageUrls as string[]) ?? undefined,
+      source: (q as any).dataSource ?? undefined,
+    }));
+  }, [rawGuestQuestions]);
 
-  const isPageLoading = isLoadingResume || !sessionId;
+  const questions: Question[] = isGuest ? guestQuestionsFormatted : authQuestions;
+  const level = isGuest ? "JLPT" : (resumedData?.session.level || "JLPT N3");
+  const sections = useMemo(() => {
+    if (isGuest) return ["Demo"];
+    return (resumedData?.session.sections as string[]) || ["Kosakata"];
+  }, [resumedData, isGuest]);
+
+  const isPageLoading = isGuest ? isLoadingGuestQuestions : (isLoadingResume || !sessionId);
 
   // Mutations
   const submitAnswerMutation = trpc.jlptProgress.submitAnswer.useMutation();
@@ -206,7 +242,7 @@ export default function QuizPage() {
 
   // Timer countdown hook
   useEffect(() => {
-    if (!isAuthenticated || resultsOpen || isPageLoading) return;
+    if (!isAuthenticated || resultsOpen || isPageLoading || isGuest) return;
 
     if (timeLeft <= 0) {
       setIsTimeUp(true);
@@ -225,7 +261,7 @@ export default function QuizPage() {
 
   // Time spent counter hook
   useEffect(() => {
-    if (!isAuthenticated || resultsOpen || isPageLoading) return;
+    if (!isAuthenticated || resultsOpen || isPageLoading || isGuest) return;
 
     const timer = setInterval(() => {
       if (document.visibilityState === "visible") {
@@ -238,7 +274,7 @@ export default function QuizPage() {
 
   // Security Protections Hook
   useEffect(() => {
-    if (!isAuthenticated || resultsOpen || isPageLoading) return;
+    if (!isAuthenticated || resultsOpen || isPageLoading || isGuest) return;
 
     const handleContextMenu = (e: MouseEvent) => {
       e.preventDefault();
@@ -463,6 +499,10 @@ export default function QuizPage() {
   };
 
   const handleFinalizeQuiz = () => {
+    if (isGuest) {
+      setShowGuestModal(true);
+      return;
+    }
     if (sessionId) {
       completeSessionMutation.mutate({ sessionId });
     } else {
@@ -752,7 +792,7 @@ export default function QuizPage() {
                       {q.text}
                     </p>
                   </div>
-                  <BookmarkButton questionId={q.id} />
+                  {!isGuest && <BookmarkButton questionId={q.id} />}
                 </div>
 
                 {(q.audioUrl || (q.imageUrls && q.imageUrls.length > 0)) && (
@@ -1059,8 +1099,10 @@ export default function QuizPage() {
         </div>
       )}
 
+      <GuestLimitModal isOpen={showGuestModal} onClose={() => setShowGuestModal(false)} featureName="5 soal percobaan" />
+
       {/* ==================== 5. SECURITY BLUR OVERLAY ==================== */}
-      {isWindowBlurred && (
+      {!isGuest && isWindowBlurred && (
         <div 
           onClick={() => setIsWindowBlurred(false)}
           className="fixed inset-0 z-[100] bg-[#111827]/85 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center select-none text-white cursor-pointer animate-fadeIn"

@@ -1,4 +1,4 @@
-import { router, adminProcedure, activeProcedure } from "../trpc";
+import { router, publicProcedure, adminProcedure, activeProcedure } from "../trpc";
 import { flashcardGroups } from "@/db/schema/flashcard_groups";
 import { flashcardSets } from "@/db/schema/flashcard_sets";
 import { flashcardCards } from "@/db/schema/flashcard_cards";
@@ -188,6 +188,86 @@ export const flashcardRouter = router({
           .values({ userId, cardId: input.cardId });
         return { bookmarked: true };
       }
+    }),
+
+  guestListGroups: publicProcedure.query(async ({ ctx }) => {
+    const groups = await ctx.db
+      .select()
+      .from(flashcardGroups)
+      .where(eq(flashcardGroups.status, "published"))
+      .orderBy(asc(flashcardGroups.orderIndex), asc(flashcardGroups.createdAt));
+
+    if (groups.length === 0) return [];
+
+    const sets = await ctx.db
+      .select({ id: flashcardSets.id, groupId: flashcardSets.groupId })
+      .from(flashcardSets)
+      .where(eq(flashcardSets.status, "published"));
+
+    const countMap = new Map<string, number>();
+    for (const s of sets) {
+      if (!s.groupId) continue;
+      countMap.set(s.groupId, (countMap.get(s.groupId) ?? 0) + 1);
+    }
+
+    return groups.map((g) => ({ ...g, setCount: countMap.get(g.id) ?? 0 }));
+  }),
+
+  guestListSets: publicProcedure
+    .input(z.object({ groupId: z.string().uuid().optional() }).optional())
+    .query(async ({ ctx, input }) => {
+      const where = input?.groupId
+        ? and(eq(flashcardSets.status, "published"), eq(flashcardSets.groupId, input.groupId))
+        : eq(flashcardSets.status, "published");
+
+      const sets = await ctx.db
+        .select({
+          id: flashcardSets.id,
+          title: flashcardSets.title,
+          description: flashcardSets.description,
+          orderIndex: flashcardSets.orderIndex,
+          createdAt: flashcardSets.createdAt,
+        })
+        .from(flashcardSets)
+        .where(where)
+        .orderBy(asc(flashcardSets.orderIndex), asc(flashcardSets.createdAt));
+
+      if (sets.length === 0) return [];
+
+      const counts = await ctx.db
+        .select({ setId: flashcardCards.setId })
+        .from(flashcardCards)
+        .where(inArray(flashcardCards.setId, sets.map((s) => s.id)));
+
+      const countMap = new Map<string, number>();
+      for (const row of counts) {
+        countMap.set(row.setId, (countMap.get(row.setId) ?? 0) + 1);
+      }
+
+      return sets.map((s) => ({ ...s, cardCount: countMap.get(s.id) ?? 0 }));
+    }),
+
+  guestGetSet: publicProcedure
+    .input(z.object({ id: z.string().uuid() }))
+    .query(async ({ ctx, input }) => {
+      const [set] = await ctx.db
+        .select()
+        .from(flashcardSets)
+        .where(eq(flashcardSets.id, input.id))
+        .limit(1);
+
+      if (!set || set.status !== "published") {
+        throw new TRPCError({ code: "NOT_FOUND" });
+      }
+
+      const cards = await ctx.db
+        .select()
+        .from(flashcardCards)
+        .where(eq(flashcardCards.setId, input.id))
+        .orderBy(asc(flashcardCards.orderIndex))
+        .limit(5);
+
+      return { ...set, cards };
     }),
 });
 

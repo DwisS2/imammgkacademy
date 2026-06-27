@@ -1,14 +1,13 @@
 "use client";
 
-import { use } from "react";
+import { use, useState } from "react";
 import { useSession } from "next-auth/react";
-import { useRouter } from "next/navigation";
-import { useEffect } from "react";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { trpc } from "@/lib/trpc/client";
 import { getColor } from "@/lib/kokushi-navi/colors";
+import GuestLimitModal from "@/components/GuestLimitModal";
 
 export default function KokushiSubjectPage({
   params,
@@ -17,20 +16,25 @@ export default function KokushiSubjectPage({
 }) {
   const { subjectId } = use(params);
   const { data: session, status } = useSession();
-  const router = useRouter();
-
-  useEffect(() => {
-    if (status === "unauthenticated") router.replace("/login");
-  }, [status, router]);
+  const [showGuestModal, setShowGuestModal] = useState(false);
+  const isGuest = status === "unauthenticated";
 
   const allowedMenus: string[] = (session?.user as any)?.allowedMenus ?? [];
   const role = (session?.user as any)?.role;
   const hasAccess = role === "admin" || allowedMenus.includes("kokushi-navi");
 
-  const { data, isLoading } = trpc.kokushi.getSubject.useQuery(
+  const { data: authData, isLoading: isLoadingAuth } = trpc.kokushi.getSubject.useQuery(
     { subjectId },
     { enabled: status === "authenticated" && hasAccess, staleTime: 5 * 60 * 1000 }
   );
+
+  const { data: guestData, isLoading: isLoadingGuest } = trpc.kokushi.guestGetSubject.useQuery(
+    { subjectId },
+    { enabled: isGuest, staleTime: 5 * 60 * 1000 }
+  );
+
+  const data = isGuest ? guestData : authData;
+  const isLoading = isGuest ? isLoadingGuest : isLoadingAuth;
 
   if (status === "loading" || isLoading) {
     return (
@@ -42,7 +46,7 @@ export default function KokushiSubjectPage({
     );
   }
 
-  if (!hasAccess) {
+  if (status === "authenticated" && !hasAccess) {
     return (
       <>
         <Navbar transparentOnTop={true} />
@@ -114,6 +118,18 @@ export default function KokushiSubjectPage({
             </h2>
           </div>
 
+          {/* Guest trial banner */}
+          {isGuest && (
+            <div className="mb-4 flex items-center gap-3 rounded-2xl border border-orange-100 bg-orange-50/60 px-4 py-3">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4 text-[#F97316] shrink-0">
+                <circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" />
+              </svg>
+              <p className="text-xs font-bold text-slate-700 leading-relaxed">
+                <span className="font-black text-[#F97316]">Mode Percobaan</span> — Lihat daftar dokumen di bawah. <a href="/register" className="underline text-[#F97316] font-black">Daftar</a> untuk membuka dokumen.
+              </p>
+            </div>
+          )}
+
           {/* PDF list */}
           {data.pdfs.length === 0 ? (
             <div className="text-center py-20 bg-white rounded-3xl border border-slate-100/50">
@@ -122,57 +138,80 @@ export default function KokushiSubjectPage({
             </div>
           ) : (
             <div className="space-y-3">
-              {data.pdfs.map((pdf, idx) => (
-                <Link
-                  key={pdf.id}
-                  href={`/kokushi-navi/${subjectId}/${pdf.id}`}
-                  className="group flex items-center gap-4 bg-white rounded-2xl p-4 sm:p-5 border border-slate-100/70 hover:border-orange-100 hover:shadow-[0_6px_24px_rgba(249,115,22,0.05)] transition-all duration-300"
-                >
-                  <div className={`shrink-0 h-10 w-10 rounded-xl ${color.bg} flex items-center justify-center`}>
-                    <span className={`text-xs font-black tabular-nums ${color.text}`}>
-                      {String(idx + 1).padStart(2, "0")}
-                    </span>
-                  </div>
+              {data.pdfs.map((pdf, idx) => {
+                const pdfItemContent = (
+                  <>
+                    <div className={`shrink-0 h-10 w-10 rounded-xl ${color.bg} flex items-center justify-center`}>
+                      <span className={`text-xs font-black tabular-nums ${color.text}`}>
+                        {String(idx + 1).padStart(2, "0")}
+                      </span>
+                    </div>
 
-                  <div className="flex-grow min-w-0">
-                    <h3 className="text-sm font-black text-slate-900 group-hover:text-[#F97316] transition-colors leading-snug">
-                      {pdf.title}
-                    </h3>
-                    <p className="text-[11px] font-bold text-slate-500 mt-0.5">{pdf.titleId}</p>
-                    {pdf.description && (
-                      <p className="text-[11px] text-slate-400 font-semibold mt-1 leading-relaxed line-clamp-1">
-                        {pdf.description}
-                      </p>
-                    )}
-                  </div>
+                    <div className="flex-grow min-w-0">
+                      <h3 className="text-sm font-black text-slate-900 group-hover:text-[#F97316] transition-colors leading-snug">
+                        {pdf.title}
+                      </h3>
+                      <p className="text-[11px] font-bold text-slate-500 mt-0.5">{pdf.titleId}</p>
+                      {pdf.description && (
+                        <p className="text-[11px] text-slate-400 font-semibold mt-1 leading-relaxed line-clamp-1">
+                          {pdf.description}
+                        </p>
+                      )}
+                    </div>
 
-                  <div className="shrink-0 flex flex-col items-end gap-2">
-                    {pdf.pageCount && (
-                      <div className="flex items-center gap-1.5 text-[10px] font-black text-slate-300">
-                        <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                          <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                        </svg>
-                        {pdf.pageCount} hal
-                      </div>
-                    )}
-                    {pdf.hasFile ? (
-                      <div className={`flex items-center gap-1.5 ${color.bg} ${color.text} rounded-lg px-2.5 py-1.5 text-[10px] font-black`}>
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="h-3 w-3">
-                          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" /><circle cx="12" cy="12" r="3" />
-                        </svg>
-                        Baca
-                      </div>
-                    ) : (
-                      <div className="flex items-center gap-1.5 bg-slate-50 text-slate-300 rounded-lg px-2.5 py-1.5 text-[10px] font-black">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="h-3 w-3">
-                          <circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" />
-                        </svg>
-                        Segera hadir
-                      </div>
-                    )}
-                  </div>
-                </Link>
-              ))}
+                    <div className="shrink-0 flex flex-col items-end gap-2">
+                      {pdf.pageCount && (
+                        <div className="flex items-center gap-1.5 text-[10px] font-black text-slate-300">
+                          <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                            <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                          </svg>
+                          {pdf.pageCount} hal
+                        </div>
+                      )}
+                      {isGuest ? (
+                        <div className="flex items-center gap-1.5 bg-slate-100 text-slate-400 rounded-lg px-2.5 py-1.5 text-[10px] font-black">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="h-3 w-3">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                          </svg>
+                          Daftar dulu
+                        </div>
+                      ) : pdf.hasFile ? (
+                        <div className={`flex items-center gap-1.5 ${color.bg} ${color.text} rounded-lg px-2.5 py-1.5 text-[10px] font-black`}>
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="h-3 w-3">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" /><circle cx="12" cy="12" r="3" />
+                          </svg>
+                          Baca
+                        </div>
+                      ) : (
+                        <div className="flex items-center gap-1.5 bg-slate-50 text-slate-300 rounded-lg px-2.5 py-1.5 text-[10px] font-black">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="h-3 w-3">
+                            <circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" />
+                          </svg>
+                          Segera hadir
+                        </div>
+                      )}
+                    </div>
+                  </>
+                );
+
+                return isGuest ? (
+                  <button
+                    key={pdf.id}
+                    onClick={() => setShowGuestModal(true)}
+                    className="group w-full flex items-center gap-4 bg-white rounded-2xl p-4 sm:p-5 border border-slate-100/70 hover:border-orange-100 hover:shadow-[0_6px_24px_rgba(249,115,22,0.05)] transition-all duration-300 text-left"
+                  >
+                    {pdfItemContent}
+                  </button>
+                ) : (
+                  <Link
+                    key={pdf.id}
+                    href={`/kokushi-navi/${subjectId}/${pdf.id}`}
+                    className="group flex items-center gap-4 bg-white rounded-2xl p-4 sm:p-5 border border-slate-100/70 hover:border-orange-100 hover:shadow-[0_6px_24px_rgba(249,115,22,0.05)] transition-all duration-300"
+                  >
+                    {pdfItemContent}
+                  </Link>
+                );
+              })}
             </div>
           )}
 
@@ -190,6 +229,7 @@ export default function KokushiSubjectPage({
         </div>
       </div>
 
+      <GuestLimitModal isOpen={showGuestModal} onClose={() => setShowGuestModal(false)} featureName="dokumen PDF" />
       <Footer />
     </>
   );
