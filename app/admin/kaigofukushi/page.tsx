@@ -18,6 +18,17 @@ const TiptapEditor = dynamic(() => import("@/components/admin/TiptapEditor"), {
   ),
 });
 
+const PembahasanEditor = dynamic(() => import("@/components/admin/PembahasanEditor"), {
+  ssr: false,
+  loading: () => (
+    <div className="h-[200px] flex items-center justify-center bg-slate-50/50 rounded-2xl border border-slate-100 animate-pulse">
+      <span className="text-[10px] font-black uppercase tracking-wider text-slate-400">
+        Memuat Editor...
+      </span>
+    </div>
+  ),
+});
+
 type QuestionFormData = {
   id: string;
   source: string;
@@ -850,11 +861,11 @@ export default function AdminKaigofukushiPage() {
                       <label className="block text-[10px] font-black uppercase tracking-wider text-slate-400">
                         Pembahasan Soal
                       </label>
-                      <TiptapEditor
+                      <PembahasanEditor
                         value={formData.explanationHtml}
                         onChange={(val) => setFormData((p) => ({ ...p, explanationHtml: val }))}
-                        placeholder="Masukkan pembahasan bilingual..."
-                        enableImageUpload
+                        choices={formData.choices}
+                        correctChoiceId={formData.correctChoiceId}
                       />
                     </div>
                   </div>
