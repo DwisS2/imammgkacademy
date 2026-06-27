@@ -13,7 +13,6 @@ function loadEnv() {
   for (const line of lines) {
     const match = line.match(/^\s*([A-Z_][A-Z0-9_]*)\s*=\s*(.*)\s*$/);
     if (!match || process.env[match[1]]) continue;
-
     process.env[match[1]] = match[2].trim().replace(/^["']|["']$/g, "");
   }
 }
@@ -22,9 +21,7 @@ function youtubeIdFromUrl(url) {
   const match = url.match(
     /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([a-zA-Z0-9_-]{11})/
   );
-  if (!match) {
-    throw new Error(`Invalid YouTube URL in seed data: ${url}`);
-  }
+  if (!match) throw new Error(`Invalid YouTube URL in seed data: ${url}`);
   return match[1];
 }
 
@@ -34,9 +31,33 @@ function r2AttachmentUrl(key) {
   return `https://${baseUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")}/${key}`;
 }
 
+// ── Groups (bidang) ──────────────────────────────────────────────────────────
+
+const groups = [
+  {
+    id: "a1b2c3d4-0001-4000-8000-000000000001",
+    name: "Bahasa Jepang (JLPT)",
+    colorKey: "orange",
+    iconPath: "M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253",
+    orderIndex: 10,
+    status: "published",
+  },
+  {
+    id: "a1b2c3d4-0002-4000-8000-000000000002",
+    name: "Kaigofukushi (Perawatan)",
+    colorKey: "emerald",
+    iconPath: "M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z",
+    orderIndex: 20,
+    status: "published",
+  },
+];
+
+// ── Playlists ─────────────────────────────────────────────────────────────────
+
 const playlists = [
   {
     id: "8d35252b-4e58-43ad-9dc8-6f09f9b60f1f",
+    groupId: groups[0].id,
     title: "N5 Starter: Hiragana, Salam, dan Kalimat Dasar",
     description: "Materi awal untuk murid baru: membaca kana, sapaan harian, dan pola kalimat paling dasar.",
     status: "published",
@@ -44,6 +65,7 @@ const playlists = [
   },
   {
     id: "9fbdf283-5d16-48f8-a0dc-d53fe7c49091",
+    groupId: groups[0].id,
     title: "N5 Grammar Core",
     description: "Urutan belajar partikel dan pola kalimat N5 dengan contoh percakapan pendek.",
     status: "published",
@@ -51,19 +73,23 @@ const playlists = [
   },
   {
     id: "e5a28b5d-2495-43fc-a607-51e7f2cf4ec1",
+    groupId: groups[1].id,
     title: "Kaigofukushi: Kosakata Kerja Lapangan",
     description: "Kosakata dan frasa yang sering muncul di tempat kerja care worker.",
     status: "published",
-    orderIndex: 30,
+    orderIndex: 10,
   },
   {
     id: "f7778efe-bf06-49cf-bd5e-3fdaf72c1fb7",
+    groupId: groups[0].id,
     title: "Draft: Kelas Percakapan N4",
     description: "Contoh playlist draft untuk memastikan halaman murid hanya menampilkan konten published.",
     status: "draft",
     orderIndex: 99,
   },
 ];
+
+// ── Videos ────────────────────────────────────────────────────────────────────
 
 const videosSeed = [
   {
@@ -148,6 +174,8 @@ const videosSeed = [
   },
 ];
 
+// ── Progress / notes / comments ───────────────────────────────────────────────
+
 const progressSeed = [
   { videoId: videosSeed[0].id, isCompleted: true },
   { videoId: videosSeed[1].id, isCompleted: true },
@@ -187,28 +215,16 @@ const commentsSeed = [
   },
 ];
 
+// ── Helpers ───────────────────────────────────────────────────────────────────
+
 async function upsertUser(sql, user) {
   const passwordHash = await bcrypt.hash(user.password, 10);
   const [row] = await sql`
-    INSERT INTO users (
-      id,
-      name,
-      email,
-      password_hash,
-      role,
-      allowed_menus,
-      access_expiration_date,
-      created_at
-    )
+    INSERT INTO users (id, name, email, password_hash, role, allowed_menus, access_expiration_date, created_at)
     VALUES (
-      ${user.id},
-      ${user.name},
-      ${user.email},
-      ${passwordHash},
-      ${user.role},
-      ${JSON.stringify(user.allowedMenus)}::jsonb,
-      ${user.accessExpirationDate},
-      NOW()
+      ${user.id}, ${user.name}, ${user.email}, ${passwordHash},
+      ${user.role}, ${JSON.stringify(user.allowedMenus)}::jsonb,
+      ${user.accessExpirationDate}, NOW()
     )
     ON CONFLICT (email) DO UPDATE SET
       name = EXCLUDED.name,
@@ -218,9 +234,10 @@ async function upsertUser(sql, user) {
       access_expiration_date = EXCLUDED.access_expiration_date
     RETURNING id, email
   `;
-
   return row;
 }
+
+// ── Main ──────────────────────────────────────────────────────────────────────
 
 async function main() {
   loadEnv();
@@ -256,22 +273,44 @@ async function main() {
     const admin = await upsertUser(sql, adminUser);
     console.log(`Seed users ready: ${student.email}, ${admin.email}`);
 
+    // Groups
     await sql`
-      INSERT INTO video_playlists ${sql(
-        playlists.map((playlist) => ({
-          id: playlist.id,
-          title: playlist.title,
-          description: playlist.description,
-          status: playlist.status,
-          order_index: playlist.orderIndex,
+      INSERT INTO video_groups ${sql(
+        groups.map((g) => ({
+          id: g.id,
+          name: g.name,
+          color_key: g.colorKey,
+          icon_path: g.iconPath,
+          order_index: g.orderIndex,
+          status: g.status,
         })),
-        "id",
-        "title",
-        "description",
-        "status",
-        "order_index"
+        "id", "name", "color_key", "icon_path", "order_index", "status"
       )}
       ON CONFLICT (id) DO UPDATE SET
+        name = EXCLUDED.name,
+        color_key = EXCLUDED.color_key,
+        icon_path = EXCLUDED.icon_path,
+        order_index = EXCLUDED.order_index,
+        status = EXCLUDED.status,
+        updated_at = NOW()
+    `;
+    console.log(`Groups upserted: ${groups.length}`);
+
+    // Playlists
+    await sql`
+      INSERT INTO video_playlists ${sql(
+        playlists.map((p) => ({
+          id: p.id,
+          group_id: p.groupId,
+          title: p.title,
+          description: p.description,
+          status: p.status,
+          order_index: p.orderIndex,
+        })),
+        "id", "group_id", "title", "description", "status", "order_index"
+      )}
+      ON CONFLICT (id) DO UPDATE SET
+        group_id = EXCLUDED.group_id,
         title = EXCLUDED.title,
         description = EXCLUDED.description,
         status = EXCLUDED.status,
@@ -280,30 +319,29 @@ async function main() {
     `;
     console.log(`Playlists upserted: ${playlists.length}`);
 
+    // Videos
     const videos = videosSeed.map((video) => ({
       id: video.id,
       playlist_id: video.playlistId,
       title: video.title,
-      description: video.description,
+      description: video.description ?? null,
       youtube_url: video.youtubeUrl,
       youtube_id: youtubeIdFromUrl(video.youtubeUrl),
       order_index: video.orderIndex,
-      attachment_url: video.attachmentKey ? r2AttachmentUrl(video.attachmentKey) : null,
-      attachment_name: video.attachmentKey && r2Enabled ? video.attachmentName : null,
+      // Use real R2 URL when configured; fall back to a placeholder so that
+      // hasAttachment stays true in test environments without R2.
+      attachment_url: video.attachmentKey
+        ? (r2AttachmentUrl(video.attachmentKey) ?? `https://r2-seed-placeholder.test/${video.attachmentKey}`)
+        : null,
+      attachment_name: video.attachmentKey ? (video.attachmentName ?? null) : null,
     }));
 
     await sql`
       INSERT INTO videos ${sql(
         videos,
-        "id",
-        "playlist_id",
-        "title",
-        "description",
-        "youtube_url",
-        "youtube_id",
-        "order_index",
-        "attachment_url",
-        "attachment_name"
+        "id", "playlist_id", "title", "description",
+        "youtube_url", "youtube_id", "order_index",
+        "attachment_url", "attachment_name"
       )}
       ON CONFLICT (id) DO UPDATE SET
         playlist_id = EXCLUDED.playlist_id,
@@ -318,18 +356,16 @@ async function main() {
     `;
     console.log(`Videos upserted: ${videos.length}`);
 
+    // Progress
     await sql`
       INSERT INTO video_progress ${sql(
-        progressSeed.map((progress) => ({
+        progressSeed.map((p) => ({
           user_id: student.id,
-          video_id: progress.videoId,
-          is_completed: progress.isCompleted,
-          completed_at: progress.isCompleted ? new Date() : null,
+          video_id: p.videoId,
+          is_completed: p.isCompleted,
+          completed_at: p.isCompleted ? new Date() : null,
         })),
-        "user_id",
-        "video_id",
-        "is_completed",
-        "completed_at"
+        "user_id", "video_id", "is_completed", "completed_at"
       )}
       ON CONFLICT (user_id, video_id) DO UPDATE SET
         is_completed = EXCLUDED.is_completed,
@@ -337,16 +373,15 @@ async function main() {
     `;
     console.log(`Progress rows upserted: ${progressSeed.length}`);
 
+    // Notes
     await sql`
       INSERT INTO video_notes ${sql(
-        notesSeed.map((note) => ({
+        notesSeed.map((n) => ({
           user_id: student.id,
-          video_id: note.videoId,
-          content: note.content,
+          video_id: n.videoId,
+          content: n.content,
         })),
-        "user_id",
-        "video_id",
-        "content"
+        "user_id", "video_id", "content"
       )}
       ON CONFLICT (user_id, video_id) DO UPDATE SET
         content = EXCLUDED.content,
@@ -354,22 +389,18 @@ async function main() {
     `;
     console.log(`Notes upserted: ${notesSeed.length}`);
 
+    // Comments
     await sql`
       INSERT INTO video_comments ${sql(
-        commentsSeed.map((comment) => ({
-          id: comment.id,
-          video_id: comment.videoId,
+        commentsSeed.map((c) => ({
+          id: c.id,
+          video_id: c.videoId,
           user_id: student.id,
-          content: comment.content,
-          admin_reply: comment.adminReply,
-          admin_replied_at: comment.adminReply ? new Date() : null,
+          content: c.content,
+          admin_reply: c.adminReply,
+          admin_replied_at: c.adminReply ? new Date() : null,
         })),
-        "id",
-        "video_id",
-        "user_id",
-        "content",
-        "admin_reply",
-        "admin_replied_at"
+        "id", "video_id", "user_id", "content", "admin_reply", "admin_replied_at"
       )}
       ON CONFLICT (id) DO UPDATE SET
         video_id = EXCLUDED.video_id,
@@ -381,15 +412,13 @@ async function main() {
     console.log(`Comments upserted: ${commentsSeed.length}`);
 
     if (!r2Enabled) {
-      console.log("NEXT_PUBLIC_R2_URL is not set. Attachment metadata was skipped to avoid broken PDF previews.");
+      console.log("\nNEXT_PUBLIC_R2_URL is not set — attachment metadata skipped.");
     }
 
-    console.log("");
-    console.log("Video seed credentials:");
-    console.log(`Student: ${studentUser.email} / ${studentUser.password}`);
-    console.log(`Admin:   ${adminUser.email} / ${adminUser.password}`);
-    console.log("");
-    console.log("Video seeding finished successfully.");
+    console.log("\nVideo seed credentials:");
+    console.log(`  Student : ${studentUser.email} / ${studentUser.password}`);
+    console.log(`  Admin   : ${adminUser.email} / ${adminUser.password}`);
+    console.log("\nVideo seeding finished successfully.");
   } catch (err) {
     console.error("Video seeding failed:", err);
     process.exit(1);

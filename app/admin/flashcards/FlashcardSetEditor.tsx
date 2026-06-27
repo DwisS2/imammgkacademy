@@ -17,10 +17,12 @@ export interface CardDraft {
 interface FlashcardSetEditorProps {
   mode: "new" | "edit";
   initialId?: string;
+  initialGroupId?: string;
   initialTitle?: string;
   initialDescription?: string;
   initialStatus?: "draft" | "published";
   initialCards?: CardDraft[];
+  backHref?: string;
 }
 
 // ─── Import Modal ─────────────────────────────────────────────────────────────
@@ -388,10 +390,12 @@ function emptyCard(): CardDraft {
 export default function FlashcardSetEditor({
   mode,
   initialId,
+  initialGroupId,
   initialTitle = "",
   initialDescription = "",
   initialStatus = "draft",
   initialCards,
+  backHref = "/admin/flashcards",
 }: FlashcardSetEditorProps) {
   const router = useRouter();
   const utils = trpc.useUtils();
@@ -399,6 +403,7 @@ export default function FlashcardSetEditor({
   const [title, setTitle] = useState(initialTitle);
   const [description, setDescription] = useState(initialDescription);
   const [status, setStatus] = useState<"draft" | "published">(initialStatus);
+  const [groupId, setGroupId] = useState<string>(initialGroupId ?? "");
   const [cards, setCards] = useState<CardDraft[]>(
     initialCards && initialCards.length > 0
       ? initialCards
@@ -407,13 +412,16 @@ export default function FlashcardSetEditor({
   const [showImport, setShowImport] = useState(false);
   const [saved, setSaved] = useState(false);
 
+  const { data: groups } = trpc.adminFlashcard.listGroups.useQuery();
+
   const saveMut = trpc.adminFlashcard.saveSet.useMutation({
     onSuccess: (data) => {
       void utils.adminFlashcard.listSets.invalidate();
       setSaved(true);
       setTimeout(() => setSaved(false), 2000);
       if (mode === "new") {
-        router.replace(`/admin/flashcards/${data.id}/edit`);
+        const editBase = groupId ? `/admin/flashcards/${groupId}/${data.id}/edit` : `/admin/flashcards/${data.id}/edit`;
+        router.replace(editBase);
       }
     },
   });
@@ -479,6 +487,7 @@ export default function FlashcardSetEditor({
     if (!title.trim()) return;
     saveMut.mutate({
       id: initialId,
+      groupId: groupId || null,
       title: title.trim(),
       description: description.trim() || undefined,
       status,
@@ -519,7 +528,7 @@ export default function FlashcardSetEditor({
         </div>
         <div className="flex items-center gap-2">
           <button
-            onClick={() => router.push("/admin/flashcards")}
+            onClick={() => router.push(backHref)}
             className="rounded-xl px-4 py-2.5 text-xs font-black text-slate-600 bg-slate-100 hover:bg-slate-200 transition active:scale-95"
           >
             Batal
@@ -574,6 +583,23 @@ export default function FlashcardSetEditor({
             className="w-full resize-none rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-700 placeholder:text-slate-300 focus:border-[#F97316] focus:outline-none focus:ring-2 focus:ring-orange-100 transition"
           />
         </div>
+        {groups && groups.length > 0 && (
+          <div>
+            <label className="block text-[9px] font-black uppercase tracking-widest text-slate-400 mb-1.5">
+              Grup
+            </label>
+            <select
+              value={groupId}
+              onChange={(e) => setGroupId(e.target.value)}
+              className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm font-semibold text-slate-700 focus:border-[#F97316] focus:outline-none focus:ring-2 focus:ring-orange-100 transition"
+            >
+              <option value="">— Tanpa Grup —</option>
+              {groups.map((g) => (
+                <option key={g.id} value={g.id}>{g.name}</option>
+              ))}
+            </select>
+          </div>
+        )}
         <div className="flex items-center justify-between flex-wrap gap-3">
           <div className="flex items-center gap-2">
             <span className="text-xs font-black text-slate-500">Status:</span>

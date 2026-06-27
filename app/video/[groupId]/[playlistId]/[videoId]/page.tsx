@@ -10,8 +10,8 @@ import Footer from "@/components/Footer";
 
 type SideTab = "notes" | "comments" | "pdf";
 
-export default function VideoPlayerPage({ params }: { params: Promise<{ playlistId: string; videoId: string }> }) {
-  const { playlistId, videoId } = use(params);
+export default function VideoPlayerPage({ params }: { params: Promise<{ groupId: string; playlistId: string; videoId: string }> }) {
+  const { groupId, playlistId, videoId } = use(params);
   const { status } = useSession();
   const router = useRouter();
   const utils = trpc.useUtils();
@@ -41,6 +41,7 @@ export default function VideoPlayerPage({ params }: { params: Promise<{ playlist
       utils.video.getVideo.invalidate({ videoId });
       utils.video.getPlaylist.invalidate({ playlistId });
       utils.video.listPlaylists.invalidate();
+      utils.video.listGroups.invalidate();
     },
   });
 
@@ -148,7 +149,13 @@ export default function VideoPlayerPage({ params }: { params: Promise<{ playlist
           <nav className="flex items-center gap-2 text-[11px] font-bold text-slate-400 flex-wrap" aria-label="Breadcrumb">
             <Link href="/video" className="hover:text-[#F97316] transition-colors">Video</Link>
             <span className="text-slate-300">/</span>
-            <Link href={`/video/${playlistId}`} className="hover:text-[#F97316] transition-colors truncate max-w-[140px]">{video.playlist.title}</Link>
+            {video.group && (
+              <>
+                <Link href={`/video/${groupId}`} className="hover:text-[#F97316] transition-colors truncate max-w-[120px]">{video.group.name}</Link>
+                <span className="text-slate-300">/</span>
+              </>
+            )}
+            <Link href={`/video/${groupId}/${playlistId}`} className="hover:text-[#F97316] transition-colors truncate max-w-[140px]">{video.playlist.title}</Link>
             <span className="text-slate-300">/</span>
             <span className="text-slate-600 truncate max-w-[180px] font-black">{video.title}</span>
           </nav>
@@ -192,7 +199,6 @@ export default function VideoPlayerPage({ params }: { params: Promise<{ playlist
                     </div>
                   </div>
 
-                  {/* Complete button */}
                   <button
                     onClick={() => markCompleteMutation.mutate({ videoId, isCompleted: !video.isCompleted })}
                     disabled={markCompleteMutation.isPending}
@@ -254,13 +260,8 @@ export default function VideoPlayerPage({ params }: { params: Promise<{ playlist
                     onChange={(e) => handleNoteChange(e.target.value)}
                   />
                   <div className="flex items-center justify-between">
-                    <span className={`text-[10px] font-bold transition-colors ${noteSavedState === "saving" ? "text-amber-500" :
-                        noteSavedState === "saved" ? "text-green-600" :
-                          "text-slate-300"
-                      }`}>
-                      {noteSavedState === "saving" ? "Menyimpan..." :
-                        noteSavedState === "saved" ? "✓ Tersimpan" :
-                          noteText ? "Otomatis tersimpan" : "Mulai mengetik..."}
+                    <span className={`text-[10px] font-bold transition-colors ${noteSavedState === "saving" ? "text-amber-500" : noteSavedState === "saved" ? "text-green-600" : "text-slate-300"}`}>
+                      {noteSavedState === "saving" ? "Menyimpan..." : noteSavedState === "saved" ? "✓ Tersimpan" : noteText ? "Otomatis tersimpan" : "Mulai mengetik..."}
                     </span>
                     <span className="text-[10px] font-bold text-slate-300">{noteText.length} karakter</span>
                   </div>
@@ -286,16 +287,13 @@ export default function VideoPlayerPage({ params }: { params: Promise<{ playlist
                     ) : (
                       video.comments.map((c) => (
                         <div key={c.id} className="space-y-2.5">
-                          {/* Student comment */}
                           <div className="flex items-start gap-2.5">
                             <div className="h-7 w-7 rounded-full bg-orange-50 flex items-center justify-center text-[11px] font-black text-[#F97316] shrink-0 border border-orange-100">
                               {c.userName?.charAt(0).toUpperCase() ?? "?"}
                             </div>
                             <div className="flex-grow min-w-0">
                               <div className="flex items-center gap-2 mb-1">
-                                <span className="text-[11px] font-black text-slate-800">
-                                  {c.isOwn ? "Kamu" : c.userName ?? "Murid"}
-                                </span>
+                                <span className="text-[11px] font-black text-slate-800">{c.isOwn ? "Kamu" : c.userName ?? "Murid"}</span>
                                 <span className="text-[9px] text-slate-400 font-bold">
                                   {new Date(c.createdAt).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" })}
                                 </span>
@@ -317,7 +315,6 @@ export default function VideoPlayerPage({ params }: { params: Promise<{ playlist
                             )}
                           </div>
 
-                          {/* Admin reply */}
                           {c.adminReply && (
                             <div className="ml-9 flex items-start gap-2.5">
                               <div className="h-7 w-7 rounded-full bg-[#F97316] flex items-center justify-center shrink-0">
@@ -341,7 +338,6 @@ export default function VideoPlayerPage({ params }: { params: Promise<{ playlist
                     <div ref={commentsEndRef} />
                   </div>
 
-                  {/* Comment input */}
                   <div className="p-3 border-t border-slate-100 bg-slate-50/50 space-y-2 shrink-0">
                     <textarea
                       className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-semibold text-slate-700 focus:border-[#F97316] focus:outline-none focus:ring-2 focus:ring-orange-100/50 resize-none transition-all duration-200 placeholder:text-slate-300"

@@ -1,57 +1,109 @@
 "use client";
 
 import { use } from "react";
-import { trpc } from "@/lib/trpc/client";
-import StudySession from "./StudySession";
 import Link from "next/link";
+import { trpc } from "@/lib/trpc/client";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 
-export default function FlashcardSetPage({
+const colorThemes = [
+  { bg: "bg-orange-50/80", text: "text-[#F97316]" },
+  { bg: "bg-emerald-50/80", text: "text-emerald-500" },
+  { bg: "bg-blue-50/80", text: "text-blue-500" },
+];
+
+function SetSkeleton() {
+  return (
+    <div className="bg-white rounded-3xl p-5 border border-slate-100/50 animate-pulse">
+      <div className="flex gap-4 items-center">
+        <div className="h-16 w-24 bg-slate-100 rounded-2xl shrink-0" />
+        <div className="flex-1 space-y-3">
+          <div className="h-4 bg-slate-100 rounded w-1/2" />
+          <div className="h-3 bg-slate-100 rounded w-3/4" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function FlashcardGroupPage({
   params,
 }: {
   params: Promise<{ setId: string }>;
 }) {
-  const { setId } = use(params);
-  const { data, isLoading, error } = trpc.flashcard.getSet.useQuery({ id: setId });
-
-  if (isLoading) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-[#fffaf5]">
-        <div className="flex items-center gap-3 text-slate-400">
-          <div className="h-6 w-6 animate-spin rounded-full border-2 border-slate-200 border-t-[#F97316]" />
-          <span className="text-sm font-semibold">Memuat flashcard...</span>
-        </div>
-      </div>
-    );
-  }
-
-  if (error || !data) {
-    return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-[#fffaf5]">
-        <p className="text-sm font-bold text-slate-500">Set tidak ditemukan.</p>
-        <Link href="/flashcards" className="text-xs font-black text-[#F97316] hover:underline">
-          ← Kembali ke Flashcard
-        </Link>
-      </div>
-    );
-  }
-
-  if (data.cards.length === 0) {
-    return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-[#fffaf5]">
-        <p className="text-4xl">🗃️</p>
-        <p className="text-sm font-bold text-slate-500">Set ini belum memiliki kartu.</p>
-        <Link href="/flashcards" className="text-xs font-black text-[#F97316] hover:underline">
-          ← Kembali ke Flashcard
-        </Link>
-      </div>
-    );
-  }
+  // folder is [setId] but at this depth it's the groupId
+  const { setId: groupId } = use(params);
+  const { data: sets, isLoading } = trpc.flashcard.listSets.useQuery({ groupId });
 
   return (
-    <StudySession
-      setId={data.id}
-      setTitle={data.title}
-      cards={data.cards}
-    />
+    <>
+      <Navbar transparentOnTop={true} />
+
+      <div className="min-h-screen bg-[#fffaf5] bg-[url('/bghero.webp')] bg-cover bg-right-bottom bg-no-repeat pt-[84px] pb-16">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Back */}
+          <Link
+            href="/flashcards"
+            className="inline-flex items-center gap-1.5 text-[10px] font-black text-slate-400 hover:text-[#F97316] transition-colors uppercase tracking-widest mb-8"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="h-3 w-3">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+            Flashcard
+          </Link>
+
+          {/* Sets */}
+          <div className="space-y-4">
+            {isLoading ? (
+              <><SetSkeleton /><SetSkeleton /></>
+            ) : !sets || sets.length === 0 ? (
+              <div className="text-center py-24 bg-white rounded-3xl border border-slate-100/50">
+                <p className="text-base font-black text-slate-800">Belum ada set tersedia</p>
+              </div>
+            ) : (
+              sets.map((set, idx) => {
+                const theme = colorThemes[idx % colorThemes.length]!;
+                return (
+                  <Link
+                    key={set.id}
+                    href={`/flashcards/${groupId}/${set.id}`}
+                    className="group flex items-center justify-between gap-5 bg-white rounded-3xl p-5 border border-slate-100/50 hover:border-orange-100 hover:shadow-[0_8px_30px_rgba(249,115,22,0.04)] transition-all duration-300"
+                  >
+                    <div className="flex flex-1 gap-4 items-center min-w-0">
+                      <div className={`shrink-0 h-16 w-24 rounded-2xl flex items-center justify-center ${theme.bg}`}>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className={`h-7 w-7 ${theme.text}`}>
+                          <rect x="2" y="5" width="20" height="14" rx="2" /><path d="M2 10h20" />
+                        </svg>
+                      </div>
+                      <div className="flex-grow min-w-0 space-y-1">
+                        <h3 className="text-base font-black text-slate-900 group-hover:text-[#F97316] transition-colors truncate">{set.title}</h3>
+                        {set.description && (
+                          <p className="text-xs text-slate-500 font-semibold line-clamp-1">{set.description}</p>
+                        )}
+                        {set.cardCount > 0 && (
+                          <div className="flex items-center gap-1 text-[10px] font-bold text-slate-400">
+                            <svg className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                            </svg>
+                            {set.cardCount} Kartu
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                    <div className="h-8 w-8 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 group-hover:bg-orange-50 group-hover:text-[#F97316] transition-all shrink-0">
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="h-4 w-4">
+                        <polyline points="9 18 15 12 9 6" />
+                      </svg>
+                    </div>
+                  </Link>
+                );
+              })
+            )}
+          </div>
+        </div>
+      </div>
+
+      <Footer />
+    </>
   );
 }

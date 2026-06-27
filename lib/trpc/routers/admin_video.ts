@@ -1,4 +1,5 @@
 import { router, adminProcedure } from "../trpc";
+import { videoGroups } from "@/db/schema/video_groups";
 import { videoPlaylists } from "@/db/schema/video_playlists";
 import { videos } from "@/db/schema/videos";
 import { videoComments } from "@/db/schema/video_comments";
@@ -20,27 +21,107 @@ function extractYoutubeId(url: string): string {
 
 export const adminVideoRouter = router({
 
-  // ── Playlists ─────────────────────────────────────────────────────────────
+  // ── Groups ────────────────────────────────────────────────────────────────
 
-  listPlaylists: adminProcedure.query(async ({ ctx }) => {
-    const playlists = await ctx.db
+  listGroups: adminProcedure.query(async ({ ctx }) => {
+    const groups = await ctx.db
       .select()
+      .from(videoGroups)
+      .orderBy(asc(videoGroups.orderIndex), asc(videoGroups.createdAt));
+
+    const playlistCounts = await ctx.db
+      .select({ groupId: videoPlaylists.groupId, count: count() })
       .from(videoPlaylists)
-      .orderBy(asc(videoPlaylists.orderIndex), asc(videoPlaylists.createdAt));
+      .groupBy(videoPlaylists.groupId);
 
-    const videoCounts = await ctx.db
-      .select({ playlistId: videos.playlistId, count: count() })
-      .from(videos)
-      .groupBy(videos.playlistId);
-
-    return playlists.map((p) => ({
-      ...p,
-      videoCount: videoCounts.find((c) => c.playlistId === p.id)?.count ?? 0,
+    return groups.map((g) => ({
+      ...g,
+      playlistCount: playlistCounts.find((c) => c.groupId === g.id)?.count ?? 0,
     }));
   }),
 
+  createGroup: adminProcedure
+    .input(z.object({
+      name: z.string().min(1),
+      colorKey: z.string().default("orange"),
+      iconPath: z.string().min(1),
+      status: z.enum(["draft", "published"]).default("draft"),
+      orderIndex: z.number().int().default(0),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      const [group] = await ctx.db
+        .insert(videoGroups)
+        .values({
+          name: input.name,
+          colorKey: input.colorKey,
+          iconPath: input.iconPath,
+          status: input.status,
+          orderIndex: input.orderIndex,
+        })
+        .returning();
+      return group;
+    }),
+
+  updateGroup: adminProcedure
+    .input(z.object({
+      id: z.string().uuid(),
+      name: z.string().min(1).optional(),
+      colorKey: z.string().optional(),
+      iconPath: z.string().optional(),
+      status: z.enum(["draft", "published"]).optional(),
+      orderIndex: z.number().int().optional(),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      const { id, ...data } = input;
+      const updateData: Record<string, unknown> = { updatedAt: new Date() };
+      if (data.name !== undefined) updateData.name = data.name;
+      if (data.colorKey !== undefined) updateData.colorKey = data.colorKey;
+      if (data.iconPath !== undefined) updateData.iconPath = data.iconPath;
+      if (data.status !== undefined) updateData.status = data.status;
+      if (data.orderIndex !== undefined) updateData.orderIndex = data.orderIndex;
+
+      const [updated] = await ctx.db
+        .update(videoGroups)
+        .set(updateData)
+        .where(eq(videoGroups.id, id))
+        .returning();
+
+      if (!updated) throw new TRPCError({ code: "NOT_FOUND", message: "Group tidak ditemukan" });
+      return updated;
+    }),
+
+  deleteGroup: adminProcedure
+    .input(z.object({ id: z.string().uuid() }))
+    .mutation(async ({ ctx, input }) => {
+      await ctx.db.delete(videoGroups).where(eq(videoGroups.id, input.id));
+      return { success: true };
+    }),
+
+  // ── Playlists ─────────────────────────────────────────────────────────────
+
+  listPlaylists: adminProcedure
+    .input(z.object({ groupId: z.string().uuid() }))
+    .query(async ({ ctx, input }) => {
+      const playlists = await ctx.db
+        .select()
+        .from(videoPlaylists)
+        .where(eq(videoPlaylists.groupId, input.groupId))
+        .orderBy(asc(videoPlaylists.orderIndex), asc(videoPlaylists.createdAt));
+
+      const videoCounts = await ctx.db
+        .select({ playlistId: videos.playlistId, count: count() })
+        .from(videos)
+        .groupBy(videos.playlistId);
+
+      return playlists.map((p) => ({
+        ...p,
+        videoCount: videoCounts.find((c) => c.playlistId === p.id)?.count ?? 0,
+      }));
+    }),
+
   createPlaylist: adminProcedure
     .input(z.object({
+      groupId: z.string().uuid().optional(),
       title: z.string().min(1),
       description: z.string().optional(),
       status: z.enum(["draft", "published"]).default("draft"),
@@ -50,6 +131,7 @@ export const adminVideoRouter = router({
       const [playlist] = await ctx.db
         .insert(videoPlaylists)
         .values({
+          groupId: input.groupId ?? null,
           title: input.title,
           description: input.description ?? null,
           status: input.status,
@@ -62,6 +144,7 @@ export const adminVideoRouter = router({
   updatePlaylist: adminProcedure
     .input(z.object({
       id: z.string().uuid(),
+      groupId: z.string().uuid().nullable().optional(),
       title: z.string().min(1).optional(),
       description: z.string().nullable().optional(),
       status: z.enum(["draft", "published"]).optional(),
@@ -70,6 +153,7 @@ export const adminVideoRouter = router({
     .mutation(async ({ ctx, input }) => {
       const { id, ...data } = input;
       const updateData: Record<string, unknown> = { updatedAt: new Date() };
+      if (data.groupId !== undefined) updateData.groupId = data.groupId;
       if (data.title !== undefined) updateData.title = data.title;
       if (data.description !== undefined) updateData.description = data.description;
       if (data.status !== undefined) updateData.status = data.status;

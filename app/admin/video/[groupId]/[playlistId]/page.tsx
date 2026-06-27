@@ -32,8 +32,8 @@ function emptyForm(orderIndex: number): VideoForm {
 type VideoModalState = { mode: "create" } | { mode: "edit"; id: string } | null;
 type TabState = "videos" | "comments";
 
-export default function AdminVideoPlaylistPage({ params }: { params: Promise<{ playlistId: string }> }) {
-  const { playlistId } = use(params);
+export default function AdminVideoPlaylistPage({ params }: { params: Promise<{ groupId: string; playlistId: string }> }) {
+  const { groupId, playlistId } = use(params);
   const utils = trpc.useUtils();
 
   const { data, isLoading } = trpc.adminVideo.listVideos.useQuery({ playlistId });
@@ -92,7 +92,6 @@ export default function AdminVideoPlaylistPage({ params }: { params: Promise<{ p
 
     setUploadingPdf(true);
     try {
-      // 1. Get presigned URL from server
       const presignRes = await fetch("/api/upload/presign-pdf", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -101,7 +100,6 @@ export default function AdminVideoPlaylistPage({ params }: { params: Promise<{ p
       const presignJson = await presignRes.json();
       if (!presignRes.ok) { alert(presignJson.error || "Gagal mendapatkan upload URL"); return; }
 
-      // 2. Upload directly from browser to R2 (no VPS bottleneck)
       const putRes = await fetch(presignJson.uploadUrl, {
         method: "PUT",
         headers: { "Content-Type": "application/pdf" },
@@ -141,7 +139,7 @@ export default function AdminVideoPlaylistPage({ params }: { params: Promise<{ p
     <div className="max-w-4xl mx-auto space-y-6">
       {/* Header */}
       <div className="flex items-center gap-3">
-        <Link href="/admin/video" className="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-all">
+        <Link href={`/admin/video/${groupId}`} className="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-all">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4">
             <polyline points="15 18 9 12 15 6" />
           </svg>
@@ -234,7 +232,6 @@ export default function AdminVideoPlaylistPage({ params }: { params: Promise<{ p
       {/* Tab: Comments */}
       {activeTab === "comments" && (
         <div className="space-y-4">
-          {/* Video selector */}
           <div>
             <label className="block text-[9px] font-black uppercase tracking-widest text-slate-400 mb-1.5">Pilih Video</label>
             <select
@@ -280,23 +277,14 @@ export default function AdminVideoPlaylistPage({ params }: { params: Promise<{ p
                       <button onClick={() => { setReplyId(c.id); setReplyText(c.adminReply ?? ""); }} className="mt-1 text-[9px] font-black text-[#F97316] hover:underline cursor-pointer">Edit Balasan</button>
                     </div>
                   ) : replyId === c.id ? null : (
-                    <button
-                      onClick={() => { setReplyId(c.id); setReplyText(""); }}
-                      className="text-xs font-black text-[#F97316] hover:underline cursor-pointer"
-                    >
+                    <button onClick={() => { setReplyId(c.id); setReplyText(""); }} className="text-xs font-black text-[#F97316] hover:underline cursor-pointer">
                       + Balas
                     </button>
                   )}
 
                   {replyId === c.id && (
                     <div className="space-y-2">
-                      <textarea
-                        className={inputCls + " resize-none"}
-                        rows={3}
-                        value={replyText}
-                        onChange={(e) => setReplyText(e.target.value)}
-                        placeholder="Tulis balasan..."
-                      />
+                      <textarea className={inputCls + " resize-none"} rows={3} value={replyText} onChange={(e) => setReplyText(e.target.value)} placeholder="Tulis balasan..." />
                       <div className="flex gap-2">
                         <button onClick={() => setReplyId(null)} className="flex-1 py-2 rounded-xl border border-slate-200 text-xs font-black text-slate-600 cursor-pointer">Batal</button>
                         <button

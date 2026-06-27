@@ -22,7 +22,7 @@ export default defineConfig({
   webServer: {
     command: `npm run db:seed-video && npm run db:seed-flashcards && npm run dev -- --hostname localhost --port ${PORT}`,
     url: baseURL,
-    reuseExistingServer: false,
+    reuseExistingServer: !process.env.CI,
     timeout: 120_000,
   },
   projects: [

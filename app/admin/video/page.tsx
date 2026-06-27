@@ -3,8 +3,11 @@
 import { useState } from "react";
 import { trpc } from "@/lib/trpc/client";
 import Link from "next/link";
+import { COLOR_OPTIONS, getColor } from "@/lib/colors";
 
 const inputCls = "w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-semibold text-slate-800 focus:border-[#F97316] focus:outline-none focus:ring-2 focus:ring-orange-100 placeholder:text-slate-300 transition-all";
+
+const DEFAULT_ICON = "M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5";
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
@@ -15,34 +18,37 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
   );
 }
 
-type ModalState = { mode: "create" } | { mode: "edit"; id: string; title: string; description: string; status: "draft" | "published"; orderIndex: number } | null;
+type ModalState =
+  | { mode: "create" }
+  | { mode: "edit"; id: string; name: string; colorKey: string; iconPath: string; status: "draft" | "published"; orderIndex: number }
+  | null;
 
 export default function AdminVideoPage() {
   const utils = trpc.useUtils();
-  const { data: playlists = [], isLoading } = trpc.adminVideo.listPlaylists.useQuery();
+  const { data: groups = [], isLoading } = trpc.adminVideo.listGroups.useQuery();
   const [modal, setModal] = useState<ModalState>(null);
   const [deleteId, setDeleteId] = useState<string | null>(null);
 
-  const createMutation = trpc.adminVideo.createPlaylist.useMutation({
-    onSuccess: () => { utils.adminVideo.listPlaylists.invalidate(); setModal(null); },
+  const createMutation = trpc.adminVideo.createGroup.useMutation({
+    onSuccess: () => { utils.adminVideo.listGroups.invalidate(); setModal(null); },
   });
-  const updateMutation = trpc.adminVideo.updatePlaylist.useMutation({
-    onSuccess: () => { utils.adminVideo.listPlaylists.invalidate(); setModal(null); },
+  const updateMutation = trpc.adminVideo.updateGroup.useMutation({
+    onSuccess: () => { utils.adminVideo.listGroups.invalidate(); setModal(null); },
   });
-  const deleteMutation = trpc.adminVideo.deletePlaylist.useMutation({
-    onSuccess: () => { utils.adminVideo.listPlaylists.invalidate(); setDeleteId(null); },
+  const deleteMutation = trpc.adminVideo.deleteGroup.useMutation({
+    onSuccess: () => { utils.adminVideo.listGroups.invalidate(); setDeleteId(null); },
   });
 
-  const [form, setForm] = useState({ title: "", description: "", status: "draft" as "draft" | "published", orderIndex: 0 });
+  const [form, setForm] = useState({ name: "", colorKey: "orange", iconPath: DEFAULT_ICON, status: "draft" as "draft" | "published", orderIndex: 0 });
 
   function openCreate() {
-    setForm({ title: "", description: "", status: "draft", orderIndex: playlists.length });
+    setForm({ name: "", colorKey: "orange", iconPath: DEFAULT_ICON, status: "draft", orderIndex: groups.length });
     setModal({ mode: "create" });
   }
 
-  function openEdit(p: typeof playlists[number]) {
-    setForm({ title: p.title, description: p.description ?? "", status: p.status as "draft" | "published", orderIndex: p.orderIndex });
-    setModal({ mode: "edit", id: p.id, title: p.title, description: p.description ?? "", status: p.status as "draft" | "published", orderIndex: p.orderIndex });
+  function openEdit(g: typeof groups[number]) {
+    setForm({ name: g.name, colorKey: g.colorKey, iconPath: g.iconPath, status: g.status as "draft" | "published", orderIndex: g.orderIndex });
+    setModal({ mode: "edit", id: g.id, name: g.name, colorKey: g.colorKey, iconPath: g.iconPath, status: g.status as "draft" | "published", orderIndex: g.orderIndex });
   }
 
   function handleSubmit(e: React.FormEvent) {
@@ -62,7 +68,7 @@ export default function AdminVideoPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-xl font-black text-slate-900">Video Belajar</h1>
-          <p className="text-xs text-slate-500 font-semibold mt-0.5">Kelola playlist dan video pembelajaran</p>
+          <p className="text-xs text-slate-500 font-semibold mt-0.5">Kelola bidang (group) dan playlist video</p>
         </div>
         <button
           onClick={openCreate}
@@ -71,66 +77,68 @@ export default function AdminVideoPage() {
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="h-3.5 w-3.5">
             <line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" />
           </svg>
-          Buat Playlist
+          Buat Bidang
         </button>
       </div>
 
-      {/* Playlist List */}
+      {/* Group List */}
       {isLoading ? (
         <div className="text-center py-16 text-slate-400 text-xs font-bold uppercase tracking-wider">Memuat...</div>
-      ) : playlists.length === 0 ? (
+      ) : groups.length === 0 ? (
         <div className="text-center py-20 bg-white rounded-2xl border border-slate-100">
           <div className="text-4xl mb-3">🎬</div>
-          <p className="text-sm font-black text-slate-700">Belum ada playlist</p>
-          <p className="text-xs text-slate-400 font-semibold mt-1">Buat playlist pertama untuk mulai menambah video</p>
+          <p className="text-sm font-black text-slate-700">Belum ada bidang</p>
+          <p className="text-xs text-slate-400 font-semibold mt-1">Buat bidang pertama untuk mulai menambah playlist</p>
         </div>
       ) : (
         <div className="space-y-3">
-          {playlists.map((p) => (
-            <div key={p.id} className="bg-white rounded-2xl border border-slate-100 p-5 flex items-center gap-4 hover:border-orange-100 transition-all">
-              <div className="h-12 w-12 rounded-xl bg-orange-50 flex items-center justify-center shrink-0">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-6 w-6 text-[#F97316]">
-                  <polygon points="23 7 16 12 23 17 23 7" /><rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
-                </svg>
-              </div>
-              <div className="flex-grow min-w-0">
-                <div className="flex items-center gap-2">
-                  <h3 className="text-sm font-black text-slate-900 truncate">{p.title}</h3>
-                  <span className={`shrink-0 text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full ${p.status === "published" ? "bg-green-50 text-green-700" : "bg-slate-100 text-slate-500"}`}>
-                    {p.status === "published" ? "Publik" : "Draft"}
-                  </span>
+          {groups.map((g) => {
+            const color = getColor(g.colorKey);
+            return (
+              <div key={g.id} className="bg-white rounded-2xl border border-slate-100 p-5 flex items-center gap-4 hover:border-orange-100 transition-all">
+                <div className={`h-12 w-12 rounded-xl ${color.bg} flex items-center justify-center shrink-0`}>
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={`h-6 w-6 ${color.text}`}>
+                    <path d={g.iconPath} />
+                  </svg>
                 </div>
-                {p.description && <p className="text-xs text-slate-500 font-semibold truncate mt-0.5">{p.description}</p>}
-                <p className="text-[10px] text-slate-400 font-bold mt-1">{p.videoCount} video</p>
+                <div className="flex-grow min-w-0">
+                  <div className="flex items-center gap-2">
+                    <h3 className="text-sm font-black text-slate-900 truncate">{g.name}</h3>
+                    <span className={`shrink-0 text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full ${g.status === "published" ? "bg-green-50 text-green-700" : "bg-slate-100 text-slate-500"}`}>
+                      {g.status === "published" ? "Publik" : "Draft"}
+                    </span>
+                  </div>
+                  <p className="text-[10px] text-slate-400 font-bold mt-1">{g.playlistCount} playlist</p>
+                </div>
+                <div className="flex items-center gap-2 shrink-0">
+                  <Link
+                    href={`/admin/video/${g.id}`}
+                    className="text-xs font-black text-[#F97316] hover:underline uppercase tracking-wider"
+                  >
+                    Kelola →
+                  </Link>
+                  <button
+                    onClick={() => openEdit(g)}
+                    className="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-50 transition-all cursor-pointer"
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4">
+                      <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                      <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                    </svg>
+                  </button>
+                  <button
+                    onClick={() => setDeleteId(g.id)}
+                    className="p-2 rounded-xl text-slate-400 hover:text-red-500 hover:bg-red-50 transition-all cursor-pointer"
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4">
+                      <polyline points="3 6 5 6 21 6" /><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                      <path d="M10 11v6M14 11v6" /><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+                    </svg>
+                  </button>
+                </div>
               </div>
-              <div className="flex items-center gap-2 shrink-0">
-                <Link
-                  href={`/admin/video/${p.id}`}
-                  className="text-xs font-black text-[#F97316] hover:underline uppercase tracking-wider"
-                >
-                  Kelola →
-                </Link>
-                <button
-                  onClick={() => openEdit(p)}
-                  className="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-50 transition-all cursor-pointer"
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4">
-                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
-                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
-                  </svg>
-                </button>
-                <button
-                  onClick={() => setDeleteId(p.id)}
-                  className="p-2 rounded-xl text-slate-400 hover:text-red-500 hover:bg-red-50 transition-all cursor-pointer"
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4">
-                    <polyline points="3 6 5 6 21 6" /><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
-                    <path d="M10 11v6M14 11v6" /><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
-                  </svg>
-                </button>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       )}
 
@@ -143,15 +151,21 @@ export default function AdminVideoPage() {
             className="relative w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl bg-white border border-slate-100 p-6 shadow-xl space-y-4"
           >
             <h2 className="text-base font-black text-slate-900">
-              {modal.mode === "create" ? "Buat Playlist Baru" : "Edit Playlist"}
+              {modal.mode === "create" ? "Buat Bidang Baru" : "Edit Bidang"}
             </h2>
 
-            <Field label="Nama Playlist">
-              <input className={inputCls} value={form.title} onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))} placeholder="Contoh: Seri N5 Grammar" required />
+            <Field label="Nama Bidang">
+              <input className={inputCls} value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} placeholder="Contoh: Kaigofukushi" required />
             </Field>
 
-            <Field label="Deskripsi (opsional)">
-              <textarea className={inputCls + " resize-none"} rows={2} value={form.description} onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))} placeholder="Deskripsi singkat playlist..." />
+            <Field label="Warna">
+              <select className={inputCls} value={form.colorKey} onChange={(e) => setForm((f) => ({ ...f, colorKey: e.target.value }))}>
+                {COLOR_OPTIONS.map((c) => <option key={c.key} value={c.key}>{c.label}</option>)}
+              </select>
+            </Field>
+
+            <Field label="Icon Path (SVG d=)">
+              <input className={inputCls} value={form.iconPath} onChange={(e) => setForm((f) => ({ ...f, iconPath: e.target.value }))} placeholder="M12 2L2 7l10 5 10-5..." required />
             </Field>
 
             <div className="flex gap-3">
@@ -175,7 +189,7 @@ export default function AdminVideoPage() {
                 Batal
               </button>
               <button type="submit" disabled={isSaving} className="flex-1 py-2.5 rounded-xl bg-[#F97316] hover:bg-orange-600 disabled:opacity-50 text-white text-xs font-black transition-all cursor-pointer">
-                {isSaving ? "Menyimpan..." : modal.mode === "create" ? "Buat Playlist" : "Simpan"}
+                {isSaving ? "Menyimpan..." : modal.mode === "create" ? "Buat Bidang" : "Simpan"}
               </button>
             </div>
           </form>
@@ -193,8 +207,8 @@ export default function AdminVideoPage() {
               </svg>
             </div>
             <div>
-              <h3 className="text-base font-black text-slate-900">Hapus Playlist?</h3>
-              <p className="text-xs text-slate-500 font-semibold mt-1">Semua video dalam playlist ini juga akan dihapus permanen.</p>
+              <h3 className="text-base font-black text-slate-900">Hapus Bidang?</h3>
+              <p className="text-xs text-slate-500 font-semibold mt-1">Playlist dalam bidang ini tidak akan dihapus, hanya groupId-nya yang di-set null.</p>
             </div>
             <div className="flex gap-2">
               <button onClick={() => setDeleteId(null)} className="flex-1 py-2.5 rounded-xl border border-slate-200 text-xs font-black text-slate-600 hover:bg-slate-50 cursor-pointer">Batal</button>

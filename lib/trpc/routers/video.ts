@@ -1,4 +1,5 @@
 import { router, videoActiveProcedure } from "../trpc";
+import { videoGroups } from "@/db/schema/video_groups";
 import { videoPlaylists } from "@/db/schema/video_playlists";
 import { videos } from "@/db/schema/videos";
 import { videoProgress } from "@/db/schema/video_progress";
@@ -11,16 +12,23 @@ import { TRPCError } from "@trpc/server";
 
 export const videoRouter = router({
 
-  // ── Playlists ─────────────────────────────────────────────────────────────
+  // ── Groups ────────────────────────────────────────────────────────────────
 
-  listPlaylists: videoActiveProcedure.query(async ({ ctx }) => {
+  listGroups: videoActiveProcedure.query(async ({ ctx }) => {
     const userId = ctx.user.id;
 
-    const playlists = await ctx.db
+    const groups = await ctx.db
       .select()
+      .from(videoGroups)
+      .where(eq(videoGroups.status, "published"))
+      .orderBy(asc(videoGroups.orderIndex), asc(videoGroups.createdAt));
+
+    if (groups.length === 0) return [];
+
+    const playlists = await ctx.db
+      .select({ id: videoPlaylists.id, groupId: videoPlaylists.groupId })
       .from(videoPlaylists)
-      .where(eq(videoPlaylists.status, "published"))
-      .orderBy(asc(videoPlaylists.orderIndex), asc(videoPlaylists.createdAt));
+      .where(eq(videoPlaylists.status, "published"));
 
     const videoList = await ctx.db
       .select({ id: videos.id, playlistId: videos.playlistId })
@@ -31,15 +39,53 @@ export const videoRouter = router({
       .from(videoProgress)
       .where(eq(videoProgress.userId, userId));
 
-    return playlists.map((p) => {
-      const playlistVideos = videoList.filter((v) => v.playlistId === p.id);
-      const totalVideos = playlistVideos.length;
-      const completedVideos = playlistVideos.filter((v) =>
+    return groups.map((g) => {
+      const groupPlaylists = playlists.filter((p) => p.groupId === g.id);
+      const groupVideos = videoList.filter((v) =>
+        groupPlaylists.some((p) => p.id === v.playlistId)
+      );
+      const totalVideos = groupVideos.length;
+      const completedVideos = groupVideos.filter((v) =>
         progressList.find((pr) => pr.videoId === v.id && pr.isCompleted)
       ).length;
-      return { ...p, totalVideos, completedVideos };
+      return { ...g, playlistCount: groupPlaylists.length, totalVideos, completedVideos };
     });
   }),
+
+  // ── Playlists ─────────────────────────────────────────────────────────────
+
+  listPlaylists: videoActiveProcedure
+    .input(z.object({ groupId: z.string().uuid() }))
+    .query(async ({ ctx, input }) => {
+      const userId = ctx.user.id;
+
+      const playlists = await ctx.db
+        .select()
+        .from(videoPlaylists)
+        .where(and(
+          eq(videoPlaylists.status, "published"),
+          eq(videoPlaylists.groupId, input.groupId)
+        ))
+        .orderBy(asc(videoPlaylists.orderIndex), asc(videoPlaylists.createdAt));
+
+      const videoList = await ctx.db
+        .select({ id: videos.id, playlistId: videos.playlistId })
+        .from(videos);
+
+      const progressList = await ctx.db
+        .select({ videoId: videoProgress.videoId, isCompleted: videoProgress.isCompleted })
+        .from(videoProgress)
+        .where(eq(videoProgress.userId, userId));
+
+      return playlists.map((p) => {
+        const playlistVideos = videoList.filter((v) => v.playlistId === p.id);
+        const totalVideos = playlistVideos.length;
+        const completedVideos = playlistVideos.filter((v) =>
+          progressList.find((pr) => pr.videoId === v.id && pr.isCompleted)
+        ).length;
+        return { ...p, totalVideos, completedVideos };
+      });
+    }),
 
   // ── Playlist detail ───────────────────────────────────────────────────────
 
@@ -55,6 +101,14 @@ export const videoRouter = router({
         .limit(1);
 
       if (!playlist) throw new TRPCError({ code: "NOT_FOUND", message: "Playlist tidak ditemukan" });
+
+      const [group] = playlist.groupId
+        ? await ctx.db
+            .select({ id: videoGroups.id, name: videoGroups.name })
+            .from(videoGroups)
+            .where(eq(videoGroups.id, playlist.groupId))
+            .limit(1)
+        : [null];
 
       const videoList = await ctx.db
         .select()
@@ -74,6 +128,7 @@ export const videoRouter = router({
 
       return {
         ...playlist,
+        group: group ?? null,
         videos: videoList.map((v) => ({
           ...v,
           isCompleted: progressList.find((p) => p.videoId === v.id)?.isCompleted ?? false,
@@ -104,6 +159,14 @@ export const videoRouter = router({
         .limit(1);
 
       if (!playlist) throw new TRPCError({ code: "NOT_FOUND", message: "Playlist tidak ditemukan" });
+
+      const [group] = playlist.groupId
+        ? await ctx.db
+            .select({ id: videoGroups.id, name: videoGroups.name })
+            .from(videoGroups)
+            .where(eq(videoGroups.id, playlist.groupId))
+            .limit(1)
+        : [null];
 
       const [progress] = await ctx.db
         .select()
@@ -137,6 +200,7 @@ export const videoRouter = router({
         hasAttachment: !!video.attachmentUrl,
         attachmentUrl: undefined,
         playlist,
+        group: group ?? null,
         isCompleted: progress?.isCompleted ?? false,
         note: note?.content ?? null,
         comments,

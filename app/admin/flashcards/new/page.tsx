@@ -1,5 +1,9 @@
 import FlashcardSetEditor from "../FlashcardSetEditor";
 
 export default function NewFlashcardSetPage() {
-  return <FlashcardSetEditor mode="new" />;
+  return (
+    <div className="p-6">
+      <FlashcardSetEditor mode="new" backHref="/admin/flashcards" />
+    </div>
+  );
 }

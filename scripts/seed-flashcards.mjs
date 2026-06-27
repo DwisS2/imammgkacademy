@@ -74,9 +74,29 @@ async function upsertUser(sql, user) {
 }
 
 // Fixed UUIDs so tests can reference them by href
+const GROUPS = [
+  {
+    id: "f0000001-0000-4000-a000-000000000001",
+    name: "N5 Dasar",
+    description: "Materi flashcard level JLPT N5",
+    colorKey: "orange",
+    orderIndex: 0,
+    status: "published",
+  },
+  {
+    id: "f0000002-0000-4000-a000-000000000002",
+    name: "N4 Menengah",
+    description: "Materi flashcard level JLPT N4",
+    colorKey: "blue",
+    orderIndex: 1,
+    status: "published",
+  },
+];
+
 const SETS = [
   {
     id: "fc000001-0000-4000-a000-000000000001",
+    groupId: "f0000001-0000-4000-a000-000000000001",
     title: "Kosakata N5",
     description: "Kata kerja dan kata sifat dasar level N5",
     status: "published",
@@ -91,6 +111,7 @@ const SETS = [
   },
   {
     id: "fc000002-0000-4000-a000-000000000002",
+    groupId: "f0000001-0000-4000-a000-000000000001",
     title: "Kanji N5",
     description: "Kanji wajib level N5",
     status: "published",
@@ -104,10 +125,11 @@ const SETS = [
   },
   {
     id: "fc000003-0000-4000-a000-000000000003",
+    groupId: "f0000002-0000-4000-a000-000000000002",
     title: "Ungkapan Dasar (Draft)",
     description: "Kalimat sapaan — masih dalam draft",
     status: "draft",
-    orderIndex: 2,
+    orderIndex: 0,
     cards: [
       { term: "おはようございます", reading: null, definition: "Selamat pagi (formal)" },
     ],
@@ -147,14 +169,34 @@ async function main() {
     const admin = await upsertUser(sql, adminUser);
     console.log(`Seed users ready: ${student.email}, ${admin.email}`);
 
+    // Upsert groups
+    for (const group of GROUPS) {
+      await sql`
+        INSERT INTO flashcard_groups (id, name, description, color_key, order_index, status)
+        VALUES (
+          ${group.id}, ${group.name}, ${group.description},
+          ${group.colorKey}, ${group.orderIndex}, ${group.status}
+        )
+        ON CONFLICT (id) DO UPDATE SET
+          name        = EXCLUDED.name,
+          description = EXCLUDED.description,
+          color_key   = EXCLUDED.color_key,
+          order_index = EXCLUDED.order_index,
+          status      = EXCLUDED.status,
+          updated_at  = NOW()
+      `;
+      console.log(`Group "${group.name}" upserted`);
+    }
+
     for (const set of SETS) {
       await sql`
-        INSERT INTO flashcard_sets (id, title, description, status, order_index)
+        INSERT INTO flashcard_sets (id, group_id, title, description, status, order_index)
         VALUES (
-          ${set.id}, ${set.title}, ${set.description},
+          ${set.id}, ${set.groupId}, ${set.title}, ${set.description},
           ${set.status}, ${set.orderIndex}
         )
         ON CONFLICT (id) DO UPDATE SET
+          group_id    = EXCLUDED.group_id,
           title       = EXCLUDED.title,
           description = EXCLUDED.description,
           status      = EXCLUDED.status,
