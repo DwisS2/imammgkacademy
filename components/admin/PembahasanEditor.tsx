@@ -36,7 +36,8 @@ function escapeHtml(text: string): string {
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+    .replace(/"/g, "&quot;")
+    .replace(/\n/g, "<br>");
 }
 
 function buildPembahasanHtml(
@@ -102,6 +103,7 @@ function parsePembahasanHtml(html: string, choices: Choice[]): StructuredData | 
       // Remove the h4 to get only paragraph text
       const clone = section.cloneNode(true) as Element;
       clone.querySelector("h4")?.remove();
+      clone.querySelectorAll("br").forEach((br) => br.replaceWith("\n"));
       const text = clone.textContent?.trim() ?? "";
 
       if (classList.includes("kaigo-id-point")) {
