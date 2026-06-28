@@ -159,12 +159,7 @@ export const questionsRouter = router({
         .orderBy(asc(questions.number))
         .limit(5);
 
-      return result.map((q) => ({
-        ...q,
-        correctChoiceId: "",
-        explanationHtml: "",
-        explanationId: "",
-      }));
+      return result;
     }),
 });
 
