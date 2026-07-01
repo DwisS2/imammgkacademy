@@ -1,4 +1,5 @@
 import { readFile, writeFile } from "node:fs/promises";
+import postgres from "postgres";
 
 const BASE_API_URL = "https://jlpt.migii.net/api";
 const MAZII_API_URL = "https://mazii.net/api";
@@ -19,6 +20,8 @@ const REQUEST_DELAY_MS = Number(process.env.MIGII_REQUEST_DELAY_MS || "750");
 const MAX_RETRIES = Number(process.env.MIGII_MAX_RETRIES || "6");
 const SAVE_EVERY = Number(process.env.MIGII_SAVE_EVERY || "5");
 const FORCE = process.env.MIGII_FORCE_ENRICH === "true";
+const OUTPUT_DB = process.env.MIGII_OUTPUT_DB === "true";
+const DEFAULT_DATABASE_URL = "postgresql://postgres:root@localhost:5432/kursus_jepang";
 
 async function loadEnvFile(path) {
   try {
@@ -298,6 +301,55 @@ function normalizeReadingExampleEntries(entries) {
     .filter((entry) => entry.word);
 }
 
+function normalizeExamples(examples) {
+  if (!Array.isArray(examples)) return [];
+
+  return examples
+    .map((example) =>
+      compactObject({
+        id: example._id || example.id,
+        text: example.content || example.text || textFromHtml(example.example || ""),
+        reading: example.transcription || example.reading || "",
+        html: example.example || "",
+        meaning: example.mean || example.meaning || "",
+      })
+    )
+    .filter((ex) => ex.text);
+}
+
+async function enrichGrammarDetails(item) {
+  if (item.type !== "grammar") return false;
+
+  const hasDetails =
+    item.structureHtml ||
+    item.aboutHtml ||
+    Array.isArray(item.examples) ||
+    Array.isArray(item.synonyms);
+
+  if (!FORCE && hasDetails) return false;
+  if (!item.remoteId || !item.levelNumber) return false;
+
+  const payload = await requestJson(
+    `theory/grammar/${apiLang(LANG)}/${item.levelNumber}/detail/${item.remoteId}`
+  );
+  const detail = payload.data;
+  if (!detail) return false;
+
+  const enriched = compactObject({
+    structureHtml: detail.structure || "",
+    aboutHtml: detail.about || "",
+    examples: normalizeExamples(detail.examples),
+    synonyms: detail.synonyms || [],
+    funFact: detail.fun_fact || [],
+    caution: detail.caution || [],
+  });
+
+  if (Object.keys(enriched).length === 0) return false;
+
+  Object.assign(item, enriched);
+  return true;
+}
+
 async function enrichVocabularyDetails(item) {
   if (item.type !== "javi") return false;
   if (!item.word) return false;
@@ -422,6 +474,10 @@ function normalizeSynsets(synsets) {
 async function enrichItem(item) {
   let changed = false;
 
+  if (ENRICH_MODES.includes("grammar-details")) {
+    changed = (await enrichGrammarDetails(item)) || changed;
+  }
+
   if (ENRICH_MODES.includes("vocab-details")) {
     changed = (await enrichVocabularyDetails(item)) || changed;
   }
@@ -437,6 +493,67 @@ async function enrichItem(item) {
   return changed;
 }
 
+let _sql = null;
+function getSql() {
+  if (!_sql) _sql = postgres(process.env.DATABASE_URL ?? DEFAULT_DATABASE_URL);
+  return _sql;
+}
+
+function buildDataJsonb(item) {
+  const {
+    id, remoteId, source, sourceUrl, level, levelNumber,
+    type, typeLabel, unit, itemId, title, reading, meaning, audioUrl,
+    ...rest
+  } = item;
+  return rest;
+}
+
+async function upsertToDb(items) {
+  const sql = getSql();
+  const BATCH_SIZE = 50;
+  let count = 0;
+  for (let i = 0; i < items.length; i += BATCH_SIZE) {
+    const batch = items.slice(i, i + BATCH_SIZE).map((item) => ({
+      id: item.id,
+      remote_id: item.remoteId ?? null,
+      source: item.source ?? "migii",
+      source_url: item.sourceUrl ?? "",
+      level: item.level,
+      level_number: item.levelNumber,
+      type: item.type,
+      type_label: item.typeLabel ?? item.type,
+      unit: item.unit,
+      item_id: item.itemId ?? null,
+      title: item.title,
+      reading: item.reading ?? null,
+      meaning: item.meaning ?? null,
+      audio_url: item.audioUrl ?? null,
+      data: JSON.stringify(buildDataJsonb(item)),
+      updated_at: new Date(),
+    }));
+    await sql`
+      INSERT INTO theory_items ${sql(batch)}
+      ON CONFLICT (id) DO UPDATE SET
+        remote_id = EXCLUDED.remote_id,
+        source_url = EXCLUDED.source_url,
+        level = EXCLUDED.level,
+        level_number = EXCLUDED.level_number,
+        type = EXCLUDED.type,
+        type_label = EXCLUDED.type_label,
+        unit = EXCLUDED.unit,
+        item_id = EXCLUDED.item_id,
+        title = EXCLUDED.title,
+        reading = EXCLUDED.reading,
+        meaning = EXCLUDED.meaning,
+        audio_url = EXCLUDED.audio_url,
+        data = EXCLUDED.data,
+        updated_at = EXCLUDED.updated_at
+    `;
+    count += batch.length;
+  }
+  return count;
+}
+
 const theory = JSON.parse(await readFile(INPUT_PATH, "utf8"));
 const targets = theory.filter(isSelected).slice(0, LIMIT > 0 ? LIMIT : undefined);
 
@@ -445,11 +562,15 @@ console.log(`Found ${targets.length} selected theory items in ${INPUT_PATH}.`);
 
 let changedCount = 0;
 let processedCount = 0;
+const changedItems = [];
 
 for (const item of targets) {
   const changed = await enrichItem(item);
   processedCount += 1;
-  if (changed) changedCount += 1;
+  if (changed) {
+    changedCount += 1;
+    changedItems.push(item);
+  }
 
   if (changedCount > 0 && changedCount % SAVE_EVERY === 0) {
     await save(theory);
@@ -459,3 +580,11 @@ for (const item of targets) {
 
 await save(theory);
 console.log(`Processed ${processedCount} items. Changed ${changedCount} items in ${OUTPUT_PATH}.`);
+
+if (OUTPUT_DB && changedItems.length > 0) {
+  console.log(`Upserting ${changedItems.length} changed items to database...`);
+  const count = await upsertToDb(changedItems);
+  console.log(`Upserted ${count} items to database.`);
+}
+
+if (_sql) await _sql.end();

@@ -401,6 +401,8 @@ function VocabularyKanjiCard({ kanji }: { kanji: MigiiTheoryKanjiDetail }) {
 }
 
 function GrammarDetail({ item }: { item: MigiiTheoryItem }) {
+  const examples = item.examples || [];
+
   return (
     <section className="rounded-[22px] border border-orange-100/20 bg-white p-4 shadow-[0_15px_40px_-12px_rgba(127,64,15,0.04)] sm:rounded-[28px] sm:p-6">
       <span className="text-xs font-black uppercase tracking-[0.16em] text-[#F97316]">Tata Bahasa</span>
@@ -417,6 +419,39 @@ function GrammarDetail({ item }: { item: MigiiTheoryItem }) {
       )}
       {item.aboutHtml && (
         <div className="theory-rich-copy mt-4 text-sm font-semibold leading-relaxed text-slate-700 sm:mt-5" dangerouslySetInnerHTML={{ __html: item.aboutHtml }} />
+      )}
+      {examples.length > 0 && (
+        <div className="mt-5 sm:mt-6">
+          <div className="flex items-center justify-between gap-3">
+            <h3 className="text-sm font-black text-slate-950 sm:text-base">Contoh Kalimat</h3>
+            <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-black text-slate-500 sm:px-3 sm:text-[11px]">
+              {examples.length} kalimat
+            </span>
+          </div>
+          <div className="mt-3 divide-y divide-orange-100/20 rounded-xl border border-orange-100/20 bg-white sm:rounded-2xl">
+            {examples.map((example, index) => (
+              <div key={`${example.id || index}`} className="flex gap-3 px-3 py-3 sm:px-4 sm:py-4">
+                <div className="min-w-0 flex-1">
+                  {example.html ? (
+                    <p
+                      className="theory-grammar-example text-sm font-semibold leading-relaxed text-slate-950 sm:text-base"
+                      dangerouslySetInnerHTML={{ __html: example.html }}
+                    />
+                  ) : (
+                    <p className="text-sm font-semibold leading-relaxed text-slate-950 sm:text-base">{example.text}</p>
+                  )}
+                  {example.meaning && (
+                    <p
+                      className="mt-1 text-xs font-semibold leading-relaxed text-slate-500 sm:text-sm"
+                      dangerouslySetInnerHTML={{ __html: example.meaning }}
+                    />
+                  )}
+                </div>
+                <AudioButton audioUrl={example.audioUrl} label={`Putar contoh ${index + 1}`} />
+              </div>
+            ))}
+          </div>
+        </div>
       )}
     </section>
   );

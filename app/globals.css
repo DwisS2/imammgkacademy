@@ -190,6 +190,20 @@ body {
   font-weight: 800;
 }
 
+.theory-grammar-example ruby {
+  ruby-position: over;
+}
+
+.theory-grammar-example rt {
+  color: #7c3aed;
+  font-size: 0.6em;
+  font-weight: 700;
+}
+
+.theory-grammar-example span strong {
+  color: #7c4dff;
+}
+
 .theory-study-grid {
   display: grid;
   gap: 1.5rem;
