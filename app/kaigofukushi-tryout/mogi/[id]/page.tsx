@@ -515,7 +515,7 @@ export default function MogiExamPage() {
                                               isRightAnswer ? "text-emerald-800 font-bold" : isUserChoice ? "text-red-700" : "text-slate-600"
                                             }`}>{opt.text_ja}</p>
                                           )}
-                                          {(isUserChoice || isRightAnswer) && opt.explanation_id && (
+                                          {opt.explanation_id && (
                                             <p className="mt-1 text-[10px] font-semibold text-slate-500 leading-relaxed kaigo-rich-text" dangerouslySetInnerHTML={{ __html: `→ ${opt.explanation_id}` }} />
                                           )}
                                         </div>
