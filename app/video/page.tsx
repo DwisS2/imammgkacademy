@@ -55,7 +55,7 @@ export default function VideoPage() {
   if (status === "authenticated" && !hasAccess) {
     return (
       <>
-        <Navbar transparentOnTop={true} />
+        <Navbar />
         <div className="min-h-[70vh] flex flex-col items-center justify-center gap-5 px-4 text-center">
           <div className="h-20 w-20 rounded-3xl bg-slate-100 flex items-center justify-center">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-9 w-9 text-slate-400">
@@ -90,7 +90,7 @@ export default function VideoPage() {
 
   return (
     <>
-      <Navbar transparentOnTop={true} />
+      <Navbar />
 
       <div className="min-h-screen bg-[#fffaf5] bg-[url('/bghero.webp')] bg-cover bg-right-bottom bg-no-repeat pt-[84px] pb-20">
 
