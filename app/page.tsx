@@ -165,7 +165,7 @@ export default function Home() {
       <section className="bg-white py-4 px-4 sm:py-10 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <Image
-            src="/kategori2.webp"
+            src="/kategori.webp"
             alt="Kategori Belajar, Level JLPT, dan Statistik Platform"
             width={1400}
             height={800}
