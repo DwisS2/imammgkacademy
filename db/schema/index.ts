@@ -35,3 +35,4 @@ export * from "./flashcard_sets";
 export * from "./flashcard_cards";
 export * from "./flashcard_card_progress";
 export * from "./flashcard_card_bookmarks";
+export * from "./nihonez_questions";

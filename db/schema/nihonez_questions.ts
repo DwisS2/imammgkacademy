@@ -1,0 +1,25 @@
+import { pgTable, text, integer, jsonb, timestamp, index } from "drizzle-orm/pg-core";
+
+export const nihonezQuestions = pgTable("nihonez_questions", {
+  id: text("id").primaryKey(), // e.g. "nihonez-n5-july2025-q01"
+  testName: text("test_name").notNull(), // e.g. "JLPT N5 Mock Test – July 2025"
+  testUrl: text("test_url").notNull(), // URL sumber halaman test
+  level: text("level").notNull(), // "N1" | "N2" | "N3" | "N4" | "N5"
+  sectionName: text("section_name").notNull(), // e.g. "Vocabulary" | "Grammar" | "Reading" | "Listening"
+  questionNumber: integer("question_number"), // nomor soal dalam test asli
+  questionText: text("question_text").notNull(), // teks soal lengkap
+  options: jsonb("options").$type<string[]>().notNull(), // 4 pilihan jawaban
+  correctAnswer: text("correct_answer").notNull(), // "A" | "B" | "C" | "D" atau teks jawaban benar
+  explanation: text("explanation"), // pembahasan jawaban
+  imageUrls: jsonb("image_urls").$type<string[]>(), // URL gambar jika ada
+  audioUrl: text("audio_url"), // URL audio jika ada
+  status: text("status").default("imported").notNull(), // imported, reviewed, published, archived
+  scrapedAt: timestamp("scraped_at").defaultNow().notNull(), // kapan soal di-scrape
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+}, (t) => ({
+  idxLevel: index("idx_nihonez_questions_level").on(t.level),
+  idxSection: index("idx_nihonez_questions_section").on(t.sectionName),
+  idxLevelSection: index("idx_nihonez_questions_level_section").on(t.level, t.sectionName),
+  idxTestName: index("idx_nihonez_questions_test_name").on(t.testName),
+  idxStatus: index("idx_nihonez_questions_status").on(t.status),
+}));

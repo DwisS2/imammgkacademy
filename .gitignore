@@ -29,6 +29,9 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
+/scripts/output/debug/
+/scripts/output/raw/
+/scripts/output/raw*.html
 
 # env files (can opt-in for committing if needed)
 .env*
