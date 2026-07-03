@@ -43,6 +43,8 @@ for (const level of levels) {
       errors.push(`${label}: options must contain at least 2 items`);
     } else if (question.options.some((option) => typeof option !== "string" || !option.trim())) {
       errors.push(`${label}: options contain an empty/non-string value`);
+    } else if (new Set(question.options).size !== question.options.length) {
+      warnings.push(`${label}: source contains duplicate options`);
     }
     if (ids.has(question?.id)) errors.push(`${label}: duplicate id`);
     ids.add(question?.id);
@@ -55,6 +57,12 @@ for (const level of levels) {
     if (!question?.explanation) warnings.push(`${label}: explanation is empty`);
     if (!/^[A-D]$/i.test(question?.correctAnswer || "")) {
       warnings.push(`${label}: correctAnswer is not A-D`);
+    }
+    const explainedAnswer = question?.explanation?.match(
+      /(?:\*\*)?Correct Answer(?:\*\*)?\s*(?:Answer\s*)?([1-4])(?:\b|:)/i,
+    )?.[1];
+    if (explainedAnswer && String.fromCharCode(64 + Number(explainedAnswer)) !== question.correctAnswer) {
+      warnings.push(`${label}: correctAnswer conflicts with explanation`);
     }
     const section = question?.sectionName || "(missing)";
     sections.set(section, (sections.get(section) || 0) + 1);
