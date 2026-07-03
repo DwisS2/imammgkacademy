@@ -18,6 +18,8 @@ import { kokushiRouter } from "./kokushi";
 import { adminKokushiRouter } from "./admin_kokushi";
 import { theoryRouter, adminTheoryRouter } from "./theory";
 import { flashcardRouter, adminFlashcardRouter } from "./flashcard";
+import { jlptMockExamRouter } from "./jlpt_mock_exam";
+import { adminJlptMockExamRouter } from "./admin_jlpt_mock_exam";
 
 export const appRouter = router({
   questions: questionsRouter,
@@ -41,7 +43,8 @@ export const appRouter = router({
   adminTheory: adminTheoryRouter,
   flashcard: flashcardRouter,
   adminFlashcard: adminFlashcardRouter,
+  jlptMockExam: jlptMockExamRouter,
+  adminJlptMockExam: adminJlptMockExamRouter,
 });
 
 export type AppRouter = typeof appRouter;
-

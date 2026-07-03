@@ -85,6 +85,7 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
   const jlptItems = [
     { label: "Teori JLPT", href: "/theory" },
     { label: "Latihan JLPT", href: "/practice-test" },
+    { label: "Ujian JLPT", href: "/jlpt-exam" },
   ];
 
   const kaigoItems = [
@@ -166,7 +167,7 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
             <button
               onClick={() => { setJlptOpen(!jlptOpen); setKaigoOpen(false); }}
               className={`flex items-center gap-1 rounded-full px-4 py-2.5 transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] ${
-                pathname.startsWith("/practice-test") || pathname.startsWith("/theory")
+                pathname.startsWith("/practice-test") || pathname.startsWith("/jlpt-exam") || pathname.startsWith("/theory")
                   ? "bg-[#F97316] text-white shadow-[0_10px_22px_rgba(249,115,22,0.18)]"
                   : solid ? "hover:bg-orange-50 hover:text-[#EA580C]" : "hover:bg-white/15 hover:text-white"
               }`}

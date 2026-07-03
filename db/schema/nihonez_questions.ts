@@ -8,11 +8,20 @@ export const nihonezQuestions = pgTable("nihonez_questions", {
   sectionName: text("section_name").notNull(), // e.g. "Vocabulary" | "Grammar" | "Reading" | "Listening"
   questionNumber: integer("question_number"), // nomor soal dalam test asli
   questionText: text("question_text").notNull(), // teks soal lengkap
+  questionHtml: text("question_html"),
   options: jsonb("options").$type<string[]>().notNull(), // 4 pilihan jawaban
+  optionsHtml: jsonb("options_html").$type<string[]>(),
   correctAnswer: text("correct_answer").notNull(), // "A" | "B" | "C" | "D" atau teks jawaban benar
   explanation: text("explanation"), // pembahasan jawaban
   imageUrls: jsonb("image_urls").$type<string[]>(), // URL gambar jika ada
   audioUrl: text("audio_url"), // URL audio jika ada
+  sourceImageUrls: jsonb("source_image_urls").$type<string[]>(),
+  sourceAudioUrl: text("source_audio_url"),
+  passageHtml: text("passage_html"),
+  sectionCode: text("section_code"),
+  subsectionName: text("subsection_name"),
+  subsectionOrder: integer("subsection_order"),
+  orderIndex: integer("order_index"),
   status: text("status").default("imported").notNull(), // imported, reviewed, published, archived
   scrapedAt: timestamp("scraped_at").defaultNow().notNull(), // kapan soal di-scrape
   createdAt: timestamp("created_at").defaultNow().notNull(),
@@ -22,4 +31,5 @@ export const nihonezQuestions = pgTable("nihonez_questions", {
   idxLevelSection: index("idx_nihonez_questions_level_section").on(t.level, t.sectionName),
   idxTestName: index("idx_nihonez_questions_test_name").on(t.testName),
   idxStatus: index("idx_nihonez_questions_status").on(t.status),
+  idxTestOrder: index("idx_nihonez_questions_test_order").on(t.testUrl, t.orderIndex),
 }));

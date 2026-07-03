@@ -10,6 +10,8 @@
     "scrape:kaigo-kakomonn": "node scripts/scrape-kakomonn-kaigo-tryout-data.mjs",
     "scrape:nihonez": "node scripts/scrape-nihonez-jlpt.mjs",
     "validate:nihonez": "node scripts/validate-nihonez-output.mjs",
+    "enrich:nihonez": "node scripts/enrich-nihonez-rich-content.mjs",
+    "mirror:nihonez-media": "node scripts/mirror-nihonez-media-to-r2.mjs",
     "import:nihonez": "node scripts/import-nihonez-to-db.mjs",
     "upgrade:kaigo": "node scripts/upgrade-kaigo-explanations.mjs",
     "upgrade:kaigo-2009:all": "node scripts/upgrade-kaigo-explanations.mjs 2009 1 10 && node scripts/upgrade-kaigo-explanations.mjs 2009 11 20 && node scripts/upgrade-kaigo-explanations.mjs 2009 21 30 && node scripts/upgrade-kaigo-explanations.mjs 2009 31 40 && node scripts/upgrade-kaigo-explanations.mjs 2009 41 50 && node scripts/upgrade-kaigo-explanations.mjs 2009 51 60 && node scripts/upgrade-kaigo-explanations.mjs 2009 61 70 && node scripts/upgrade-kaigo-explanations.mjs 2009 71 80 && node scripts/upgrade-kaigo-explanations.mjs 2009 81 90 && node scripts/upgrade-kaigo-explanations.mjs 2009 91 100 && node scripts/upgrade-kaigo-explanations.mjs 2009 101 110 && node scripts/upgrade-kaigo-explanations.mjs 2009 111 117",

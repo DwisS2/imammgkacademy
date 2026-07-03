@@ -10,12 +10,14 @@ export default auth((req) => {
   const isProtectedRoute = nextUrl.pathname.startsWith("/profile") ||
                            nextUrl.pathname.startsWith("/dashboard");
   const isAdminRoute = nextUrl.pathname.startsWith("/admin");
+  const isJlptExamRoute = nextUrl.pathname.startsWith("/jlpt-exam");
+  const sessionUser = req.auth?.user as { role?: string; allowedMenus?: string[] } | undefined;
 
   if (isAdminRoute) {
     if (!isLoggedIn) {
       return Response.redirect(new URL("/login", nextUrl));
     }
-    const role = (req.auth?.user as any)?.role;
+    const role = sessionUser?.role;
     if (role !== "admin") {
       return Response.redirect(new URL("/", nextUrl));
     }
@@ -23,6 +25,14 @@ export default auth((req) => {
 
   if (isProtectedRoute && !isLoggedIn) {
     return Response.redirect(new URL("/login", nextUrl));
+  }
+
+  if (isJlptExamRoute) {
+    if (!isLoggedIn) return Response.redirect(new URL("/login", nextUrl));
+    const user = sessionUser;
+    if (user?.role !== "admin" && !(user?.allowedMenus ?? []).includes("practice-test")) {
+      return Response.redirect(new URL("/access-denied", nextUrl));
+    }
   }
   
   if ((nextUrl.pathname === "/login" || nextUrl.pathname === "/register") && isLoggedIn) {

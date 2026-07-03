@@ -32,6 +32,13 @@ const menuSections = [
           </svg>
         ),
       },
+      {
+        href: "/admin/jlpt-exams",
+        label: "Ujian JLPT",
+        icon: (isActive: boolean) => (
+          <span className={`grid h-5 w-5 place-items-center rounded-md border border-current text-[9px] font-black ${isActive ? "text-[#F97316]" : "text-slate-400"}`}>試</span>
+        ),
+      },
     ],
   },
   {

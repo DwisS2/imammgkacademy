@@ -63,11 +63,38 @@ for (const level of LEVELS) {
 
   console.log(`  Found ${questions.length} questions for ${level}`);
 
+  const tests = [...new Map(questions.map((question) => [question.testUrl, question])).values()];
+  if (!DRY_RUN) {
+    for (const [testIndex, test] of tests.entries()) {
+      const examId = examIdFromUrl(test.testUrl);
+      const durations = defaultSectionDurations(level);
+      const activeCount = questions.filter(
+        (question) => question.testUrl === test.testUrl && new Set(question.options).size === question.options.length,
+      ).length;
+      await client`
+        INSERT INTO jlpt_mock_exams (
+          id, title, source_url, level, status, section_durations,
+          question_count, order_index, updated_at
+        ) VALUES (
+          ${examId}, ${test.testName}, ${test.testUrl}, ${level}, 'published',
+          ${client.json(durations)}, ${activeCount}, ${testIndex}, NOW()
+        )
+        ON CONFLICT (id) DO UPDATE SET
+          title = EXCLUDED.title,
+          level = EXCLUDED.level,
+          section_durations = EXCLUDED.section_durations,
+          question_count = EXCLUDED.question_count,
+          order_index = EXCLUDED.order_index,
+          updated_at = NOW()
+      `;
+    }
+  }
+
   let inserted = 0;
   let skipped = 0;
   let errors = 0;
 
-  for (const q of questions) {
+  for (const [orderIndex, q] of questions.entries()) {
     // Validate required fields
     if (
       !q.id || !q.testName || !q.questionText || !q.sectionName || !q.testUrl ||
@@ -96,13 +123,22 @@ for (const level of LEVELS) {
         sectionName: q.sectionName || "General",
         questionNumber: q.questionNumber || null,
         questionText: q.questionText,
+        questionHtml: q.questionHtml || null,
         options: q.options,
+        optionsHtml: q.optionsHtml || null,
         correctAnswer: q.correctAnswer,
         explanation: q.explanation || null,
         imageUrls: q.imageUrls || null,
         audioUrl: q.audioUrl || null,
-        status: "imported",
+        status: new Set(q.options).size === q.options.length ? "published" : "reviewed",
         scrapedAt: q.scrapedAt ? new Date(q.scrapedAt) : new Date(),
+        sectionCode: sectionCodeFor(q.level, q.sectionName),
+        orderIndex,
+        passageHtml: q.passageHtml || null,
+        subsectionName: q.subsectionName || null,
+        subsectionOrder: q.subsectionOrder ?? null,
+        sourceImageUrls: q.sourceImageUrls || q.imageUrls || null,
+        sourceAudioUrl: q.sourceAudioUrl || q.audioUrl || null,
       };
 
       if (DO_UPSERT) {
@@ -110,13 +146,18 @@ for (const level of LEVELS) {
           INSERT INTO nihonez_questions (
             id, test_name, test_url, level, section_name, question_number,
             question_text, options, correct_answer, explanation, image_urls,
-            audio_url, status, scraped_at
+            audio_url, status, scraped_at, section_code, order_index,
+            source_image_urls, source_audio_url, question_html, options_html,
+            passage_html, subsection_name, subsection_order
           ) VALUES (
             ${row.id}, ${row.testName}, ${row.testUrl}, ${row.level},
             ${row.sectionName}, ${row.questionNumber}, ${row.questionText},
             ${client.json(row.options)}, ${row.correctAnswer}, ${row.explanation},
             ${row.imageUrls ? client.json(row.imageUrls) : null}, ${row.audioUrl},
-            ${row.status}, ${row.scrapedAt}
+            ${row.status}, ${row.scrapedAt}, ${row.sectionCode}, ${row.orderIndex},
+            ${row.sourceImageUrls ? client.json(row.sourceImageUrls) : null}, ${row.sourceAudioUrl},
+            ${row.questionHtml}, ${row.optionsHtml ? client.json(row.optionsHtml) : null},
+            ${row.passageHtml}, ${row.subsectionName}, ${row.subsectionOrder}
           )
           ON CONFLICT (id) DO UPDATE SET
             test_name = EXCLUDED.test_name, test_url = EXCLUDED.test_url,
@@ -125,20 +166,34 @@ for (const level of LEVELS) {
             question_text = EXCLUDED.question_text, options = EXCLUDED.options,
             correct_answer = EXCLUDED.correct_answer,
             explanation = EXCLUDED.explanation, image_urls = EXCLUDED.image_urls,
-            audio_url = EXCLUDED.audio_url, scraped_at = EXCLUDED.scraped_at
+            audio_url = EXCLUDED.audio_url, scraped_at = EXCLUDED.scraped_at,
+            section_code = EXCLUDED.section_code, order_index = EXCLUDED.order_index,
+            source_image_urls = EXCLUDED.source_image_urls,
+            source_audio_url = EXCLUDED.source_audio_url,
+            question_html = EXCLUDED.question_html,
+            options_html = EXCLUDED.options_html,
+            passage_html = EXCLUDED.passage_html,
+            subsection_name = EXCLUDED.subsection_name,
+            subsection_order = EXCLUDED.subsection_order,
+            status = EXCLUDED.status
         `;
       } else {
         await client`
           INSERT INTO nihonez_questions (
             id, test_name, test_url, level, section_name, question_number,
             question_text, options, correct_answer, explanation, image_urls,
-            audio_url, status, scraped_at
+            audio_url, status, scraped_at, section_code, order_index,
+            source_image_urls, source_audio_url, question_html, options_html,
+            passage_html, subsection_name, subsection_order
           ) VALUES (
             ${row.id}, ${row.testName}, ${row.testUrl}, ${row.level},
             ${row.sectionName}, ${row.questionNumber}, ${row.questionText},
             ${client.json(row.options)}, ${row.correctAnswer}, ${row.explanation},
             ${row.imageUrls ? client.json(row.imageUrls) : null}, ${row.audioUrl},
-            ${row.status}, ${row.scrapedAt}
+            ${row.status}, ${row.scrapedAt}, ${row.sectionCode}, ${row.orderIndex},
+            ${row.sourceImageUrls ? client.json(row.sourceImageUrls) : null}, ${row.sourceAudioUrl},
+            ${row.questionHtml}, ${row.optionsHtml ? client.json(row.optionsHtml) : null},
+            ${row.passageHtml}, ${row.subsectionName}, ${row.subsectionOrder}
           ) ON CONFLICT (id) DO NOTHING
         `;
       }
@@ -189,4 +244,25 @@ function listEnv(name, fallback) {
   const raw = process.env[name];
   if (!raw) return fallback;
   return raw.split(",").map((v) => v.trim()).filter(Boolean);
+}
+
+function examIdFromUrl(url) {
+  return url.split("/").filter(Boolean).pop();
+}
+
+function sectionCodeFor(level, sectionName) {
+  if (/listening/i.test(sectionName)) return "listening";
+  if (level === "N1" || level === "N2") return "language_reading";
+  if (/vocabulary/i.test(sectionName)) return "vocabulary";
+  return "grammar_reading";
+}
+
+function defaultSectionDurations(level) {
+  return {
+    N1: { language_reading: 110 * 60, listening: 55 * 60 },
+    N2: { language_reading: 105 * 60, listening: 50 * 60 },
+    N3: { vocabulary: 30 * 60, grammar_reading: 70 * 60, listening: 40 * 60 },
+    N4: { vocabulary: 25 * 60, grammar_reading: 55 * 60, listening: 35 * 60 },
+    N5: { vocabulary: 20 * 60, grammar_reading: 40 * 60, listening: 30 * 60 },
+  }[level];
 }
