@@ -1,7 +1,7 @@
 import { and, desc, eq, ilike, sql } from "drizzle-orm";
 import { z } from "zod";
 import { adminProcedure, router } from "../trpc";
-import { jlptMockExams, jlptMockExamAttempts, jlptMockExamQuestionOverrides, jlptMockExamQuestionReports } from "@/db/schema/jlpt_mock_exams";
+import { jlptMockExams, jlptMockExamAnswers, jlptMockExamAttempts, jlptMockExamAttemptQuestions, jlptMockExamQuestionOverrides, jlptMockExamQuestionReports } from "@/db/schema/jlpt_mock_exams";
 import { nihonezQuestions } from "@/db/schema/nihonez_questions";
 import { users } from "@/db/schema/users";
 
@@ -45,6 +45,21 @@ export const adminJlptMockExamRouter = router({
   listAttempts: adminProcedure.input(z.object({ status: z.enum(["active", "completed", "abandoned"]).optional() }).optional()).query(async ({ ctx, input }) => {
     const query = ctx.db.select({ attempt: jlptMockExamAttempts, exam: jlptMockExams, userName: users.name, userEmail: users.email }).from(jlptMockExamAttempts).innerJoin(jlptMockExams, eq(jlptMockExamAttempts.examId, jlptMockExams.id)).innerJoin(users, eq(jlptMockExamAttempts.userId, users.id));
     return input?.status ? query.where(eq(jlptMockExamAttempts.status, input.status)).orderBy(desc(jlptMockExamAttempts.startedAt)).limit(200) : query.orderBy(desc(jlptMockExamAttempts.startedAt)).limit(200);
+  }),
+
+  attemptDetail: adminProcedure.input(z.object({ attemptId: z.string().uuid() })).query(async ({ ctx, input }) => {
+    const [header] = await ctx.db.select({ attempt: jlptMockExamAttempts, exam: jlptMockExams, userName: users.name, userEmail: users.email })
+      .from(jlptMockExamAttempts)
+      .innerJoin(jlptMockExams, eq(jlptMockExamAttempts.examId, jlptMockExams.id))
+      .innerJoin(users, eq(jlptMockExamAttempts.userId, users.id))
+      .where(eq(jlptMockExamAttempts.id, input.attemptId)).limit(1);
+    if (!header) return null;
+    const questions = await ctx.db.select({ question: jlptMockExamAttemptQuestions, answer: jlptMockExamAnswers })
+      .from(jlptMockExamAttemptQuestions)
+      .leftJoin(jlptMockExamAnswers, eq(jlptMockExamAnswers.attemptQuestionId, jlptMockExamAttemptQuestions.id))
+      .where(eq(jlptMockExamAttemptQuestions.attemptId, input.attemptId))
+      .orderBy(jlptMockExamAttemptQuestions.orderIndex);
+    return { ...header, questions };
   }),
 
   abandonAttempt: adminProcedure.input(z.object({ attemptId: z.string().uuid() })).mutation(async ({ ctx, input }) => {

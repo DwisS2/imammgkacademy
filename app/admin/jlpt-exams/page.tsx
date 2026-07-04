@@ -1,12 +1,15 @@
 "use client";
 
 import { useState } from "react";
+import type { inferRouterOutputs } from "@trpc/server";
 import { trpc } from "@/lib/trpc/client";
+import type { AppRouter } from "@/lib/trpc/routers/_app";
 
 type Tab = "questions" | "attempts" | "reports";
 type Question = { id: string; questionText: string; questionHtml: string | null; options: string[]; optionsHtml: string[] | null; correctAnswer: string; explanation: string | null; passageHtml: string | null; imageUrls: string[] | null; audioUrl: string | null; status: string; sectionCode: string | null; subsectionName: string | null; subsectionOrder: number | null; orderIndex: number | null };
 type Override = { questionText: string | null; questionHtml: string | null; options: string[] | null; optionsHtml: string[] | null; correctAnswer: string | null; explanation: string | null; passageHtml: string | null; imageUrls: string[] | null; audioUrl: string | null; status: string | null; sectionCode: string | null; subsectionName: string | null; subsectionOrder: number | null; orderIndex: number | null } | null;
 type OverrideInput = { questionId: string; questionText: string | null; questionHtml: string | null; options: string[] | null; optionsHtml: string[] | null; correctAnswer: "A" | "B" | "C" | "D" | null; explanation: string | null; passageHtml: string | null; imageUrls: string[] | null; audioUrl: string | null; status: "imported" | "reviewed" | "published" | "archived" | null; sectionCode: string | null; subsectionName: string | null; subsectionOrder: number | null; orderIndex: number | null };
+type AttemptDetail = inferRouterOutputs<AppRouter>["adminJlptMockExam"]["attemptDetail"];
 
 export default function AdminJlptExamsPage() {
   const utils = trpc.useUtils();
@@ -14,10 +17,12 @@ export default function AdminJlptExamsPage() {
   const [examId, setExamId] = useState("");
   const [search, setSearch] = useState("");
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [auditAttemptId, setAuditAttemptId] = useState<string | null>(null);
   const exams = trpc.adminJlptMockExam.listExams.useQuery();
   const selectedExamId = examId || exams.data?.[0]?.id || "";
   const questions = trpc.adminJlptMockExam.listQuestions.useQuery({ examId: selectedExamId, search }, { enabled: Boolean(selectedExamId) });
   const attempts = trpc.adminJlptMockExam.listAttempts.useQuery(undefined, { enabled: tab === "attempts" });
+  const audit = trpc.adminJlptMockExam.attemptDetail.useQuery({ attemptId: auditAttemptId! }, { enabled: Boolean(auditAttemptId) });
   const reports = trpc.adminJlptMockExam.listReports.useQuery({ status: "open" }, { enabled: tab === "reports" });
   const saveOverride = trpc.adminJlptMockExam.saveOverride.useMutation({ onSuccess: () => { setEditingId(null); utils.adminJlptMockExam.listQuestions.invalidate(); } });
   const updateExam = trpc.adminJlptMockExam.updateExam.useMutation({ onSuccess: () => utils.adminJlptMockExam.listExams.invalidate() });
@@ -47,11 +52,15 @@ export default function AdminJlptExamsPage() {
         </div>
       </>}
 
-      {tab === "attempts" && <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white"><table className="w-full text-left text-sm"><thead className="bg-slate-50 text-xs uppercase text-slate-500"><tr><th className="p-4">User</th><th>Paket</th><th>Mode</th><th>Status</th><th>Skor</th><th /></tr></thead><tbody>{attempts.data?.map(({ attempt, exam, userEmail }) => <tr key={attempt.id} className="border-t border-slate-100"><td className="p-4 font-bold">{userEmail}</td><td>{exam.title}</td><td>{attempt.mode}</td><td>{attempt.status}</td><td>{attempt.scorePercent}%</td><td className="pr-4 text-right">{attempt.status === "active" && <button onClick={() => abandon.mutate({ attemptId: attempt.id })} className="text-xs font-black text-red-600">Abandon</button>}</td></tr>)}</tbody></table></div>}
+      {tab === "attempts" && <><div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white"><table className="w-full text-left text-sm"><thead className="bg-slate-50 text-xs uppercase text-slate-500"><tr><th className="p-4">User</th><th>Paket</th><th>Mode</th><th>Status</th><th>Skor</th><th /></tr></thead><tbody>{attempts.data?.map(({ attempt, exam, userEmail }) => <tr key={attempt.id} className="border-t border-slate-100"><td className="p-4 font-bold">{userEmail}</td><td>{exam.title}</td><td>{attempt.mode}</td><td>{attempt.status}</td><td>{attempt.scorePercent}%</td><td className="pr-4 text-right"><div className="flex justify-end gap-3"><button onClick={() => setAuditAttemptId(attempt.id)} className="text-xs font-black text-[#F97316]">Audit</button>{attempt.status === "active" && <button onClick={() => abandon.mutate({ attemptId: attempt.id })} className="text-xs font-black text-red-600">Abandon</button>}</div></td></tr>)}</tbody></table></div>{auditAttemptId && <AttemptAudit data={audit.data} loading={audit.isLoading} onClose={() => setAuditAttemptId(null)} />}</>}
 
       {tab === "reports" && <div className="grid gap-3">{reports.data?.map(({ report, questionText, reporter }) => <article key={report.id} className="rounded-2xl border border-slate-200 bg-white p-5"><div className="flex justify-between gap-4"><div><p className="text-xs font-black uppercase text-[#F97316]">{report.category} · {reporter}</p><p className="mt-2 font-bold">{questionText}</p><p className="mt-2 text-sm text-slate-500">{report.message || "Tanpa pesan"}</p></div><div className="flex gap-2"><button onClick={() => resolve.mutate({ reportId: report.id, status: "resolved" })} className="text-xs font-black text-emerald-600">Selesai</button><button onClick={() => resolve.mutate({ reportId: report.id, status: "dismissed" })} className="text-xs font-black text-slate-400">Tolak</button></div></div></article>)}</div>}
     </div>
   );
+}
+
+function AttemptAudit({ data, loading, onClose }: { data: AttemptDetail | undefined; loading: boolean; onClose: () => void }) {
+  return <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/60 p-4"><div className="mx-auto max-w-5xl rounded-2xl bg-white p-6 shadow-2xl"><div className="flex items-start justify-between gap-4"><div><h2 className="text-xl font-black">Audit Attempt</h2>{data && <p className="mt-1 text-sm font-semibold text-slate-500">{data.userEmail} · {data.exam.title} · {data.attempt.mode}</p>}</div><button onClick={onClose} className="rounded-lg border px-3 py-2 text-xs font-black">Tutup</button></div>{loading ? <p className="py-12 text-center font-bold text-slate-400">Memuat...</p> : data && <><div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-5">{[["Status", data.attempt.status], ["Skor", `${data.attempt.scorePercent}%`], ["Benar", data.attempt.correct], ["Dijawab", data.attempt.answered], ["Focus violation", data.attempt.focusViolations]].map(([label, value]) => <div key={String(label)} className="rounded-xl bg-slate-50 p-3"><p className="text-[10px] font-black uppercase text-slate-400">{label}</p><p className="mt-1 font-black">{value}</p></div>)}</div><div className="mt-5 max-h-[60dvh] overflow-auto rounded-xl border"><table className="w-full text-left text-xs"><thead className="sticky top-0 bg-slate-100"><tr><th className="p-3">#</th><th>Bagian</th><th>Soal</th><th>Jawaban</th><th>Kunci</th><th>Hasil</th><th>Waktu</th></tr></thead><tbody>{data.questions.map(({ question, answer }) => <tr key={question.id} className="border-t"><td className="p-3 font-black">{question.questionNumber ?? question.orderIndex + 1}</td><td>{question.subsectionName || question.sectionName}</td><td className="max-w-sm truncate pr-3">{question.questionText}</td><td>{answer?.chosenAnswer || "–"}</td><td>{question.correctAnswer}</td><td className={answer?.isCorrect ? "font-black text-emerald-600" : "font-black text-red-600"}>{answer?.isCorrect ? "Benar" : answer?.chosenAnswer ? "Salah" : "Kosong"}</td><td>{answer?.timeSpentSeconds ?? 0}s</td></tr>)}</tbody></table></div></>}</div></div>;
 }
 
 function ExamSettings({ exam, saving, onSave }: { exam: { id: string; title: string; status: string; sectionDurations: Record<string, number> }; saving: boolean; onSave: (value: { id: string; title: string; status: "draft" | "published"; sectionDurations: Record<string, number> }) => void }) {
