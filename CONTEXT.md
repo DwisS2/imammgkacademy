@@ -42,6 +42,8 @@ Paket ujian simulasi JLPT tetap untuk satu level (N1–N5), berasal dari satu te
 **JLPTMockExamAttempt**
 Satu pengerjaan JLPTMockExam oleh seorang user dengan status `active`, `completed`, atau `abandoned`. Hanya satu attempt aktif per user dan paket; attempt selesai dapat dibuat tanpa batas. PracticeMode kedaluwarsa setelah 30 hari tanpa aktivitas, sedangkan timer ExamMode tetap berjalan saat ditutup dan status waktunya direkonsiliasi oleh server saat diakses.
 
+Invariant satu attempt aktif dijamin oleh partial unique index `(userId, examId) WHERE status = 'active'`. Pembuatan attempt juga memakai transaction advisory lock agar dua request bersamaan mengembalikan attempt aktif yang sama.
+
 **ExamMode**
 Mode pengerjaan JLPTMockExam dengan batas waktu ketat per ExamSection. Saat waktu bagian habis, bagian dikunci dan attempt berpindah ke bagian berikutnya. Kunci jawaban dan pembahasan hanya tersedia setelah attempt diserahkan.
 
@@ -89,6 +91,10 @@ Mode pengerjaan JLPTMockExam tanpa batas waktu ketat, navigasi bebas ke semua ba
 
 **ListeningPlayback**
 Aturan pemutaran audio pada bagian Listening. Media diperiksa sebelum timer bagian dimulai; kegagalan tidak menghabiskan waktu. Dalam ExamMode, audio diputar otomatis satu kali tanpa pause, seek, atau replay. Dalam PracticeMode, kontrol audio penuh dan replay tersedia.
+
+Pada ExamMode, claim pemutaran disimpan sebagai `playedAudioQuestions` di attempt. Navigasi ulang, refresh, atau tab kedua tidak mereset hak putar. Tombol konfirmasi user memulai playback karena browser melarang autoplay audio tanpa interaksi.
+
+Audio ExamMode memakai token one-use di `audioPlaybackClaims`. Claim menyiapkan token; route media memvalidasi ownership, attempt, section aktif, dan token, lalu mengonsumsi token secara atomik sebelum stream dikirim. URL audio tanpa konteks attempt atau token ditolak. PracticeMode dan AttemptReview tetap dapat replay.
 
 **Latihan Cepat JLPT**
 Latihan JLPT yang memilih subset soal secara acak berdasarkan level dan bagian. Berbeda dari JLPTMockExam yang memakai paket dan urutan soal tetap.

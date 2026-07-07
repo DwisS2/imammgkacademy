@@ -1,0 +1,1 @@
+ALTER TABLE "jlpt_mock_exam_attempts" ADD COLUMN "audio_playback_claims" jsonb DEFAULT '{}'::jsonb NOT NULL;

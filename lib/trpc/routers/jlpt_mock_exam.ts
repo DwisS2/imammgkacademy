@@ -1,15 +1,39 @@
 import { TRPCError } from "@trpc/server";
-import { and, desc, eq, inArray, sql } from "drizzle-orm";
+import { and, desc, eq, sql } from "drizzle-orm";
 import { z } from "zod";
 import { HeadObjectCommand } from "@aws-sdk/client-s3";
 import { router, jlptActiveProcedure } from "../trpc";
-import { jlptMockExams, jlptMockExamAttempts, jlptMockExamAttemptQuestions, jlptMockExamAnswers, jlptMockExamQuestionBookmarks, jlptMockExamQuestionNotes, jlptMockExamQuestionOverrides, jlptMockExamQuestionReports, type MockExamSectionCode } from "@/db/schema/jlpt_mock_exams";
+import { jlptMockExams, jlptMockExamAttempts, jlptMockExamAttemptQuestions, jlptMockExamAnswers, jlptMockExamQuestionBookmarks, jlptMockExamQuestionNotes, jlptMockExamQuestionOverrides, jlptMockExamQuestionReports, jlptMockExamRateLimits, type MockExamSectionCode } from "@/db/schema/jlpt_mock_exams";
 import { nihonezQuestions } from "@/db/schema/nihonez_questions";
 import { r2 } from "@/lib/r2";
+import sanitizeHtml from "sanitize-html";
+import { randomUUID } from "node:crypto";
+import { canCompletePractice, canStartSection, canSubmitSection, sectionDeadline } from "@/lib/jlpt/mock-exam-state";
+import { answersForClient } from "@/lib/jlpt/mock-exam-security";
 
 const modeSchema = z.enum(["exam", "practice"]);
 const reportCategorySchema = z.enum(["typo", "wrong_answer", "bad_options", "broken_media", "other"]);
 type AppDb = typeof import("@/db").db;
+
+async function enforceRateLimit(db: AppDb, userId: string, operation: string, limit: number, windowMs: number) {
+  const [bucket] = await db.insert(jlptMockExamRateLimits).values({
+    userId, operation, count: 1, resetAt: sql`now() + (${windowMs} * interval '1 millisecond')`,
+  }).onConflictDoUpdate({
+    target: [jlptMockExamRateLimits.userId, jlptMockExamRateLimits.operation],
+    set: {
+      count: sql`case when ${jlptMockExamRateLimits.resetAt} <= now() then 1 else ${jlptMockExamRateLimits.count} + 1 end`,
+      resetAt: sql`case when ${jlptMockExamRateLimits.resetAt} <= now() then now() + (${windowMs} * interval '1 millisecond') else ${jlptMockExamRateLimits.resetAt} end`,
+    },
+  }).returning({ count: jlptMockExamRateLimits.count });
+  if (bucket.count > limit) {
+    throw new TRPCError({ code: "TOO_MANY_REQUESTS", message: "Terlalu banyak permintaan. Coba lagi beberapa saat." });
+  }
+}
+
+const sanitizeRichText = (value: string | null) => value ? sanitizeHtml(value, {
+  allowedTags: ["p", "br", "span", "strong", "b", "em", "i", "u", "ruby", "rt", "rp", "div", "ul", "ol", "li", "table", "thead", "tbody", "tr", "th", "td", "blockquote", "sub", "sup"],
+  allowedAttributes: { "*": ["class"], td: ["colspan", "rowspan"], th: ["colspan", "rowspan"] },
+}) : null;
 
 function effectiveQuestion(question: typeof nihonezQuestions.$inferSelect, override?: typeof jlptMockExamQuestionOverrides.$inferSelect) {
   return {
@@ -38,6 +62,15 @@ async function ownedAttempt(ctx: { db: AppDb; user: { id: string } }, attemptId:
   )).limit(1);
   if (!attempt) throw new TRPCError({ code: "NOT_FOUND", message: "Attempt tidak ditemukan" });
   return attempt;
+}
+
+async function withLockedAttempt<T>(ctx: { db: AppDb; user: { id: string } }, attemptId: string, callback: (db: AppDb, attempt: typeof jlptMockExamAttempts.$inferSelect) => Promise<T>) {
+  return ctx.db.transaction(async (tx) => {
+    await tx.execute(sql`select id from ${jlptMockExamAttempts} where ${jlptMockExamAttempts.id} = ${attemptId} and ${jlptMockExamAttempts.userId} = ${ctx.user.id} for update`);
+    const transactionDb = tx as unknown as AppDb;
+    const attempt = await ownedAttempt({ db: transactionDb, user: ctx.user }, attemptId);
+    return callback(transactionDb, attempt);
+  });
 }
 
 async function completeAttempt(db: AppDb, attemptId: string) {
@@ -86,6 +119,16 @@ async function advanceExamSection(db: AppDb, attempt: typeof jlptMockExamAttempt
   return updated;
 }
 
+async function verifySectionAudio(db: AppDb, attemptId: string, section: MockExamSectionCode) {
+  const sectionAudio = await db.select({ sourceAudioUrl: nihonezQuestions.audioUrl, overrideAudioUrl: jlptMockExamQuestionOverrides.audioUrl })
+    .from(jlptMockExamAttemptQuestions)
+    .innerJoin(nihonezQuestions, eq(jlptMockExamAttemptQuestions.sourceQuestionId, nihonezQuestions.id))
+    .leftJoin(jlptMockExamQuestionOverrides, eq(jlptMockExamQuestionOverrides.questionId, nihonezQuestions.id))
+    .where(and(eq(jlptMockExamAttemptQuestions.attemptId, attemptId), eq(jlptMockExamAttemptQuestions.sectionCode, section)));
+  const mediaKeys = [...new Set(sectionAudio.map((row) => row.overrideAudioUrl ?? row.sourceAudioUrl).filter((url): url is string => Boolean(url?.startsWith("r2://"))).map((url) => url.slice(5)))];
+  await Promise.all(mediaKeys.map((Key) => r2.send(new HeadObjectCommand({ Bucket: process.env.R2_BUCKET_NAME!, Key }))));
+}
+
 async function reconcileAttempt(db: AppDb, attempt: typeof jlptMockExamAttempts.$inferSelect) {
   if (attempt.status !== "active") return attempt;
   const now = Date.now();
@@ -97,7 +140,20 @@ async function reconcileAttempt(db: AppDb, attempt: typeof jlptMockExamAttempts.
     return advanceExamSection(db, attempt);
   }
   if (attempt.mode === "exam" && attempt.breakDeadlineAt && attempt.breakDeadlineAt.getTime() <= now) {
-    const [updated] = await db.update(jlptMockExamAttempts).set({ breakStartedAt: null, breakDeadlineAt: null, lastActivityAt: new Date() }).where(eq(jlptMockExamAttempts.id, attempt.id)).returning();
+    const startedAt = new Date();
+    const duration = attempt.currentSection ? attempt.sectionDurations[attempt.currentSection] ?? 0 : 0;
+    if (attempt.currentSection) {
+      try {
+        await verifySectionAudio(db, attempt.id, attempt.currentSection);
+      } catch {
+        const [waiting] = await db.update(jlptMockExamAttempts).set({ breakStartedAt: null, breakDeadlineAt: null, lastActivityAt: startedAt }).where(eq(jlptMockExamAttempts.id, attempt.id)).returning();
+        return waiting;
+      }
+    }
+    const [updated] = await db.update(jlptMockExamAttempts).set({
+      breakStartedAt: null, breakDeadlineAt: null, sectionStartedAt: startedAt,
+      sectionDeadlineAt: sectionDeadline(startedAt, duration), lastActivityAt: startedAt,
+    }).where(eq(jlptMockExamAttempts.id, attempt.id)).returning();
     return updated;
   }
   return attempt;
@@ -107,11 +163,18 @@ export const jlptMockExamRouter = router({
   listExams: jlptActiveProcedure.input(z.object({ level: z.string().optional() }).optional()).query(async ({ ctx, input }) => {
     const conditions = [eq(jlptMockExams.status, "published")];
     if (input?.level) conditions.push(eq(jlptMockExams.level, input.level));
-    const exams = await ctx.db.select().from(jlptMockExams).where(and(...conditions)).orderBy(jlptMockExams.level, jlptMockExams.orderIndex);
-    const active = await ctx.db.select().from(jlptMockExamAttempts).where(and(
-      eq(jlptMockExamAttempts.userId, ctx.user.id),
-      eq(jlptMockExamAttempts.status, "active"),
-    ));
+    const [exams, active] = await Promise.all([
+      ctx.db.select({
+        id: jlptMockExams.id, title: jlptMockExams.title, level: jlptMockExams.level,
+        sectionDurations: jlptMockExams.sectionDurations, questionCount: jlptMockExams.questionCount,
+        orderIndex: jlptMockExams.orderIndex,
+      }).from(jlptMockExams).where(and(...conditions)).orderBy(jlptMockExams.level, jlptMockExams.orderIndex),
+      ctx.db.select({ id: jlptMockExamAttempts.id, examId: jlptMockExamAttempts.examId, mode: jlptMockExamAttempts.mode })
+        .from(jlptMockExamAttempts).where(and(
+          eq(jlptMockExamAttempts.userId, ctx.user.id),
+          eq(jlptMockExamAttempts.status, "active"),
+        )),
+    ]);
     const activeByExam = new Map(active.map((attempt) => [attempt.examId, attempt]));
     return exams.map((exam) => ({ ...exam, activeAttempt: activeByExam.get(exam.id) ?? null }));
   }),
@@ -133,12 +196,12 @@ export const jlptMockExamRouter = router({
   startAttempt: jlptActiveProcedure.input(z.object({ examId: z.string(), mode: modeSchema, restart: z.boolean().default(false) })).mutation(async ({ ctx, input }) => {
     const [exam] = await ctx.db.select().from(jlptMockExams).where(and(eq(jlptMockExams.id, input.examId), eq(jlptMockExams.status, "published"))).limit(1);
     if (!exam) throw new TRPCError({ code: "NOT_FOUND", message: "Paket ujian tidak ditemukan" });
-    const [active] = await ctx.db.select().from(jlptMockExamAttempts).where(and(
-      eq(jlptMockExamAttempts.userId, ctx.user.id), eq(jlptMockExamAttempts.examId, input.examId), eq(jlptMockExamAttempts.status, "active"),
-    )).limit(1);
-    if (active && !input.restart) return { attemptId: active.id, resumed: true };
-
     return ctx.db.transaction(async (tx) => {
+      await tx.execute(sql`select pg_advisory_xact_lock(hashtext(${`${ctx.user.id}:${input.examId}`}))`);
+      const [active] = await tx.select().from(jlptMockExamAttempts).where(and(
+        eq(jlptMockExamAttempts.userId, ctx.user.id), eq(jlptMockExamAttempts.examId, input.examId), eq(jlptMockExamAttempts.status, "active"),
+      )).limit(1);
+      if (active && !input.restart) return { attemptId: active.id, resumed: true };
       if (active) await tx.update(jlptMockExamAttempts).set({ status: "abandoned", abandonedAt: new Date() }).where(eq(jlptMockExamAttempts.id, active.id));
       const sourceRows = await tx.select({ question: nihonezQuestions, override: jlptMockExamQuestionOverrides }).from(nihonezQuestions).leftJoin(
         jlptMockExamQuestionOverrides,
@@ -156,10 +219,10 @@ export const jlptMockExamRouter = router({
         attemptId: attempt.id, sourceQuestionId: question.id,
         sectionCode: question.sectionCode as MockExamSectionCode, sectionName: question.sectionName,
         subsectionName: question.subsectionName, questionNumber: question.questionNumber, orderIndex,
-        questionText: question.questionText, questionHtml: question.questionHtml,
-        options: question.options, optionsHtml: question.optionsHtml,
+        questionText: question.questionText, questionHtml: sanitizeRichText(question.questionHtml),
+        options: question.options, optionsHtml: question.optionsHtml?.map((option) => sanitizeRichText(option) ?? ""),
         correctAnswer: question.correctAnswer, explanation: question.explanation,
-        passageHtml: question.passageHtml,
+        passageHtml: sanitizeRichText(question.passageHtml),
         imageUrls: question.imageUrls?.map((_, index) => `/api/jlpt-exam/media/${question.id}/image/${index}`),
         audioUrl: question.audioUrl ? `/api/jlpt-exam/media/${question.id}/audio/0` : null,
       })));
@@ -168,17 +231,39 @@ export const jlptMockExamRouter = router({
   }),
 
   getAttempt: jlptActiveProcedure.input(z.object({ attemptId: z.string().uuid() })).query(async ({ ctx, input }) => {
-    const attempt = await reconcileAttempt(ctx.db, await ownedAttempt(ctx, input.attemptId));
-    const questions = await ctx.db.select().from(jlptMockExamAttemptQuestions).where(eq(jlptMockExamAttemptQuestions.attemptId, attempt.id)).orderBy(jlptMockExamAttemptQuestions.orderIndex);
-    const answers = await ctx.db.select().from(jlptMockExamAnswers).where(eq(jlptMockExamAnswers.attemptId, attempt.id));
-    const sourceIds = questions.map((question) => question.sourceQuestionId).filter((id): id is string => Boolean(id));
-    const bookmarks = sourceIds.length ? await ctx.db.select().from(jlptMockExamQuestionBookmarks).where(and(eq(jlptMockExamQuestionBookmarks.userId, ctx.user.id), inArray(jlptMockExamQuestionBookmarks.questionId, sourceIds))) : [];
-    const notes = sourceIds.length ? await ctx.db.select().from(jlptMockExamQuestionNotes).where(and(eq(jlptMockExamQuestionNotes.userId, ctx.user.id), inArray(jlptMockExamQuestionNotes.questionId, sourceIds))) : [];
+    const attempt = await withLockedAttempt(ctx, input.attemptId, (db, owned) => reconcileAttempt(db, owned));
+    const questionCondition = attempt.mode === "exam" && attempt.status === "active" && attempt.currentSection
+      ? and(eq(jlptMockExamAttemptQuestions.attemptId, attempt.id), eq(jlptMockExamAttemptQuestions.sectionCode, attempt.currentSection))
+      : eq(jlptMockExamAttemptQuestions.attemptId, attempt.id);
+    const [questions, answers, bookmarks, notes] = await Promise.all([
+      ctx.db.select().from(jlptMockExamAttemptQuestions).where(questionCondition).orderBy(jlptMockExamAttemptQuestions.orderIndex),
+      ctx.db.select({
+        attemptQuestionId: jlptMockExamAnswers.attemptQuestionId,
+        chosenAnswer: jlptMockExamAnswers.chosenAnswer,
+        isCorrect: jlptMockExamAnswers.isCorrect,
+        timeSpentSeconds: jlptMockExamAnswers.timeSpentSeconds,
+        answeredAt: jlptMockExamAnswers.answeredAt,
+      }).from(jlptMockExamAnswers).innerJoin(jlptMockExamAttemptQuestions, eq(jlptMockExamAnswers.attemptQuestionId, jlptMockExamAttemptQuestions.id)).where(questionCondition),
+      ctx.db.select({ questionId: jlptMockExamQuestionBookmarks.questionId }).from(jlptMockExamQuestionBookmarks)
+        .innerJoin(jlptMockExamAttemptQuestions, eq(jlptMockExamQuestionBookmarks.questionId, jlptMockExamAttemptQuestions.sourceQuestionId))
+        .where(and(eq(jlptMockExamQuestionBookmarks.userId, ctx.user.id), questionCondition)),
+      ctx.db.select({ questionId: jlptMockExamQuestionNotes.questionId, content: jlptMockExamQuestionNotes.content }).from(jlptMockExamQuestionNotes)
+        .innerJoin(jlptMockExamAttemptQuestions, eq(jlptMockExamQuestionNotes.questionId, jlptMockExamAttemptQuestions.sourceQuestionId))
+        .where(and(eq(jlptMockExamQuestionNotes.userId, ctx.user.id), questionCondition)),
+    ]);
     const completed = attempt.status === "completed";
     return {
-      attempt,
+      attempt: {
+        id: attempt.id, mode: attempt.mode, status: attempt.status, currentSection: attempt.currentSection,
+        sectionStartedAt: attempt.sectionStartedAt, sectionDeadlineAt: attempt.sectionDeadlineAt,
+        breakDeadlineAt: attempt.breakDeadlineAt, sectionDurations: attempt.sectionDurations,
+        lockedSections: attempt.lockedSections, playedAudioQuestions: attempt.playedAudioQuestions,
+        totalQuestions: attempt.totalQuestions, answered: attempt.answered, correct: attempt.correct,
+        scorePercent: attempt.scorePercent, focusViolations: attempt.focusViolations,
+        startedAt: attempt.startedAt, completedAt: attempt.completedAt,
+      },
       questions: questions.map((question) => completed ? question : { ...question, correctAnswer: "", explanation: null }),
-      answers,
+      answers: answersForClient(answers, completed),
       bookmarks: bookmarks.map((bookmark) => bookmark.questionId),
       notes: Object.fromEntries(notes.map((note) => [note.questionId, note.content])),
       serverNow: new Date(),
@@ -186,82 +271,127 @@ export const jlptMockExamRouter = router({
   }),
 
   startSection: jlptActiveProcedure.input(z.object({ attemptId: z.string().uuid() })).mutation(async ({ ctx, input }) => {
-    const attempt = await reconcileAttempt(ctx.db, await ownedAttempt(ctx, input.attemptId));
-    if (attempt.mode !== "exam" || attempt.status !== "active" || !attempt.currentSection) throw new TRPCError({ code: "BAD_REQUEST", message: "Bagian tidak dapat dimulai" });
-    if (attempt.breakDeadlineAt) throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Waktu istirahat masih berjalan" });
-    if (attempt.sectionStartedAt) return attempt;
-    const sectionAudio = await ctx.db.select({ sourceAudioUrl: nihonezQuestions.audioUrl, overrideAudioUrl: jlptMockExamQuestionOverrides.audioUrl })
-      .from(jlptMockExamAttemptQuestions)
-      .innerJoin(nihonezQuestions, eq(jlptMockExamAttemptQuestions.sourceQuestionId, nihonezQuestions.id))
-      .leftJoin(jlptMockExamQuestionOverrides, eq(jlptMockExamQuestionOverrides.questionId, nihonezQuestions.id))
-      .where(and(eq(jlptMockExamAttemptQuestions.attemptId, attempt.id), eq(jlptMockExamAttemptQuestions.sectionCode, attempt.currentSection)));
-    const mediaKeys = [...new Set(sectionAudio.map((row) => row.overrideAudioUrl ?? row.sourceAudioUrl).filter((url): url is string => Boolean(url?.startsWith("r2://"))).map((url) => url.slice(5)))];
-    try {
-      await Promise.all(mediaKeys.map((Key) => r2.send(new HeadObjectCommand({ Bucket: process.env.R2_BUCKET_NAME!, Key }))));
-    } catch {
-      throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Audio bagian belum siap. Coba lagi beberapa saat." });
-    }
-    const seconds = attempt.sectionDurations[attempt.currentSection] ?? 0;
-    const [updated] = await ctx.db.update(jlptMockExamAttempts).set({ sectionStartedAt: new Date(), sectionDeadlineAt: new Date(Date.now() + seconds * 1000), breakStartedAt: null, breakDeadlineAt: null, lastActivityAt: new Date() }).where(eq(jlptMockExamAttempts.id, attempt.id)).returning();
-    return updated;
+    return withLockedAttempt(ctx, input.attemptId, async (db, owned) => {
+      const attempt = await reconcileAttempt(db, owned);
+      if (!canStartSection(attempt)) throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Bagian tidak dapat dimulai pada status sekarang" });
+      const currentSection = attempt.currentSection!;
+      try {
+        await verifySectionAudio(db, attempt.id, currentSection);
+      } catch {
+        throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Audio bagian belum siap. Coba lagi beberapa saat." });
+      }
+      const startedAt = new Date();
+      const [updated] = await db.update(jlptMockExamAttempts).set({ sectionStartedAt: startedAt, sectionDeadlineAt: sectionDeadline(startedAt, attempt.sectionDurations[currentSection] ?? 0), breakStartedAt: null, breakDeadlineAt: null, lastActivityAt: startedAt }).where(eq(jlptMockExamAttempts.id, attempt.id)).returning();
+      return updated;
+    });
   }),
 
   saveAnswer: jlptActiveProcedure.input(z.object({ attemptId: z.string().uuid(), attemptQuestionId: z.string().uuid(), chosenAnswer: z.string().regex(/^[A-D]$/).nullable(), timeSpentSeconds: z.number().int().min(0).default(0) })).mutation(async ({ ctx, input }) => {
-    const attempt = await reconcileAttempt(ctx.db, await ownedAttempt(ctx, input.attemptId));
-    if (attempt.status !== "active") throw new TRPCError({ code: "CONFLICT", message: "Attempt sudah terkunci" });
-    const [question] = await ctx.db.select().from(jlptMockExamAttemptQuestions).where(and(eq(jlptMockExamAttemptQuestions.id, input.attemptQuestionId), eq(jlptMockExamAttemptQuestions.attemptId, attempt.id))).limit(1);
-    if (!question || (attempt.mode === "exam" && (attempt.breakDeadlineAt || question.sectionCode !== attempt.currentSection || !attempt.sectionStartedAt || attempt.lockedSections.includes(question.sectionCode)))) throw new TRPCError({ code: "CONFLICT", message: "Soal sudah terkunci" });
-    await ctx.db.insert(jlptMockExamAnswers).values({
-      attemptId: attempt.id, attemptQuestionId: question.id, chosenAnswer: input.chosenAnswer,
-      isCorrect: input.chosenAnswer === question.correctAnswer, timeSpentSeconds: input.timeSpentSeconds,
-    }).onConflictDoUpdate({
-      target: [jlptMockExamAnswers.attemptId, jlptMockExamAnswers.attemptQuestionId],
-      set: { chosenAnswer: input.chosenAnswer, isCorrect: input.chosenAnswer === question.correctAnswer, timeSpentSeconds: input.timeSpentSeconds, answeredAt: new Date() },
+    await enforceRateLimit(ctx.db, ctx.user.id, "save-answer", 120, 60_000);
+    return withLockedAttempt(ctx, input.attemptId, async (db, owned) => {
+      const attempt = await reconcileAttempt(db, owned);
+      if (attempt.status !== "active") throw new TRPCError({ code: "CONFLICT", message: "Attempt sudah terkunci" });
+      const [question] = await db.select().from(jlptMockExamAttemptQuestions).where(and(eq(jlptMockExamAttemptQuestions.id, input.attemptQuestionId), eq(jlptMockExamAttemptQuestions.attemptId, attempt.id))).limit(1);
+      if (!question || (attempt.mode === "exam" && (attempt.breakDeadlineAt || question.sectionCode !== attempt.currentSection || !attempt.sectionStartedAt || attempt.lockedSections.includes(question.sectionCode)))) throw new TRPCError({ code: "CONFLICT", message: "Soal sudah terkunci" });
+      const answeredAt = new Date();
+      await db.insert(jlptMockExamAnswers).values({
+        attemptId: attempt.id, attemptQuestionId: question.id, chosenAnswer: input.chosenAnswer,
+        isCorrect: input.chosenAnswer === question.correctAnswer, timeSpentSeconds: input.timeSpentSeconds, answeredAt,
+      }).onConflictDoUpdate({
+        target: [jlptMockExamAnswers.attemptId, jlptMockExamAnswers.attemptQuestionId],
+        set: { chosenAnswer: input.chosenAnswer, isCorrect: input.chosenAnswer === question.correctAnswer, timeSpentSeconds: input.timeSpentSeconds, answeredAt },
+      });
+      await db.update(jlptMockExamAttempts).set({ lastActivityAt: answeredAt }).where(eq(jlptMockExamAttempts.id, attempt.id));
+      return { saved: true, answer: { attemptQuestionId: question.id, chosenAnswer: input.chosenAnswer, timeSpentSeconds: input.timeSpentSeconds, answeredAt } };
     });
-    await ctx.db.update(jlptMockExamAttempts).set({ lastActivityAt: new Date() }).where(eq(jlptMockExamAttempts.id, attempt.id));
-    return { saved: true };
   }),
 
   submitSection: jlptActiveProcedure.input(z.object({ attemptId: z.string().uuid() })).mutation(async ({ ctx, input }) => {
-    const attempt = await reconcileAttempt(ctx.db, await ownedAttempt(ctx, input.attemptId));
-    if (attempt.mode !== "exam" || !attempt.currentSection) throw new TRPCError({ code: "BAD_REQUEST", message: "Bukan bagian ujian aktif" });
-    if (attempt.status !== "active" || attempt.breakDeadlineAt || attempt.lockedSections.includes(attempt.currentSection)) return attempt;
-    return advanceExamSection(ctx.db, attempt);
+    return withLockedAttempt(ctx, input.attemptId, async (db, beforeReconcile) => {
+      if (!canSubmitSection(beforeReconcile)) {
+        const attempt = await reconcileAttempt(db, beforeReconcile);
+        if (attempt.status !== "active" || attempt.breakDeadlineAt || attempt.currentSection !== beforeReconcile.currentSection || attempt.lockedSections.includes(beforeReconcile.currentSection ?? "")) return attempt;
+        throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Bagian belum dimulai atau sudah terkunci" });
+      }
+      const attempt = await reconcileAttempt(db, beforeReconcile);
+      if (attempt.currentSection !== beforeReconcile.currentSection || attempt.status !== "active" || attempt.breakDeadlineAt) return attempt;
+      return advanceExamSection(db, attempt);
+    });
   }),
 
   skipBreak: jlptActiveProcedure.input(z.object({ attemptId: z.string().uuid() })).mutation(async ({ ctx, input }) => {
-    const attempt = await reconcileAttempt(ctx.db, await ownedAttempt(ctx, input.attemptId));
-    if (attempt.mode !== "exam" || attempt.status !== "active" || !attempt.breakDeadlineAt) return attempt;
-    const [updated] = await ctx.db.update(jlptMockExamAttempts).set({ breakStartedAt: null, breakDeadlineAt: null, lastActivityAt: new Date() }).where(eq(jlptMockExamAttempts.id, attempt.id)).returning();
-    return updated;
+    return withLockedAttempt(ctx, input.attemptId, async (db, owned) => {
+      const attempt = await reconcileAttempt(db, owned);
+      if (attempt.mode !== "exam" || attempt.status !== "active" || !attempt.breakDeadlineAt) return attempt;
+      const [updated] = await db.update(jlptMockExamAttempts).set({ breakStartedAt: null, breakDeadlineAt: null, lastActivityAt: new Date() }).where(eq(jlptMockExamAttempts.id, attempt.id)).returning();
+      return updated;
+    });
   }),
 
   completeAttempt: jlptActiveProcedure.input(z.object({ attemptId: z.string().uuid() })).mutation(async ({ ctx, input }) => {
-    const attempt = await ownedAttempt(ctx, input.attemptId);
-    if (attempt.status !== "active") return attempt;
-    return completeAttempt(ctx.db, attempt.id);
+    return withLockedAttempt(ctx, input.attemptId, async (db, attempt) => {
+      if (!canCompletePractice(attempt)) throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Hanya latihan aktif yang dapat diselesaikan langsung" });
+      return completeAttempt(db, attempt.id);
+    });
+  }),
+
+  claimAudioPlayback: jlptActiveProcedure.input(z.object({ attemptId: z.string().uuid(), attemptQuestionId: z.string().uuid() })).mutation(async ({ ctx, input }) => {
+    return withLockedAttempt(ctx, input.attemptId, async (db, owned) => {
+    const attempt = await reconcileAttempt(db, owned);
+    const [question] = await db.select().from(jlptMockExamAttemptQuestions).where(and(
+      eq(jlptMockExamAttemptQuestions.id, input.attemptQuestionId),
+      eq(jlptMockExamAttemptQuestions.attemptId, attempt.id),
+    )).limit(1);
+    if (!question?.audioUrl || attempt.mode !== "exam" || attempt.status !== "active" || !attempt.sectionStartedAt || question.sectionCode !== attempt.currentSection) {
+      throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Audio tidak tersedia pada status sekarang" });
+    }
+    if (attempt.playedAudioQuestions.includes(question.id)) return { claimed: false, token: null };
+    const existingToken = attempt.audioPlaybackClaims[question.id];
+    if (existingToken) return { claimed: true, token: existingToken };
+    const token = randomUUID();
+    const [updated] = await db.update(jlptMockExamAttempts).set({
+      audioPlaybackClaims: sql`jsonb_set(${jlptMockExamAttempts.audioPlaybackClaims}, ARRAY[${question.id}], to_jsonb(${token}::text), true)`,
+    }).where(and(
+      eq(jlptMockExamAttempts.id, attempt.id),
+      sql`not (${jlptMockExamAttempts.playedAudioQuestions} @> ${JSON.stringify([question.id])}::jsonb)`,
+      sql`${jlptMockExamAttempts.audioPlaybackClaims} ->> ${question.id} is null`,
+    )).returning({ id: jlptMockExamAttempts.id });
+    if (updated) return { claimed: true, token };
+    const [current] = await db.select({ claims: jlptMockExamAttempts.audioPlaybackClaims }).from(jlptMockExamAttempts).where(eq(jlptMockExamAttempts.id, attempt.id)).limit(1);
+    return { claimed: Boolean(current?.claims[question.id]), token: current?.claims[question.id] ?? null };
+    });
   }),
 
   recordFocusViolation: jlptActiveProcedure.input(z.object({ attemptId: z.string().uuid() })).mutation(async ({ ctx, input }) => {
+    await enforceRateLimit(ctx.db, ctx.user.id, "focus-violation", 30, 60_000);
     const attempt = await ownedAttempt(ctx, input.attemptId);
     if (attempt.mode === "exam" && attempt.status === "active") await ctx.db.update(jlptMockExamAttempts).set({ focusViolations: sql`${jlptMockExamAttempts.focusViolations} + 1` }).where(eq(jlptMockExamAttempts.id, attempt.id));
     return { recorded: true };
   }),
 
-  history: jlptActiveProcedure.query(async ({ ctx }) => ctx.db.select({ attempt: jlptMockExamAttempts, exam: jlptMockExams }).from(jlptMockExamAttempts).innerJoin(jlptMockExams, eq(jlptMockExamAttempts.examId, jlptMockExams.id)).where(eq(jlptMockExamAttempts.userId, ctx.user.id)).orderBy(desc(jlptMockExamAttempts.startedAt)).limit(100)),
+  history: jlptActiveProcedure.query(async ({ ctx }) => ctx.db.select({
+    attempt: {
+      id: jlptMockExamAttempts.id, mode: jlptMockExamAttempts.mode, status: jlptMockExamAttempts.status,
+      scorePercent: jlptMockExamAttempts.scorePercent, startedAt: jlptMockExamAttempts.startedAt,
+    },
+    exam: { id: jlptMockExams.id, title: jlptMockExams.title, level: jlptMockExams.level },
+  }).from(jlptMockExamAttempts).innerJoin(jlptMockExams, eq(jlptMockExamAttempts.examId, jlptMockExams.id)).where(eq(jlptMockExamAttempts.userId, ctx.user.id)).orderBy(desc(jlptMockExamAttempts.startedAt)).limit(100)),
 
   toggleBookmark: jlptActiveProcedure.input(z.object({ questionId: z.string() })).mutation(async ({ ctx, input }) => {
+    await enforceRateLimit(ctx.db, ctx.user.id, "bookmark", 60, 60_000);
     const [existing] = await ctx.db.select().from(jlptMockExamQuestionBookmarks).where(and(eq(jlptMockExamQuestionBookmarks.userId, ctx.user.id), eq(jlptMockExamQuestionBookmarks.questionId, input.questionId))).limit(1);
     if (existing) { await ctx.db.delete(jlptMockExamQuestionBookmarks).where(eq(jlptMockExamQuestionBookmarks.id, existing.id)); return { bookmarked: false }; }
     await ctx.db.insert(jlptMockExamQuestionBookmarks).values({ userId: ctx.user.id, questionId: input.questionId }); return { bookmarked: true };
   }),
 
   saveNote: jlptActiveProcedure.input(z.object({ questionId: z.string(), content: z.string().max(5000) })).mutation(async ({ ctx, input }) => {
+    await enforceRateLimit(ctx.db, ctx.user.id, "note", 30, 60_000);
     await ctx.db.insert(jlptMockExamQuestionNotes).values({ userId: ctx.user.id, questionId: input.questionId, content: input.content }).onConflictDoUpdate({ target: [jlptMockExamQuestionNotes.userId, jlptMockExamQuestionNotes.questionId], set: { content: input.content, updatedAt: new Date() } });
     return { saved: true };
   }),
 
   reportQuestion: jlptActiveProcedure.input(z.object({ questionId: z.string(), category: reportCategorySchema, message: z.string().max(2000).optional() })).mutation(async ({ ctx, input }) => {
+    await enforceRateLimit(ctx.db, ctx.user.id, "report", 5, 60 * 60_000);
     await ctx.db.insert(jlptMockExamQuestionReports).values({ userId: ctx.user.id, questionId: input.questionId, category: input.category, message: input.message });
     return { reported: true };
   }),
