@@ -1,0 +1,11 @@
+{
+  "checked": 3,
+  "ok": 3,
+  "issues": {
+    "empty": [],
+    "englishLeftover": [],
+    "possiblyTruncated": [],
+    "formattingMismatch": [],
+    "missingJapanese": []
+  }
+}

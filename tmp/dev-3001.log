@@ -1,0 +1,18 @@
+
+> kursus_jepang@0.1.0 dev
+> next dev -p 3001
+
+▲ Next.js 16.2.6 (Turbopack)
+- Local:         http://localhost:3001
+- Network:       http://172.16.0.2:3001
+- Environments: .env
+✓ Ready in 793ms
+⨯ Another next dev server is already running.
+
+- Local:        http://localhost:3000
+- PID:          36756
+- Dir:          D:\Projects\kursus_jepang
+- Log:          .next\dev\logs\next-development.log
+
+Run taskkill /PID 36756 /F to stop it.
+[?25h

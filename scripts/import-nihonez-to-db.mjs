@@ -7,12 +7,17 @@
  *   node scripts/import-nihonez-to-db.mjs
  *   NIHONEZ_LEVELS=N5 node scripts/import-nihonez-to-db.mjs
  *   NIHONEZ_DRY_RUN=1 node scripts/import-nihonez-to-db.mjs   (preview tanpa insert)
+ *   NIHONEZ_ONLY_MISSING=1 node scripts/import-nihonez-to-db.mjs   (hanya update kolom explanation)
+ *   NIHONEZ_ONLY_MISSING=1 NIHONEZ_FORCE=1 node scripts/import-nihonez-to-db.mjs   (timpa explanation yang sudah ada)
  *
  * Env vars:
- *   NIHONEZ_LEVELS     Comma-separated levels, default: N5,N4,N3,N2,N1
- *   NIHONEZ_DRY_RUN    Set "1" to preview without inserting
- *   NIHONEZ_UPSERT     Set "0" to skip existing (default: upsert)
- *   DATABASE_URL       PostgreSQL connection string
+ *   NIHONEZ_LEVELS       Comma-separated levels, default: N5,N4,N3,N2,N1
+ *   NIHONEZ_DRY_RUN      Set "1" to preview without inserting
+ *   NIHONEZ_UPSERT       Set "0" to skip existing (default: upsert)
+ *   NIHONEZ_ONLY_MISSING Set "1" untuk hanya update kolom explanation/explanation_source/
+ *                        explanation_scraped_at/explanation_status, tanpa menyentuh data soal lain
+ *   NIHONEZ_FORCE        Set "1" untuk menimpa explanation yang sudah ada (hanya berlaku dengan ONLY_MISSING)
+ *   DATABASE_URL         PostgreSQL connection string
  */
 
 import { readFile } from "node:fs/promises";
@@ -23,6 +28,8 @@ await loadEnvFile(".env.local");
 const LEVELS = listEnv("NIHONEZ_LEVELS", ["N5", "N4", "N3", "N2", "N1"]);
 const DRY_RUN = process.env.NIHONEZ_DRY_RUN === "1";
 const DO_UPSERT = process.env.NIHONEZ_UPSERT !== "0";
+const ONLY_MISSING = process.env.NIHONEZ_ONLY_MISSING === "1";
+const FORCE = process.env.NIHONEZ_FORCE === "1";
 const INPUT_DIR = "scripts/output";
 
 if (!DRY_RUN && !process.env.DATABASE_URL) {
@@ -39,7 +46,7 @@ const client = DRY_RUN ? null : postgres(process.env.DATABASE_URL, { max: 1 });
 // ─── Main ─────────────────────────────────────────────────────────────────────
 
 console.log(`Nihonez → DB Import`);
-console.log(`Mode: ${DRY_RUN ? "DRY RUN (no DB writes)" : "LIVE"} | Upsert: ${DO_UPSERT}`);
+console.log(`Mode: ${DRY_RUN ? "DRY RUN (no DB writes)" : "LIVE"} | Upsert: ${DO_UPSERT} | Only missing: ${ONLY_MISSING} | Force: ${FORCE}`);
 console.log(`Levels: ${LEVELS.join(", ")}\n`);
 
 let totalInserted = 0;
@@ -139,7 +146,35 @@ for (const level of LEVELS) {
         subsectionOrder: q.subsectionOrder ?? null,
         sourceImageUrls: q.sourceImageUrls || q.imageUrls || null,
         sourceAudioUrl: q.sourceAudioUrl || q.audioUrl || null,
+        explanationSource: q.explanationSource || null,
+        explanationScrapedAt: q.explanationScrapedAt ? new Date(q.explanationScrapedAt) : null,
+        explanationStatus: q.explanationStatus || (q.explanation ? "scraped" : "missing"),
       };
+
+      if (ONLY_MISSING) {
+        if (!row.explanation && !q.explanationStatus) {
+          skipped++;
+          totalSkipped++;
+          continue;
+        }
+        const result = await client`
+          UPDATE nihonez_questions SET
+            explanation = COALESCE(NULLIF(${row.explanation}, ''), explanation),
+            explanation_source = COALESCE(${row.explanationSource}, explanation_source),
+            explanation_scraped_at = COALESCE(${row.explanationScrapedAt}, explanation_scraped_at),
+            explanation_status = ${row.explanationStatus}
+          WHERE id = ${row.id}
+            AND (${FORCE} OR explanation IS NULL OR explanation = '' OR explanation_status IN ('missing', 'unavailable'))
+        `;
+        if (result.count > 0) {
+          inserted++;
+          totalInserted++;
+        } else {
+          skipped++;
+          totalSkipped++;
+        }
+        continue;
+      }
 
       if (DO_UPSERT) {
         await client`

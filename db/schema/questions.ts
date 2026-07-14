@@ -1,4 +1,5 @@
-import { pgTable, text, integer, jsonb, timestamp, boolean } from "drizzle-orm/pg-core";
+import { index, pgTable, text, integer, jsonb, timestamp, boolean, uuid } from "drizzle-orm/pg-core";
+import { kaigoUnits } from "./kaigo_units";
 
 export const questions = pgTable("questions", {
   id: text("id").primaryKey(), // unique question ID, e.g. "2025-001"
@@ -14,7 +15,11 @@ export const questions = pgTable("questions", {
   explanationHtml: text("explanation_html").notNull(),
   explanationId: text("explanation_id"), // Indonesian/bilingual explanation
   difficulty: text("difficulty"), // easy, medium, hard
+  unitId: uuid("unit_id").references(() => kaigoUnits.id, { onDelete: "restrict" }),
   isVerified: boolean("is_verified").default(true).notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at"),
-});
+}, (t) => ({
+  unitIdx: index("questions_unit_id_idx").on(t.unitId),
+  subjectUnitIdx: index("questions_subject_unit_idx").on(t.subjectId, t.unitId),
+}));

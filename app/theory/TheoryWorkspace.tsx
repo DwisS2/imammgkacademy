@@ -529,9 +529,14 @@ export default function TheoryWorkspace({
     { level: levelId, type: typeId },
     { enabled: authReady }
   );
+  const { data: resume } = trpc.theory.getResume.useQuery(
+    { level: levelId, type: typeId },
+    { enabled: authReady && !isGuest }
+  );
 
   const completedUnits = new Set(unitProgressList.map((p) => p.unit));
   const bookmarkedSet = new Set(bookmarkedIds);
+  const didApplyResume = useRef(false);
 
   const toggleBookmark = trpc.theory.toggleBookmark.useMutation({
     onSuccess: () => {
@@ -550,6 +555,8 @@ export default function TheoryWorkspace({
       void utils.theory.getProgress.invalidate({ level: levelId, type: typeId });
     },
   });
+  const trackItemOpened = trpc.theory.trackItemOpened.useMutation();
+  const addActiveLearningTime = trpc.theory.addActiveLearningTime.useMutation();
 
   useEffect(() => {
     setActiveUnit(units[0]?.unit || 1);
@@ -591,6 +598,42 @@ export default function TheoryWorkspace({
 
   const selectedItem = unitItems.find((item) => item.id === selectedId) || unitItems[0];
   const currentUnitTotal = units.find((unit) => unit.unit === activeUnit)?.total || 0;
+
+  useEffect(() => {
+    if (isGuest || didApplyResume.current || !resume?.lastItemId) return;
+    if (!items.some((item) => item.id === resume.lastItemId)) return;
+    didApplyResume.current = true;
+    setActiveUnit(resume.unit);
+    setSelectedId(resume.lastItemId);
+  }, [isGuest, items, resume]);
+
+  useEffect(() => {
+    if (isGuest || !authReady || !selectedItem || activeMode !== "theory") return;
+    trackItemOpened.mutate({
+      itemId: selectedItem.id,
+      level: levelId,
+      type: typeId,
+      unit: selectedItem.unit,
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeMode, authReady, isGuest, levelId, selectedItem?.id, typeId]);
+
+  useEffect(() => {
+    if (isGuest || !authReady || !selectedItem || activeMode !== "theory") return;
+    let lastTick = Date.now();
+    const interval = window.setInterval(() => {
+      if (document.visibilityState !== "visible") {
+        lastTick = Date.now();
+        return;
+      }
+      const now = Date.now();
+      const delta = Math.min(60, Math.max(0, Math.round((now - lastTick) / 1000)));
+      lastTick = now;
+      if (delta >= 10) addActiveLearningTime.mutate({ itemId: selectedItem.id, seconds: delta });
+    }, 30_000);
+    return () => window.clearInterval(interval);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeMode, authReady, isGuest, selectedItem?.id]);
 
   function selectItem(id: string) {
     setSelectedId(id);
@@ -913,6 +956,7 @@ export default function TheoryWorkspace({
           ) : (
             <div className="mt-4 sm:mt-6">
               <TheoryGames
+                level={levelId}
                 unitItems={items.filter((item) => item.unit === activeUnit)}
                 allTypeItems={items}
                 currentType={currentType}

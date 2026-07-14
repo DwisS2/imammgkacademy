@@ -1,0 +1,36 @@
+{
+  "level": null,
+  "dryRun": true,
+  "normalized": 295,
+  "alreadyOk": 0,
+  "skippedHtml": 68,
+  "failed": 0,
+  "examples": [
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10431",
+      "before": "**Jawaban yang Benar**\nJawaban 2: きちょう adalah jawaban yang benar.\n\n**Terjemahan Soal**\n「先生に貴重な資料を見せていただいた。」→ \"Saya diperlihatkan materi yang berharga oleh guru.\"\n\n**Pembahasan**\n貴重 dibaca **きちょう**, yang berarti \"berharga/bernilai tinggi.\" Bacaan ini cocok dengan konteks materi yang berharga.\n\n**Pilihan Lain**\n1. きじゅう — Bukan bacaan dari 貴重; salah.\n3. きっじゅう — Bukan kata/bacaan untuk 貴重.\n4. きっちょう — Bukan bacaan dari 貴重; terlihat seperti kesalahan baca.",
+      "after": "## Jawaban yang Benar\n\nJawaban 2: きちょう adalah jawaban yang benar.\n\n## Terjemahan Soal\n\n「先生に貴重な資料を見せていただいた。」→ \"Saya diperlihatkan materi yang berharga oleh guru.\"\n\n## Pembahasan\n\n貴重 dibaca **きちょう**, yang berarti \"berharga/bernilai tinggi.\" Bacaan ini cocok dengan konteks materi yang berharga.\n\n## Pilihan Lain\n\n1. きじゅう — Bukan bacaan dari 貴重; salah.\n3. きっじゅう — Bukan kata/bacaan untuk 貴重.\n4. きっちょう — Bukan bacaan dari 貴重; terlihat seperti kesalahan baca."
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10432",
+      "before": "**Jawaban yang Benar**\nJawaban 4: あやしい adalah jawaban yang benar.\n\n**Terjemahan Soal**\n「その話を聞いて、とても怪しいと思った。」→ \"Setelah mendengar cerita itu, saya merasa itu sangat mencurigakan.\"\n\n**Pembahasan**\n怪しい dibaca **あやしい**, yang berarti \"mencurigakan; meragukan.\"\n\n**Pilihan Lain**\n1. むなしい — \"hampa; sia-sia\" (虚しい), bukan 怪しい.\n2. くやしい — \"menyesal; kesal\" (悔しい), bukan 怪しい.\n3. おかしい — \"lucu/aneh\" (可笑しい), kanji berbeda.",
+      "after": "## Jawaban yang Benar\n\nJawaban 4: あやしい adalah jawaban yang benar.\n\n## Terjemahan Soal\n\n「その話を聞いて、とても怪しいと思った。」→ \"Setelah mendengar cerita itu, saya merasa itu sangat mencurigakan.\"\n\n## Pembahasan\n\n怪しい dibaca **あやしい**, yang berarti \"mencurigakan; meragukan.\"\n\n## Pilihan Lain\n\n1. むなしい — \"hampa; sia-sia\" (虚しい), bukan 怪しい.\n2. くやしい — \"menyesal; kesal\" (悔しい), bukan 怪しい.\n3. おかしい — \"lucu/aneh\" (可笑しい), kanji berbeda."
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10433",
+      "before": "**Jawaban yang Benar**\nJawaban 2: ようし adalah jawaban yang benar.\n\n**Terjemahan Soal**\n「佐藤さんは容姿も性格もいい。」→ \"Sdr. Satō memiliki penampilan maupun kepribadian yang baik.\"\n\n**Pembahasan**\n容姿 dibaca **ようし**, yang berarti \"penampilan; rupa.\"\n\n**Pilihan Lain**\n1. よし — Bacaan dari 良し; bukan 容姿.\n3. ようす — \"keadaan/penampilan\" (様子), kata yang berbeda.\n4. よす — Bukan bacaan/kata baku di sini.",
+      "after": "## Jawaban yang Benar\n\nJawaban 2: ようし adalah jawaban yang benar.\n\n## Terjemahan Soal\n\n「佐藤さんは容姿も性格もいい。」→ \"Sdr. Satō memiliki penampilan maupun kepribadian yang baik.\"\n\n## Pembahasan\n\n容姿 dibaca **ようし**, yang berarti \"penampilan; rupa.\"\n\n## Pilihan Lain\n\n1. よし — Bacaan dari 良し; bukan 容姿.\n3. ようす — \"keadaan/penampilan\" (様子), kata yang berbeda.\n4. よす — Bukan bacaan/kata baku di sini."
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10434",
+      "before": "**Jawaban yang Benar**\nJawaban 3: ともなう adalah jawaban yang benar.\n\n**Terjemahan Soal**\n「これは危険を伴う実験だ。」→ \"Ini adalah eksperimen yang mengandung bahaya.\"\n\n**Pembahasan**\n伴う dibaca **ともなう**, yang berarti \"disertai; melibatkan.\"\n\n**Pilihan Lain**\n1. はらう — \"membayar\" (払う); makna/kanji salah.\n2. あつかう — \"menangani\" (扱う); kata kerja berbeda.\n4. すくう — \"menyelamatkan/menyendok\" (救う/掬う); bukan 伴う.",
+      "after": "## Jawaban yang Benar\n\nJawaban 3: ともなう adalah jawaban yang benar.\n\n## Terjemahan Soal\n\n「これは危険を伴う実験だ。」→ \"Ini adalah eksperimen yang mengandung bahaya.\"\n\n## Pembahasan\n\n伴う dibaca **ともなう**, yang berarti \"disertai; melibatkan.\"\n\n## Pilihan Lain\n\n1. はらう — \"membayar\" (払う); makna/kanji salah.\n2. あつかう — \"menangani\" (扱う); kata kerja berbeda.\n4. すくう — \"menyelamatkan/menyendok\" (救う/掬う); bukan 伴う."
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10435",
+      "before": "**Jawaban yang Benar**\nJawaban 1: がんぼう adalah jawaban yang benar.\n\n**Terjemahan Soal**\n「以前は、海外で暮らしたいという願望が強かった。」→ \"Dahulu, saya memiliki keinginan yang kuat untuk tinggal di luar negeri.\"\n\n**Pembahasan**\n願望 dibaca **がんぼう**, yang berarti \"keinginan; harapan.\"\n\n**Pilihan Lain**\n2. げんぼう — Bukan bacaan dari 願望; bukan kata baku di sini.\n3. がんぼ — Terpotong; bukan bacaan yang benar.\n4. げんぼ — Bukan kata/bacaan untuk 願望.",
+      "after": "## Jawaban yang Benar\n\nJawaban 1: がんぼう adalah jawaban yang benar.\n\n## Terjemahan Soal\n\n「以前は、海外で暮らしたいという願望が強かった。」→ \"Dahulu, saya memiliki keinginan yang kuat untuk tinggal di luar negeri.\"\n\n## Pembahasan\n\n願望 dibaca **がんぼう**, yang berarti \"keinginan; harapan.\"\n\n## Pilihan Lain\n\n2. げんぼう — Bukan bacaan dari 願望; bukan kata baku di sini.\n3. がんぼ — Terpotong; bukan bacaan yang benar.\n4. げんぼ — Bukan kata/bacaan untuk 願望."
+    }
+  ],
+  "failedLog": []
+}

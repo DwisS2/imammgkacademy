@@ -1,0 +1,1912 @@
+[
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2012-8623",
+    "level": "N5",
+    "sectionName": "Grammar & Reading",
+    "questionNumber": 5,
+    "questionText": "毎日 私は １時間（ ）さんぽします。",
+    "options": [
+      "が",
+      "に",
+      "ごろ",
+      "ぐらい"
+    ],
+    "correctAnswer": "D",
+    "explanation": "**Correct Answer** Answer 4: ぐらい is correct. It adds ‘about/approximately.’ **Question Translation** “Every day I take a walk for **about** one hour.” **Explanation** Duration + **ぐらい/くらい** indicates approximation: １時間**ぐらい**散歩します. **Why Other Options Are Incorrect** 1 が — subject; not used for approximation. 2 に — time/target; wrong nuance. 3 ごろ — used with **clock time** (３時ごろ), not length. **Grammar/Vocabulary Note** **ぐらい** → amounts/durations; **ごろ** → specific times.",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2012-8624",
+    "level": "N5",
+    "sectionName": "Grammar & Reading",
+    "questionNumber": 6,
+    "questionText": "きょうしつ（ ）、ぼうしを ぬいで ください。",
+    "options": [
+      "では",
+      "には",
+      "へは",
+      "とは"
+    ],
+    "correctAnswer": "C",
+    "explanation": "**Correct Answer** Answer 3: へは is correct. It topicalizes the direction ‘to the classroom.’ **Question Translation** “(As for going) **to the classroom**, please take off your hat.” **Explanation** Rule about entering a place: **教室へは**、帽子をぬいでください. **へ** marks direction; **は** sets it as the topic. **Why Other Options Are Incorrect** 1 では — ‘in/at’; would mean “in the classroom,” slightly different rule. 2 には — location/existence; not about movement. 4 とは — ‘as for/quoting’; unnatural here. **Grammar/Vocabulary Note** **Nへは** highlights policies related to movement/entry (入口**へは**右側通行).",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2012-8625",
+    "level": "N5",
+    "sectionName": "Grammar & Reading",
+    "questionNumber": 7,
+    "questionText": "（会社で）A「えいがの チケットが ５枚 あります。だれ（ ）行きませんか。」B「あ、行きたいです。」",
+    "options": [
+      "と",
+      "か",
+      "の",
+      "に"
+    ],
+    "correctAnswer": "B",
+    "explanation": "**Correct Answer** Answer 2: か is correct. だれ + か = ‘someone/anyone.’ **Question Translation** “I have five movie tickets. Would **anyone** like to go?” **Explanation** Interrogative + **か** forms an indefinite pronoun: **だれか**行きませんか (invitation pattern). **Why Other Options Are Incorrect** 1 と — ‘and/with’; wrong. 3 の — linker/nominalizer; wrong. 4 に — case marker; wrong. **Grammar/Vocabulary Note** **〜ませんか** soft invitation: “Won’t you ~ ? / Would you like to ~ ?”.",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2012-8626",
+    "level": "N5",
+    "sectionName": "Grammar & Reading",
+    "questionNumber": 8,
+    "questionText": "あしたは しごとの 後、（ ）びょういんへ 行きます。",
+    "options": [
+      "すぐに",
+      "もう",
+      "よく",
+      "だんだん"
+    ],
+    "correctAnswer": "A",
+    "explanation": "**Correct Answer** Answer 1: すぐに is correct. It means ‘immediately/right away.’ **Question Translation** “Tomorrow, after work, I’ll go to the hospital **right away**.” **Explanation** **〜の後、すぐに…** expresses immediate succession. **Why Other Options Are Incorrect** 2 もう — ‘already/soon’; wrong nuance. 3 よく — ‘often/well’; wrong. 4 だんだん — ‘gradually’; wrong. **Grammar/Vocabulary Note** Adverbs often sit before verbs: **すぐに**行く, **よく**行く, etc.",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2012-8627",
+    "level": "N5",
+    "sectionName": "Grammar & Reading",
+    "questionNumber": 9,
+    "questionText": "A「急いで ください。出かけますよ。」B「あ、（ ）待って ください。」",
+    "options": [
+      "とても",
+      "あまり",
+      "ぜんぜん",
+      "ちょっと"
+    ],
+    "correctAnswer": "D",
+    "explanation": "**Correct Answer** Answer 4: ちょっと is correct. It softens ‘please wait.’ **Question Translation** A: “Hurry up; we’re leaving.” B: “Ah, **please wait a moment**.” **Explanation** Set phrase: **ちょっと待ってください** (‘just/a bit’ → polite mitigation). **Why Other Options Are Incorrect** 1 とても — ‘very’; doesn’t fit. 2 あまり — used with negatives; odd here. 3 ぜんぜん — ‘not at all’ with negatives; wrong. **Grammar/Vocabulary Note** **ちょっと** often adds softness to requests/declines.",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2012-8628",
+    "level": "N5",
+    "sectionName": "Grammar & Reading",
+    "questionNumber": 10,
+    "questionText": "A「りょうりを しますか。」B「はい、します。でも、じょうず（ ）ですよ。」",
+    "options": [
+      "ない",
+      "が ない",
+      "しない",
+      "じゃない"
+    ],
+    "correctAnswer": "D",
+    "explanation": "**Correct Answer** Answer 4: じゃない is correct. **上手** is a na-adjective → 上手**じゃない**. **Question Translation** “A: Do you cook? B: Yes, but I’m **not good** at it.” **Explanation** Casual negative of na-adjectives before ですよ is **〜じゃない**. **Why Other Options Are Incorrect** 1 ない — bare negative; needs a stem (上手**では**ない). 2 が ない — grammatical mismatch. 3 しない — verb ‘not do’; wrong part of speech. **Grammar/Vocabulary Note** Polite: 上手**では**ありません; casual: 上手**じゃない**.",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2012-8629",
+    "level": "N5",
+    "sectionName": "Grammar & Reading",
+    "questionNumber": 11,
+    "questionText": "私は 小さい（ ）、外国に 住んで いました。",
+    "options": [
+      "まで",
+      "までの",
+      "とき",
+      "の とき"
+    ],
+    "correctAnswer": "C",
+    "explanation": "**Correct Answer** Answer 3: とき is correct. Adjective(plain)+とき = ‘when …’ **Question Translation** “When I was **little**, I lived abroad.” **Explanation** **小さいとき** = ‘when (I was) small’; main clause: 外国に住んでいました. **Why Other Options Are Incorrect** 1 まで — ‘until’; wrong meaning. 2 までの — ‘up to/of’; ungrammatical here. 4 の とき — would require a noun before **の**; adjective doesn’t take **の** here. **Grammar/Vocabulary Note** N/Adj/Verb(plain) + **とき** forms time clauses.",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2012-8630",
+    "level": "N5",
+    "sectionName": "Grammar & Reading",
+    "questionNumber": 12,
+    "questionText": "日本の 食べ物は おいしいです。いちばん（ ）のは すしです。",
+    "options": [
+      "好き",
+      "好きな",
+      "好きだ",
+      "好きで"
+    ],
+    "correctAnswer": "B",
+    "explanation": "**Correct Answer** Answer 2: 好きな is correct. Na-adjective before **の** needs **な**. **Question Translation** “Japanese food is delicious. The one I **like most** is sushi.” **Explanation** **いちばん好きな** + **の** (thing) → ‘the favorite one.’ **Why Other Options Are Incorrect** 1 好き — missing **な** before **の**. 3 好きだ — plain predicate; cannot modify **の**. 4 好きで — te-form; wrong. **Grammar/Vocabulary Note** Modifier before **の** must be in attributive form: **好きな**本, **有名な**店.",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2012-8631",
+    "level": "N5",
+    "sectionName": "Grammar & Reading",
+    "questionNumber": 13,
+    "questionText": "（電話で）山下「もしもし、西川さんですか。」西川「はい、そうですが、（ ）ですか。」 山下「山下です。」",
+    "options": [
+      "どなた",
+      "どの 人",
+      "だれが",
+      "なにか"
+    ],
+    "correctAnswer": "A",
+    "explanation": "**Correct Answer** Answer 1: どなた is correct. Polite ‘who’ on the phone. **Question Translation** Yamashita: “Hello, is this Mr./Ms. Nishikawa?” Nishikawa: “Yes, speaking; **who is this?**” **Explanation** Phone etiquette: **どなたですか** is polite; だれ is casual. **Why Other Options Are Incorrect** 2 どの人 — sounds like choosing among visible people. 3 だれが — ‘who (as subject)’; form doesn’t fit. 4 なにか — ‘something’; wrong question word. **Grammar/Vocabulary Note** On phone: **失礼ですが、どなたですか。**",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2012-8632",
+    "level": "N5",
+    "sectionName": "Grammar & Reading",
+    "questionNumber": 14,
+    "questionText": "A「来月の 旅行は 電車で 行きません。バスで 行きます。」B「（ ）。」 A「バスの ほうが 安いからです。」",
+    "options": [
+      "どちらですか",
+      "どうしてですか",
+      "どう しますか",
+      "どこえ 行きますか"
+    ],
+    "correctAnswer": "B",
+    "explanation": "**Correct Answer** Answer 2: どうしてですか is correct. It asks for a reason. **Question Translation** A: “Next month’s trip won’t be by train; we’ll go by bus.” B: “**Why?**” A: “Because the bus is cheaper.” **Explanation** A response with **〜からです** is prompted by **どうしてですか**. **Why Other Options Are Incorrect** 1 どちらですか — ‘which (one)’; not a reason. 3 どうしますか — ‘what will you do’; wrong focus. 4 どこへ行きますか — asks destination, not reason. **Grammar/Vocabulary Note** Reason Q/A pair: **どうしてですか。— 〜からです。**",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2012-8633",
+    "level": "N5",
+    "sectionName": "Grammar & Reading",
+    "questionNumber": 15,
+    "questionText": "（きょうしつで）山下「南さん、いっしょに しゅくだいを やりませんか。」南「すみません、私は 家に 帰ってから（ ）。」",
+    "options": [
+      "います",
+      "あります",
+      "します",
+      "終わります"
+    ],
+    "correctAnswer": "C",
+    "explanation": "**Correct Answer** Answer 3: します is correct. It means “(I’ll) do it (later).” **Question Translation** Yamashita: “Minami, shall we do the homework together?” Minami: “Sorry, after I get home, (I’ll) **do (it)**.” **Explanation** Refusal with a plan to do it later: 帰ってから**します** (‘do it after getting home’). The omitted object is しゅくだい. **Why Other Options Are Incorrect** 1 います — existence of animate beings; odd. 2 あります — existence of things/events; would mean “I have (something),” not “do (homework).” 4 終わります — ‘finish’; implies it’s already almost done; doesn’t match intent. **Grammar/Vocabulary Note** **Vてから V2** = do V2 **after** doing V.",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2012-8634",
+    "level": "N5",
+    "sectionName": "Grammar & Reading",
+    "questionNumber": 16,
+    "questionText": "（食堂で）西川「ラーメンはありませんか。」 食堂の人「ええ、ありますよ。しょうゆラーメンと しおラーメンが あります。」西川「じゃあ、しおラーメン（ ）。」",
+    "options": [
+      "に ください",
+      "に して ください",
+      "が おねがいです",
+      "が おねがいします"
+    ],
+    "correctAnswer": "B",
+    "explanation": "**Correct Answer** Answer 2: に して ください is correct. It’s the polite ‘I’ll have ~.’ **Question Translation** Nishikawa: “Do you have ramen?” Server: “Yes: shōyu or shio.” Nishikawa: “Then, **make it shio, please** (I’ll have shio ramen).” **Explanation** Choosing from options uses **N にする** → request **N にしてください** when ordering. **Why Other Options Are Incorrect** 1 に ください — ungrammatical collocation. 3 が おねがいです — unnatural; not a set phrase. 4 が おねがいします — particle choice is wrong; say **〜をお願いします**. **Grammar/Vocabulary Note** Common order phrases: **〜をください／〜をお願いします／〜にしてください**.",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2012-8640",
+    "level": "N5",
+    "sectionName": "Grammar & Reading",
+    "questionNumber": 17,
+    "questionText": "毎日 私は ______ ______ ★ ______ はを みがきます。",
+    "options": [
+      "前",
+      "の",
+      "に",
+      "朝ごはん"
+    ],
+    "correctAnswer": "A",
+    "explanation": "Answer (★ Position) Answer 1: 前 Correct Order 4 → 2 → 1 → 3 📌 朝ごはん → の → 前 → に Chunk-by-Chunk Breakdown ④ 朝ごはん — “breakfast”; base noun for the time expression ② の — linker particle; connects 朝ごはん to 前 to form “朝ごはんの前” ① 前 — temporal noun “before”; completes “(Noun)の前” ③ に — time particle; makes the phrase adverbial: “before N (do …)” Reconstructed Sentence 毎日、私は朝ごはんの前に歯をみがきます。 → Every day, I brush my teeth before breakfast. Why This Order Works - The fixed pattern is Noun + の + 前 + に = “before N.” - “朝ごはんの前に” functions as a time phrase modifying みがきます. - The star is in the third slot (___ ___ ★ ___), which is correctly filled by 前 (Answer 1).",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2012-8641",
+    "level": "N5",
+    "sectionName": "Grammar & Reading",
+    "questionNumber": 18,
+    "questionText": "A「今日は いい 天気ですね。」 B「きのうは______ ______ ★ ______ ましたね。」",
+    "options": [
+      "晴れ",
+      "雨",
+      "今日は",
+      "でしたが"
+    ],
+    "correctAnswer": "C",
+    "explanation": "Answer (★ Position) Answer 3: 今日は Correct Order 2 → 4 → 3 → 1 📌 雨 → でしたが → 今日は → 晴れ (+ ましたね already in the question, forming 晴れましたね) Chunk-by-Chunk Breakdown ② 雨 — “rain”; noun used as the predicate for yesterday with でした ④ でしたが — past polite copula + が “but”; sets up a contrast and must be followed by another clause ③ 今日は — “as for today”; topicalizes today; this must be in the 3rd (★) slot ① 晴れ — verb stem of 晴れる “to clear up”; combines with ましたね to make 晴れましたね (“it cleared up, huh”) Reconstructed Sentence A「今日はいい天気ですね。」 B「きのうは雨でしたが、今日は晴れましたね。」 → A: “It’s nice weather today, isn’t it?” → B: “Yesterday it was rainy, but today it cleared up, huh.” Why This Order Works - “雨でしたが” completes the clause about yesterday and introduces a contrast with が. - “今日は” marks the new topic (today) in the 3rd (★) position. - “晴れ + ましたね” gives the final predicate describing today’s weather.",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2012-8642",
+    "level": "N5",
+    "sectionName": "Grammar & Reading",
+    "questionNumber": 19,
+    "questionText": "海に______ ______ ★ ______ です。",
+    "options": [
+      "近くて",
+      "家に",
+      "大きい",
+      "住みたい"
+    ],
+    "correctAnswer": "B",
+    "explanation": "**Answer (★ Position)** Answer 2: 家に (★ is 3rd: 海に ___ ___ ★ ___ です) **Correct Order** 1 → 3 → 2 → 4 📌 近くて → 大きい → 家に → 住みたい **Chunk-by-Chunk Breakdown** ① 近くて — te-form of 近い; links adjectives and means “close (to …) and …”; modifies the following noun together with the next adjective ③ 大きい — i-adjective “big”; also modifies 家 ② 家に — “at/in a house”; に marks the place one lives; receives the two preceding modifiers as a noun phrase ④ 住みたい — desiderative form of 住む “want to live”; pairs with です for politeness **Reconstructed Sentence** 海に近くて大きい家に住みたいです。 → I want to live in a big house close to the sea. **Why This Order Works** - 近くて links to 大きい so both adjectives modify 家. - 家に marks the location where one wants to live. - 住みたい completes the predicate before です. - The ★-chunk 家に must appear in the 3rd slot.",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2012-8643",
+    "level": "N5",
+    "sectionName": "Grammar & Reading",
+    "questionNumber": 20,
+    "questionText": "きのう 私が______ ______ ★ ______ です。",
+    "options": [
+      "は",
+      "本",
+      "読んだ",
+      "おもしろかった"
+    ],
+    "correctAnswer": "A",
+    "explanation": "Answer (★ Position) Answer 1: は (third position) Correct Order 3 → 2 → 1 → 4 📌 読んだ → 本 → は → おもしろかった Chunk-by-Chunk Breakdown ③ 読んだ — past form of 読む; forms a relative clause “(I) read” to modify the noun that follows ② 本 — “book”; the noun being modified by 読んだ ① は — topic marker; sets “the book (that I read)” as the topic ④ おもしろかった — past of おもしろい; predicate “was interesting” (polite: おもしろかったです) Reconstructed Sentence きのう 私が 読んだ 本 は おもしろかったです。 → “The book I read yesterday was interesting.” Why This Order Works - 読んだ directly modifies 本 to make “the book (that I read).” - は marks that noun phrase as the topic of the sentence. - おもしろかった provides the past-tense evaluation about that topic. - 内部主語 私が correctly marks “I” as the doer within the relative clause.",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2012-8644",
+    "level": "N5",
+    "sectionName": "Grammar & Reading",
+    "questionNumber": 21,
+    "questionText": "南「中山さん、ダンスを 教えて ください。」中山「いいですよ。毎週 水曜日と 土曜日は ここで______ ______ ★ ______ ください。」",
+    "options": [
+      "来て",
+      "います",
+      "れんしゅうして",
+      "から"
+    ],
+    "correctAnswer": "D",
+    "explanation": "**Answer (★ Position)** Answer 4: から（★ is 3rd position） **Correct Order** 3 → 2 → 4 → 1 📌 れんしゅうして → います → から → 来て **Chunk-by-Chunk Breakdown** ③ れんしゅうして — te-form of 練習する; forms “be practicing” when followed by います ② います — auxiliary indicating ongoing/habitual action; れんしゅうしています = “(we) practice/are practicing” ④ から — conjunction “because/so”; marks the reason clause (★-word) ① 来て — te-form of 来る used with ください to make a polite request: 来てください “please come” **Reconstructed Sentence** 中山: いいですよ。毎週水曜日と土曜日はここでれんしゅうしていますから、来てください。 → “Sure. We practice here every Wednesday and Saturday, so please come.” **Why This Order Works** - れんしゅうして + います forms the reason clause “(we) are practicing (here).” - から (★, 3rd slot) links that reason to the request. - 来て + ください delivers the polite request “please come.”",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2012-8650",
+    "level": "N5",
+    "sectionName": "Grammar & Reading",
+    "questionNumber": 27,
+    "questionText": "大学だいがくのそばに何がありますか。",
+    "options": [
+      "百貨店ひゃっかてん",
+      "病院びょういん",
+      "スーパーと銀行ぎんこう",
+      "大きな公園こうえん"
+    ],
+    "correctAnswer": "D",
+    "explanation": "**Correct Answer** Answer 4: 大きな公園 (a big park) is correct. **Question Translation** 「大学のそばに何がありますか。」 → “What is next to (near) the university?” **Explanation** The passage says: 「大学のとなりに大きな公園があります。」 — “Next to the university, there is a big park.” Therefore, the correct answer is **大きな公園**. **Why Other Options Are Incorrect** 1. 百貨店 — The passage says there is no department store near the university. 2. 病院 — The passage also says there is no hospital near the university. 3. スーパーと銀行 — These are at the end of the road and a little far from the university, so they are not near it.",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2012-8651",
+    "level": "N5",
+    "sectionName": "Grammar & Reading",
+    "questionNumber": 28,
+    "questionText": "日本語Aクラスの学生がくせいは水曜日すいようび、どの教室きょうしつに行きますか。",
+    "options": [
+      "午前１０４教室きょうしつ、午後１０５教室きょうしつ",
+      "午前１０５教室きょうしつ、午後１０６教室きょうしつ",
+      "午前１０３教室きょうしつ、午後１０６教室きょうしつ",
+      "午前１０５教室きょうしつ、午後１０３教室きょうしつ"
+    ],
+    "correctAnswer": "D",
+    "explanation": "**Correct Answer** Answer 4: 午前１０５教室、午後１０３教室 is correct. **Question Translation** 「日本語Aクラスの学生は水曜日、どの教室に行きますか。」 → “On Wednesday, which classrooms do the students of Japanese Class A go to?” **Explanation** The passage says: 「水曜日、日本語Aクラスの学生は午前１０時に１０５教室でDVDを見ます。午後は１０３教室で授業があります。」 → “On Wednesday, the Japanese A class students watch a DVD in Room 105 in the morning, and in the afternoon they have a class in Room 103.” So the correct answer is **午前１０５教室、午後１０３教室**. **Why Other Options Are Incorrect** 1. 午前１０４、午後１０５ — Incorrect order and rooms. 2. 午前１０５、午後１０６ — １０６教室 is used on Thursday, not Wednesday. 3. 午前１０３、午後１０６ — Both classrooms are wrong for Wednesday.",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2012-8652",
+    "level": "N5",
+    "sectionName": "Grammar & Reading",
+    "questionNumber": 29,
+    "questionText": "エイミーさんの机つくえの上にある切符きっぷはだれのですか。",
+    "options": [
+      "エイミーさんと大西おおにし先生",
+      "田中たなか先生だけ",
+      "エイミーさんと高木たかぎ先生",
+      "エイミーさんだけ"
+    ],
+    "correctAnswer": "C",
+    "explanation": "**Correct Answer** Answer 3: エイミーさんと高木先生 is correct. **Question Translation** 「エイミーさんの机の上にある切符はだれのですか。」 → “Whose tickets are on Amy’s desk?” **Explanation** The passage says: 「大西先生はエイミーさんの机に切符を置きました。その切符はエイミーさんと高木先生のものです。」 → “Oonishi-sensei put the tickets on Amy’s desk. Those tickets belong to Amy and Takagi-sensei.” Therefore, the correct answer is **エイミーさんと高木先生**. **Why Other Options Are Incorrect** 1. エイミーさんと大西先生 — 大西先生 only put the tickets there, not his own. 2. 田中先生だけ — Tanaka-sensei’s ticket is with Oonishi-sensei, not on the desk. 4. エイミーさんだけ — The tickets are for both Amy and Takagi-sensei, not Amy alone.",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2012-8653",
+    "level": "N5",
+    "sectionName": "Grammar & Reading",
+    "questionNumber": 30,
+    "questionText": "ラジャさんは 先週 何を しましたか。",
+    "options": [
+      "しゃしんを とったり、学校で 日本語を 習ったり しました。",
+      "プールに 行ったり、りょうりを 作って 食べたり しました。",
+      "国の ことばで たくさん 話したり、手紙を 書いたり しました。",
+      "おにぎりの 作り方を 教えたり、みそしるを 作ったり しました。"
+    ],
+    "correctAnswer": "B",
+    "explanation": "**Correct Answer** Answer 2: プールに行ったり、りょうりを作って食べたりしました — **“(He) went to the pool and cooked food and ate it.”** **Question Translation** 「ラジャさんは先週何をしましたか。」 → \"What did Raja do last week?\" **Explanation** The letter says he **swam at the pool** with Kyoko and **cooked Japanese food** with the mother, which matches “went to the pool” and “cooked and ate.” **Why Other Options Are Incorrect** 1) Mentions studying Japanese at school — school starts next week. 3) Says he spoke **his country’s language** and wrote letters — in the letter he says he spoke **Japanese** a lot. 4) Says he **taught** how to make onigiri and **made** miso soup — he learned/made onigiri himself, and the **mother** made the miso soup.",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2012-8654",
+    "level": "N5",
+    "sectionName": "Grammar & Reading",
+    "questionNumber": 31,
+    "questionText": "この 手紙で ラジャさんは 何が いちばん 言いたいですか。",
+    "options": [
+      "おすしの 作り方を 習いたいです。おねがいします。",
+      "カレーが おいしかったです。また 作って ください。",
+      "先週は 楽しかったです。ありがとうございました。",
+      "月曜日から 学校が 始まります。うれしいです"
+    ],
+    "correctAnswer": "C",
+    "explanation": "**Correct Answer** Answer 3: 先週は楽しかったです。ありがとうございました。 — **“Last week was fun. Thank you very much.”** **Question Translation** 「この手紙でラジャさんは何がいちばん言いたいですか。」 → \"What does Raja most want to say in this letter?\" **Explanation** He opens with **thanks** and says the summer vacation with the family was **very enjoyable** — expressing gratitude is the main point of the letter. **Why Other Options Are Incorrect** 1) He doesn’t request sushi lessons. 2) Curry being tasty is a side note (and he made it). 4) School starting Monday is just closing information, not the main message.",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2012-8655",
+    "level": "N5",
+    "sectionName": "Grammar & Reading",
+    "questionNumber": 32,
+    "questionText": "アンさんは、「はじめましてパーティー」に 行きます。アンさんは Cクラスです。何を 持っていきますか。",
+    "options": [
+      "300円",
+      "おかし",
+      "くだもの",
+      "飲み物"
+    ],
+    "correctAnswer": "C",
+    "explanation": "Translation: Ann is going to the “Welcome Party.” She is in Class C. What will she bring? Ann is in Cクラス (Class C), and according to the event table, people in Class C should bring くだもの (fruit) worth about 300 yen. The drinks are provided by the school, and snacks are brought by Classes A and B.",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2012-8657",
+    "level": "N5",
+    "sectionName": "Listening",
+    "questionNumber": 1,
+    "questionText": "ばん",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "correctAnswer": "B",
+    "explanation": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\"jlpt-passages\"><div class=\"passage\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>と<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>が<ruby>話<rt>はな</rt></ruby>しています。<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>はどれを<ruby>取<rt>と</rt></ruby>りますか。<br /><br /><ruby>女<rt>おんな</rt></ruby>：すみません。その、<ruby>白<rt>しろ</rt></ruby>いカップを<ruby>取<rt>と</rt></ruby>ってください。<br /><ruby>男<rt>おとこ</rt></ruby>：どちらですか。<br /><ruby>女<rt>おんな</rt></ruby>：<ruby>小<rt>ちい</rt></ruby>さいカップの<ruby>隣<rt>となり</rt></ruby>のです。<br /><br /><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>はどれを<ruby>取<rt>と</rt></ruby>りますか。</div></div><p><strong>Terjemahan (Inggris)</strong></p><p>A woman and a man are talking. Which cup does the man take?<br><br>Woman: Excuse me, please hand me that white cup.<br>Man: Which one?<br>Woman: The one next to the small cup.<br><br>Which cup does the man take?</p>",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2012-8658",
+    "level": "N5",
+    "sectionName": "Listening",
+    "questionNumber": 2,
+    "questionText": "ばん",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "correctAnswer": "B",
+    "explanation": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\"jlpt-passages\"><div class=\"passage\"><ruby>教室<rt>きょうしつ</rt></ruby>で<ruby>先生<rt>せんせい</rt></ruby>が<ruby>話<rt>はな</rt></ruby>しています。<ruby>学生<rt>がくせい</rt></ruby>は<ruby>明日<rt>あした</rt></ruby><ruby>何<rt>なに</rt></ruby>を<ruby>持<rt>も</rt></ruby>ってきますか。<br /><br /><ruby>男<rt>おとこ</rt></ruby>：<ruby>明日<rt>あした</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>で<ruby>葉書<rt>はがき</rt></ruby>の<ruby>書<rt>か</rt></ruby>き<ruby>方<rt>かた</rt></ruby>を<ruby>練習<rt>れんしゅう</rt></ruby>します。<ruby>明日<rt>あした</rt></ruby>は<ruby>葉書<rt>はがき</rt></ruby>を<ruby>持<rt>も</rt></ruby>ってきてください。<ruby>切手<rt>きって</rt></ruby>はいりません。それから、<ruby>鉛筆<rt>えんぴつ</rt></ruby>じゃなくて、ペンで<ruby>書<rt>か</rt></ruby>きますから、ペンも<ruby>忘<rt>わす</rt></ruby>れないでください。<br /><br /><ruby>学生<rt>がくせい</rt></ruby>は<ruby>明日<rt>あした</rt></ruby><ruby>何<rt>なに</rt></ruby>を<ruby>持<rt>も</rt></ruby>ってきますか。</div></div><p><strong>Terjemahan (Inggris)</strong></p><p>In the classroom, a teacher is talking. What will the students bring tomorrow?<br><br>Man: Tomorrow in class, we’ll practice how to write postcards. Please bring a postcard tomorrow. You don’t need a stamp. Also, we’ll write with pens, not pencils, so please don’t forget your pen.<br><br>What will the students bring tomorrow?</p>",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2012-8659",
+    "level": "N5",
+    "sectionName": "Listening",
+    "questionNumber": 3,
+    "questionText": "ばん",
+    "options": [
+      "テレビと エアコン",
+      "テレビと でんき",
+      "エアコンと でんき",
+      "テレビと エアコンと でんき"
+    ],
+    "correctAnswer": "C",
+    "explanation": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\"jlpt-passages\"><div class=\"passage\"><ruby>会社<rt>かいしゃ</rt></ruby>で<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>と<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>が<ruby>話<rt>はな</rt></ruby>しています。<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は<ruby>何<rt>なに</rt></ruby>を<ruby>消<rt>け</rt></ruby>しますか。<br /><br /><ruby>女<rt>おんな</rt></ruby>：<ruby>今日<rt>きょう</rt></ruby>の<ruby>仕事<rt>しごと</rt></ruby>は<ruby>終<rt>お</rt></ruby>わりです。<ruby>帰<rt>かえ</rt></ruby>りましょう。<br /><ruby>男<rt>おとこ</rt></ruby>：はい。<br /><ruby>女<rt>おんな</rt></ruby>：ええ、テレビはもう<ruby>消<rt>け</rt></ruby>しましたから、エアコンを<ruby>消<rt>け</rt></ruby>してください。<br /><ruby>男<rt>おとこ</rt></ruby>：はい。<br /><ruby>女<rt>おんな</rt></ruby>：<ruby>電気<rt>でんき</rt></ruby>もおねがいします。<br /><ruby>男<rt>おとこ</rt></ruby>：はい。<br /><br /><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は<ruby>何<rt>なに</rt></ruby>を<ruby>消<rt>け</rt></ruby>しますか。</div></div><p><strong>Terjemahan (Inggris)</strong></p><p>At a company, a woman and a man are talking. What will the man turn off?<br><br>Woman: Today’s work is finished. Let’s go home.<br>Man: Okay.<br>Woman: The TV is already off, so please turn off the air conditioner.<br>Man: Okay.<br>Woman: Please also turn off the lights.<br>Man: Okay.<br><br>What will the man turn off?</p>",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2012-8660",
+    "level": "N5",
+    "sectionName": "Listening",
+    "questionNumber": 4,
+    "questionText": "ばん",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "correctAnswer": "C",
+    "explanation": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\"jlpt-passages\"><div class=\"passage\"><ruby>料理<rt>りょうり</rt></ruby>のクラスで<ruby>女<rt>おんな</rt></ruby>の<ruby>先生<rt>せんせい</rt></ruby>と<ruby>男<rt>おとこ</rt></ruby>の<ruby>学生<rt>がくせい</rt></ruby>が<ruby>話<rt>はな</rt></ruby>しています。<ruby>男<rt>おとこ</rt></ruby>の<ruby>学生<rt>がくせい</rt></ruby>はこの<ruby>後<rt>あと</rt></ruby>すぐ<ruby>何<rt>なに</rt></ruby>をしますか。<br /><br /><ruby>女<rt>おんな</rt></ruby>：では、これからカレーを<ruby>作<rt>つく</rt></ruby>りましょう。<br /><ruby>男<rt>おとこ</rt></ruby>：<ruby>先生<rt>せんせい</rt></ruby>、わたしは<ruby>野菜<rt>やさい</rt></ruby>を<ruby>切<rt>き</rt></ruby>りましょうか。<br /><ruby>女<rt>おんな</rt></ruby>：いいえ、<ruby>野菜<rt>やさい</rt></ruby>じゃなくて、<ruby>肉<rt>にく</rt></ruby>を<ruby>切<rt>き</rt></ruby>ってください。<br /><ruby>男<rt>おとこ</rt></ruby>：はい。<br /><br /><ruby>男<rt>おとこ</rt></ruby>の<ruby>学生<rt>がくせい</rt></ruby>はこの<ruby>後<rt>あと</rt></ruby>すぐ<ruby>何<rt>なに</rt></ruby>をしますか。</div></div><p><strong>Terjemahan (Inggris)</strong></p><p>In a cooking class, a female teacher and a male student are talking. What will the male student do next?<br><br>Woman: Well then, let’s make curry now.<br>Man: Teacher, shall I cut the vegetables?<br>Woman: No, not the vegetables — please cut the meat.<br>Man: Okay.<br><br>What will the male student do next?</p>",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2012-8661",
+    "level": "N5",
+    "sectionName": "Listening",
+    "questionNumber": 5,
+    "questionText": "ばん",
+    "options": [
+      "げつようびの 3じ",
+      "げつようびの 3じはん",
+      "かようびの 3じ",
+      "かようびの 3じはん"
+    ],
+    "correctAnswer": "D",
+    "explanation": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\"jlpt-passages\"><div class=\"passage\"><ruby>病院<rt>びょういん</rt></ruby>で<ruby>医者<rt>いしゃ</rt></ruby>と<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>が<ruby>話<rt>はな</rt></ruby>しています。<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は<ruby>来週<rt>らいしゅう</rt></ruby>いつ<ruby>病院<rt>びょういん</rt></ruby>へ<ruby>来<rt>き</rt></ruby>ますか。<br /><br /><ruby>男<rt>おとこ</rt></ruby>：<ruby>来週<rt>らいしゅう</rt></ruby>の<ruby>月曜日<rt>げつようび</rt></ruby>の3<ruby>時<rt>じ</rt></ruby>にまた<ruby>来<rt>き</rt></ruby>てください。<br /><ruby>女<rt>おんな</rt></ruby>：すみません。<ruby>月曜日<rt>げつようび</rt></ruby>は<ruby>忙<rt>いそが</rt></ruby>しいです。<br /><ruby>男<rt>おとこ</rt></ruby>：そうですか。<ruby>火曜日<rt>かようび</rt></ruby>はどうですか。<br /><ruby>女<rt>おんな</rt></ruby>：だいじょうぶです。<br /><ruby>男<rt>おとこ</rt></ruby>：じゃ、3<ruby>時半<rt>じはん</rt></ruby>に<ruby>来<rt>き</rt></ruby>てください。<br /><ruby>女<rt>おんな</rt></ruby>：はい、わかりました。<br /><br /><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は<ruby>来週<rt>らいしゅう</rt></ruby>いつ<ruby>病院<rt>びょういん</rt></ruby>へ<ruby>来<rt>き</rt></ruby>ますか。</div></div><p><strong>Terjemahan (Inggris)</strong></p><p>At a hospital, a doctor and a woman are talking. When will the woman come to the hospital next week?<br><br>Man: Please come again at 3 o’clock next Monday.<br>Woman: I’m sorry, Monday is busy for me.<br>Man: I see. How about Tuesday?<br>Woman: That’s fine.<br>Man: Then please come at 3:30.<br>Woman: Yes, understood.<br><br>When will the woman come to the hospital next week?</p>",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2012-8662",
+    "level": "N5",
+    "sectionName": "Listening",
+    "questionNumber": 6,
+    "questionText": "ばん",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "correctAnswer": "B",
+    "explanation": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\"jlpt-passages\"><div class=\"passage\"><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>と<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>が<ruby>話<rt>はな</rt></ruby>しています。<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>はどこに<ruby>行<rt>い</rt></ruby>きますか。<br /><br /><ruby>男<rt>おとこ</rt></ruby>：すみません。<ruby>郵便局<rt>ゆうびんきょく</rt></ruby>に<ruby>行<rt>い</rt></ruby>きたいですが、どこですか。<br /><ruby>女<rt>おんな</rt></ruby>：ああ、<ruby>郵便局<rt>ゆうびんきょく</rt></ruby>ですね。あそこに<ruby>本屋<rt>ほんや</rt></ruby>がありますね。<br /><ruby>男<rt>おとこ</rt></ruby>：はい。<br /><ruby>女<rt>おんな</rt></ruby>：<ruby>本屋<rt>ほんや</rt></ruby>の<ruby>左<rt>ひだり</rt></ruby>にレストランがあります。<br /><ruby>男<rt>おとこ</rt></ruby>：はい。<br /><ruby>女<rt>おんな</rt></ruby>：レストランの<ruby>隣<rt>となり</rt></ruby>が<ruby>郵便局<rt>ゆうびんきょく</rt></ruby>です。レストランと<ruby>銀行<rt>ぎんこう</rt></ruby>の<ruby>間<rt>あいだ</rt></ruby>です。<br /><ruby>男<rt>おとこ</rt></ruby>：わかりました。ありがとうございます。<br /><br /><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>はどこに<ruby>行<rt>い</rt></ruby>きますか。</div></div><p><strong>Terjemahan (Inggris)</strong></p><p>A man and a woman are talking. Where is the man going?<br><br>Man: Excuse me, I’d like to go to the post office, but where is it?<br>Woman: Ah, the post office? There’s a bookstore over there, right?<br>Man: Yes.<br>Woman: There’s a restaurant to the left of the bookstore.<br>Man: Yes.<br>Woman: The post office is next to the restaurant — between the restaurant and the bank.<br>Man: I see. Thank you very much.<br><br>Where is the man going?</p>",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2012-8663",
+    "level": "N5",
+    "sectionName": "Listening",
+    "questionNumber": 7,
+    "questionText": "ばん",
+    "options": [
+      "1かいの きょうしつ",
+      "2かいの きょうしつ",
+      "3かいの きょうしつ",
+      "4かいの きょうしつ"
+    ],
+    "correctAnswer": "C",
+    "explanation": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\"jlpt-passages\"><div class=\"passage\"><ruby>大学<rt>だいがく</rt></ruby>で<ruby>男<rt>おとこ</rt></ruby>の<ruby>学生<rt>がくせい</rt></ruby>と<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>が<ruby>話<rt>はな</rt></ruby>しています。この<ruby>後<rt>あと</rt></ruby>、<ruby>男<rt>おとこ</rt></ruby>の<ruby>学生<rt>がくせい</rt></ruby>はどこへ<ruby>行<rt>い</rt></ruby>きますか。<br /><br /><ruby>男<rt>おとこ</rt></ruby>：あのう、すみません。<ruby>今日<rt>きょう</rt></ruby><ruby>日本語<rt>にほんご</rt></ruby>1の<ruby>授業<rt>じゅぎょう</rt></ruby>は<ruby>休<rt>やす</rt></ruby>みですか。<ruby>二階<rt>にかい</rt></ruby>の<ruby>教室<rt>きょうしつ</rt></ruby>に<ruby>行<rt>い</rt></ruby>きましたが、<ruby>誰<rt>だれ</rt></ruby>もいませんでした。<br /><ruby>女<rt>おんな</rt></ruby>：<ruby>日本語<rt>にほんご</rt></ruby>1ですか。ちょっと<ruby>待<rt>ま</rt></ruby>ってください。ああ、<ruby>山田<rt>やまだ</rt></ruby><ruby>先生<rt>せんせい</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>ですね。<ruby>今週<rt>こんしゅう</rt></ruby>から、ひとつ<ruby>上<rt>うえ</rt></ruby>の<ruby>三階<rt>さんがい</rt></ruby>の<ruby>教室<rt>きょうしつ</rt></ruby>になりましたよ。<ruby>先週<rt>せんしゅう</rt></ruby>の<ruby>教室<rt>きょうしつ</rt></ruby>のちょうど<ruby>上<rt>うえ</rt></ruby>の<ruby>部屋<rt>へや</rt></ruby>です。<br /><ruby>男<rt>おとこ</rt></ruby>：そうですか。<ruby>先週<rt>せんしゅう</rt></ruby><ruby>休<rt>やす</rt></ruby>みましたから、<ruby>知<rt>し</rt></ruby>りませんでした。<br /><ruby>女<rt>おんな</rt></ruby>：4<ruby>月<rt>がつ</rt></ruby>にテストをしたところです。わかりますか。<br /><ruby>男<rt>おとこ</rt></ruby>：はい、わかります。ありがとうございました。<br /><br />この<ruby>後<rt>あと</rt></ruby>、<ruby>男<rt>おとこ</rt></ruby>の<ruby>学生<rt>がくせい</rt></ruby>はどこへ<ruby>行<rt>い</rt></ruby>きますか。</div></div><p><strong>Terjemahan (Inggris)</strong></p><p>At a university, a male student and a woman are talking. Where will the male student go next?<br><br>Man: Um, excuse me. Is today’s Japanese 1 class canceled? I went to the classroom on the second floor, but no one was there.<br>Woman: Japanese 1? Please wait a moment. Ah, it’s Professor Yamada’s class, right? Starting this week, it’s in the classroom one floor up, on the third floor. It’s directly above last week’s classroom.<br>Man: I see. I was absent last week, so I didn’t know.<br>Woman: We just had a test in April. Do you understand?<br>Man: Yes, I understand. Thank you very much.<br><br>Where will the male student go next?</p>",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2012-8668",
+    "level": "N5",
+    "sectionName": "Listening",
+    "questionNumber": 1,
+    "questionText": "ばん",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "correctAnswer": "B",
+    "explanation": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\"jlpt-passages\"><div class=\"passage\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>と<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>が<ruby>話<rt>はな</rt></ruby>しています。二人はどの<ruby>果物<rt>くだもの</rt></ruby>を<ruby>使<rt>つか</rt></ruby>いますか。<br /><br /><ruby>女<rt>おんな</rt></ruby>：<ruby>果物<rt>くだもの</rt></ruby>のジュースを<ruby>作<rt>つく</rt></ruby>りましょう。<ruby>林檎<rt>りんご</rt></ruby>は<ruby>好<rt>す</rt></ruby>きですか。<br /><ruby>男<rt>おとこ</rt></ruby>：はい。<br /><ruby>女<rt>おんな</rt></ruby>：あ、<ruby>蜜柑<rt>みかん</rt></ruby>もありますよ。<br /><ruby>男<rt>おとこ</rt></ruby>：じゃあ、どちらも<ruby>入<rt>い</rt></ruby>れてください。[バナナ]はありますか。<br /><ruby>女<rt>おんな</rt></ruby>：ああ、[バナナ]はありません。<br /><ruby>男<rt>おとこ</rt></ruby>：そうですか。<br /><br />二人はどの<ruby>果物<rt>くだもの</rt></ruby>を<ruby>使<rt>つか</rt></ruby>いますか。</div></div><p><strong>Terjemahan (Inggris)</strong></p><p>A woman and a man are talking. Which fruits will they use?<br><br>Woman: Let’s make fruit juice. Do you like apples?<br>Man: Yes.<br>Woman: Oh, we also have oranges.<br>Man: Then please put both in. Do you have bananas?<br>Woman: Ah, we don’t have bananas.<br>Man: I see.<br><br>Which fruits will they use?</p>",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2012-8669",
+    "level": "N5",
+    "sectionName": "Listening",
+    "questionNumber": 2,
+    "questionText": "ばん",
+    "options": [
+      "あつい コーヒー",
+      "つめたい コーヒー",
+      "あつい おちゃ",
+      "つめたい おちゃ"
+    ],
+    "correctAnswer": "D",
+    "explanation": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\"jlpt-passages\"><div class=\"passage\"><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>と<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>が<ruby>話<rt>はな</rt></ruby>しています。<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は<ruby>何<rt>なに</rt></ruby>を<ruby>飲<rt>の</rt></ruby>みますか。<br /><br /><ruby>女<rt>おんな</rt></ruby>：いらっしゃい。どうぞ<ruby>入<rt>はい</rt></ruby>ってください。<ruby>何<rt>なに</rt></ruby>か<ruby>飲<rt>の</rt></ruby>みませんか。<br /><ruby>男<rt>おとこ</rt></ruby>：じゃあ、コーヒーかお<ruby>茶<rt>ちゃ</rt></ruby>をおねがいします。<br /><ruby>女<rt>おんな</rt></ruby>：<ruby>昨日<rt>きのう</rt></ruby>、<ruby>友達<rt>ともだち</rt></ruby>にもらったお<ruby>茶<rt>ちゃ</rt></ruby>があります。おいしいですよ。<br /><ruby>男<rt>おとこ</rt></ruby>：いいですね。<ruby>飲<rt>の</rt></ruby>みたいです。<br /><ruby>女<rt>おんな</rt></ruby>：<ruby>熱<rt>あつ</rt></ruby>いのがいいですか、<ruby>冷<rt>つめ</rt></ruby>たいのがいいですか。<br /><ruby>男<rt>おとこ</rt></ruby>：<ruby>冷<rt>つめ</rt></ruby>たいのをおねがいします。<br /><br /><ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は<ruby>何<rt>なに</rt></ruby>を<ruby>飲<rt>の</rt></ruby>みますか。</div></div><p><strong>Terjemahan (Inggris)</strong></p><p>A woman and a man are talking. What will the man drink?<br><br>Woman: Welcome. Please come in. Would you like something to drink?<br>Man: Then, coffee or tea, please.<br>Woman: I have some tea that a friend gave me yesterday. It’s delicious.<br>Man: Sounds good. I’d like to try it.<br>Woman: Would you like it hot or cold?<br>Man: Cold, please.<br><br>What will the man drink?</p>",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2012-8670",
+    "level": "N5",
+    "sectionName": "Listening",
+    "questionNumber": 3,
+    "questionText": "ばん",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "correctAnswer": "D",
+    "explanation": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\"jlpt-passages\"><div class=\"passage\"><ruby>公園<rt>こうえん</rt></ruby>で<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>と<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>が<ruby>話<rt>はな</rt></ruby>しています。<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>の<ruby>子供<rt>こども</rt></ruby>はどの<ruby>子供<rt>こども</rt></ruby>ですか。<br /><br /><ruby>男<rt>おとこ</rt></ruby>：こんにちは。<ruby>今日<rt>きょう</rt></ruby>は<ruby>子供<rt>こども</rt></ruby>が<ruby>多<rt>おお</rt></ruby>いですね。<br /><ruby>女<rt>おんな</rt></ruby>：ええ、<ruby>本<rt>ほん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んだり、<ruby>絵<rt>え</rt></ruby>を<ruby>描<rt>か</rt></ruby>いたりしていますね。<ruby>私<rt>わたし</rt></ruby>の<ruby>子供<rt>こども</rt></ruby>も<ruby>絵<rt>え</rt></ruby>を<ruby>描<rt>か</rt></ruby>いています。<br /><ruby>男<rt>おとこ</rt></ruby>：<ruby>池<rt>いけ</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くにいる<ruby>男<rt>おとこ</rt></ruby>の<ruby>子<rt>こ</rt></ruby>ですか。<br /><ruby>女<rt>おんな</rt></ruby>：いいえ。<ruby>木<rt>き</rt></ruby>の<ruby>下<rt>した</rt></ruby>で<ruby>描<rt>か</rt></ruby>いています。<br /><ruby>男<rt>おとこ</rt></ruby>：ああ、かわいいですね。<br /><br /><ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>の<ruby>子供<rt>こども</rt></ruby>はどの<ruby>子供<rt>こども</rt></ruby>ですか。</div></div><p><strong>Terjemahan (Inggris)</strong></p><p>At a park, a man and a woman are talking. Which child is the woman’s child?<br><br>Man: Hello. There are many children today, aren’t there?<br>Woman: Yes, some are reading books and some are drawing pictures. My child is also drawing a picture.<br>Man: Is it the boy near the pond?<br>Woman: No, it’s the one drawing under the tree.<br>Man: Oh, how cute.<br><br>Which child is the woman’s child?</p>",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2012-8671",
+    "level": "N5",
+    "sectionName": "Listening",
+    "questionNumber": 4,
+    "questionText": "ばん",
+    "options": [
+      "えいがかん",
+      "もんの まえ",
+      "しょくどう",
+      "きょうしつ"
+    ],
+    "correctAnswer": "C",
+    "explanation": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\"jlpt-passages\"><div class=\"passage\"><ruby>学校<rt>がっこう</rt></ruby>で<ruby>女<rt>おんな</rt></ruby>の<ruby>学生<rt>がくせい</rt></ruby>と<ruby>男<rt>おとこ</rt></ruby>の<ruby>学生<rt>がくせい</rt></ruby>が<ruby>話<rt>はな</rt></ruby>しています。二人はどこで<ruby>会<rt>あ</rt></ruby>いますか。<br /><br /><ruby>女<rt>おんな</rt></ruby>：<ruby>今日<rt>きょう</rt></ruby><ruby>映画<rt>えいが</rt></ruby>を<ruby>見<rt>み</rt></ruby>に<ruby>行<rt>い</rt></ruby>きませんか。<br /><ruby>男<rt>おとこ</rt></ruby>：いいですね。<br /><ruby>女<rt>おんな</rt></ruby>：じゃあ、2<ruby>時<rt>じ</rt></ruby>に<ruby>門<rt>もん</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>で<ruby>会<rt>あ</rt></ruby>いましょう。<br /><ruby>男<rt>おとこ</rt></ruby>：あ、でも<ruby>私<rt>わたし</rt></ruby>は2<ruby>時半<rt>じはん</rt></ruby>まで<ruby>授業<rt>じゅぎょう</rt></ruby>があります。<br /><ruby>女<rt>おんな</rt></ruby>：そうですか。じゃあ、<ruby>食堂<rt>しょくどう</rt></ruby>で<ruby>待<rt>ま</rt></ruby>っていますから、<ruby>来<rt>き</rt></ruby>てください。<br /><ruby>男<rt>おとこ</rt></ruby>：わかりました。あ、<ruby>授業<rt>じゅぎょう</rt></ruby>が<ruby>始<rt>はじ</rt></ruby>まりますから、<ruby>教室<rt>きょうしつ</rt></ruby>に<ruby>行<rt>い</rt></ruby>きます。じゃあ、また<ruby>後<rt>あと</rt></ruby>で。<br /><br />二人はどこで<ruby>会<rt>あ</rt></ruby>いますか。</div></div><p><strong>Terjemahan (Inggris)</strong></p><p>At school, a male and a female student are talking. Where will they meet?<br><br>Woman: Would you like to go see a movie today?<br>Man: Sure, sounds good.<br>Woman: Then, let’s meet in front of the gate at 2 o’clock.<br>Man: Ah, but I have class until 2:30.<br>Woman: I see. Then I’ll wait in the cafeteria, so please come there.<br>Man: Got it. Oh, my class is starting now, so I’ll go to the classroom. See you later.<br><br>Where will they meet?</p>",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2012-8672",
+    "level": "N5",
+    "sectionName": "Listening",
+    "questionNumber": 5,
+    "questionText": "ばん",
+    "options": [
+      "17ページ",
+      "18ページ",
+      "19ページ",
+      "20ページ"
+    ],
+    "correctAnswer": "A",
+    "explanation": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\"jlpt-passages\"><div class=\"passage\"><ruby>女<rt>おんな</rt></ruby>の<ruby>先生<rt>せんせい</rt></ruby>と<ruby>男<rt>おとこ</rt></ruby>の<ruby>学生<rt>がくせい</rt></ruby>が<ruby>話<rt>はな</rt></ruby>しています。<ruby>来週<rt>らいしゅう</rt></ruby>は<ruby>初<rt>はじ</rt></ruby>めに<ruby>何<rt>なん</rt></ruby>ページを<ruby>勉強<rt>べんきょう</rt></ruby>しますか。<br /><br /><ruby>女<rt>おんな</rt></ruby>：<ruby>今日<rt>きょう</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>は<ruby>終<rt>お</rt></ruby>わります。<ruby>来週<rt>らいしゅう</rt></ruby>は20ページからやりましょう。<br /><ruby>男<rt>おとこ</rt></ruby>：<ruby>先生<rt>せんせい</rt></ruby>、18ページと19ページがまだです。<br /><ruby>女<rt>おんな</rt></ruby>：18、19は<ruby>練習問題<rt>れんしゅうもんだい</rt></ruby>ですから、<ruby>自分<rt>じぶん</rt></ruby>で<ruby>勉強<rt>べんきょう</rt></ruby>してください。<br /><ruby>男<rt>おとこ</rt></ruby>：はい。あのう、17ページはとても<ruby>難<rt>むずか</rt></ruby>しかったですから、<ruby>来週<rt>らいしゅう</rt></ruby>もう一度<ruby>教<rt>おし</rt></ruby>えてください。<br /><ruby>女<rt>おんな</rt></ruby>：そうですか。わかりました。じゃあ、17ページをやってから20ページをやりましょう。<br /><br /><ruby>来週<rt>らいしゅう</rt></ruby>は<ruby>初<rt>はじ</rt></ruby>めに<ruby>何<rt>なん</rt></ruby>ページを<ruby>勉強<rt>べんきょう</rt></ruby>しますか。</div></div><p><strong>Terjemahan (Inggris)</strong></p><p>A female teacher and a male student are talking. Which page will they study first next week?<br><br>Woman: Today’s class is finished. Next week, let’s start from page 20.<br>Man: Teacher, we haven’t done pages 18 and 19 yet.<br>Woman: Pages 18 and 19 are practice exercises, so please study them yourself.<br>Man: Okay. Um, page 17 was very difficult, so could you teach it again next week?<br>Woman: I see. Alright, let’s do page 17 first, then page 20.<br><br>Which page will they study first next week?</p>",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2012-8673",
+    "level": "N5",
+    "sectionName": "Listening",
+    "questionNumber": 6,
+    "questionText": "ばん",
+    "options": [
+      "ごぜん9じ 〜 ごご6じ",
+      "ごぜん9じ 〜 ごご10じ",
+      "ごぜん10じ 〜 ごご6じ",
+      "ごぜん10じ 〜 ごご10じ"
+    ],
+    "correctAnswer": "A",
+    "explanation": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\"jlpt-passages\"><div class=\"passage\"><ruby>図書館<rt>としょかん</rt></ruby>で<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>が<ruby>留学生<rt>りゅうがくせい</rt></ruby>に<ruby>話<rt>はな</rt></ruby>しています。<ruby>土曜日<rt>どようび</rt></ruby><ruby>図書館<rt>としょかん</rt></ruby>は<ruby>何時<rt>なんじ</rt></ruby>から<ruby>何時<rt>なんじ</rt></ruby>までですか。<br /><br /><ruby>男<rt>おとこ</rt></ruby>：みなさん、この<ruby>図書館<rt>としょかん</rt></ruby>には<ruby>新聞<rt>しんぶん</rt></ruby>や<ruby>雑誌<rt>ざっし</rt></ruby>、そしていろいろな<ruby>日本語<rt>にほんご</rt></ruby>のテキストがあります。<ruby>図書館<rt>としょかん</rt></ruby>は<ruby>朝<rt>あさ</rt></ruby>9<ruby>時<rt>じ</rt></ruby>に<ruby>開<rt>あ</rt></ruby>いて、<ruby>夜<rt>よる</rt></ruby>の10<ruby>時<rt>じ</rt></ruby>に<ruby>閉<rt>し</rt></ruby>まります。でも、<ruby>土曜日<rt>どようび</rt></ruby>と<ruby>日曜日<rt>にちようび</rt></ruby>は<ruby>午後<rt>ごご</rt></ruby>6<ruby>時<rt>じ</rt></ruby>に<ruby>閉<rt>し</rt></ruby>まりますから、<ruby>気<rt>き</rt></ruby>をつけてくださいね。<br />[みなさん]、<ruby>本<rt>ほん</rt></ruby>をたくさん<ruby>借<rt>か</rt></ruby>りてください。<br /><br /><ruby>土曜日<rt>どようび</rt></ruby><ruby>図書館<rt>としょかん</rt></ruby>は<ruby>何時<rt>なんじ</rt></ruby>から<ruby>何時<rt>なんじ</rt></ruby>までですか。</div></div><p><strong>Terjemahan (Inggris)</strong></p><p>At the library, a man is talking to exchange students. What are the library hours on Saturday?<br><br>Man: Everyone, this library has newspapers, magazines, and various Japanese textbooks. The library opens at 9 a.m. and closes at 10 p.m. However, on Saturdays and Sundays, it closes at 6 p.m., so please be careful. Please borrow many books.<br><br>What are the library hours on Saturday?</p>",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2012-8676",
+    "level": "N5",
+    "sectionName": "Listening",
+    "questionNumber": 1,
+    "questionText": "ばん",
+    "options": [
+      "1",
+      "2",
+      "3"
+    ],
+    "correctAnswer": "A",
+    "explanation": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\"jlpt-passages\"><div class=\"passage\"><ruby>友達<rt>ともだち</rt></ruby>の<ruby>誕生日<rt>たんじょうび</rt></ruby>です。何と<ruby>言<rt>い</rt></ruby>いますか。<br />1. おめでとう。<br />2. どうぞよろしく。<br />3. どういたしまして。</div></div><p><strong>Terjemahan (Inggris)</strong></p><p>It’s your friend’s birthday. What do you say?<br>1. Congratulations.<br>2. Nice to meet you.<br>3. You’re welcome.</p>",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2012-8677",
+    "level": "N5",
+    "sectionName": "Listening",
+    "questionNumber": 2,
+    "questionText": "ばん",
+    "options": [
+      "1",
+      "2",
+      "3"
+    ],
+    "correctAnswer": "B",
+    "explanation": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\"jlpt-passages\"><div class=\"passage\"><ruby>熱<rt>あつ</rt></ruby>いお<ruby>茶<rt>ちゃ</rt></ruby>が<ruby>買<rt>か</rt></ruby>いたいです。何と<ruby>言<rt>い</rt></ruby>いますか。<br />1. <ruby>熱<rt>あつ</rt></ruby>いお<ruby>茶<rt>ちゃ</rt></ruby>をどうぞ。<br />2. <ruby>熱<rt>あつ</rt></ruby>いお<ruby>茶<rt>ちゃ</rt></ruby>はありますか。<br />3. <ruby>熱<rt>あつ</rt></ruby>いお<ruby>茶<rt>ちゃ</rt></ruby>を<ruby>買<rt>か</rt></ruby>ってください。</div></div><p><strong>Terjemahan (Inggris)</strong></p><p>You want to buy hot tea. What do you say?<br>1. Here’s some hot tea.<br>2. Do you have hot tea?<br>3. Please buy hot tea.</p>",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2012-8678",
+    "level": "N5",
+    "sectionName": "Listening",
+    "questionNumber": 3,
+    "questionText": "ばん",
+    "options": [
+      "1",
+      "2",
+      "3"
+    ],
+    "correctAnswer": "C",
+    "explanation": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\"jlpt-passages\"><div class=\"passage\"><ruby>今<rt>いま</rt></ruby>からクラスの<ruby>人<rt>ひと</rt></ruby>たちに<ruby>話<rt>はな</rt></ruby>したいです。何と<ruby>言<rt>い</rt></ruby>いますか。<br />1. <ruby>話<rt>はな</rt></ruby>しますか。<br />2. わかりましたね。<br />3. <ruby>聞<rt>き</rt></ruby>いてください。</div></div><p><strong>Terjemahan (Inggris)</strong></p><p>You want to talk to your classmates now. What do you say?<br>1. Shall I talk?<br>2. You understood, right?<br>3. Please listen.</p>",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2012-8679",
+    "level": "N5",
+    "sectionName": "Listening",
+    "questionNumber": 4,
+    "questionText": "ばん",
+    "options": [
+      "1",
+      "2",
+      "3"
+    ],
+    "correctAnswer": "C",
+    "explanation": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\"jlpt-passages\"><div class=\"passage\"><ruby>昼ご飯<rt>ひるごはん</rt></ruby>が<ruby>食<rt>た</rt></ruby>べたいです。<ruby>友達<rt>ともだち</rt></ruby>と<ruby>店<rt>みせ</rt></ruby>を<ruby>選<rt>えら</rt></ruby>びます。何と<ruby>言<rt>い</rt></ruby>いますか。<br />1. <ruby>誰<rt>だれ</rt></ruby>と<ruby>食<rt>た</rt></ruby>べますか。<br />2. いつ<ruby>店<rt>みせ</rt></ruby>に<ruby>行<rt>い</rt></ruby>きますか。<br />3. どの<ruby>店<rt>みせ</rt></ruby>がいいですか。</div></div><p><strong>Terjemahan (Inggris)</strong></p><p>You want to eat lunch and choose a restaurant with your friend. What do you say?<br>1. Who will you eat with?<br>2. When will you go to the restaurant?<br>3. Which restaurant is good?</p>",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2012-8680",
+    "level": "N5",
+    "sectionName": "Listening",
+    "questionNumber": 5,
+    "questionText": "ばん",
+    "options": [
+      "1",
+      "2",
+      "3"
+    ],
+    "correctAnswer": "A",
+    "explanation": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\"jlpt-passages\"><div class=\"passage\"><ruby>友達<rt>ともだち</rt></ruby>が<ruby>荷物<rt>にもつ</rt></ruby>をたくさん<ruby>持<rt>も</rt></ruby>っています。何と<ruby>言<rt>い</rt></ruby>いますか。<br />1. <ruby>持<rt>も</rt></ruby>ちましょうか。<br />2. <ruby>持<rt>も</rt></ruby>ちませんか。<br />3. <ruby>持<rt>も</rt></ruby>ってください。</div></div><p><strong>Terjemahan (Inggris)</strong></p><p>Your friend is carrying a lot of luggage. What do you say?<br>1. Shall I carry it?<br>2. Won’t you carry it?<br>3. Please carry it.</p>",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2021-4312",
+    "level": "N5",
+    "sectionName": "Vocabulary",
+    "questionNumber": 1,
+    "questionText": "らいげつ 国へ かえります。",
+    "options": [
+      "くに",
+      "こく",
+      "ぐに",
+      "ごく"
+    ],
+    "correctAnswer": "A",
+    "explanation": "**Correct Answer** Answer 1: くに is correct. **Question Translation** \"らいげつ 国へ かえります。\" → \"I will return to my country next month.\" **Explanation** The kanji \"国\" is read as **くに** when referring to one's own country or homeland in this context. This is the standard reading for \"国\" in everyday language when used to mean *country* or *nation*. **Other Options** 2. こく – A reading of 国 used in words like *外国* (がいこく, foreign country), but not fitting here. 3. ぐに – Not a standard reading for 国. 4. ごく – Used in compound words related to *country*, such as *母国* (ぼこく, homeland), but not correct here. Only **くに** matches the usage of **国** for one's own country in this context.",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2021-4313",
+    "level": "N5",
+    "sectionName": "Vocabulary",
+    "questionNumber": 2,
+    "questionText": "あそこに いるのは リーさんの お父さん です。",
+    "options": [
+      "おねえさん",
+      "おかあさん",
+      "おにいさん",
+      "おとうさん"
+    ],
+    "correctAnswer": "D",
+    "explanation": "**Correct Answer** Answer 4: おとうさん is correct. **Question Translation** \"あそこにいるのはリーさんのお父さんです。\" → \"The person over there is Mr. Lee's father.\" **Explanation** The kanji \"お父さん\" is read as **おとうさん**, which means *father*. This is the standard reading for these kanji when referring to someone's father in a respectful way. **Other Options** 1. おねえさん – Means *older sister* (kanji: お姉さん), and does not match お父さん. 2. おかあさん – Means *mother* (kanji: お母さん), and does not match お父さん. 3. おにいさん – Means *older brother* (kanji: お兄さん), and does not match お父さん. Only **おとうさん** matches the kanji **お父さん** in this context.",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2021-4314",
+    "level": "N5",
+    "sectionName": "Vocabulary",
+    "questionNumber": 3,
+    "questionText": "がくせいが 百人 います。",
+    "options": [
+      "はくにん",
+      "びゃくにん",
+      "ひゃくにん",
+      "ぴゃくにん"
+    ],
+    "correctAnswer": "C",
+    "explanation": "**Correct Answer** Answer 3: ひゃくにん is correct. **Question Translation** \"がくせいが 百人 います。\" → \"There are one hundred students.\" **Explanation** The kanji \"百人\" is read as **ひゃくにん**, which means *one hundred people*. This is the correct reading for the combination of kanji in this sentence. **Other Options** 1. はくにん – Incorrect reading for 百人, though はく can sometimes be used for 百 in certain words, it is not used with 人. 2. びゃくにん – Not a common or standard reading for 百人. 4. ぴゃくにん – Incorrect reading for 百人; ぴゃく is not a valid reading for 百 here. Only **ひゃくにん** correctly matches the kanji **百人** in this context.",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2021-4315",
+    "level": "N5",
+    "sectionName": "Vocabulary",
+    "questionNumber": 4,
+    "questionText": "あそこに やまださんが 立って います。",
+    "options": [
+      "まって",
+      "たって",
+      "きって",
+      "もって"
+    ],
+    "correctAnswer": "B",
+    "explanation": "**Correct Answer** Answer 2: たって is correct. **Question Translation** \"あそこに山田さんが立っています。\" → \"Mr. Yamada is standing over there.\" **Explanation** The kanji \"立って\" is read as **たって**, which comes from the verb \"立つ\" (たつ), meaning *to stand*. This reading fits because it's the appropriate verb form to describe someone standing. **Other Options** 1. まって – Comes from the verb 待つ (まつ), meaning *to wait*. Not applicable here. 3. きって – Suggests 切って, meaning *to cut*, which doesn't relate to standing. 4. もって – Suggests 持って, meaning *to hold* or *to have*; unrelated to standing. Only **たって** is the correct reading for the kanji **立って** in this context.",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2021-4316",
+    "level": "N5",
+    "sectionName": "Vocabulary",
+    "questionNumber": 5,
+    "questionText": "ぜんぶで 五分くらい あります。",
+    "options": [
+      "ごほん",
+      "さんぷん",
+      "ごふん",
+      "さんぼん"
+    ],
+    "correctAnswer": "C",
+    "explanation": "**Correct Answer** Answer 3: ごふん is correct. **Question Translation** \"ぜんぶで 五分くらい あります。\" → \"It takes about five minutes in total.\" **Explanation** The kanji \"五分\" is read as **ごふん**, which means *five minutes*. This is the correct reading based on the context where time is being measured. **Other Options** 1. ごほん – This reading suggests *five cylindrical objects* (kanji: 五本), and it's not related to time. 2. さんぷん – Means *three minutes* (kanji: 三分), not matching **五分**. 4. さんぼん – This reading suggests *three cylindrical objects* (kanji: 三本), and is unrelated to the idea of time. Only **ごふん** correctly reads the kanji **五分** in the context of measuring time.",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2021-4317",
+    "level": "N5",
+    "sectionName": "Vocabulary",
+    "questionNumber": 6,
+    "questionText": "きょうは くるまが 少ない ですね。",
+    "options": [
+      "すくない",
+      "すこない",
+      "すきない",
+      "すかない"
+    ],
+    "correctAnswer": "A",
+    "explanation": "**Correct Answer** Answer 1: すくない is correct. **Question Translation** \"きょうは くるまが 少ない ですね。\" → \"There are few cars today, aren't there?\" **Explanation** The kanji \"少ない\" is read as **すくない**, which means *few* or *scarce*. This is the correct reading based on the kanji in the sentence. **Other Options** 2. すこない – Not a valid reading for 少ない. 3. すきない – Does not correspond to any standard reading of 少 or mean *few*. 4. すかない – Not a usual reading for 少 and has no related meaning. Only **すくない** correctly matches the reading for 少ない in this context.",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2021-4318",
+    "level": "N5",
+    "sectionName": "Vocabulary",
+    "questionNumber": 7,
+    "questionText": "すぐ そとに 出て ください。",
+    "options": [
+      "だして",
+      "でて",
+      "でして",
+      "だて"
+    ],
+    "correctAnswer": "B",
+    "explanation": "**Correct Answer** Answer 2: でて is correct. **Question Translation** \"すぐ そとに 出て ください。\" → \"Please go outside immediately.\" **Explanation** The kanji \"出て\" is read as **でて**, which means *to go out* or *to exit*. This is the correct reading as it fits the context of instructing someone to go outside. **Other Options** 1. だして – This means *to take out* or *to release*, but not appropriate for simply going outside. 3. でして – Not a standard reading for 出て or any related kanji structures. 4. だて – Incorrect reading. Also resembles '伊達' which can mean *elegance/tradition*, unrelated here. Only **でて** matches the kanji **出て** in this context.",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2021-4326",
+    "level": "N5",
+    "sectionName": "Vocabulary",
+    "questionNumber": 8,
+    "questionText": "ここで でんしゃに のります。",
+    "options": [
+      "電東",
+      "電束",
+      "電車",
+      "雷車"
+    ],
+    "correctAnswer": "C",
+    "explanation": "**Correct Answer** Answer 3: 電車 is correct. **Question Translation** \"ここで でんしゃに のります。\" → \"I will get on the train here.\" **Explanation** The word \"でんしゃ\" means *train*, and the correct kanji representation is **電車**. It is a common term used for trains and public transportation in Japanese. **Other Options** 1. 電東（でんとう）– The reading for this kanji is \"でんとう\", which could be interpreted as a combination of \"electric\" and \"east\", but it does not form a real word related to \"でんしゃ\". 2. 電束（でんそく）– The reading is \"でんそく\", meaning *electric bundle* (not a standard word), unrelated to \"でんしゃ\". 4. 雷車（らいしゃ）– Read as \"らいしゃ\", it combines \"thunder\" (雷) and \"car\" (車), which does not convey the meaning of \"train\". Only **電車** accurately represents \"でんしゃ\" in this context.",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2021-4327",
+    "level": "N5",
+    "sectionName": "Vocabulary",
+    "questionNumber": 9,
+    "questionText": "あさから てが いたいです。",
+    "options": [
+      "手",
+      "足",
+      "耳",
+      "目"
+    ],
+    "correctAnswer": "A",
+    "explanation": "**Correct Answer** Answer 1: 手 is correct. **Question Translation** \"あさから てが いたいです。\" → \"My hand hurts since the morning.\" **Explanation** The word \"て\" means *hand*, and the correct kanji representation is **手**. The sentence indicates that the subject has had pain in their hand since the morning. **Other Options** 2. 足（あし）– The reading of this kanji is \"あし\", meaning *foot* or *leg*. This does not correspond with \"て\". 3. 耳（みみ）– This is read as \"みみ\" and means *ear*. It is not related to \"て\". 4. 目（め）– The reading is \"め\", which means *eye*. It does not match \"て\". Only **手** accurately represents the word \"て\" in this context.",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2021-4328",
+    "level": "N5",
+    "sectionName": "Vocabulary",
+    "questionNumber": 10,
+    "questionText": "おとといは かようびでした。",
+    "options": [
+      "月よう日",
+      "木よう日",
+      "金よう日",
+      "火よう日"
+    ],
+    "correctAnswer": "D",
+    "explanation": "**Correct Answer** Answer 4: 火よう日 is correct. **Question Translation** \"おとといは かようび でした。\" → \"The day before yesterday was Tuesday.\" **Explanation** The word \"かようび\" means *Tuesday*, and the correct kanji representation is **火よう日**. The kanji 火 stands for Tuesday in the Japanese days of the week, where each day is associated with an element. **Other Options** 1. 月よう日（げつようび）– This is read as \"げつようび\", and it means *Monday*. It does not match the word \"かようび\". 2. 木よう日（もくようび）– The reading is \"もくようび\", meaning *Thursday*. It’s unrelated to the given word. 3. 金よう日（きんようび）– This is read as \"きんようび\", meaning *Friday*. This does not fit with \"かようび\". Only **火よう日** correctly represents the word “かようび” in this sentence.",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2021-4329",
+    "level": "N5",
+    "sectionName": "Vocabulary",
+    "questionNumber": 11,
+    "questionText": "これが いちばん やすい です。",
+    "options": [
+      "高い",
+      "安い",
+      "古い",
+      "多い"
+    ],
+    "correctAnswer": "B",
+    "explanation": "**Correct Answer** Answer 2: 安い is correct. **Question Translation** \"これがいちばんやすいです。\" → \"This is the cheapest.\" **Explanation** The word \"やすい\" means *cheap* or *inexpensive*, and the correct kanji representation is **安い**. It is used to describe the price or cost being low. **Other Options** 1. 高い（たかい）– The reading of this kanji is \"たかい\", and it means *expensive* or *high*. It is the opposite of \"やすい\". 3. 古い（ふるい）– The reading is \"ふるい\", meaning *old* (not new). It is unrelated to the cost or price. 4. 多い（おおい）– This is read as \"おおい\", meaning *many* or *a lot*. It doesn’t fit the context of being cheap. Only **安い** correctly represents the word \"やすい\" in this sentence.",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2021-4330",
+    "level": "N5",
+    "sectionName": "Vocabulary",
+    "questionNumber": 12,
+    "questionText": "いま、はやしさんが はなして います。",
+    "options": [
+      "読して",
+      "語して",
+      "話して",
+      "説して"
+    ],
+    "correctAnswer": "C",
+    "explanation": "**Correct Answer** Answer 3: 話して is correct. **Question Translation** \"いま、はやしさんが はなしています。\" → \"Mr. Hayashi is speaking now.\" **Explanation** The word \"はなして\" means *speaking* or *talking*, and the correct kanji for this word is **話して**. The kanji 話 is commonly used for speaking or discussions. **Other Options** 1. 読して（よんでして）– The reading of this kanji combination would typically be \"よんでして\", related to *reading*. It does not match the meaning or reading for \"はなして\". 2. 語して（ごして）– The likely reading is \"ごして\". The kanji 語 can be related to *language* or *words*, but this form is not used for *speaking*. 4. 説して（せつして）– This is read as \"せつして\", related to *explaining* or *theory*. It is incorrect for the context of speaking directly. Only **話して** correctly represents the word \"はなして\" in this context.",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2021-4331",
+    "level": "N5",
+    "sectionName": "Vocabulary",
+    "questionNumber": 13,
+    "questionText": "さとうさん：「すきな（ ）は なんですか。」 たなかさん：「おすしです。」",
+    "options": [
+      "かいもの",
+      "たべもの",
+      "のみもの",
+      "くだもの"
+    ],
+    "correctAnswer": "B",
+    "explanation": "**Correct Answer** Answer 2: たべもの is correct. It means \"food.\" **Question Translation** Satou-san: \"What is your favorite (___)?\" Tanaka-san: \"It's sushi.\" **Explanation** The context of Tanaka-san's response, \"おすしです\" (\"It's sushi\"), indicates that the blank should be filled with a word related to something you can eat. Sushi is a type of food, so the word \"たべもの\" (食べ物), meaning \"food,\" is the best fit for the context of liking something edible. **Why Other Options Are Incorrect** - Answer 1: かいもの (買い物) means \"shopping.\" While one might express a preference for a type of activity like shopping, it doesn't make sense in response to \"おすしです\" since sushi is not a type of shopping. - Answer 3: のみもの (飲み物) means \"drink.\" Sushi is not a drink, so this choice doesn't correctly fit the response. - Answer 4: くだもの (果物) means \"fruit.\" While sushi is food, it’s not a fruit, making this option incorrect for the type of \"things\" sushi belongs to. **Grammar/Vocabulary Note** The phrase \"好きな[名詞]はなんですか\" (\"What is your favorite [noun]?\") is a common way to ask about someone's preferences. Understanding contextual vocabulary is important in both understanding the question and forming appropriate responses. Recognizing the category that sushi belongs to helps deduce that \"たべもの\" is the correct fit.",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2021-4332",
+    "level": "N5",
+    "sectionName": "Vocabulary",
+    "questionNumber": 14,
+    "questionText": "きょねんの なつ、バスで にほんを（ ）しました。",
+    "options": [
+      "りょうり",
+      "さんぽ",
+      "れんしゅう",
+      "りょこう"
+    ],
+    "correctAnswer": "D",
+    "explanation": "**Correct Answer** Answer 4: りょこう is correct. It means \"travel\" or \"trip.\" **Question Translation** Last summer, I traveled around Japan by bus. **Explanation** The sentence describes an action involving moving around Japan using a bus. The word りょこう (旅行, りょこう) means \"travel\" or \"trip,\" which perfectly fits the context, as it describes the activity of traveling or taking a trip around a geographical area, in this case, Japan, using a bus. **Why Other Options Are Incorrect** - Answer 1: りょうり (料理) means \"cooking\" or \"cuisine.\" This word does not fit the context of traveling or motion around a place. - Answer 2: さんぽ (散歩) means \"walk\" or \"stroll.\" While it relates to movement, it typically refers to a leisurely walk rather than covering long distances as in traveling by bus. - Answer 3: れんしゅう (練習) means \"practice\" or \"training.\" This term pertains to the act of practicing something, like a sport or art, and is unrelated to travel or bus trips. **Grammar/Vocabulary Note** The word \"旅行\" is used to describe trips or travel whether they are local, international, short, or long. It's crucial when learning Japanese to understand common words related to daily activities, such as travel, as they frequently appear in sentences describing personal experiences or stories.",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2021-4333",
+    "level": "N5",
+    "sectionName": "Vocabulary",
+    "questionNumber": 15,
+    "questionText": "わたしは この（ ）の ２かいに すんで います。",
+    "options": [
+      "アパート",
+      "エレベーター",
+      "タクシー",
+      "トイレ"
+    ],
+    "correctAnswer": "A",
+    "explanation": "**Correct Answer** Answer 1: アパート is correct. It means \"apartment.\" **Question Translation** I live on the second floor of this apartment. **Explanation** The sentence describes a living situation, specifically specifying the second floor. The word アパート (apartment) is the most contextually appropriate fit because it is used in Japanese to describe a building where people live. It's common to talk about living on a particular floor in an apartment building. **Why Other Options Are Incorrect** - Answer 2: エレベーター means \"elevator.\" This does not work because an elevator is not a place you live in. - Answer 3: タクシー means \"taxi.\" It is not suitable because a taxi is a type of transportation, not a building or living space. - Answer 4: トイレ means \"toilet\" or \"restroom.\" It is an incorrect choice since a toilet is not something you can live in, nor does it logically fit with specifying a floor. **Grammar/Vocabulary Note** Living spaces like apartments often have floors specified in Japanese, using counters such as ２かい (にかい, second floor). Recognizing commonly used terms for residential buildings like アパート is important for understanding everyday living and housing contexts in Japanese.",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2021-4334",
+    "level": "N5",
+    "sectionName": "Vocabulary",
+    "questionNumber": 16,
+    "questionText": "へやが あついですから、まどを（ ）。",
+    "options": [
+      "おしましょう",
+      "けしましょう",
+      "あけましょう",
+      "おりましょう"
+    ],
+    "correctAnswer": "C",
+    "explanation": "**Correct Answer** Answer 3: あけましょう is correct. It means \"let's open.\" **Question Translation** Since the room is hot, let's open the window. **Explanation** The sentence context suggests adjusting temperature due to the room being hot. Opening a window is a logical action to alleviate the heat. \"あけましょう\" (開けましょう) is the polite volitional form of the verb \"開ける\" (あける), which means \"to open.\" Here, it suggests the action of opening the window to allow for ventilation. **Why Other Options Are Incorrect** - Answer 1: おしましょう (from 閉める, しめる, \"to close\") means \"let’s close.\" Using this would imply closing the window, which doesn’t make sense if the room is hot and cooling is needed. - Answer 2: けしましょう (from 消す, けす, \"to turn off or erase\") means \"let's turn off.\" This verb is typically for turning off lights or devices and doesn't apply to windows. - Answer 4: おりましょう (from 降りる, おりる, \"to descend or get off\") means \"let's get off\" or \"descend.\" This verb doesn’t relate to any action involving a window. **Grammar/Vocabulary Note** The verb \"開ける\" (あける) is often used with objects like windows and doors when discussing opening them. The volitional form \"〜ましょう\" is used to make suggestions in a polite manner, as seen here with \"あけましょう,\" which is a common phrase used when suggesting opening something together or as a group.",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2021-4335",
+    "level": "N5",
+    "sectionName": "Vocabulary",
+    "questionNumber": 17,
+    "questionText": "さとうさんは かみのけが（ ）です。",
+    "options": [
+      "ながい",
+      "おおきい",
+      "ちかい",
+      "ひろい"
+    ],
+    "correctAnswer": "A",
+    "explanation": "**Correct Answer** Answer 1: ながい is correct. It means \"long.\" **Question Translation** Sato-san has long hair. **Explanation** The sentence describes a characteristic of Sato-san's hair. The word かみのけ (髪の毛) means \"hair,\" and the adjective ながい (長い), which means \"long,\" appropriately describes the length of hair. In this context, choosing ながい makes sense as it is a common way to describe hair that extends downward or is of considerable length. **Why Other Options Are Incorrect** - Answer 2: おおきい (大きい) means \"big\" or \"large.\" This adjective is typically used to describe size or dimension, not the length of hair. - Answer 3: ちかい (近い) means \"close\" or \"near.\" This adjective would be used to describe proximity or distance, not hair length. - Answer 4: ひろい (広い) means \"wide\" or \"broad.\" This term is not appropriate for describing hair, as it usually refers to space or area. **Grammar/Vocabulary Note** In Japanese, recognizing contextually appropriate adjectives for nouns is critical. The word ながい (長い) is often used with physical characteristics like hair, roads, and stories, indicating an extended length or duration. It is combined with nouns to articulate things that are longer in a physical or metaphorical sense.",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2021-4336",
+    "level": "N5",
+    "sectionName": "Vocabulary",
+    "questionNumber": 18,
+    "questionText": "いえでは くつを（ ）ください。",
+    "options": [
+      "しめて",
+      "かぶって",
+      "きて",
+      "ぬいで"
+    ],
+    "correctAnswer": "D",
+    "explanation": "**Correct Answer** Answer 4: ぬいで is correct. It means \"take off\" or \"remove.\" **Question Translation** Please take off your shoes at home. **Explanation** The context of the sentence suggests a common practice in Japanese culture, which is to remove one's shoes upon entering a home. The verb ぬいで (脱いで) is the te-form of 脱ぐ (ぬぐ), which means \"to take off (clothing, shoes).\" This fits the sentence perfectly because it refers to the action of removing shoes, aligning with cultural norms in Japan. **Why Other Options Are Incorrect** - Answer 1: しめて (締めて) means \"to tighten\" or \"to fasten.\" It is often used with belts or ties and does not relate to the action of removing shoes. - Answer 2: かぶって (被って) means \"to wear\" or \"to put on,\" mainly used for items worn on the head, such as hats. It does not apply to shoes in this context. - Answer 3: きて (着て) means \"to wear\" or \"to put on,\" typically used for clothing worn on the upper body. It does not pertain to shoes. **Grammar/Vocabulary Note** The te-form ぬいで is commonly used to give gentle commands or requests in Japanese. Understanding verb conjugations and the cultural context (e.g., removing shoes when entering a home) is crucial for selecting the correct expression in contextually-defined questions.",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2021-4337",
+    "level": "N5",
+    "sectionName": "Vocabulary",
+    "questionNumber": 19,
+    "questionText": "ともだちと きっさてんへ いきました。",
+    "options": [
+      "ともだちと えいがを みに いきました。",
+      "ともだちと コーヒーを のみに いきました。",
+      "ともだちと ぎっしを かいに いきました。",
+      "ともだちと ケーキを つくりに いきました。"
+    ],
+    "correctAnswer": "B",
+    "explanation": "**Correct Answer** Answer 2: ともだちと コーヒーを のみに いきました。 is correct. It means \"I went to have coffee with my friend.\" **Question Translation** \"I went to a café with a friend.\" **Explanation** The sentence states that the speaker went to a café with a friend. The primary activity associated with a café (喫茶店, きっさてん) is ordering and drinking coffee or tea. \"コーヒーをのみに\" (to drink coffee) accurately paraphrases this activity which commonly occurs in a café, aligning with both the location and the action. **Why Other Options Are Incorrect** - Answer 1: ともだちと えいがを みに いきました。means \"I went to see a movie with my friend.\" This involves seeing a movie, which does not typically occur in a café setting. - Answer 3: ともだちと ぎっしを かいに いきました。means \"I went to buy a magazine with my friend.\" While possible, this action is more linked with bookstores or kiosks, not cafés. - Answer 4: ともだちと ケーキを つくりに いきました。means \"I went to make a cake with my friend.\" Cake making is an activity associated with kitchens or cooking classes, not cafés. **Grammar/Vocabulary Note** The kanji 喫茶店 (きっさてん) specifically refers to a casual café or coffee shop setting in Japanese culture, focusing on drinks like coffee and tea. Understanding cultural contexts helps determine the most likely activities associated with specific locations.",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2021-4338",
+    "level": "N5",
+    "sectionName": "Vocabulary",
+    "questionNumber": 20,
+    "questionText": "へやの そうじを しました。",
+    "options": [
+      "へやは あたらしいです。",
+      "へやは あたらしくないです。",
+      "へやは きれいです。",
+      "へやは きたないです。"
+    ],
+    "correctAnswer": "C",
+    "explanation": "**Correct Answer** Answer 3: へやは きれいです。is correct. It means \"The room is clean.\" **Question Translation** I cleaned the room. **Explanation** The original sentence states that the room was cleaned. The natural result of cleaning a room is that it becomes clean. The word \"きれい\" (kirei) means \"clean\" or \"tidy,\" which directly reflects the outcome of having cleaned the room. Thus, “へやは きれいです。” (The room is clean.) is the best paraphrase of the given sentence. **Why Other Options Are Incorrect** - Answer 1: へやは あたらしいです。 (The room is new.) This statement is unrelated to the action of cleaning and suggests a condition that isn’t typically the result of cleaning. - Answer 2: へやは あたらしくないです。 (The room is not new.) Similar to Answer 1, this does not relate to the action of cleaning and describes the room’s age, not its cleanliness. - Answer 4: へやは きたないです。 (The room is dirty.) This directly contradicts the action of cleaning, which should result in a clean room, not a dirty one. **Grammar/Vocabulary Note** The verb \"そうじする\" (掃除する) means \"to clean\" and implies an improvement in tidiness or cleanliness. It's key to recognize that \"きれい\" is often used to describe the result of cleaning activities in Japanese.",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2021-4339",
+    "level": "N5",
+    "sectionName": "Vocabulary",
+    "questionNumber": 21,
+    "questionText": "それは かるいです。",
+    "options": [
+      "それは あまくありません。",
+      "それは むずかしくありません。",
+      "それは つめたくありません。",
+      "それは おもくありません。"
+    ],
+    "correctAnswer": "D",
+    "explanation": "**Correct Answer** Answer 4: それは おもくありません is correct. It means \"It is not heavy.\" **Question Translation** The underlined sentence, それは かるいです, translates naturally to \"It is light.\" **Explanation** The sentence それは かるいです states that something is \"light\" in terms of weight. The best paraphrase therefore refers to the absence of this quality's opposite, which is \"heavy.\" The correct choice, それは おもくありません, directly means \"It is not heavy,\" which matches the intended meaning of \"It is light.\" **Why Other Options Are Incorrect** - Answer 1: それは あまくありません means \"It is not sweet.\" This relates to taste, not weight, so it doesn't match the meaning of \"It is light.\" - Answer 2: それは むずかしくありません means \"It is not difficult.\" This relates to difficulty level, which again does not correspond to \"light\" in the context of weight or ease of lifting. - Answer 3: それは つめたくありません means \"It is not cold.\" This pertains to temperature and has no relation to the concept of being \"light.\" **Grammar/Vocabulary Note** - \"かるい\" (軽い) is an adjective meaning \"light\" as in weight, its opposite being \"おもい\" (重い), meaning \"heavy.\" - In paraphrasing, understanding antonyms is crucial to correctly transform a statement into its negative form that conveys the same meaning. - \"ありません\" is the negative form for adjectives, used here to negate \"heavy\" (おもくありません), representing the state of being \"light\" through its opposite.",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2021-4340",
+    "level": "N5",
+    "sectionName": "Grammar & Reading",
+    "questionNumber": 1,
+    "questionText": "きのう 学校で 先生（ ）会いました。",
+    "options": [
+      "で",
+      "に",
+      "を",
+      "へ"
+    ],
+    "correctAnswer": "B",
+    "explanation": "**Correct Answer** Answer 2: に is correct. It means \"to\" or \"at,\" depending on the context. In this sentence, it indicates the place where the action happened or the person involved in the action. **Question Translation** Yesterday, I met the teacher at school. **Explanation** The particle に is used to indicate the person or entity with whom the action of \"meeting\" (会う) occurs. In this context, \"先生に会いました\" translates to \"met the teacher.\" The use of に is appropriate here because it shows who is being met. **Why Other Options Are Incorrect** - Answer 1: で usually indicates the place where an action occurs. While the meeting happens at school, で is not used to mark the person involved in the action when the verb is 会う. - Answer 3: を is used to mark the direct object of a verb, but 会う (to meet) does not take a direct object particle. It takes a person as an indirect object, marked by に. - Answer 4: へ indicates direction and is generally used with verbs of movement. It doesn't fit because 会う does not imply movement toward the teacher. **Grammar/Vocabulary Note** The verb 会う (あう) often requires the particle に before the person being met. This usage is a crucial pattern to remember, as it distinguishes how connections are made between people in sentences and differs from other object-marking particles like を and へ.",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2021-4341",
+    "level": "N5",
+    "sectionName": "Grammar & Reading",
+    "questionNumber": 2,
+    "questionText": "わたしの アパートから 学校まで 30分（ ）かかります。",
+    "options": [
+      "を",
+      "ごろ",
+      "が",
+      "ぐらい"
+    ],
+    "correctAnswer": "D",
+    "explanation": "**Correct Answer** Answer 4: ぐらい is correct. It means \"about\" or \"approximately.\" **Question Translation** It takes about 30 minutes from my apartment to the school. **Explanation** The sentence is describing the duration of time it takes to get from one location to another. The word ぐらい is used to express approximation, making it appropriate for indicating that the 30-minute duration is not exact, but rather an estimation. This aligns with the natural way to express such durations in Japanese. **Why Other Options Are Incorrect** - Answer 1: を is a particle marking the direct object of a verb. It doesn't make sense here because there's no direct object in the context of measuring time duration. - Answer 2: ごろ is used to indicate an approximate point in time (e.g., what time something happens), not duration. It would be incorrect to use this for indicating how long something takes. - Answer 3: が is a subject-marking particle. It doesn't fit here, as we are not focusing on what is the subject of any action but rather expressing an approximate time it takes. **Grammar/Vocabulary Note** ぐらい is a versatile word used to express approximation and is commonly used with quantities, amounts, and time to indicate \"around\" or \"about.\" Recognizing the appropriate context for using approximations is crucial in conveying the right meaning in Japanese.",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2021-4342",
+    "level": "N5",
+    "sectionName": "Grammar & Reading",
+    "questionNumber": 3,
+    "questionText": "わたしは 毎朝 シャワー（ ）あびます。",
+    "options": [
+      "で",
+      "を",
+      "に",
+      "が"
+    ],
+    "correctAnswer": "B",
+    "explanation": "**Correct Answer** Answer 2: を is correct. It is the particle used to indicate the direct object of an action, in this case, showering. **Question Translation** I take a shower every morning. **Explanation** In Japanese, the particle を (wo/o) is used to mark the direct object of a verb. The verb あびます (abimasu) means \"to take (a shower)\" or \"to bathe.\" Here, シャワー (shower) is the object of the verb, and therefore, the particle を is appropriate to use in the sentence to indicate that the action of taking is being performed on the shower. **Why Other Options Are Incorrect** - Answer 1: で indicates a means or location of an action. Using it here would imply that the shower is a location or tool, not the object, which doesn’t fit the sentence’s structure. - Answer 3: に typically indicates a direction of motion or a point in time. It does not suit the context of taking a shower. - Answer 4: が is used to mark the subject of a sentence, not the object, so it doesn’t fit here, as the focus is on the action performed on the shower. **Grammar/Vocabulary Note** The particle を (wo/o) is essential for indicating the direct object in a sentence. Recognizing the role of particles helps in understanding how different elements of a sentence relate to the verb and each other, which is crucial for forming and interpreting sentences in Japanese correctly.",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2021-4343",
+    "level": "N5",
+    "sectionName": "Grammar & Reading",
+    "questionNumber": 4,
+    "questionText": "雨が まど（ ）入ります。しめて ください。",
+    "options": [
+      "へ",
+      "から",
+      "まで",
+      "で"
+    ],
+    "correctAnswer": "B",
+    "explanation": "**Correct Answer** Answer 2: から is correct. It means \"from.\" **Question Translation** Rain is coming in from the window. Please close it. **Explanation** In the sentence, the rain is coming in \"from\" the window, making the particle \"から\" the best choice. \"から\" indicates the starting point of an action or direction, which is the window in this case. Therefore, it fits perfectly to express that the rain is coming in from the direction of the window, suggesting it as the source. **Why Other Options Are Incorrect** - Answer 1: へ (he) means \"to\" and indicates direction towards something, used to show movement towards a location. It doesn't fit here because the sentence is about rain coming \"from\" the window, not towards it. - Answer 3: まで (made) means \"until\" or \"up to,\" and indicates an end point in time or place. This is not applicable in this context, as the sentence is focused on the starting point or source of movement, rather than an end point. - Answer 4: で (de) indicates the location where an action takes place or the means by which something is done. While it could imply \"at the window,\" the function doesn't express the source or origin point of the rain entering, making it inappropriate in this context. **Grammar/Vocabulary Note** The particle \"から\" is often used to denote the starting point of an action or point of origin, for example, in expressions like \"家から出る\" (leave the house). It's crucial to recognize this particle's role in indicating where something starts or originates from in sentential grammar.",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2021-4344",
+    "level": "N5",
+    "sectionName": "Grammar & Reading",
+    "questionNumber": 5,
+    "questionText": "中山「アンさんは りょうりを しますか。」アン「はい。でも、いそがしい 日（ ）しません。」",
+    "options": [
+      "は",
+      "を",
+      "で",
+      "も"
+    ],
+    "correctAnswer": "A",
+    "explanation": "**Correct Answer** Answer 1: は is correct. It means \"as for.\" **Question Translation** Nakayama: \"Do you cook, Ann?\" Ann: \"Yes. But I don't do it on busy days.\" **Explanation** The particle \"は\" (wa) is used here to emphasize \"いそがしい日\" (busy days) as the topic of the sentence. It signifies a contrast or delimitation, as Ann cooks generally but has a distinction on busy days when she does not. This usage of \"は\" for contrast makes it the best fit in conveying the meaning that Ann usually cooks, except on busy days. **Why Other Options Are Incorrect** - Answer 2: を is a direct object marker and does not convey the meaning of time or topic. It is used to link verbs with their direct objects and is not suitable for indicating a time frame. - Answer 3: で is used to indicate the place of action or means, not appropriate for expressing an exception or time context like \"busy days.\" - Answer 4: も suggests \"also\" or \"too,\" which does not fit the sentence structure as it modifies the meaning to include busy days instead of excluding them. **Grammar/Vocabulary Note** Understanding the use of particles in Japanese is crucial, as they often define the relationships between sentence elements. Here, \"は\" as a contrastive topic marker helps to create a distinction, a common pattern in sentences expressing exceptions or conditions in Japanese.",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2021-4345",
+    "level": "N5",
+    "sectionName": "Grammar & Reading",
+    "questionNumber": 6,
+    "questionText": "A「すみません、田中さんは いますか。」B「いいえ、（ ）かえりましたよ。」",
+    "options": [
+      "よく",
+      "また",
+      "もう",
+      "あまり"
+    ],
+    "correctAnswer": "C",
+    "explanation": "**Correct Answer** Answer 3: もう is correct. It means \"already.\" **Question Translation** A: \"Excuse me, is Mr. Tanaka here?\" B: \"No, he has already gone home.\" **Explanation** The conversation indicates that Mr. Tanaka is no longer present. \"もう\" is used to express that an action has been completed by the present moment, hence conveying the completion of Mr. Tanaka's action of going home. It fits perfectly with past tense sentences to signal that something has happened or been completed, which is what is needed in the context of this dialogue. **Why Other Options Are Incorrect** - Answer 1: よく means \"often\" or \"well.\" It doesn’t work because it doesn’t convey the completion of an action, nor does it fit grammatically with the verb \"かえりました\" (went home). - Answer 2: また means \"again\" or \"also,\" suggesting a future action or a repetitive action. It doesn’t suit the context of something already completed. - Answer 4: あまり typically means \"not much\" or \"not very\" when followed by a negative. It doesn’t work here as the sentence context requires an affirmative, completed action indicating Mr. Tanaka is no longer here. **Grammar/Vocabulary Note** \"もう\" is often paired with past-tense verbs to indicate that something has occurred or been completed. Understanding its use helps distinguish between actions that have been finalized versus ongoing or future actions. This is a common usage pattern in everyday Japanese conversation.",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2021-4346",
+    "level": "N5",
+    "sectionName": "Grammar & Reading",
+    "questionNumber": 7,
+    "questionText": "（ ）とき、本を 読んだり えいがを 見たり します。",
+    "options": [
+      "ひま",
+      "ひまだ",
+      "ひまな",
+      "ひまで"
+    ],
+    "correctAnswer": "C",
+    "explanation": "**Correct Answer** Answer 3: ひまな is correct. It means \"free time\" or \"leisure time\" as an adjectival noun modifying another noun (とき here). **Question Translation** When I have free time, I read books or watch movies. **Explanation** The sentence structure includes a noun (\"とき\" meaning \"time\" or \"when\") that requires a modifier. The word \"ひま\" (暇) means \"free time\" and works as a noun when standing alone. However, when modifying another noun, it takes the な-adjective form, becoming \"ひまな\" to describe the time (とき). Therefore, \"ひまなとき\" translates to \"free time\" or \"when (I am) free.\" **Why Other Options Are Incorrect** - Answer 1: ひま is a noun form meaning \"free time.\" It cannot modify \"とき\" directly without the な particle, making it grammatically incorrect in this context. - Answer 2: ひまだ is a combination of the noun ひま with the copula だ, meaning \"is free.\" It is typically used at the end of a clause or sentence, not as a modifier for another noun like とき. - Answer 4: ひまで suggests a conjunction or means \"until free,\" which is grammatically incorrect here as it disrupts the sentence structure and expected meaning. **Grammar/Vocabulary Note** 暇 (ひま) is a na-adjective, which means it can function as an adjectival noun that connects to another noun with な. This pattern is essential for correctly modifying nouns in Japanese sentences. Recognizing the correct forms of na-adjectives is crucial for accurate sentence construction.",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2021-4347",
+    "level": "N5",
+    "sectionName": "Grammar & Reading",
+    "questionNumber": 8,
+    "questionText": "A「あしたは 山田さんの たんじょうびですね。何を（ ）か。」B「花は どうですか。」 A「いいですね。」",
+    "options": [
+      "もらいます",
+      "あげます",
+      "もらいました",
+      "あげました"
+    ],
+    "correctAnswer": "B",
+    "explanation": "**Correct Answer** Answer 2: あげます is correct. It means \"to give\" in a future or hypothetical sense. **Question Translation** A: \"Tomorrow is Yamada-san's birthday, isn't it? What shall we give?\" B: \"How about flowers?\" A: \"That's a good idea.\" **Explanation** The sentence is a conversation about what to give Yamada-san for their birthday, which indicates the action has not yet occurred and is being planned. あげます is the present tense and polite form used for giving something to someone else, which makes sense in the context of planning to give Yamada-san a birthday gift. **Why Other Options Are Incorrect** - Answer 1: もらいます means \"to receive\" in the present tense. This does not fit because A is talking about giving a gift, not receiving one. - Answer 3: もらいました means \"received\" in the past tense. This does not suit the context since A is discussing a future action (\"what we will give\"), not something already received. - Answer 4: あげました means \"gave\" in the past tense. This is incorrect because A is considering future actions, specifically the intention to give a gift for Yamada-san’s upcoming birthday. **Grammar/Vocabulary Note** The verb あげます (give) is used when the speaker is giving something to someone else or suggesting giving something to someone outside the speaker's in-group. Recognizing verb forms and their usage is essential for expressing actions happening in different time frames and relationships.",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2021-4348",
+    "level": "N5",
+    "sectionName": "Grammar & Reading",
+    "questionNumber": 9,
+    "questionText": "（タクシーで）タクシーの 人 「どこまで 行きますか。」 西川 「東京駅まで（ ）。」タクシーの 人 「はい、わかりました。」",
+    "options": [
+      "してください",
+      "ほしいです",
+      "いかがですか",
+      "おねがいします"
+    ],
+    "correctAnswer": "D",
+    "explanation": "**Correct Answer** Answer 4: おねがいします is correct. It means \"please\" or \"I request.\" **Question Translation** (Taking a taxi) Taxi Driver: \"Where are you going?\" Nishikawa: \"To Tokyo Station, please.\" Taxi Driver: \"Okay, got it.\" **Explanation** In this context, Nishikawa is politely telling the taxi driver where he wishes to go. The phrase \"お願いします\" (おねがいします) is commonly used to make polite requests or ask for a favor. It's appropriate here because Nishikawa is instructing the taxi driver to take him to a specific location and wants to phrase it politely. **Why Other Options Are Incorrect** - Answer 1: してください means \"please do\" or \"do it.\" While it is a request form, it sounds more like a command and is less polite in the context of requesting a service from someone in a position like a taxi driver. - Answer 2: ほしいです means \"I want.\" This phrase is too self-focused in the context of requesting a service because it doesn’t adequately convey the request aspect, lacking the politeness needed in this interaction. - Answer 3: いかがですか means \"how about it?\" or \"how is it?\" It is used to seek someone's opinion or response and is inappropriate when making a request. **Grammar/Vocabulary Note** The phrase \"おねがいします\" is a pivotal expression for making polite requests in Japanese. It softens the demand and acknowledges the other party's role, making it vital for any interaction involving services or assistance. Recognizing when and how to use this phrase is crucial for proper etiquette in Japanese communication.",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2021-4349",
+    "level": "N5",
+    "sectionName": "Grammar & Reading",
+    "questionNumber": 10,
+    "questionText": "この ＿＿＿ ★ ＿＿＿ ＿＿＿ とき べんりです。",
+    "options": [
+      "りょこうの",
+      "じょうぶだから",
+      "かばんは",
+      "かるくて"
+    ],
+    "correctAnswer": "D",
+    "explanation": "Order: 3 → 4 → 2 → 1 💬 Correct Sentence このかばんは かるくて じょうぶだから りょこうのとき べんりです。 (This bag is light and strong, so it’s convenient when traveling.) 🧩 Answer Choice Explanation ① りょこうの — “For travel / travel’s.” ② じょうぶだから — “Because it’s sturdy.” ③ かばんは — “As for this bag.” ④ かるくて — “Light and.” The sentence means: “This bag is light and sturdy, so it’s convenient for travel.”",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2021-4350",
+    "level": "N5",
+    "sectionName": "Grammar & Reading",
+    "questionNumber": 11,
+    "questionText": "れいぞうこの ＿＿＿ ＿＿＿ ★ ＿＿＿ 3本あります。",
+    "options": [
+      "に",
+      "中",
+      "ぎゅうにゅう",
+      "が"
+    ],
+    "correctAnswer": "C",
+    "explanation": "Order: 2 → 1 → 3 → 4 💬 Correct Sentence れいぞうこの 中に ぎゅうにゅうが 3本あります。 (There are three bottles of milk in the refrigerator.) 🧩 Answer Choice Explanation ① に — Location marker “in/at.” ② 中 — “Inside.” ③ ぎゅうにゅう — “Milk.” ④ が — Subject marker showing what exists. Together: “In the refrigerator, there are three bottles of milk.”",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2021-4351",
+    "level": "N5",
+    "sectionName": "Grammar & Reading",
+    "questionNumber": 12,
+    "questionText": "たんじょうびには ＿＿＿ ＿＿＿ ★ ＿＿＿ ですか。",
+    "options": [
+      "ほしい",
+      "どんな",
+      "が",
+      "プレゼント"
+    ],
+    "correctAnswer": "C",
+    "explanation": "Order: 2 → 4 → 3 → 1 💬 Correct Sentence たんじょうびには どんなプレゼントが ほしいですか。 (What kind of present do you want for your birthday?) 🧩 Answer Choice Explanation ① ほしい — “Want.” ② どんな — “What kind of.” ③ が — Marks the desired object. ④ プレゼント — “Present.” The sentence asks: “What kind of present do you want for your birthday?”",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2021-4352",
+    "level": "N5",
+    "sectionName": "Grammar & Reading",
+    "questionNumber": 13,
+    "questionText": "きのう 山下さん ＿＿＿ ＿＿＿ ★ ＿＿＿ いえに 行きました。",
+    "options": [
+      "もりさん",
+      "いっしょに",
+      "の",
+      "と"
+    ],
+    "correctAnswer": "A",
+    "explanation": "Order: 4 → 2 → 1 → 3 💬 Correct Sentence きのう 山下さん といっしょに 森さんの家に 行きました。 (Yesterday, I went to Mr. Mori’s house together with Mr. Yamashita.) 🧩 Answer Choice Explanation ① もりさん — “Mr. Mori.” ② いっしょに — “Together (with).” ③ の — Possessive particle, linking “Mori” and “house.” ④ と — “With,” connecting “Yamashita” with “together.” The sentence means: “Yesterday, I went to Mr. Mori’s house with Mr. Yamashita.”",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2021-4361",
+    "level": "N5",
+    "sectionName": "Grammar & Reading",
+    "questionNumber": 18,
+    "questionText": "10年前、みんなは どこで かいものを しましたか。",
+    "options": [
+      "えきの ちかくの 大きい みせ",
+      "えきの ちかくの 小さい みせ",
+      "えきから とおくて 大きい みせ",
+      "えきから とおくて 小さい みせ"
+    ],
+    "correctAnswer": "B",
+    "explanation": "**Correct Answer** Answer 2: えきの ちかくの 小さい みせ is correct. It means \"the small shops near the station.\" **Question Translation** Where did everyone shop 10 years ago? **Explanation** The passage discusses the shopping habits of people 10 years ago. It states that there were many small shops near the station where everyone shopped at that time. This indicates that the correct answer highlights small shops close to the station. The phrase \"小さい店で かいものを しました\" directly supports this, confirming that small shops nearby were the usual shopping places back then. **Why Other Options Are Incorrect** - Answer 1: えきの ちかくの 大きい みせ - \"the large shops near the station\" does not fit the passage. The passage specifies small shops were abundant near the station, not large ones. - Answer 3: えきから とおくて 大きい みせ - \"the large shops far from the station\" refers to current shopping habits, not what occurred 10 years ago. In present time, large, distant shops are used, not back then. - Answer 4: えきから とおくて 小さい みせ - \"the small shops far from the station\" is incorrect as the passage explicitly mentions small shops that were near the station. **Grammar/Vocabulary Note** Understanding the contrast between past and present situations is crucial in this context. The passage uses \"10年前\" (10ねんまえ - ten years ago) to establish a past timeline, which guides the selection of the correct answer. Knowing the difference between 小さい (ちいさい - small) and 大きい (おおきい - large), along with expressions indicating proximity (ちかく - near; とおく - far), is essential for comprehension.",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2021-4362",
+    "level": "N5",
+    "sectionName": "Grammar & Reading",
+    "questionNumber": 19,
+    "questionText": "ダニエラさんは かわぐちせんせいに 何と いいますか。",
+    "options": [
+      "「ユンさんは びょういんに いきますから、きょう がっこうを やすみます。」",
+      "「ユンさんは びょういんに いって、ごごから がっこうに きます。」",
+      "「ユンさんは ごご びょういんに いって、それから がっこうに きます。」",
+      "「ユンさんは びょういんに いってから、ごぜんの クラスに きます。」"
+    ],
+    "correctAnswer": "B",
+    "explanation": "**Correct Answer** Answer 2: 「ユンさんは びょういんに いって、ごごから がっこうに きます。」 is correct. It means \"Yun is going to the hospital and will come to school in the afternoon.\" **Question Translation** What does Daniela say to Mr. Kawaguchi? **Explanation** The email from Yun to Daniela states that Yun will not be able to attend the morning class because they are going to the hospital due to a severe headache. However, Yun assures that they will attend school in the afternoon. Thus, the appropriate communication from Daniela to Mr. Kawaguchi should mention both Yun's visit to the hospital and their intention to come to school in the afternoon. Answer 2 correctly conveys this information in a concise manner. **Why Other Options Are Incorrect** - Answer 1: 「ユンさんは びょういんに いきますから、きょう がっこうを やすみます。」 This means \"Yun is going to the hospital and will be absent from school today.\" It incorrectly suggests that Yun will miss the entire day, not reflecting Yun's plan to attend the afternoon class. - Answer 3: 「ユンさんは ごご びょういんに いって、それから がっこうに きます。」 This means \"Yun will go to the hospital in the afternoon and then come to school.\" It inaccurately indicates the hospital visit happens in the afternoon and implies subsequent school attendance, which contradicts the email stating the hospital visit is planned for the morning. - Answer 4: 「ユンさんは びょういんに いってから、ごぜんの クラスに きます。」 This means \"Yun will go to the hospital and then come to the morning class.\" It implies that Yun will attend the morning class after the hospital visit, which is incorrect as Yun has explicitly mentioned missing the morning classes. **Grammar/Vocabulary Note** - The connector から (kara) is often used to indicate reason in the first sentence and sequential actions in the context of Answer 2, showing the logical flow between the hospital visit and the subsequent school attendance. - The phrase \"ごごから がっこうに いきます\" clearly indicates being absent in the morning but attending in the afternoon, which is a key point missed in other options.",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2021-4363",
+    "level": "N5",
+    "sectionName": "Grammar & Reading",
+    "questionNumber": 20,
+    "questionText": "「わたし」は ホテルを でた あとで、はじめに なにを しましたか。",
+    "options": [
+      "あるいて きょうとえきに いきました。",
+      "タクシーで きょうとえきに いきました。",
+      "あるいて ゆうめいな にわを みに いきました",
+      "タクシーで ゆうめいな にわを みに いきました"
+    ],
+    "correctAnswer": "D",
+    "explanation": "**Correct Answer** Answer 4: タクシーで ゆうめいな にわを みに いきました is correct. It means \"I went by taxi to see a famous garden.\" **Question Translation** What did \"I\" do first after leaving the hotel? **Explanation** The passage describes the sequence of actions taken by the narrator after leaving the hotel. The narrator mentions placing luggage in the hotel room and then putting their wallet and passport in a small bag before heading out. The key part of the passage states: \"ホテルから にわまで タクシーに のりました\" which translates to \"I took a taxi from the hotel to the garden.\" This action is the first thing mentioned after leaving the hotel, making Answer 4 the best fit. **Why Other Options Are Incorrect** - **Answer 1:** あるいて きょうとえきに いきました (I walked to Kyoto Station) is incorrect because there is no reference in the passage to walking to Kyoto Station as the initial activity. - **Answer 2:** タクシーで きょうとえきに いきました (I went by taxi to Kyoto Station) is incorrect as the passage doesn’t indicate a taxi ride to Kyoto Station. - **Answer 3:** あるいて ゆうめいな にわを みに いきました (I walked to see a famous garden) is incorrect because the passage states that the narrator took a taxi to the garden, not walked. **Grammar/Vocabulary Note** - The word \"あるいて\" (歩いて, aruite) means \"by walking,\" and \"タクシーで\" (タクシーで, takushī de) means \"by taxi.\" Understanding these modes of transportation and how they show the method of travel is crucial for interpreting actions in narratives. - The phrase \"ゆうめいな にわ\" (有名な庭, yūmei na niwa) means \"famous garden,\" indicating a specific place the narrator visited.",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2021-4364",
+    "level": "N5",
+    "sectionName": "Grammar & Reading",
+    "questionNumber": 21,
+    "questionText": "どうして とても うれしかったですか。",
+    "options": [
+      "はじめて 一人で タクシーに のったから",
+      "ホテルの ひとの にほんごが わかったから",
+      "パスポートが ホテルに あったから",
+      "とても きれいで いい ホテルだったから"
+    ],
+    "correctAnswer": "C",
+    "explanation": "**Correct Answer** Answer 3: パスポートが ホテルに あったから is correct. It means \"because the passport was at the hotel.\" **Question Translation** Why were you so happy? **Explanation** The passage describes the narrator's trip to Kyoto where they realized their passport was missing while shopping in the city. In a panic, they returned to the hotel and found that the passport had been returned there by a taxi company employee. This resolution of the problem explains why the narrator felt \"very happy\" — they found something crucial that they had thought was lost. **Why Other Options Are Incorrect** - Answer 1: はじめて 一人で タクシーに のったから means \"because I rode a taxi alone for the first time.\" While this may be an exciting experience, it doesn't match the context of feeling immense relief and happiness after losing and then finding an important item like a passport. - Answer 2: ホテルの ひとの にほんごが わかったから means \"because I understood the Japanese of the hotel staff.\" Understanding language is useful, but in this scenario, the key relief comes from finding the passport, not from language comprehension. - Answer 4: とても きれいで いい ホテルだったから means \"because it was a very beautiful and nice hotel.\" While the hotel’s quality might enhance a trip experience, it does not directly address the relief or happiness related to recovering the lost passport. **Grammar/Vocabulary Note** The term パスポート (passport) is crucial for understanding the relief described in the passage. Losing a passport can cause significant stress during travels, so finding it would naturally lead to feelings of happiness. Additionally, the phrase \"とても うれしかったです\" (I was very happy) highlights an emotional response tied to the recovery of something important rather than peripheral travel experiences.",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2021-4365",
+    "level": "N5",
+    "sectionName": "Grammar & Reading",
+    "questionNumber": 22,
+    "questionText": "テオさんは、 バナナの ケーキが やすい 日に みせに いきたいです。 クッキーも やすい 日が いいです。 いつ いきますか。",
+    "options": [
+      "9日（水）",
+      "9日（水）か 10日（木）か 11日（金）",
+      "9日（水）か 12日（土）",
+      "12日（土）"
+    ],
+    "correctAnswer": "A",
+    "explanation": "Question Translation: Teo wants to go to the shop on a day when banana cake and cookies are both cheap. When will he go? Answer Explanation: Banana cake is cheap → 9日 (Wed), 12日 (Sat) Cookies are cheap → Wed, Thu, Fri ✅ Both cheap → 9日 (Wed) Correct Answer: 1. 9日（水）– September 9th (Wednesday)",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2021-4367",
+    "level": "N5",
+    "sectionName": "Listening",
+    "questionNumber": 1,
+    "questionText": "1ばん",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "correctAnswer": "C",
+    "explanation": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\"jlpt-passages\"><div class=\"passage\">男の［学生|がくせい］はこの［後|あと］すぐ何をしますか。<br />先生「では、これからカレーを［作|つく］りましょう。」<br />［学生|がくせい］「先生、［私|わたし］は［野菜|やさい］を［切|き］りましょうか。」<br />先生「いいえ、［野菜|やさい］じゃなくて、［肉|にく］を［切|き］ってください。」<br />［学生|がくせい］「はい。」</div></div><p><strong>Terjemahan (Inggris)</strong></p><p>What will the male student do right after this?<br>Teacher: Okay, let’s make curry now.<br>Student: Teacher, shall I cut the vegetables?<br>Teacher: No, not the vegetables — please cut the meat.<br>Student: Okay.</p>",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2021-4368",
+    "level": "N5",
+    "sectionName": "Listening",
+    "questionNumber": 2,
+    "questionText": "2ばん",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "correctAnswer": "D",
+    "explanation": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\"jlpt-passages\"><div class=\"passage\">［店|みせ］の［男|おとこ］の［人|ひと］は誰に［手袋|てぶくろ］を［渡|わた］しますか。<br />［女|おんな］「あ、この［手袋|てぶくろ］は［今|いま］［店|みせ］を［出|で］た［女|おんな］の［人|ひと］のですね。」<br />［男|おとこ］「ああ、［四人|よにん］のグループですね。あそこにいますよ。」<br />［女|おんな］「すぐ［持|も］って［行|い］って、［渡|わた］してください。あの［髪|かみ］が［短|みじか］くて、メガネをかけている［人|ひと］のです。」<br />［男|おとこ］「［分|わ］かりました。」</div></div><p><strong>Terjemahan (Inggris)</strong></p><p>Who will the male shop clerk give the gloves to?<br>Woman: Ah, these gloves belong to the woman who just left the store, right?<br>Man: Ah, the group of four people, right? They’re over there.<br>Woman: Please take them right away and hand them to her. They belong to the one with short hair and glasses.<br>Man: Got it.</p>",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2021-4369",
+    "level": "N5",
+    "sectionName": "Listening",
+    "questionNumber": 3,
+    "questionText": "3ばん",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "correctAnswer": "A",
+    "explanation": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\"jlpt-passages\"><div class=\"passage\">［男|おとこ］の［子|こ］は［荷物|にもつ］をどこに［置|お］きますか。<br />［男|おとこ］の［子|こ］「お［母|かあ］さん、［荷物|にもつ］［来|き］たよ、どこに［置|お］く？テーブルの［上|うえ］でいい？」<br />［母|はは］「それ［食|た］べ［物|もの］よ。テーブルの［上|うえ］じゃなくて、［冷蔵庫|れいぞうこ］に［入|い］れて。」<br />［男|おとこ］の［子|こ］「お［母|かあ］さん、［冷蔵庫|れいぞうこ］、いっぱいだよ。」<br />［母|はは］「じゃ、［冷蔵庫|れいぞうこ］の［横|よこ］の［椅子|いす］に［置|お］いて。」<br />［男|おとこ］の［子|こ］「はーい。」</div></div><p><strong>Terjemahan (Inggris)</strong></p><p>Where will the boy put the package?<br>Boy: Mom, the delivery came. Where should I put it? Is the table okay?<br>Mother: That’s food. Not on the table — put it in the fridge.<br>Boy: Mom, the fridge is full.<br>Mother: Then put it on the chair next to the fridge.<br>Boy: Okay!</p>",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2021-4370",
+    "level": "N5",
+    "sectionName": "Listening",
+    "questionNumber": 4,
+    "questionText": "4ばん",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "correctAnswer": "D",
+    "explanation": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\"jlpt-passages\"><div class=\"passage\">［女|おんな］の［人|ひと］はこの［後|あと］どこへ［行|い］きますか。<br />［女|おんな］「もしもし、［今|いま］［駅|えき］に［着|つ］きました。」<br />［男|おとこ］「そうですか、［僕|ぼく］は［喫茶店|きっさてん］にいます。」<br />［女|おんな］「ああ、［駅|えき］の［隣|となり］の［喫茶店|きっさてん］ですね。」<br />［男|おとこ］「いいえ、［大学|だいがく］の［前|まえ］の［喫茶店|きっさてん］です。」<br />［女|おんな］「ああ、［分|わ］かりました、すぐ［行|い］きます。」</div></div><p><strong>Terjemahan (Inggris)</strong></p><p>Where will the woman go next?<br>Woman: Hello, I just arrived at the station.<br>Man: Oh, I see. I’m at the café.<br>Woman: Ah, the café next to the station, right?<br>Man: No, the café in front of the university.<br>Woman: Ah, I see. I’ll come right away.</p>",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2021-4371",
+    "level": "N5",
+    "sectionName": "Listening",
+    "questionNumber": 5,
+    "questionText": "5ばん",
+    "options": [
+      "101 きょうしつ",
+      "102 きょうしつ",
+      "201 きょうしつ",
+      "202 きょうしつ"
+    ],
+    "correctAnswer": "A",
+    "explanation": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\"jlpt-passages\"><div class=\"passage\">［学生|がくせい］はどこで［新|あたら］しい［教科書|きょうかしょ］を［買|か］いますか。<br />先生「［皆|みな］さん、［今日|きょう］［授業|じゅぎょう］の［後|あと］、この［新|あたら］しい［教科書|きょうかしょ］を［買|か］って、［次|つぎ］の［授業|じゅぎょう］の［時|とき］に［持|も］って［来|き］てください。［教科書|きょうかしょ］の［名前|なまえ］は［日本語|にほんご］２です。［教科書|きょうかしょ］は［明日|あした］まで、１［階|かい］の１０１で［売|う］っています。この［教室|きょうしつ］は２［階|かい］の２０１ですから、ちょうどこの［下|した］の［教室|きょうしつ］ですね。」</div></div><p><strong>Terjemahan (Inggris)</strong></p><p>Where will the students buy the new textbook?<br>Teacher: Everyone, after today’s class, please buy this new textbook and bring it for the next class. The name of the textbook is “Japanese 2.” It’s being sold until tomorrow in Room 101 on the first floor. This classroom is Room 201 on the second floor, so it’s the classroom directly below this one.</p>",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2021-4372",
+    "level": "N5",
+    "sectionName": "Listening",
+    "questionNumber": 6,
+    "questionText": "6ばん",
+    "options": [
+      "あか",
+      "きいろ",
+      "あお",
+      "くろ"
+    ],
+    "correctAnswer": "B",
+    "explanation": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\"jlpt-passages\"><div class=\"passage\">［女|おんな］の［学生|がくせい］は［男|おとこ］の［学生|がくせい］に何［色|いろ］の［帽子|ぼうし］をあげますか。<br />［男|おとこ］「あんさんのその［赤|あか］い［帽子|ぼうし］、いいね。」<br />［女|おんな］「これは［私|わたし］が［作|つく］った［帽子|ぼうし］だよ。」<br />［男|おとこ］「［上手|じょうず］だね。」<br />［女|おんな］「ほかの［色|いろ］でおなじものを三つ［作|つく］ったから、どれかあげる。」<br />［男|おとこ］「え？［本当|ほんとう］？ありがとう。」<br />［女|おんな］「［黄色|きいろ］の［帽子|ぼうし］と、［青|あお］と、それから［黒|くろ］があるよ。どれがいい？」<br />［男|おとこ］「それじゃあ、［黒|くろ］と［青|あお］の［帽子|ぼうし］は［持|も］っているから、［黄色|きいろ］がいい。」<br />［女|おんな］「［分|わ］かった。」</div></div><p><strong>Terjemahan (Inggris)</strong></p><p>What color hat will the female student give to the male student?<br>Man: That red hat of yours looks nice.<br>Woman: I made this hat myself.<br>Man: You’re good at it!<br>Woman: I made three more in different colors, so I’ll give you one.<br>Man: Really? Thank you!<br>Woman: I have yellow, blue, and black. Which one do you want?<br>Man: Well, I already have black and blue hats, so yellow, please.<br>Woman: Got it.</p>",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2021-4373",
+    "level": "N5",
+    "sectionName": "Listening",
+    "questionNumber": 7,
+    "questionText": "7ばん",
+    "options": [
+      "ア イ",
+      "ア ウ",
+      "イ ウ",
+      "ア イ ウ"
+    ],
+    "correctAnswer": "A",
+    "explanation": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\"jlpt-passages\"><div class=\"passage\">［学生|がくせい］は［山|やま］に何を［持|も］って［行|い］きますか。<br />先生「［明日|あした］は［東山|ひがしやま］に［行|い］きます。［学校|がっこう］の［前|まえ］のバス［停|てい］から［山|やま］までバスで［行|い］きます。バスの［切符|きっぷ］は５００［円|えん］ですが、［山|やま］に［登|のぼ］って、またバスで［帰|かえ］りますから、１０００［円|えん］［持|も］って［来|き］てください。［山|やま］の［上|うえ］は［少|すこ］し［寒|さむ］いですから、［上着|うわぎ］も［忘|わす］れないでくださいね。［皆|みな］［一緒|いっしょ］に［歩|ある]]きますから、［山|やま］の［地図|ちず］は［私|わたし］が［持|も]]って［行|い]]きます。」</div></div><p><strong>Terjemahan (Inggris)</strong></p><p>What will the students bring to the mountain?<br>Teacher: Tomorrow we’re going to Higashiyama. We’ll take a bus from the stop in front of the school to the mountain. The bus ticket is 500 yen, but since we’ll climb the mountain and come back by bus, please bring 1000 yen. It’ll be a bit cold on top of the mountain, so don’t forget your jacket. We’ll walk together, so I’ll bring the map of the mountain.</p>",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2021-4379",
+    "level": "N5",
+    "sectionName": "Listening",
+    "questionNumber": 1,
+    "questionText": "1ばん",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "correctAnswer": "B",
+    "explanation": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\"jlpt-passages\"><div class=\"passage\">［男|おとこ］の［留学生|りゅうがくせい］は［金曜日|きんようび］何をしていますか。<br />［女|おんな］「［日本|にほん］はどうですか。」<br />［男|おとこ］「はい、とても［楽|たの］しいです。」<br />［女|おんな］「［毎日|まいにち］［大学|だいがく］に［行|い］きますか。」<br />［男|おとこ］「いいえ、［月曜日|げつようび］から［木曜日|もくようび］まで［大学|だいがく］に［行|い］って、［金曜日|きんようび］は［近|ちか］くの［図書館|としょかん］で［勉強|べんきょう］します。」<br />［女|おんな］「［土曜日|どようび］や［日曜日|にちようび］はどうしていますか。」<br />［男|おとこ］「［掃除|そうじ］をしたり、［友達|ともだち］と［会|あ］ったりしています。」<br />［女|おんな］「そうですか。」</div></div><p><strong>Terjemahan (Inggris)</strong></p><p>What does the male exchange student do on Fridays?<br>Woman: How is Japan?<br>Man: It’s very enjoyable.<br>Woman: Do you go to the university every day?<br>Man: No, I go from Monday to Thursday, and on Friday I study at the nearby library.<br>Woman: What do you do on Saturdays and Sundays?<br>Man: I clean or meet friends.<br>Woman: I see.</p>",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2021-4380",
+    "level": "N5",
+    "sectionName": "Listening",
+    "questionNumber": 2,
+    "questionText": "2ばん",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "correctAnswer": "D",
+    "explanation": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\"jlpt-passages\"><div class=\"passage\">［女|おんな］の［人|ひと］は［今|いま］から何をしますか。<br />［男|おとこ］「［仕事|しごと］は［終|お］わりましたか。」<br />［女|おんな］「はい。」<br />［男|おとこ］「じゃあ、［一緒|いっしょ］に［晩御飯|ばんごはん］を［食|た］べに［行|い］きませんか。」<br />［女|おんな］「あ、ごめんなさい。ちょっと［頭|あたま］が［痛|いた］いですから、［今日|きょう］はもう［家|いえ］に［帰|かえ］ります。」<br />［男|おとこ］「そう、じゃ、また。」</div></div><p><strong>Terjemahan (Inggris)</strong></p><p>What will the woman do now?<br>Man: Have you finished work?<br>Woman: Yes.<br>Man: Then shall we go eat dinner together?<br>Woman: Ah, sorry. I have a bit of a headache, so I’m going home today.<br>Man: I see. See you later.</p>",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2021-4381",
+    "level": "N5",
+    "sectionName": "Listening",
+    "questionNumber": 3,
+    "questionText": "3ばん",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "correctAnswer": "D",
+    "explanation": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\"jlpt-passages\"><div class=\"passage\">［男|おとこ］の［留学生|りゅうがくせい］はいつ［国|くに］へ［帰|かえ］りますか。<br />［女|おんな］「［林|はやし］さん、いつ［国|くに］へ［帰|かえ］りますか。」<br />［男|おとこ］「［今日|きょう］は［三月|さんがつ］［四日|よっか］ですから、ちょうど［二週間後|にしゅうかんご］です。」<br />［女|おんな］「そうですか。［再来週|さらいしゅう］の［金曜|きんよう］ですね。」<br />［男|おとこ］「はい。」</div></div><p><strong>Terjemahan (Inggris)</strong></p><p>When will the male exchange student return to his country?<br>Woman: Mr. Hayashi, when will you go back to your country?<br>Man: Today is March 4th, so in exactly two weeks.<br>Woman: I see, that’s Friday the week after next, right?<br>Man: Yes.</p>",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2021-4382",
+    "level": "N5",
+    "sectionName": "Listening",
+    "questionNumber": 4,
+    "questionText": "4ばん",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "correctAnswer": "A",
+    "explanation": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\"jlpt-passages\"><div class=\"passage\">［男|おとこ］の［留学生|りゅうがくせい］が［毎日|まいにち］しているスポーツは何ですか。<br />［男|おとこ］「［僕|ぼく］はスポーツが［大好|だいす］きです。［授業|じゅぎょう］の［前|まえ］に［毎朝|まいあさ］［友達|ともだち］とバスケットボールの［練習|れんしゅう］をしています。ときどき［大学|だいがく］のプールで［泳|およ］いだり、テニスをしたりしています。サッカーはあまりしませんが、［毎日|まいにち］［見|み］ています。」</div></div><p><strong>Terjemahan (Inggris)</strong></p><p>What sport does the male exchange student do every day?<br />Man: I love sports. Before classes, I practice basketball every morning with my friends. Sometimes I swim at the university pool or play tennis. I don’t play soccer much, but I watch it every day.</p>",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2021-4383",
+    "level": "N5",
+    "sectionName": "Listening",
+    "questionNumber": 5,
+    "questionText": "5ばん",
+    "options": [
+      "5がつ 28にち",
+      "5がつ 29にち",
+      "5がつ 30にち",
+      "5がつ 31にち"
+    ],
+    "correctAnswer": "C",
+    "explanation": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\"jlpt-passages\"><div class=\"passage\">［女|おんな］の［学生|がくせい］の［誕生日|たんじょうび］は何［月|がつ］何［日|にち］ですか。<br />［男|おとこ］「［山本|やまもと］さん、［今日|きょう］は［五月|ごがつ］［二十九日|にじゅうくにち］、［山本|やまもと］さんの［誕生日|たんじょうび］ですね。これ、プレゼントです。どうぞ。」<br />［女|おんな］「［綺麗|きれい］な［花|はな］ですね。ありがとうございます。でも、［誕生日|たんじょうび］はまだです。［一日|いちにち］［早|はや］いですよ。」<br />［男|おとこ］「え？すみません。」</div></div><p><strong>Terjemahan (Inggris)</strong></p><p>What is the female student’s birthday (month and day)?<br>Man: Yamamoto, today is May 29th — it’s your birthday, right? Here, a present for you.<br>Woman: What a beautiful flower. Thank you very much. But my birthday isn’t yet — you’re one day early.<br>Man: Oh, sorry!</p>",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2021-4384",
+    "level": "N5",
+    "sectionName": "Listening",
+    "questionNumber": 6,
+    "questionText": "6ばん",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "correctAnswer": "D",
+    "explanation": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\"jlpt-passages\"><div class=\"passage\">二人はどの［葉書|はがき］を［選|えら］びましたか。<br />［女|おんな］「［綺麗|きれい］な［葉書|はがき］がたくさんありますね。ひとつ［選|えら］んで、［一緒|いっしょ］に［林|はやし］さんに［出|だ］しましょうか。」<br />［男|おとこ］「いいですね。［花|はな］の［絵|え］、［海|うみ］の［絵|え］、いろいろありますね。この［山|やま］の［葉書|はがき］はどうですか。」<br />［女|おんな］「［林|はやし］さんの［家|いえ］は［山|やま］と［海|うみ］が［近|ちか］いから、［毎日|まいにち］［見|み］ていますよ。この［橋|はし］の［絵|え］の［葉書|はがき］はどうですか。［綺麗|きれい］ですよ。」<br />［男|おとこ］「いいですね。それを［出|だ］しましょう。」</div></div><p><strong>Terjemahan (Inggris)</strong></p><p>Which postcard did the two choose?<br />Woman: There are so many pretty postcards. Let’s choose one and send it to Mr. Hayashi together.<br />Man: Sounds good. There are pictures of flowers, the sea, and many more. How about this mountain postcard?<br />Woman: Mr. Hayashi’s house is near the mountains and the sea, so he sees them every day. How about this one with the bridge? It’s beautiful.<br />Man: That’s nice. Let’s send that one.</p>",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2021-4390",
+    "level": "N5",
+    "sectionName": "Listening",
+    "questionNumber": 1,
+    "questionText": "1ばん",
+    "options": [
+      "1",
+      "2",
+      "3"
+    ],
+    "correctAnswer": "A",
+    "explanation": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\"jlpt-passages\"><div class=\"passage\">［時計|とけい］を［忘|わす］れました。［今|いま］の［時間|じかん］が［知|し］りたいです。［友達|ともだち］に［何|なに］と［言|い］いますか。<br />１ ［今|いま］［何時|なんじ］？<br />２ ［今|いま］［時間|じかん］がある？<br />３ ［今|いま］１０［時|じ］だよ。</div></div><p><strong>Terjemahan (Inggris)</strong></p><p>You forgot your watch and want to know the time. What do you say to your friend?<br>1. What time is it now?<br>2. Do you have time now?<br>3. It’s ten o’clock now.</p>",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2021-4391",
+    "level": "N5",
+    "sectionName": "Listening",
+    "questionNumber": 2,
+    "questionText": "2ばん",
+    "options": [
+      "1",
+      "2",
+      "3"
+    ],
+    "correctAnswer": "B",
+    "explanation": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\"jlpt-passages\"><div class=\"passage\">［先生|せんせい］の［部屋|へや］に［入|はい］ります。［何|なに］と［言|い］いますか。<br />１ また［明日|あした］。<br />２ ［失礼|しつれい］します。<br />３ どうぞ。</div></div><p><strong>Terjemahan (Inggris)</strong></p><p>You are entering the teacher’s room. What do you say?<br>1. See you tomorrow.<br>2. Excuse me (when entering).<br>3. Please (go ahead).</p>",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2021-4392",
+    "level": "N5",
+    "sectionName": "Listening",
+    "questionNumber": 3,
+    "questionText": "3ばん",
+    "options": [
+      "1",
+      "2",
+      "3"
+    ],
+    "correctAnswer": "B",
+    "explanation": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\"jlpt-passages\"><div class=\"passage\">［友達|ともだち］が［結婚|けっこん］します。［何|なに］と［言|い］いますか。<br />１ いらっしゃい。<br />２ おめでとう。<br />３ ありがとう。</div></div><p><strong>Terjemahan (Inggris)</strong></p><p>Your friend is getting married. What do you say?<br>1. Welcome.<br>2. Congratulations.<br>3. Thank you.</p>",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2021-4393",
+    "level": "N5",
+    "sectionName": "Listening",
+    "questionNumber": 4,
+    "questionText": "4ばん",
+    "options": [
+      "1",
+      "2",
+      "3"
+    ],
+    "correctAnswer": "C",
+    "explanation": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\"jlpt-passages\"><div class=\"passage\">バスで［京都|きょうと］に［行|い］きます。［切符|きっぷ］を［買|か］います。［何|なに］と［言|い］いますか。<br />１ ［京都|きょうと］にバスで［行|い］ってください。<br />２ ［京都|きょうと］で［切符|きっぷ］を［買|か］ってください。<br />３ ［京都|きょうと］まで１［枚|まい］ください。</div></div><p><strong>Terjemahan (Inggris)</strong></p><p>You are going to Kyoto by bus and buying a ticket. What do you say?<br>1. Please go to Kyoto by bus.<br>2. Please buy a ticket in Kyoto.<br>3. One ticket to Kyoto, please.</p>",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2021-4394",
+    "level": "N5",
+    "sectionName": "Listening",
+    "questionNumber": 5,
+    "questionText": "5ばん",
+    "options": [
+      "1",
+      "2",
+      "3"
+    ],
+    "correctAnswer": "B",
+    "explanation": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\"jlpt-passages\"><div class=\"passage\">スプーンで［食|た］べたいです。［店|みせ］の［人|ひと］に［何|なに］と［言|い］いますか。<br />１ スプーンはいかがですか。<br />２ スプーンはありませんか。<br />３ スプーンで［食|た］べましょうか。</div></div><p><strong>Terjemahan (Inggris)</strong></p><p>You want to eat with a spoon. What do you say to the shop staff?<br>1. How about a spoon?<br>2. Don’t you have a spoon?<br>3. Shall we eat with a spoon?</p>",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2025-12404",
+    "level": "N5",
+    "sectionName": "Vocabulary",
+    "questionNumber": 1,
+    "questionText": "きのうから 目が いたいです。",
+    "options": [
+      "め",
+      "みみ",
+      "あたま",
+      "おなか"
+    ],
+    "correctAnswer": "A",
+    "explanation": "**Correct Answer** Answer 1 is correct. It means \"eye\". **Question Translation** \"My eye has been hurting since yesterday.\" **Explanation** The kanji 目 means \"eye\" and is read as め (me). **Why Other Options Are Incorrect** 2. みみ means \"ear\" ❌ → Incorrect meaning; the kanji for ear is 耳. 3. あたま means \"head\" ❌ → Incorrect meaning; the kanji for head is 頭. 4. おなか means \"stomach\" ❌ → Incorrect meaning; the kanji for stomach is お腹. **Grammar/Vocabulary Note** It is important to know basic body parts for the JLPT N5, as they frequently appear in everyday conversation contexts. **💡 Test-Taking Tip** Basic body part kanji are very common in N5. Memorize the visual differences between similar kanji like 目 (eye) and 耳 (ear).",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2025-12405",
+    "level": "N5",
+    "sectionName": "Vocabulary",
+    "questionNumber": 2,
+    "questionText": "わたしは 英語が すきです。",
+    "options": [
+      "えいご",
+      "えいが",
+      "えご",
+      "えが"
+    ],
+    "correctAnswer": "A",
+    "explanation": "**Correct Answer** Answer 1 is correct. It means \"English language\". **Question Translation** \"I like English.\" **Explanation** The kanji word 英語 means \"English language\" and is correctly read as えいご (eigo). **Why Other Options Are Incorrect** 2. えいが means \"movie\" ❌ → Incorrect meaning; the kanji for movie is 映画. 3. えご is an incorrect reading. ❌ → This is an invalid reading for this word. 4. えが is an incorrect reading. ❌ → This is an invalid reading for this word. **💡 Test-Taking Tip** Pay close attention to vowel length and voiced marks (ten-ten). The second kanji 語 (language) is read as ご (go), not が (ga).",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2025-12406",
+    "level": "N5",
+    "sectionName": "Vocabulary",
+    "questionNumber": 3,
+    "questionText": "あそこに さとうさんの お父さんが います。",
+    "options": [
+      "おにいさん",
+      "おかあさん",
+      "おねえさん",
+      "おとうさん"
+    ],
+    "correctAnswer": "D",
+    "explanation": "**Correct Answer** Answer 4 is correct. It means \"father (someone else's)\". **Question Translation** \"Mr. Sato's father is over there.\" **Explanation** The kanji お父さん is read as おとうさん (otousan) and is used to refer politely to someone else's father. **Why Other Options Are Incorrect** 1. おにいさん means \"older brother\" ❌ → Incorrect meaning; the kanji is お兄さん. 2. おかあさん means \"mother\" ❌ → Incorrect meaning; the kanji is お母さん. 3. おねえさん means \"older sister\" ❌ → Incorrect meaning; the kanji is お姉さん. **Grammar/Vocabulary Note** Remember that Japanese uses different words for your own family members (e.g., 父 - chichi) vs. someone else's family members (e.g., お父さん - otousan).",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2025-12407",
+    "level": "N5",
+    "sectionName": "Vocabulary",
+    "questionNumber": 4,
+    "questionText": "この かばんは 高いです。",
+    "options": [
+      "かるい",
+      "たかい",
+      "だかい",
+      "がるい"
+    ],
+    "correctAnswer": "B",
+    "explanation": "**Correct Answer** Answer 2 is correct. It means \"expensive\" or \"high\". **Question Translation** \"This bag is expensive.\" **Explanation** The kanji 高い means \"high\" or \"expensive\" and is read as たかい (takai). **Why Other Options Are Incorrect** 1. かるい means \"light (weight)\" ❌ → Incorrect meaning; the kanji for light is 軽い. 3. だかい is an incorrect reading. ❌ → The first syllable should not have a dakuten (voiced mark). 4. がるい is not a valid word here. ❌ → This is a distractor with an incorrect reading. **💡 Test-Taking Tip** When you see a familiar kanji, double-check the first kana for dakuten (quotes like ゛). JLPT often tests if you know exactly whether a sound is voiced or unvoiced.",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2025-12408",
+    "level": "N5",
+    "sectionName": "Vocabulary",
+    "questionNumber": 5,
+    "questionText": "あぶないですから、こちらに 来ないで ください。",
+    "options": [
+      "こないで",
+      "きないで",
+      "おかないで",
+      "おさないで"
+    ],
+    "correctAnswer": "A",
+    "explanation": "**Correct Answer** Answer 1 is correct. It means \"don't come\". **Question Translation** \"Because it is dangerous, please do not come here.\" **Explanation** The dictionary form of the verb is 来る (くる). This is an irregular verb, and its negative form (nai-form) is 来ない (こない). Therefore, 来ないで is read as こないで (konaide). **Why Other Options Are Incorrect** 2. きないで is grammatically incorrect. ❌ → This incorrectly mixes the stem form (き) with the negative ending. 3. おかないで means \"don't put/place\" ❌ → Incorrect meaning; the kanji for place is 置く. 4. おさないで means \"don't push\" ❌ → Incorrect meaning; the kanji for push is 押す. **Grammar/Vocabulary Note** Pattern: [Verb negative nai-form] + でください means \"Please do not [Verb].\"",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2025-12409",
+    "level": "N5",
+    "sectionName": "Vocabulary",
+    "questionNumber": 6,
+    "questionText": "ここで 読んで ください。",
+    "options": [
+      "のんで",
+      "よんで",
+      "あそんで",
+      "ならんで"
+    ],
+    "correctAnswer": "B",
+    "explanation": "**Correct Answer** Answer 2 is correct. It means \"read\". **Question Translation** \"Please read here.\" **Explanation** The dictionary form of the verb is 読む (よむ). Its te-form is 読んで, which is read as よんで (yonde). **Why Other Options Are Incorrect** 1. のんで means \"drink\" ❌ → Incorrect meaning; the kanji for drink is 飲む. 3. あそんで means \"play\" ❌ → Incorrect meaning; the kanji for play is 遊ぶ. 4. ならんで means \"line up\" ❌ → Incorrect meaning; the kanji for lining up is 並ぶ. **💡 Test-Taking Tip** Verbs ending in む, ぶ, or ぬ all conjugate to んで in their te-form. You must know the specific kanji to differentiate between reading (読む), drinking (飲む), and playing (遊ぶ).",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2025-12410",
+    "level": "N5",
+    "sectionName": "Vocabulary",
+    "questionNumber": 7,
+    "questionText": "あしたの 午後は ひまです。",
+    "options": [
+      "ごぜん",
+      "ごご",
+      "こご",
+      "こぜん"
+    ],
+    "correctAnswer": "B",
+    "explanation": "**Correct Answer** Answer 2 is correct. It means \"afternoon\" or \"P.M.\". **Question Translation** \"I am free tomorrow afternoon.\" **Explanation** The kanji 午後 means \"afternoon\" and is read as ごご (gogo). **Why Other Options Are Incorrect** 1. ごぜん means \"morning / A.M.\" ❌ → Incorrect meaning; the kanji for morning is 午前. 3. こご is an incorrect reading. ❌ → Missing the necessary dakuten (voiced mark) on the first character. 4. こぜん is an incorrect reading. ❌ → This is an invalid reading that combines incorrect unvoiced sounds. **💡 Test-Taking Tip** Always remember that both syllables in 午後 (afternoon) have dakuten: ごご (go-go).",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2025-12411",
+    "level": "N5",
+    "sectionName": "Vocabulary",
+    "questionNumber": 8,
+    "questionText": "もくようびは いえに います。",
+    "options": [
+      "土よう日",
+      "火よう日",
+      "水よう日",
+      "木よう日"
+    ],
+    "correctAnswer": "D",
+    "explanation": "**Correct Answer** Answer 4 is correct. It means \"Thursday\". **Question Translation** \"I am at home on Thursday.\" **Explanation** The hiragana もくようび corresponds to the kanji 木よう日 (Thursday). The kanji 木 (moku) means tree/wood. **Why Other Options Are Incorrect** 1. 土よう日 means \"Saturday\" ❌ → This is read as どようび (doyoubi). 2. 火よう日 means \"Tuesday\" ❌ → This is read as かようび (kayoubi). 3. 水よう日 means \"Wednesday\" ❌ → This is read as すいようび (suiyoubi). **💡 Test-Taking Tip** Days of the week are a guaranteed topic on the N5 exam. Memorize the elements: 月 (moon), 火 (fire), 水 (water), 木 (tree), 金 (gold), 土 (earth), 日 (sun).",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2025-12412",
+    "level": "N5",
+    "sectionName": "Vocabulary",
+    "questionNumber": 9,
+    "questionText": "ここは ひとが おおいですね。",
+    "options": [
+      "大い",
+      "夕い",
+      "多い",
+      "太い"
+    ],
+    "correctAnswer": "C",
+    "explanation": "**Correct Answer** Answer 3 is correct. It means \"many\" or \"numerous\". **Question Translation** \"There are a lot of people here, aren't there.\" **Explanation** The word おおい (ooi) translates to \"many\" and is written in kanji as 多い. **Why Other Options Are Incorrect** 1. 大い is not the correct kanji for this word. ❌ → 大 means \"big\" (大きい - ookii), making this a visual distractor. 2. 夕い is an incorrect and non-existent word. ❌ → Uses the kanji for \"evening\" (夕), which looks similar to the top part of 多. 4. 太い means \"thick\" or \"fat\" ❌ → This is read as ふとい (futoi) and does not match the reading or meaning. **💡 Test-Taking Tip** Orthography questions often use kanji that look visually similar. Pay attention to the shape of 多 versus 夕.",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2025-12413",
+    "level": "N5",
+    "sectionName": "Vocabulary",
+    "questionNumber": 10,
+    "questionText": "この へやには でんわが ありません。",
+    "options": [
+      "雷気",
+      "電気",
+      "雷話",
+      "電話"
+    ],
+    "correctAnswer": "D",
+    "explanation": "**Correct Answer** Answer 4 is correct. It means \"telephone\". **Question Translation** \"There is no telephone in this room.\" **Explanation** The word でんわ (denwa) translates to \"telephone\" and is written in kanji as 電話 (electricity + talk). **Why Other Options Are Incorrect** 1. 雷気 is an invalid/non-existent word. ❌ → Uses kanji for thunder (雷) + spirit/gas (気). 2. 電気 means \"electricity\" or \"lights\" ❌ → This is read as でんき (denki), not でんわ. 3. 雷話 is an invalid/non-existent word. ❌ → Visually similar distractor using thunder (雷) instead of electricity (電). **💡 Test-Taking Tip** Look out for the 雨 (rain) radical on top of 電. Distractors will frequently swap it with visually similar kanji like 雷 (thunder) or 雲 (cloud).",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2025-12414",
+    "level": "N5",
+    "sectionName": "Vocabulary",
+    "questionNumber": 11,
+    "questionText": "すずきさんは そらを みて います。",
+    "options": [
+      "店",
+      "空",
+      "山",
+      "川"
+    ],
+    "correctAnswer": "B",
+    "explanation": "**Correct Answer** Answer 2 is correct. It means \"sky\". **Question Translation** \"Mr. Suzuki is looking at the sky.\" **Explanation** The word そら (sora) means \"sky\" and is written in kanji as 空. **Why Other Options Are Incorrect** 1. 店 means \"shop\" ❌ → This is read as みせ (mise). 3. 山 means \"mountain\" ❌ → This is read as やま (yama). 4. 川 means \"river\" ❌ → This is read as かわ (kawa). **Grammar/Vocabulary Note** These are all very common N5 vocabulary words relating to nature and everyday locations. Make sure you recognize them all by sight.",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2025-12415",
+    "level": "N5",
+    "sectionName": "Vocabulary",
+    "questionNumber": 12,
+    "questionText": "この ふくは あたらしいです。",
+    "options": [
+      "新しい",
+      "古い",
+      "親しい",
+      "苦しい"
+    ],
+    "correctAnswer": "A",
+    "explanation": "**Correct Answer** Answer 1 is correct. It means \"new\". **Question Translation** \"These clothes are new.\" **Explanation** The word あたらしい (atarashii) translates to \"new\" and is written in kanji as 新しい. **Why Other Options Are Incorrect** 2. 古い means \"old\" ❌ → This is the exact opposite, read as ふるい (furui). 3. 親しい means \"intimate\" or \"close\" ❌ → This is read as したしい (shitashii). The kanji 親 looks visually similar to 新. 4. 苦しい means \"painful\" or \"difficult\" ❌ → This is read as くるしい (kurushii). **💡 Test-Taking Tip** Notice the right-side radical of 新 (new) is 斤 (axe), whereas the distractor 親 (parent/close) uses 見 (see). Orthography tests check your attention to these small details.",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2025-12416",
+    "level": "N5",
+    "sectionName": "Vocabulary",
+    "questionNumber": 13,
+    "questionText": "へやが （ ）ですから、エアコンを つけましょう。",
+    "options": [
+      "おそい",
+      "あつい",
+      "とおい",
+      "むずかしい"
+    ],
+    "correctAnswer": "B",
+    "explanation": "**Correct Answer** Answer 2 is correct. It means \"hot\". **Question Translation** \"The room is hot, so let's turn on the air conditioner.\" **Explanation** Based on the context clue \"let's turn on the AC\" (エアコンを つけましょう), the logical reason is that the room temperature is uncomfortable. Therefore, \"hot\" (あつい) is the only answer that fits. **Why Other Options Are Incorrect** 1. おそい means \"late\" or \"slow\" ❌ → Being late/slow is not a reason to turn on the AC. 3. とおい means \"far\" ❌ → A room being far is not a reason to turn on the AC. 4. むずかしい means \"difficult\" ❌ → A room cannot be \"difficult\" in this context. **Grammar/Vocabulary Note** エアコン is a loanword (katakana) for air conditioner. The verb つける is used for turning on electronic devices.",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2025-12417",
+    "level": "N5",
+    "sectionName": "Vocabulary",
+    "questionNumber": 14,
+    "questionText": "コートの （ ）の なかに てぶくろが あります。",
+    "options": [
+      "スカート",
+      "ズボン",
+      "ポケット",
+      "ネクタイ"
+    ],
+    "correctAnswer": "C",
+    "explanation": "**Correct Answer** Answer 3 is correct. It means \"pocket\". **Question Translation** \"There are gloves inside the coat's pocket.\" **Explanation** The sentence describes an item (gloves/てぶくろ) located \"inside\" (なか) a specific part of a coat (コート). A \"pocket\" (ポケット) is a standard part of a coat that holds objects. **Why Other Options Are Incorrect** 1. スカート means \"skirt\" ❌ → A skirt is not part of a coat. 2. ズボン means \"pants\" ❌ → Pants are not part of a coat. 4. ネクタイ means \"necktie\" ❌ → A necktie is a clothing accessory, but it is not a part of a coat where gloves can be placed. **💡 Test-Taking Tip** Always map relationships. \"コートの ____\" means the blank must be a feature of a coat. This immediately eliminates unrelated clothing items.",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2025-12418",
+    "level": "N5",
+    "sectionName": "Vocabulary",
+    "questionNumber": 15,
+    "questionText": "はやしさんに この てがみを （ ）ください。",
+    "options": [
+      "わたして",
+      "かけて",
+      "もって",
+      "いれて"
+    ],
+    "correctAnswer": "A",
+    "explanation": "**Correct Answer** Answer 1 is correct. It means \"hand over\" or \"give\". **Question Translation** \"Please hand this letter to Mr. Hayashi.\" **Explanation** The verb 渡す (わたす) means \"to hand over\" or \"to pass.\" Using its te-form, わたして fits perfectly with てがみ (letter) and に (target person), forming \"Please pass the letter to Mr. Hayashi.\" **Why Other Options Are Incorrect** 2. かけて means \"hang\" or \"call\" ❌ → Incorrect usage; you do not use this verb to give a physical letter to someone. 3. もって means \"hold\" or \"have\" ❌ → Incorrect grammar; handing something over is 渡す, not just holding it. 4. いれて means \"put in\" ❌ → Incorrect usage; you cannot put a letter 'in' a person. **Grammar/Vocabulary Note** [Person]に [Object]を 渡す is a highly common and useful construction meaning \"to hand an object to a person.\"",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2025-12419",
+    "level": "N5",
+    "sectionName": "Vocabulary",
+    "questionNumber": 16,
+    "questionText": "つぎの バスていで バスを （ ）。",
+    "options": [
+      "おりましょう",
+      "はしりましょう",
+      "とまりましょう",
+      "まがりましょう"
+    ],
+    "correctAnswer": "A",
+    "explanation": "**Correct Answer** Answer 1 is correct. It means \"let's get off\". **Question Translation** \"Let's get off the bus at the next bus stop.\" **Explanation** The sentence talks about doing an action to a bus (バスを) at a bus stop (バスていで). The logical action is getting off the bus, which uses the verb 降りる (おりる). **Why Other Options Are Incorrect** 2. はしりましょう means \"let's run\" ❌ → You don't use the particle を with run in this context. 3. とまりましょう means \"let's stop\" ❌ → This is an intransitive verb (taking が, not を) meaning \"the bus stops\", so it doesn't fit \"バスを\". 4. まがりましょう means \"let's turn\" ❌ → You don't turn a bus as a passenger. **Grammar/Vocabulary Note** Notice the particle を. It denotes the starting point or the place you are leaving when used with verbs of motion like 降りる (to get off) or 出る (to leave). e.g., バスを降りる (get off the bus).",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2025-12420",
+    "level": "N5",
+    "sectionName": "Vocabulary",
+    "questionNumber": 17,
+    "questionText": "きのうは しゅくだいが たくさん ありましたから、 （ ）でした。",
+    "options": [
+      "べんり",
+      "かんたん",
+      "ぜんぶ",
+      "たいへん"
+    ],
+    "correctAnswer": "D",
+    "explanation": "**Correct Answer** Answer 4 is correct. It means \"tough\" or \"hard\". **Question Translation** \"Because I had a lot of homework yesterday, it was tough.\" **Explanation** Having a lot of homework (しゅくだいが たくさん ありました) naturally leads to a difficult or exhausting situation. The adjective たいへん (大変) perfectly describes this feeling of hardship or exhaustion. **Why Other Options Are Incorrect** 1. べんり means \"convenient\" ❌ → Homework is generally not described as convenient. 2. かんたん means \"easy/simple\" ❌ → Having a lot of homework contradicts it being an easy situation. 3. ぜんぶ means \"all\" ❌ → This is a noun/adverb, and \"it was all\" doesn't make logical sense here. **💡 Test-Taking Tip** たいへん is an incredibly common N5 word used to express sympathy or describe a difficult situation. It is often the correct answer when a sentence describes an overwhelming amount of work.",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2025-12421",
+    "level": "N5",
+    "sectionName": "Vocabulary",
+    "questionNumber": 18,
+    "questionText": "こうちゃを 2（ ）おねがいします。",
+    "options": [
+      "だい",
+      "さつ",
+      "ばん",
+      "はい"
+    ],
+    "correctAnswer": "D",
+    "explanation": "**Correct Answer** Answer 4 is correct. It means \"cups/glasses\". **Question Translation** \"Two cups of black tea, please.\" **Explanation** The sentence is a request for black tea (こうちゃ). The correct counter for drinks served in cups or glasses is 杯 (はい). Thus, \"two cups\" is にはい (2杯). **Why Other Options Are Incorrect** 1. だい is the counter for machines and vehicles ❌ → Incorrect category for tea. 2. さつ is the counter for bound items like books ❌ → Incorrect category for tea. 3. ばん is used for numbers and order (e.g., Number 1) ❌ → Incorrect category for tea. **Grammar/Vocabulary Note** Counters are highly context-specific in Japanese. Make sure you memorize the main ones for N5: 人 (people), 匹 (small animals), 本 (long cylindrical objects), 枚 (flat objects), 台 (machines), and 杯 (cups/drinks).",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2025-12424",
+    "level": "N5",
+    "sectionName": "Vocabulary",
+    "questionNumber": 19,
+    "questionText": "きってや はがきを うって いる ところは あそこです。",
+    "options": [
+      "こうばんは あそこです。",
+      "ぎんこうは あそこです。",
+      "ゆうびんきょくは あそこです。",
+      "きっさてんは あそこです。"
+    ],
+    "correctAnswer": "C",
+    "explanation": "**Correct Answer** Answer 3 is correct. It means \"post office\". **Question Translation** \"The place selling stamps and postcards is over there.\" **Explanation** The sentence describes a place where stamps (きって) and postcards (はがき) are sold. This is the definition of a post office, which is ゆうびんきょく in Japanese. **Why Other Options Are Incorrect** 1. こうばんは あそこです。 means \"The police box is over there.\" ❌ → Police boxes do not sell stamps. 2. ぎんこうは あそこです。 means \"The bank is over there.\" ❌ → Banks handle money, not postage. 4. きっさてんは あそこです。 means \"The coffee shop is over there.\" ❌ → Coffee shops sell drinks and food. **💡 Test-Taking Tip** Paraphrase questions in the JLPT test your ability to link definitions to vocabulary. Associate key terms together: きって (stamps) & はがき (postcards) → ゆうびんきょく (post office).",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2025-12426",
+    "level": "N5",
+    "sectionName": "Vocabulary",
+    "questionNumber": 20,
+    "questionText": "たなかさんは あの ホテルで はたらいて います。",
+    "options": [
+      "たなかさんは あの ホテルで べんきょうを して います。",
+      "たなかさんは あの ホテルで しごとを して います。",
+      "たなかさんは あの ホテルで ねて います。",
+      "たなかさんは あの ホテルで まって います。"
+    ],
+    "correctAnswer": "B",
+    "explanation": "**Correct Answer** Answer 2 is correct. It means \"is working/doing a job\". **Question Translation** \"Mr. Tanaka is working at that hotel.\" **Explanation** The original sentence uses the verb はたらいている (is working). The exact synonym phrase is しごとをしている (doing a job / working). **Why Other Options Are Incorrect** 1. たなかさんは あの ホテルで べんきょうを して います。 means \"Mr. Tanaka is studying at that hotel.\" ❌ → Studying (べんきょう) is not working. 3. たなかさんは あの ホテルで ねて います。 means \"Mr. Tanaka is sleeping at that hotel.\" ❌ → Sleeping (ねる) is not working. 4. たなかさんは あの ホテルで まって います。 means \"Mr. Tanaka is waiting at that hotel.\" ❌ → Waiting (まつ) is not working. **Grammar/Vocabulary Note** The verb 働く (はたらく) and the noun/verb phrase 仕事をする (しごとをする) can generally be used interchangeably when describing someone's occupation or current labor.",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2025-12425",
+    "level": "N5",
+    "sectionName": "Vocabulary",
+    "questionNumber": 21,
+    "questionText": "わたしは いま えきの そばに います。",
+    "options": [
+      "わたしは いま えきの ちかくに います。",
+      "わたしは いま えきの なかに います。",
+      "わたしは いま えきの そとに います。",
+      "わたしは いま えきの まえに います。"
+    ],
+    "correctAnswer": "A",
+    "explanation": "**Correct Answer** Answer 1 is correct. It means \"near\". **Question Translation** \"I am near the station right now.\" **Explanation** The original sentence uses そば (soba), which means \"beside\" or \"near\". The word closest in meaning is 近く (ちかく), which means \"near\" or \"vicinity\". **Why Other Options Are Incorrect** 2. わたしは いま えきの なかに います。 means \"I am inside the station right now.\" ❌ → なか (inside) is not the same as そば. 3. わたしは いま えきの そとに います。 means \"I am outside the station right now.\" ❌ → そと (outside) is a different position. 4. わたしは いま えきの まえに います。 means \"I am in front of the station right now.\" ❌ → まえ (front) specifically means the front, whereas そば just means nearby. **💡 Test-Taking Tip** Location words are frequently tested through paraphrasing. Remember pairs of similar concepts like そば (next to/near) and 近く (near).",
+    "explanationId": null
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-december-2025-12450",
+    "level": "N5",
+    "sectionName": "Grammar & Reading",
+    "questionNumber": 1,
+    "questionText": "リンさんは さくら大学だいがく（ ）りゅうがくせいです。",
+    "options": [
+      "へ",
+      "と",
+      "が",
+      "の"
+    ],
+    "correctAnswer": "D",
+    "explanation": "**正解 (Correct Answer)** 正解は 4: の です。「さくら大学の留学生」という意味になります。 **問題の翻訳 (Question Translation)** Lin is an international student at Sakura University. **解説 (Explanation)** 名詞と名詞をつなぐ助詞「の」を使います。「さくら大学（名詞）＋の＋りゅうがくせい（名詞）」で、所属や属性を表します。 **他の選択肢が間違っている理由 (Why Other Options Are Incorrect)** 1. へ (\"to\") ❌ 目的地や方向を表す助詞なので不適切です。 2. と (\"with / and\") ❌ 動作を一緒に行う相手や、名詞を並列させる助詞なので不適切です。 3. が (\"subject marker\") ❌ 主語を表す助詞なのでここでは不自然です。 **文法・語彙のポイント (Grammar/Vocabulary Note)** [名詞1] の [名詞2] は、名詞同士をつなぐ最も基本的な文法で、「私の本（my book）」や「会社の社員（employee of the company）」のように使われます。 **💡 テスト対策のアドバイス (Test-Taking Tip)** 空欄の前後がどちらも名詞（さくら大学、りゅうがくせい）である場合、まずは所属や同格を表す助詞「の」が入るかを疑いましょう。",
+    "explanationId": null
+  }
+]

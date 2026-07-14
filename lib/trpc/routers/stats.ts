@@ -61,6 +61,42 @@ export const statsRouter = router({
     });
   }),
 
+  byUnit: kaigoActiveProcedure.query(async ({ ctx }) => {
+    const userId = ctx.user.id;
+
+    const result = await ctx.db
+      .select({
+        unitId: userAnswers.unitId,
+        unitCode: userAnswers.unitCode,
+        unitNameJa: userAnswers.unitNameJa,
+        unitNameId: userAnswers.unitNameId,
+        subjectId: userAnswers.subjectId,
+        subjectName: userAnswers.subjectName,
+        total: sql<number>`count(${userAnswers.id})`,
+        correct: sql<number>`count(case when ${userAnswers.isCorrect} = true then 1 end)`,
+      })
+      .from(userAnswers)
+      .where(eq(userAnswers.userId, userId))
+      .groupBy(userAnswers.unitId, userAnswers.unitCode, userAnswers.unitNameJa, userAnswers.unitNameId, userAnswers.subjectId, userAnswers.subjectName);
+
+    return result.map((r) => {
+      const total = Number(r.total || 0);
+      const correct = Number(r.correct || 0);
+      return {
+        unitId: r.unitId,
+        unitCode: r.unitCode ?? "legacy-unmapped",
+        unitNameJa: r.unitNameJa ?? "Belum dipetakan",
+        unitNameId: r.unitNameId,
+        subjectId: r.subjectId,
+        subjectName: r.subjectName,
+        total,
+        correct,
+        accuracy: total > 0 ? Math.round((correct / total) * 100) : 0,
+        isLegacyUnmapped: r.unitId === null,
+      };
+    });
+  }),
+
   byYear: kaigoActiveProcedure.query(async ({ ctx }) => {
     const userId = ctx.user.id;
 

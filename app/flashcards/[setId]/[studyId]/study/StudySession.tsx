@@ -18,6 +18,7 @@ interface StudySessionProps {
   setTitle: string;
   cards: FlashCard[];
   backHref: string;
+  mode: "all_cards" | "unseen" | "learning" | "mastered" | "favorites";
 }
 
 type FrontFace = "term" | "definition";
@@ -147,7 +148,7 @@ function CompletionScreen({ total, setTitle, onRestart, backHref }: { total: num
   );
 }
 
-export default function StudySession({ setId, setTitle, cards, backHref }: StudySessionProps) {
+export default function StudySession({ setId, setTitle, cards, backHref, mode }: StudySessionProps) {
   const [settings, setSettings] = useState<Settings>({ frontFace: "term", showHint: false, autoPlayAudio: false, autoplaySpeed: 0 });
   const [isShuffled, setIsShuffled] = useState(false);
   const [deckOrder, setDeckOrder] = useState<number[]>([]);
@@ -158,16 +159,69 @@ export default function StudySession({ setId, setTitle, cards, backHref }: Study
   const [sessionKnownIds, setSessionKnownIds] = useState(new Set<string>());
   const [showOptions, setShowOptions] = useState(false);
   const [autoplayActive, setAutoplayActive] = useState(false);
+  const [serverOrderIds, setServerOrderIds] = useState<string[] | null>(null);
   const feedbackTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const prevCardIdRef = useRef<string | null>(null);
   const cardSeqLenRef = useRef(0);
+  const sessionStartedAtRef = useRef<number | null>(null);
+  const completionSentRef = useRef(false);
+  const reviewSeqRef = useRef(0);
+  const appliedSessionIdRef = useRef<string | null>(null);
+  const localNavigationStartedRef = useRef(false);
 
-  const setCardProgress = trpc.flashcard.setCardProgress.useMutation();
+  const startSession = trpc.flashcard.startSession.useMutation({
+    onSuccess: (data) => {
+      const session = data.session;
+      if (!session || appliedSessionIdRef.current === session.id) return;
+      appliedSessionIdRef.current = session.id;
+
+      const order = Array.isArray(session.cardOrder) && session.cardOrder.length > 0
+        ? session.cardOrder
+        : cards.map((card) => card.id);
+
+      if (order.length > 0) setServerOrderIds(order);
+      if (localNavigationStartedRef.current) return;
+      if (session.currentCardId) {
+        const index = order.indexOf(session.currentCardId);
+        setPos(index >= 0 ? index : session.currentCardIndex ?? 0);
+      } else {
+        setPos(session.currentCardIndex ?? 0);
+      }
+    },
+  });
+  const updateSessionState = trpc.flashcard.updateSessionState.useMutation();
+  const recordReview = trpc.flashcard.recordReview.useMutation();
+  const completeSession = trpc.flashcard.completeSession.useMutation();
+  const startSessionMutateRef = useRef(startSession.mutate);
+  const updateSessionStateMutateRef = useRef(updateSessionState.mutate);
+
+  useEffect(() => {
+    startSessionMutateRef.current = startSession.mutate;
+  }, [startSession.mutate]);
+
+  useEffect(() => {
+    updateSessionStateMutateRef.current = updateSessionState.mutate;
+  }, [updateSessionState.mutate]);
+
+  useEffect(() => {
+    startSessionMutateRef.current({ setId, mode });
+    sessionStartedAtRef.current = Date.now();
+    completionSentRef.current = false;
+    localNavigationStartedRef.current = false;
+  }, [setId, mode]);
+
+  const orderedCards = useMemo<FlashCard[]>(() => {
+    if (!serverOrderIds || serverOrderIds.length === 0) return cards;
+    const cardMap = new Map(cards.map((card) => [card.id, card]));
+    const ordered = serverOrderIds.map((cardId) => cardMap.get(cardId)).filter(Boolean) as FlashCard[];
+    const orderedIds = new Set(ordered.map((card) => card.id));
+    return [...ordered, ...cards.filter((card) => !orderedIds.has(card.id))];
+  }, [cards, serverOrderIds]);
 
   const deck = useMemo<FlashCard[]>(() => {
-    if (!isShuffled || deckOrder.length !== cards.length) return cards;
-    return deckOrder.map((i) => cards[i]).filter(Boolean) as FlashCard[];
-  }, [cards, isShuffled, deckOrder]);
+    if (!isShuffled || deckOrder.length !== orderedCards.length) return orderedCards;
+    return deckOrder.map((i) => orderedCards[i]).filter(Boolean) as FlashCard[];
+  }, [orderedCards, isShuffled, deckOrder]);
 
   // filter out session-known cards
   const cardSequence = useMemo(
@@ -177,10 +231,31 @@ export default function StudySession({ setId, setTitle, cards, backHref }: Study
 
   const safePos = Math.min(pos, Math.max(0, cardSequence.length - 1));
   const currentCard = cardSequence[safePos] ?? null;
+  const currentCardId = currentCard?.id ?? null;
   const isComplete = deck.length > 0 && cardSequence.length === 0;
 
+  useEffect(() => {
+    const sessionId = startSession.data?.session?.id;
+    if (!isComplete || !sessionId || completionSentRef.current) return;
+    completionSentRef.current = true;
+    completeSession.mutate({
+      sessionId,
+      durationSeconds: Math.max(0, Math.round((Date.now() - (sessionStartedAtRef.current ?? Date.now())) / 1000)),
+    });
+  }, [isComplete, startSession.data?.session?.id, completeSession]);
+
   useEffect(() => { cardSeqLenRef.current = cardSequence.length; }, [cardSequence.length]);
-  useEffect(() => { setPos((p) => Math.min(p, Math.max(0, cardSequence.length - 1))); }, [cardSequence.length]);
+
+  useEffect(() => {
+    const sessionId = startSession.data?.session?.id;
+    if (!sessionId || !currentCardId || isComplete) return;
+    updateSessionStateMutateRef.current({
+      sessionId,
+      currentCardIndex: safePos,
+      currentCardId,
+      cardOrder: deck.map((card) => card.id),
+    });
+  }, [deck, currentCardId, isComplete, safePos, startSession.data?.session?.id]);
 
   useEffect(() => {
     if (!currentCard) return;
@@ -190,8 +265,7 @@ export default function StudySession({ setId, setTitle, cards, backHref }: Study
     setHintVisible(false);
     setFeedback(null);
     if (settings.autoPlayAudio && currentCard.audioUrl) playAudio(currentCard.audioUrl);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentCard?.id]);
+  }, [currentCard, settings.autoPlayAudio]);
 
   const frontTerm = currentCard ? { main: currentCard.term, sub: currentCard.reading ?? undefined, isLarge: true } : null;
   const backDef = currentCard ? { main: currentCard.definition, sub: undefined, isLarge: false } : null;
@@ -199,9 +273,13 @@ export default function StudySession({ setId, setTitle, cards, backHref }: Study
   const hint = isFlipped ? hintText(front?.main ?? "") : hintText(back?.main ?? "");
 
   const goNext = useCallback(() => {
+    localNavigationStartedRef.current = true;
     setPos((p) => { const max = cardSeqLenRef.current - 1; return p < max ? p + 1 : p; });
   }, []);
-  const goPrev = useCallback(() => { setPos((p) => (p > 0 ? p - 1 : p)); }, []);
+  const goPrev = useCallback(() => {
+    localNavigationStartedRef.current = true;
+    setPos((p) => (p > 0 ? p - 1 : p));
+  }, []);
   const flipCard = useCallback(() => {
     setIsFlipped((f) => {
       const next = !f;
@@ -209,6 +287,51 @@ export default function StudySession({ setId, setTitle, cards, backHref }: Study
       return next;
     });
   }, [settings.autoPlayAudio, currentCard]);
+
+  const toggleShuffle = useCallback(() => {
+    localNavigationStartedRef.current = true;
+    setIsShuffled((v) => {
+      if (!v) setDeckOrder(shuffleArray(orderedCards));
+      setPos(0);
+      setIsFlipped(false);
+      return !v;
+    });
+  }, [orderedCards]);
+
+  const markKnow = useCallback(() => {
+    if (!currentCard) return;
+    const sessionId = startSession.data?.session?.id ?? null;
+    recordReview.mutate({
+      sessionId,
+      cardId: currentCard.id,
+      result: "correct",
+      eventId: `${sessionId ?? setId}:${currentCard.id}:correct:${reviewSeqRef.current++}`,
+    });
+    setSessionKnownIds((s) => new Set([...s, currentCard.id]));
+    setFeedback("know");
+    if (feedbackTimerRef.current) clearTimeout(feedbackTimerRef.current);
+    feedbackTimerRef.current = setTimeout(() => { setFeedback(null); goNext(); }, 400);
+  }, [currentCard, goNext, recordReview, setId, startSession.data?.session?.id]);
+
+  const markStillLearning = useCallback(() => {
+    if (!currentCard) return;
+    const sessionId = startSession.data?.session?.id ?? null;
+    recordReview.mutate({
+      sessionId,
+      cardId: currentCard.id,
+      result: "learning",
+      eventId: `${sessionId ?? setId}:${currentCard.id}:learning:${reviewSeqRef.current++}`,
+    });
+    setFeedback("still-learning");
+    if (feedbackTimerRef.current) clearTimeout(feedbackTimerRef.current);
+    feedbackTimerRef.current = setTimeout(() => { setFeedback(null); goNext(); }, 400);
+  }, [currentCard, goNext, recordReview, setId, startSession.data?.session?.id]);
+
+  useEffect(() => {
+    return () => {
+      if (feedbackTimerRef.current) clearTimeout(feedbackTimerRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
@@ -229,7 +352,7 @@ export default function StudySession({ setId, setTitle, cards, backHref }: Study
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [showOptions, flipCard, goNext, goPrev, isFlipped]);
+  }, [flipCard, goNext, goPrev, isFlipped, markKnow, markStillLearning, showOptions, toggleShuffle]);
 
   useEffect(() => {
     if (!autoplayActive || settings.autoplaySpeed === 0) return;
@@ -244,28 +367,8 @@ export default function StudySession({ setId, setTitle, cards, backHref }: Study
     return () => clearInterval(timer);
   }, [autoplayActive, settings.autoplaySpeed]);
 
-  function toggleShuffle() {
-    setIsShuffled((v) => { if (!v) setDeckOrder(shuffleArray(cards)); setPos(0); setIsFlipped(false); return !v; });
-  }
-
-  function markKnow() {
-    if (!currentCard) return;
-    setCardProgress.mutate({ cardId: currentCard.id, status: "dikuasai" });
-    setSessionKnownIds((s) => new Set([...s, currentCard.id]));
-    setFeedback("know");
-    if (feedbackTimerRef.current) clearTimeout(feedbackTimerRef.current);
-    feedbackTimerRef.current = setTimeout(() => { setFeedback(null); goNext(); }, 400);
-  }
-
-  function markStillLearning() {
-    if (!currentCard) return;
-    setCardProgress.mutate({ cardId: currentCard.id, status: "masih_dipelajari" });
-    setFeedback("still-learning");
-    if (feedbackTimerRef.current) clearTimeout(feedbackTimerRef.current);
-    feedbackTimerRef.current = setTimeout(() => { setFeedback(null); goNext(); }, 400);
-  }
-
   function restartSession() {
+    localNavigationStartedRef.current = false;
     setSessionKnownIds(new Set()); setPos(0); setIsFlipped(false); setFeedback(null); setHintVisible(false);
   }
 

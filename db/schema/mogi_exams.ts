@@ -8,6 +8,9 @@ export const mogiExams = pgTable("mogi_exams", {
   totalQuestions: integer("total_questions").notNull().default(125),
   passingScore: integer("passing_score").notNull().default(75),
   isActive: boolean("is_active").notNull().default(false),
+  isArchived: boolean("is_archived").notNull().default(false),
+  archivedAt: timestamp("archived_at"),
+  archivedBy: text("archived_by"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at"),
 });

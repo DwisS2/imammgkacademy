@@ -120,6 +120,132 @@
       "when": 1783267035831,
       "tag": "0016_amusing_multiple_man",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1783793984905,
+      "tag": "0017_add_nihonez_explanation_tracking",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1783797657907,
+      "tag": "0018_lowly_harrier",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1783880000000,
+      "tag": "0019_kaigo_monitoring_foundation",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1783883600000,
+      "tag": "0020_mogi_question_archive",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1783887200000,
+      "tag": "0021_kaigo_null_answer_skip_repair",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1783890800000,
+      "tag": "0022_kaigo_question_search_indexes",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1783933000000,
+      "tag": "0023_mogi_monitoring_foundation",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1783975200000,
+      "tag": "0024_video_learning_monitoring",
+      "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1783978800000,
+      "tag": "0025_video_progress_credit_guard",
+      "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1783982400000,
+      "tag": "0026_video_comment_inbox",
+      "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "7",
+      "when": 1783986000000,
+      "tag": "0027_video_comment_reply_editor",
+      "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "7",
+      "when": 1783990000000,
+      "tag": "0028_kokushi_pdf_monitoring",
+      "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "7",
+      "when": 1783993600000,
+      "tag": "0029_kokushi_pdf_credit_guard",
+      "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "7",
+      "when": 1784020000000,
+      "tag": "0030_flashcard_monitoring_foundation",
+      "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "7",
+      "when": 1784023600000,
+      "tag": "0031_flashcard_identity_session_hardening",
+      "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1784072400000,
+      "tag": "0032_theory_monitoring_foundation",
+      "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1784076000000,
+      "tag": "0033_theory_lifecycle_hardening",
+      "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1784080000000,
+      "tag": "0034_kaigo_units",
+      "breakpoints": true
     }
   ]
 }

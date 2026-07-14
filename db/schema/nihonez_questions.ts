@@ -25,6 +25,16 @@ export const nihonezQuestions = pgTable("nihonez_questions", {
   status: text("status").default("imported").notNull(), // imported, reviewed, published, archived
   scrapedAt: timestamp("scraped_at").defaultNow().notNull(), // kapan soal di-scrape
   createdAt: timestamp("created_at").defaultNow().notNull(),
+  // Explanation tracking (added migration 0017)
+  explanationSource: text("explanation_source"), // URL atau identifier sumber pembahasan
+  explanationScrapedAt: timestamp("explanation_scraped_at"), // kapan pembahasan terakhir di-scrape
+  explanationStatus: text("explanation_status").default("missing"), // missing | scraped | unavailable | conflict
+  // Translation tracking (added migration 0018). `explanation` stays untouched as the
+  // original-language source; `explanationId` is the Indonesian translation shown to users.
+  explanationId: text("explanation_id"), // pembahasan bahasa Indonesia hasil translasi
+  explanationTranslatedAt: timestamp("explanation_translated_at"), // kapan translasi terakhir dibuat/diperbarui
+  explanationTranslationVersion: text("explanation_translation_version"), // versi prompt/skema translasi, e.g. "v1"
+  explanationTranslationProvider: text("explanation_translation_provider"), // e.g. "claude-sonnet-5-manual"
 }, (t) => ({
   idxLevel: index("idx_nihonez_questions_level").on(t.level),
   idxSection: index("idx_nihonez_questions_section").on(t.sectionName),

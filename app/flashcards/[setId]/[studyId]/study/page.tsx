@@ -50,6 +50,12 @@ export default function FlashcardStudyPage({
     : filter === "berbintang"
     ? data.cards.filter((c) => c.isBookmarked)
     : data.cards.filter((c) => c.status === filter);
+  const mode =
+    filter === "belum_dipelajari" ? "unseen" :
+    filter === "masih_dipelajari" ? "learning" :
+    filter === "dikuasai" ? "mastered" :
+    filter === "berbintang" ? "favorites" :
+    "all_cards";
 
   if (filteredCards.length === 0) {
     return (
@@ -69,6 +75,7 @@ export default function FlashcardStudyPage({
       setTitle={data.title}
       cards={filteredCards}
       backHref={backHref}
+      mode={mode}
     />
   );
 }

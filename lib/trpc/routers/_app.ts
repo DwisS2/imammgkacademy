@@ -16,10 +16,13 @@ import { videoRouter } from "./video";
 import { adminVideoRouter } from "./admin_video";
 import { kokushiRouter } from "./kokushi";
 import { adminKokushiRouter } from "./admin_kokushi";
+import { adminKokushiMonitoringRouter } from "./admin_kokushi_monitoring";
 import { theoryRouter, adminTheoryRouter } from "./theory";
 import { flashcardRouter, adminFlashcardRouter } from "./flashcard";
 import { jlptMockExamRouter } from "./jlpt_mock_exam";
 import { adminJlptMockExamRouter } from "./admin_jlpt_mock_exam";
+import { adminKaigoMonitoringRouter } from "./admin_kaigo_monitoring";
+import { adminKaigoUnitsRouter } from "./admin_kaigo_units";
 
 export const appRouter = router({
   questions: questionsRouter,
@@ -39,12 +42,15 @@ export const appRouter = router({
   adminVideo: adminVideoRouter,
   kokushi: kokushiRouter,
   adminKokushi: adminKokushiRouter,
+  adminKokushiMonitoring: adminKokushiMonitoringRouter,
   theory: theoryRouter,
   adminTheory: adminTheoryRouter,
   flashcard: flashcardRouter,
   adminFlashcard: adminFlashcardRouter,
   jlptMockExam: jlptMockExamRouter,
   adminJlptMockExam: adminJlptMockExamRouter,
+  adminKaigoMonitoring: adminKaigoMonitoringRouter,
+  adminKaigoUnits: adminKaigoUnitsRouter,
 });
 
 export type AppRouter = typeof appRouter;

@@ -1,0 +1,26 @@
+{
+  "file": "scripts/output/translation-batches/batch-2026-07-11T19-22-47-677Z-N5.json",
+  "stats": {
+    "success": 3,
+    "failed": 0,
+    "skipped": 0,
+    "alreadyTranslated": 0
+  },
+  "success": [
+    {
+      "id": "nihonez-n5-jlpt-n5-mock-test-2010-2011-8693",
+      "preview": "**Jawaban yang benar** Jawaban 2: せんしゅう benar. **Terjemahan "
+    },
+    {
+      "id": "nihonez-n5-jlpt-n5-mock-test-2010-2011-8694",
+      "preview": "**Jawaban yang benar** Jawaban 4: あと benar. **Terjemahan Soa"
+    },
+    {
+      "id": "nihonez-n5-jlpt-n5-mock-test-2010-2011-8695",
+      "preview": "**Jawaban yang benar** Jawaban 1: いって benar. **Terjemahan So"
+    }
+  ],
+  "failed": [],
+  "skipped": [],
+  "alreadyTranslated": []
+}

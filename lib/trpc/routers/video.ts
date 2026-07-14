@@ -9,6 +9,15 @@ import { users } from "@/db/schema/users";
 import { eq, and, asc, sql, inArray } from "drizzle-orm";
 import { z } from "zod";
 import { TRPCError } from "@trpc/server";
+import {
+  calculateCreditedWatchSeconds,
+  clampVideoSeconds,
+  progressPercent,
+  shouldCompleteVideo,
+  VIDEO_PROGRESS_CONFIG,
+} from "@/lib/video/monitoring";
+
+const trackingEventSchema = z.enum(["start", "play", "pause", "heartbeat", "seek", "ended"]);
 
 export const videoRouter = router({
 
@@ -186,6 +195,7 @@ export const videoRouter = router({
           content: videoComments.content,
           adminReply: videoComments.adminReply,
           adminRepliedAt: videoComments.adminRepliedAt,
+          replyUpdatedAt: videoComments.replyUpdatedAt,
           createdAt: videoComments.createdAt,
           isOwn: sql<boolean>`${videoComments.userId} = ${userId}`,
           userName: users.name,
@@ -202,6 +212,20 @@ export const videoRouter = router({
         playlist,
         group: group ?? null,
         isCompleted: progress?.isCompleted ?? false,
+        progress: progress
+          ? {
+              status: progress.status,
+              startedAt: progress.startedAt,
+              lastActivityAt: progress.lastActivityAt,
+              completedAt: progress.completedAt,
+              lastPositionSeconds: progress.lastPositionSeconds,
+              watchedSeconds: progress.watchedSeconds,
+              highestPositionSeconds: progress.highestPositionSeconds,
+              durationSeconds: progress.durationSeconds,
+              progressPercent: progress.progressPercent,
+              playCount: progress.playCount,
+            }
+          : null,
         note: note?.content ?? null,
         comments,
       };
@@ -209,24 +233,168 @@ export const videoRouter = router({
 
   // ── Mark complete ─────────────────────────────────────────────────────────
 
+  trackProgress: videoActiveProcedure
+    .input(z.object({
+      videoId: z.string().uuid(),
+      eventType: trackingEventSchema,
+      positionSeconds: z.number().min(0).max(VIDEO_PROGRESS_CONFIG.maxReasonableDurationSeconds),
+      durationSeconds: z.number().min(0).max(VIDEO_PROGRESS_CONFIG.maxReasonableDurationSeconds),
+      isVisible: z.boolean().default(true),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      const userId = ctx.user.id;
+      const now = new Date();
+      const rawPosition = clampVideoSeconds(input.positionSeconds);
+      const duration = clampVideoSeconds(input.durationSeconds);
+
+      const [video] = await ctx.db
+        .select({ id: videos.id, playlistId: videos.playlistId })
+        .from(videos)
+        .innerJoin(videoPlaylists, and(eq(videos.playlistId, videoPlaylists.id), eq(videoPlaylists.status, "published")))
+        .where(eq(videos.id, input.videoId))
+        .limit(1);
+
+      if (!video) throw new TRPCError({ code: "NOT_FOUND", message: "Video tidak ditemukan" });
+
+      const [existing] = await ctx.db
+        .select()
+        .from(videoProgress)
+        .where(and(eq(videoProgress.userId, userId), eq(videoProgress.videoId, input.videoId)))
+        .limit(1);
+
+      const previousWatched = existing?.watchedSeconds ?? 0;
+      const effectiveDuration = Math.max(duration, existing?.durationSeconds ?? 0);
+      const position = effectiveDuration > 0 ? Math.min(rawPosition, effectiveDuration) : rawPosition;
+      const credit = calculateCreditedWatchSeconds({
+        eventType: input.eventType,
+        isVisible: input.isVisible,
+        positionSeconds: position,
+        durationSeconds: effectiveDuration,
+        previousHighestPositionSeconds: existing?.highestPositionSeconds ?? existing?.lastPositionSeconds ?? 0,
+        previousWatchedSeconds: previousWatched,
+      });
+      const watchedSeconds = credit.watchedSeconds;
+      const percent = progressPercent(position, watchedSeconds, effectiveDuration);
+      const completed = Boolean(
+        existing?.isCompleted ||
+        shouldCompleteVideo({
+          eventType: input.eventType,
+          positionSeconds: position,
+          watchedSeconds,
+          durationSeconds: effectiveDuration,
+        }),
+      );
+      const completedAt = existing?.completedAt ?? (completed ? now : null);
+      const playCountIncrement = input.eventType === "play" || input.eventType === "start" ? 1 : 0;
+
+      const [progress] = await ctx.db
+        .insert(videoProgress)
+        .values({
+          userId,
+          videoId: input.videoId,
+          playlistId: video.playlistId,
+          status: completed ? "completed" : "in_progress",
+          startedAt: existing?.startedAt ?? now,
+          lastActivityAt: now,
+          isCompleted: completed,
+          completedAt,
+          lastPositionSeconds: position,
+          watchedSeconds,
+          highestPositionSeconds: credit.highestPositionSeconds,
+          durationSeconds: effectiveDuration,
+          progressPercent: completed ? 100 : percent,
+          playCount: playCountIncrement,
+          updatedAt: now,
+        })
+        .onConflictDoUpdate({
+          target: [videoProgress.userId, videoProgress.videoId],
+          set: {
+            playlistId: video.playlistId,
+            status: completed ? "completed" : "in_progress",
+            startedAt: existing?.startedAt ?? now,
+            lastActivityAt: now,
+            isCompleted: completed,
+            completedAt,
+            lastPositionSeconds: position,
+            watchedSeconds,
+            highestPositionSeconds: credit.highestPositionSeconds,
+            durationSeconds: effectiveDuration,
+            progressPercent: completed ? 100 : percent,
+            playCount: sql`${videoProgress.playCount} + ${playCountIncrement}`,
+            updatedAt: now,
+          },
+        })
+        .returning();
+
+      return { success: true, progress };
+    }),
+
   markComplete: videoActiveProcedure
     .input(z.object({ videoId: z.string().uuid(), isCompleted: z.boolean() }))
     .mutation(async ({ ctx, input }) => {
       const userId = ctx.user.id;
+      const now = new Date();
+
+      const [video] = await ctx.db
+        .select({ id: videos.id, playlistId: videos.playlistId })
+        .from(videos)
+        .innerJoin(videoPlaylists, and(eq(videos.playlistId, videoPlaylists.id), eq(videoPlaylists.status, "published")))
+        .where(eq(videos.id, input.videoId))
+        .limit(1);
+
+      if (!video) throw new TRPCError({ code: "NOT_FOUND", message: "Video tidak ditemukan" });
+
+      const [existing] = await ctx.db
+        .select()
+        .from(videoProgress)
+        .where(and(eq(videoProgress.userId, userId), eq(videoProgress.videoId, input.videoId)))
+        .limit(1);
+
+      if (input.isCompleted) {
+        const canComplete = existing && shouldCompleteVideo({
+          eventType: "ended",
+          positionSeconds: existing.lastPositionSeconds,
+          watchedSeconds: existing.watchedSeconds,
+          durationSeconds: existing.durationSeconds,
+        });
+
+        if (!canComplete) {
+          throw new TRPCError({
+            code: "BAD_REQUEST",
+            message: "Video belum memenuhi syarat selesai. Tonton materi sampai threshold terpenuhi.",
+          });
+        }
+      }
 
       await ctx.db
         .insert(videoProgress)
         .values({
           userId,
           videoId: input.videoId,
+          playlistId: video.playlistId,
+          status: input.isCompleted ? "completed" : "in_progress",
+          startedAt: existing?.startedAt ?? now,
+          lastActivityAt: now,
           isCompleted: input.isCompleted,
-          completedAt: input.isCompleted ? new Date() : null,
+          completedAt: input.isCompleted ? (existing?.completedAt ?? now) : existing?.completedAt ?? null,
+          lastPositionSeconds: existing?.lastPositionSeconds ?? 0,
+          watchedSeconds: existing?.watchedSeconds ?? 0,
+          highestPositionSeconds: existing?.highestPositionSeconds ?? existing?.lastPositionSeconds ?? 0,
+          durationSeconds: existing?.durationSeconds ?? 0,
+          progressPercent: input.isCompleted ? 100 : existing?.progressPercent ?? 0,
+          playCount: existing?.playCount ?? 0,
+          updatedAt: now,
         })
         .onConflictDoUpdate({
           target: [videoProgress.userId, videoProgress.videoId],
           set: {
+            playlistId: video.playlistId,
+            status: input.isCompleted ? "completed" : "in_progress",
+            lastActivityAt: now,
             isCompleted: input.isCompleted,
-            completedAt: input.isCompleted ? new Date() : null,
+            completedAt: input.isCompleted ? (existing?.completedAt ?? now) : existing?.completedAt ?? null,
+            progressPercent: input.isCompleted ? 100 : existing?.progressPercent ?? 0,
+            updatedAt: now,
           },
         });
 
@@ -267,7 +435,13 @@ export const videoRouter = router({
 
       const [comment] = await ctx.db
         .insert(videoComments)
-        .values({ userId, videoId: input.videoId, content: input.content })
+        .values({
+          userId,
+          videoId: input.videoId,
+          content: input.content,
+          isRead: false,
+          updatedAt: new Date(),
+        })
         .returning();
 
       return comment;

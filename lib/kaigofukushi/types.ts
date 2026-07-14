@@ -18,10 +18,11 @@ export interface KaigoQuestion {
 }
 
 export interface KaigoTryoutConfig {
-  mode: "year" | "subject" | "selection";
+  mode: "year" | "subject" | "unit" | "selection";
   title: string;
   year?: number;
   subjectId?: number;
+  unitId?: string;
   questionIds?: string[];
 }
 

@@ -2,8 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { MigiiTheoryItem } from "@/lib/jlpt/theory";
+import { trpc } from "@/lib/trpc/client";
 
 interface TheoryGamesProps {
+  level: "n1" | "n2" | "n3" | "n4" | "n5";
   unitItems: MigiiTheoryItem[];
   allTypeItems: MigiiTheoryItem[];
   currentType: "kanji" | "javi" | "grammar";
@@ -69,6 +71,7 @@ function playAudio(url?: string) {
 }
 
 export default function TheoryGames({
+  level,
   unitItems,
   allTypeItems,
   currentType,
@@ -157,7 +160,7 @@ export default function TheoryGames({
           <WritingGame unitItems={unitItems} />
         )}
         {mode === "unit-test" && (
-          <UnitTestGame unitItems={unitItems} allTypeItems={allTypeItems} currentType={currentType} onComplete={onUnitTestComplete} />
+          <UnitTestGame level={level} unit={unit} unitItems={unitItems} allTypeItems={allTypeItems} currentType={currentType} onComplete={onUnitTestComplete} />
         )}
       </main>
     </div>
@@ -345,6 +348,7 @@ function MatchWordGame({ unitItems }: { unitItems: MigiiTheoryItem[]; allTypeIte
    ========================================================================== */
 interface QuizQuestion {
   item: MigiiTheoryItem;
+  questionKind: "meaning" | "reading";
   text: string;
   options: string[];
   correct: string;
@@ -437,6 +441,7 @@ function MultipleChoiceGame({
 
       generated.push({
         item,
+        questionKind: quizType === "reading" ? "reading" : "meaning",
         text,
         options,
         correct,
@@ -908,23 +913,44 @@ function WritingGame({ unitItems }: { unitItems: MigiiTheoryItem[] }) {
    5. TES BAB (UNIT TEST GAME)
    ========================================================================== */
 function UnitTestGame({
+  level,
+  unit,
   unitItems,
   allTypeItems,
   currentType,
   onComplete,
 }: {
+  level: "n1" | "n2" | "n3" | "n4" | "n5";
+  unit: number;
   unitItems: MigiiTheoryItem[];
   allTypeItems: MigiiTheoryItem[];
   currentType: "kanji" | "javi" | "grammar";
   onComplete?: (passed: boolean) => void;
 }) {
   const [questions, setQuestions] = useState<QuizQuestion[]>([]);
+  const [attemptId, setAttemptId] = useState<string | null>(null);
   const [curIdx, setCurIdx] = useState(0);
   const [selectedOpt, setSelectedOpt] = useState<string | null>(null);
   const [score, setScore] = useState(0);
+  const [serverScore, setServerScore] = useState<number | null>(null);
+  const [answers, setAnswers] = useState<Array<{
+    itemId: string;
+    questionKind: "meaning" | "reading";
+    selectedAnswer: string | null;
+    durationSeconds: number;
+  }>>([]);
   const [timeLeft, setTimeLeft] = useState(120); // 2 menit
   const [showResult, setShowResult] = useState(false);
   const [answered, setAnswered] = useState(false);
+  const startAttempt = trpc.theory.startQuizAttempt.useMutation({
+    onSuccess: (data) => setAttemptId(data.attemptId),
+  });
+  const submitAttempt = trpc.theory.submitQuizAttempt.useMutation({
+    onSuccess: (data) => {
+      setServerScore(data.score);
+      onComplete?.("passed" in data ? data.passed : data.score >= 75);
+    },
+  });
 
   const initTest = () => {
     // Generate 10 soal acak
@@ -984,6 +1010,7 @@ function UnitTestGame({
 
       generated.push({
         item,
+        questionKind: quizType === "reading" ? "reading" : "meaning",
         text,
         options,
         correct,
@@ -992,23 +1019,38 @@ function UnitTestGame({
     }
 
     setQuestions(generated);
+    setAttemptId(null);
     setCurIdx(0);
     setSelectedOpt(null);
     setScore(0);
+    setServerScore(null);
+    setAnswers([]);
     setTimeLeft(120);
     setAnswered(false);
     setShowResult(false);
+    if (generated.length > 0) {
+      startAttempt.mutate({
+        level,
+        type: currentType,
+        unit,
+        questions: generated.map((question) => ({
+          itemId: question.item.id,
+          questionKind: question.questionKind,
+        })),
+      });
+    }
   };
 
   useEffect(() => {
     initTest();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [unitItems]);
 
   // Timer Effect
   useEffect(() => {
     if (showResult) return;
     if (timeLeft <= 0) {
-      setShowResult(true);
+      completeAttempt();
       return;
     }
 
@@ -1023,11 +1065,39 @@ function UnitTestGame({
     if (answered) return;
     setSelectedOpt(option);
     setAnswered(true);
+    const currentQuestion = questions[curIdx];
+    setAnswers((current) => [
+      ...current.filter((answer) => answer.itemId !== currentQuestion.item.id),
+      {
+        itemId: currentQuestion.item.id,
+        questionKind: currentQuestion.questionKind,
+        selectedAnswer: option,
+        durationSeconds: 0,
+      },
+    ]);
 
     if (option === questions[curIdx].correct) {
       setScore((s) => s + 1);
     }
   };
+
+  function completeAttempt() {
+    setShowResult(true);
+    if (!attemptId || submitAttempt.isPending) return;
+    submitAttempt.mutate({
+      attemptId,
+      durationSeconds: 120 - timeLeft,
+      answers: questions.map((question) => {
+        const answer = answers.find((item) => item.itemId === question.item.id);
+        return answer ?? {
+          itemId: question.item.id,
+          questionKind: question.questionKind,
+          selectedAnswer: null,
+          durationSeconds: 0,
+        };
+      }),
+    });
+  }
 
   const handleNext = () => {
     if (curIdx + 1 < questions.length) {
@@ -1035,17 +1105,9 @@ function UnitTestGame({
       setSelectedOpt(null);
       setAnswered(false);
     } else {
-      setShowResult(true);
+      completeAttempt();
     }
   };
-
-  useEffect(() => {
-    if (showResult && questions.length > 0) {
-      const passed = score / questions.length >= 0.6;
-      onComplete?.(passed);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [showResult]);
 
   if (questions.length === 0) return null;
 
@@ -1065,9 +1127,16 @@ function UnitTestGame({
           <h2 className="mt-4 text-2xl font-black text-slate-950">Tes Selesai!</h2>
           <p className="mt-2 text-sm text-slate-500">Skor Ujian:</p>
           <div className="mt-4 text-5xl font-black text-[#F97316]">
-            {score * 10} <span className="text-xl text-slate-400">/ 100</span>
+            {serverScore ?? Math.round((score / questions.length) * 100)} <span className="text-xl text-slate-400">/ 100</span>
           </div>
-          <p className="mt-2 text-xs font-bold text-slate-500">Jumlah Benar: {score} dari {questions.length}</p>
+          <p className="mt-2 text-xs font-bold text-slate-500">
+            {submitAttempt.isPending ? "Menyimpan hasil ke server..." : `Jumlah Benar: ${score} dari ${questions.length}`}
+          </p>
+          {submitAttempt.error && (
+            <p className="mt-2 max-w-md rounded-xl bg-rose-50 px-3 py-2 text-xs font-bold text-rose-600">
+              {submitAttempt.error.message}
+            </p>
+          )}
           <button
             onClick={initTest}
             className="mt-8 flex items-center gap-2 rounded-2xl bg-[#F97316] px-6 py-3 text-sm font-black text-white hover:bg-[#EA580C] transition shadow-md"
@@ -1126,6 +1195,7 @@ function UnitTestGame({
           {answered && (
             <button
               onClick={handleNext}
+              disabled={curIdx + 1 >= questions.length && !attemptId}
               className="w-full rounded-2xl bg-[#F97316] py-3.5 text-sm font-black text-white hover:bg-[#EA580C] transition shadow-md"
             >
               {curIdx + 1 < questions.length ? "Lanjut Ujian" : "Lihat Nilai"}

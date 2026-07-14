@@ -1,0 +1,172 @@
+{
+  "checked": 120,
+  "ok": 88,
+  "issues": {
+    "empty": [],
+    "englishLeftover": [],
+    "possiblyTruncated": [],
+    "formattingMismatch": [
+      {
+        "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10431",
+        "originalHeadings": 1,
+        "translatedHeadings": 5
+      },
+      {
+        "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10432",
+        "originalHeadings": 1,
+        "translatedHeadings": 5
+      },
+      {
+        "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10433",
+        "originalHeadings": 1,
+        "translatedHeadings": 5
+      },
+      {
+        "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10434",
+        "originalHeadings": 1,
+        "translatedHeadings": 5
+      },
+      {
+        "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10435",
+        "originalHeadings": 1,
+        "translatedHeadings": 5
+      },
+      {
+        "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10436",
+        "originalHeadings": 1,
+        "translatedHeadings": 5
+      },
+      {
+        "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10437",
+        "originalHeadings": 1,
+        "translatedHeadings": 5
+      },
+      {
+        "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10438",
+        "originalHeadings": 1,
+        "translatedHeadings": 5
+      },
+      {
+        "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10439",
+        "originalHeadings": 1,
+        "translatedHeadings": 5
+      },
+      {
+        "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10440",
+        "originalHeadings": 1,
+        "translatedHeadings": 5
+      },
+      {
+        "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10441",
+        "originalHeadings": 1,
+        "translatedHeadings": 6
+      },
+      {
+        "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10442",
+        "originalHeadings": 1,
+        "translatedHeadings": 6
+      },
+      {
+        "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10443",
+        "originalHeadings": 1,
+        "translatedHeadings": 5
+      },
+      {
+        "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10444",
+        "originalHeadings": 1,
+        "translatedHeadings": 5
+      },
+      {
+        "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10445",
+        "originalHeadings": 1,
+        "translatedHeadings": 5
+      },
+      {
+        "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10446",
+        "originalHeadings": 1,
+        "translatedHeadings": 5
+      },
+      {
+        "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10447",
+        "originalHeadings": 1,
+        "translatedHeadings": 5
+      },
+      {
+        "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10448",
+        "originalHeadings": 1,
+        "translatedHeadings": 5
+      },
+      {
+        "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10449",
+        "originalHeadings": 1,
+        "translatedHeadings": 5
+      },
+      {
+        "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10450",
+        "originalHeadings": 1,
+        "translatedHeadings": 5
+      },
+      {
+        "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10451",
+        "originalHeadings": 1,
+        "translatedHeadings": 5
+      },
+      {
+        "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10452",
+        "originalHeadings": 1,
+        "translatedHeadings": 5
+      },
+      {
+        "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10453",
+        "originalHeadings": 2,
+        "translatedHeadings": 6
+      },
+      {
+        "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10454",
+        "originalHeadings": 2,
+        "translatedHeadings": 6
+      },
+      {
+        "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10455",
+        "originalHeadings": 2,
+        "translatedHeadings": 6
+      },
+      {
+        "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10456",
+        "originalHeadings": 1,
+        "translatedHeadings": 5
+      },
+      {
+        "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10457",
+        "originalHeadings": 2,
+        "translatedHeadings": 6
+      },
+      {
+        "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10458",
+        "originalHeadings": 1,
+        "translatedHeadings": 7
+      },
+      {
+        "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10459",
+        "originalHeadings": 1,
+        "translatedHeadings": 9
+      },
+      {
+        "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10460",
+        "originalHeadings": 1,
+        "translatedHeadings": 6
+      },
+      {
+        "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10461",
+        "originalHeadings": 1,
+        "translatedHeadings": 6
+      },
+      {
+        "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10462",
+        "originalHeadings": 1,
+        "translatedHeadings": 7
+      }
+    ],
+    "missingJapanese": []
+  }
+}

@@ -1,7 +1,7 @@
-import { router, publicProcedure, activeProcedure, protectedProcedure, mogiActiveProcedure } from "../trpc";
+import { router, publicProcedure, mogiActiveProcedure } from "../trpc";
 import { mogiExams } from "@/db/schema/mogi_exams";
 import { mogiSections } from "@/db/schema/mogi_sections";
-import { mogiQuestions } from "@/db/schema/mogi_questions";
+import { mogiQuestions, type MogiOption } from "@/db/schema/mogi_questions";
 import { mogiSessions } from "@/db/schema/mogi_sessions";
 import { mogiUserAnswers } from "@/db/schema/mogi_user_answers";
 import { eq, and, asc, desc, count } from "drizzle-orm";
@@ -15,7 +15,7 @@ export const mogiRouter = router({
     return ctx.db
       .select()
       .from(mogiExams)
-      .where(eq(mogiExams.isActive, true))
+      .where(and(eq(mogiExams.isActive, true), eq(mogiExams.isArchived, false)))
       .orderBy(asc(mogiExams.createdAt));
   }),
 
@@ -26,7 +26,7 @@ export const mogiRouter = router({
       const exam = await ctx.db
         .select()
         .from(mogiExams)
-        .where(eq(mogiExams.id, input.examId))
+        .where(and(eq(mogiExams.id, input.examId), eq(mogiExams.isActive, true), eq(mogiExams.isArchived, false)))
         .limit(1);
 
       if (!exam[0]) throw new TRPCError({ code: "NOT_FOUND", message: "Exam tidak ditemukan" });
@@ -60,13 +60,13 @@ export const mogiRouter = router({
           updatedAt: mogiQuestions.updatedAt,
         })
         .from(mogiQuestions)
-        .where(eq(mogiQuestions.examId, input.examId))
+        .where(and(eq(mogiQuestions.examId, input.examId), eq(mogiQuestions.isArchived, false)))
         .orderBy(asc(mogiQuestions.number));
 
       return result.map((q) => {
         // Strip verdict, explanation_ja, and explanation_id from options
         const sanitizedOptions = Array.isArray(q.options)
-          ? q.options.map((opt: any) => ({
+          ? q.options.map((opt: MogiOption) => ({
               no: opt.no,
               text_ja: opt.text_ja,
             }))
@@ -105,7 +105,7 @@ export const mogiRouter = router({
     const [exam] = await ctx.db
       .select({ id: mogiExams.id })
       .from(mogiExams)
-      .where(eq(mogiExams.isActive, true))
+        .where(and(eq(mogiExams.isActive, true), eq(mogiExams.isArchived, false)))
       .limit(1);
     if (!exam) return [];
 
@@ -118,7 +118,7 @@ export const mogiRouter = router({
       ctx.db
         .select({ sectionId: mogiQuestions.sectionId, total: count() })
         .from(mogiQuestions)
-        .where(eq(mogiQuestions.examId, exam.id))
+        .where(and(eq(mogiQuestions.examId, exam.id), eq(mogiQuestions.isArchived, false)))
         .groupBy(mogiQuestions.sectionId),
     ]);
 
@@ -207,7 +207,7 @@ export const mogiRouter = router({
       const exam = await ctx.db
         .select({ totalQuestions: mogiExams.totalQuestions })
         .from(mogiExams)
-        .where(eq(mogiExams.id, input.examId))
+        .where(and(eq(mogiExams.id, input.examId), eq(mogiExams.isActive, true), eq(mogiExams.isArchived, false)))
         .limit(1);
 
       if (!exam[0]) throw new TRPCError({ code: "NOT_FOUND", message: "Exam tidak ditemukan" });
@@ -258,7 +258,7 @@ export const mogiRouter = router({
         const [question] = await tx
           .select({ answer: mogiQuestions.answer })
           .from(mogiQuestions)
-          .where(eq(mogiQuestions.id, input.questionId))
+          .where(and(eq(mogiQuestions.id, input.questionId), eq(mogiQuestions.isArchived, false)))
           .limit(1);
 
         if (!question) throw new TRPCError({ code: "NOT_FOUND", message: "Soal tidak ditemukan" });

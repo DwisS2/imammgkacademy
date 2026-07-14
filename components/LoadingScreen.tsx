@@ -17,7 +17,7 @@ export default function LoadingScreen({ message = "Halo" }: LoadingScreenProps) 
 
         <div className="relative mb-10 h-52 w-72 sm:h-60 sm:w-80" aria-hidden="true">
           <img
-            src="/loading.webp"
+            src="/images/loading.webp"
             alt=""
             className="loading-mascot-bounce h-full w-full object-contain"
             draggable={false}

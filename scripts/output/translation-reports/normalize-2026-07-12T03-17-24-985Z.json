@@ -1,0 +1,36 @@
+{
+  "level": "N5",
+  "dryRun": true,
+  "normalized": 99,
+  "alreadyOk": 0,
+  "skippedHtml": 24,
+  "failed": 0,
+  "examples": [
+    {
+      "id": "nihonez-n5-jlpt-n5-mock-test-2010-2011-8693",
+      "before": "**Jawaban yang benar** Jawaban 2: せんしゅう benar. **Terjemahan Soal** 「先週 デパートに かいものに いきました。」 → \"Minggu lalu saya pergi belanja ke department store.\" **Pembahasan** Kanji **先週** dibaca **せんしゅう**, artinya *minggu lalu*. Ini adalah cara baca dan makna yang tepat untuk konteks kalimat ini. **Pilihan Lain** 1. せんしゅ — Kekurangan bunyi panjang う. 3. ぜんしゅ — 先 dibaca せん, bukan ぜん. 4. ぜんしゅう — Bunyi awal salah; 先 = せん.",
+      "after": "## Jawaban yang benar\n\n Jawaban 2: せんしゅう benar.\n\n## Terjemahan Soal\n\n 「先週 デパートに かいものに いきました。」 → \"Minggu lalu saya pergi belanja ke department store.\"\n\n## Pembahasan\n\n Kanji **先週** dibaca **せんしゅう**, artinya *minggu lalu*. Ini adalah cara baca dan makna yang tepat untuk konteks kalimat ini.\n\n## Pilihan Lain\n\n1. せんしゅ — Kekurangan bunyi panjang う. 3. ぜんしゅ — 先 dibaca せん, bukan ぜん. 4. ぜんしゅう — Bunyi awal salah; 先 = せん."
+    },
+    {
+      "id": "nihonez-n5-jlpt-n5-mock-test-2010-2011-8694",
+      "before": "**Jawaban yang benar** Jawaban 4: あと benar. **Terjemahan Soal** 「ごはんの 後で さんぽ します。」 → \"Saya jalan-jalan setelah makan.\" **Pembahasan** Kanji **後** dibaca **あと** ketika mengacu pada *waktu*, artinya \"setelah.\" **Pilihan Lain** 1. つぎ — Artinya \"berikutnya,\" bukan cara baca 後. 2. うしろ — Artinya \"di belakang\" (posisi/tempat). 3. まえ — Artinya \"sebelum/di depan.\"",
+      "after": "## Jawaban yang benar\n\n Jawaban 4: あと benar.\n\n## Terjemahan Soal\n\n 「ごはんの 後で さんぽ します。」 → \"Saya jalan-jalan setelah makan.\"\n\n## Pembahasan\n\n Kanji **後** dibaca **あと** ketika mengacu pada *waktu*, artinya \"setelah.\"\n\n## Pilihan Lain\n\n1. つぎ — Artinya \"berikutnya,\" bukan cara baca 後. 2. うしろ — Artinya \"di belakang\" (posisi/tempat). 3. まえ — Artinya \"sebelum/di depan.\""
+    },
+    {
+      "id": "nihonez-n5-jlpt-n5-mock-test-2010-2011-8695",
+      "before": "**Jawaban yang benar** Jawaban 1: いって benar. **Terjemahan Soal** 「もう いちど 言って ください。」 → \"Tolong katakan sekali lagi.\" **Pembahasan** Kata kerja **言う（いう）** berubah menjadi **言って（いって）** dalam bentuk て. Artinya \"mengatakan\" atau \"memberitahu.\" **Pilihan Lain** 2. きって — Berasal dari 切る (memotong). 3. まって — Berasal dari 待つ (menunggu). 4. たって — Berasal dari 立つ (berdiri).",
+      "after": "## Jawaban yang benar\n\n Jawaban 1: いって benar.\n\n## Terjemahan Soal\n\n 「もう いちど 言って ください。」 → \"Tolong katakan sekali lagi.\"\n\n## Pembahasan\n\n Kata kerja **言う（いう）** berubah menjadi **言って（いって）** dalam bentuk て. Artinya \"mengatakan\" atau \"memberitahu.\"\n\n## Pilihan Lain\n\n2. きって — Berasal dari 切る (memotong). 3. まって — Berasal dari 待つ (menunggu). 4. たって — Berasal dari 立つ (berdiri)."
+    },
+    {
+      "id": "nihonez-n5-jlpt-n5-mock-test-2010-2011-8696",
+      "before": "**Jawaban yang Benar** Jawaban 2: やま benar. **Terjemahan Soal** 「ちかくに 山が あります。」 → \"Ada gunung di dekat sini.\" **Pembahasan** Kanji **山** dibaca **やま**, artinya \"gunung.\" **Pilihan Lain** 1. かわ — artinya \"sungai.\" 3. いけ — artinya \"kolam.\" 4. うみ — artinya \"laut.\"",
+      "after": "## Jawaban yang Benar\n\n Jawaban 2: やま benar.\n\n## Terjemahan Soal\n\n 「ちかくに 山が あります。」 → \"Ada gunung di dekat sini.\"\n\n## Pembahasan\n\n Kanji **山** dibaca **やま**, artinya \"gunung.\"\n\n## Pilihan Lain\n\n1. かわ — artinya \"sungai.\"\n3. いけ — artinya \"kolam.\"\n4. うみ — artinya \"laut.\""
+    },
+    {
+      "id": "nihonez-n5-jlpt-n5-mock-test-2010-2011-8697",
+      "before": "**Jawaban yang Benar** Jawaban 2: おおい benar. **Terjemahan Soal** 「この ホテルは へやが 多いです。」 → \"Hotel ini punya banyak kamar.\" **Pembahasan** Kanji **多い** dibaca **おおい**, artinya \"banyak.\" **Pilihan Lain** 1. すくない — artinya \"sedikit.\" 3. せまい — artinya \"sempit.\" 4. ひろい — artinya \"luas.\"",
+      "after": "## Jawaban yang Benar\n\n Jawaban 2: おおい benar.\n\n## Terjemahan Soal\n\n 「この ホテルは へやが 多いです。」 → \"Hotel ini punya banyak kamar.\"\n\n## Pembahasan\n\n Kanji **多い** dibaca **おおい**, artinya \"banyak.\"\n\n## Pilihan Lain\n\n1. すくない — artinya \"sedikit.\"\n3. せまい — artinya \"sempit.\"\n4. ひろい — artinya \"luas.\""
+    }
+  ],
+  "failedLog": []
+}

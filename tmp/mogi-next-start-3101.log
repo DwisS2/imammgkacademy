@@ -1,0 +1,8 @@
+
+> kursus_jepang@0.1.0 start
+> next start --hostname localhost --port 3101
+
+▲ Next.js 16.2.6
+- Local:         http://localhost:3101
+- Network:       http://localhost:3101
+✓ Ready in 368ms

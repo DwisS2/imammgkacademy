@@ -1,14 +1,235 @@
 "use client";
 
-import { use, useState, useRef, useEffect } from "react";
+import { use, useState, useRef, useEffect, useCallback } from "react";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { trpc } from "@/lib/trpc/client";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { VIDEO_PROGRESS_CONFIG } from "@/lib/video/monitoring";
 
 type SideTab = "notes" | "comments" | "pdf";
+
+type YouTubePlayer = {
+  getCurrentTime: () => number;
+  getDuration: () => number;
+  getPlayerState?: () => number;
+  seekTo: (seconds: number, allowSeekAhead: boolean) => void;
+  destroy?: () => void;
+};
+
+type YouTubePlayerEvent = {
+  data: number;
+  target: YouTubePlayer;
+};
+
+type YouTubeApi = {
+  Player: new (
+    elementId: string,
+    options: {
+      videoId: string;
+      playerVars: Record<string, number>;
+      events: {
+        onReady: (event: YouTubePlayerEvent) => void;
+        onStateChange: (event: YouTubePlayerEvent) => void;
+      };
+    },
+  ) => YouTubePlayer;
+  PlayerState: {
+    PLAYING: number;
+    PAUSED: number;
+    ENDED: number;
+  };
+};
+
+declare global {
+  interface Window {
+    YT?: YouTubeApi;
+    onYouTubeIframeAPIReady?: () => void;
+    __KAIGO_YOUTUBE_API_TIMEOUT_MS?: number;
+  }
+}
+
+function VideoTracker({
+  videoId,
+  youtubeId,
+  title,
+  initialPositionSeconds,
+  isCompleted,
+}: {
+  videoId: string;
+  youtubeId: string;
+  title: string;
+  initialPositionSeconds: number;
+  isCompleted: boolean;
+}) {
+  const playerRef = useRef<YouTubePlayer | null>(null);
+  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const lastSentPositionRef = useRef(0);
+  const mutation = trpc.video.trackProgress.useMutation();
+  const mutateRef = useRef(mutation.mutate);
+  const [playerError, setPlayerError] = useState<string | null>(null);
+  const [retryKey, setRetryKey] = useState(0);
+
+  useEffect(() => {
+    mutateRef.current = mutation.mutate;
+  }, [mutation.mutate]);
+
+  const stopHeartbeat = useCallback(() => {
+    if (intervalRef.current) {
+      clearInterval(intervalRef.current);
+      intervalRef.current = null;
+    }
+  }, []);
+
+  const sendProgress = useCallback((eventType: "start" | "play" | "pause" | "heartbeat" | "seek" | "ended") => {
+    const player = playerRef.current;
+    if (!player?.getCurrentTime) return;
+
+    const positionSeconds = Math.max(0, Number(player.getCurrentTime()) || 0);
+    const durationSeconds = Math.max(0, Number(player.getDuration?.()) || 0);
+    const previousPosition = lastSentPositionRef.current;
+    const jumped = Math.abs(positionSeconds - previousPosition) > VIDEO_PROGRESS_CONFIG.maxCreditedHeartbeatSeconds;
+    lastSentPositionRef.current = positionSeconds;
+
+    const effectiveEventType = eventType !== "start" && jumped ? "seek" : eventType;
+
+    mutateRef.current({
+      videoId,
+      eventType: effectiveEventType,
+      positionSeconds,
+      durationSeconds,
+      isVisible: document.visibilityState === "visible",
+    });
+  }, [videoId]);
+
+  const startHeartbeat = useCallback(() => {
+    stopHeartbeat();
+    intervalRef.current = setInterval(
+      () => sendProgress("heartbeat"),
+      VIDEO_PROGRESS_CONFIG.heartbeatSeconds * 1000,
+    );
+  }, [sendProgress, stopHeartbeat]);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    function ensureYoutubeApi() {
+      if (window.YT?.Player) return Promise.resolve();
+      return new Promise<void>((resolve, reject) => {
+        const timeoutMs = window.__KAIGO_YOUTUBE_API_TIMEOUT_MS ?? VIDEO_PROGRESS_CONFIG.youtubeApiTimeoutMs;
+        const timeout = window.setTimeout(() => {
+          reject(new Error("YouTube API timed out"));
+        }, timeoutMs);
+        const previousReady = window.onYouTubeIframeAPIReady;
+        window.onYouTubeIframeAPIReady = () => {
+          window.clearTimeout(timeout);
+          previousReady?.();
+          resolve();
+        };
+        if (!document.querySelector("script[src='https://www.youtube.com/iframe_api']")) {
+          const script = document.createElement("script");
+          script.src = "https://www.youtube.com/iframe_api";
+          script.onerror = () => {
+            window.clearTimeout(timeout);
+            reject(new Error("YouTube API failed to load"));
+          };
+          document.body.appendChild(script);
+        }
+      });
+    }
+
+    ensureYoutubeApi().then(() => {
+      if (cancelled || !window.YT?.Player) return;
+      const youtubeApi = window.YT;
+      playerRef.current = new youtubeApi.Player(`youtube-player-${videoId}`, {
+        videoId: youtubeId,
+        playerVars: { rel: 0, modestbranding: 1, enablejsapi: 1 },
+        events: {
+          onReady: (event: YouTubePlayerEvent) => {
+            if (!isCompleted && initialPositionSeconds > 5) {
+              event.target.seekTo(initialPositionSeconds, true);
+              lastSentPositionRef.current = initialPositionSeconds;
+            }
+            sendProgress("start");
+          },
+          onStateChange: (event: YouTubePlayerEvent) => {
+            if (event.data === youtubeApi.PlayerState.PLAYING) {
+              sendProgress("play");
+              startHeartbeat();
+            }
+            if (event.data === youtubeApi.PlayerState.PAUSED) {
+              sendProgress("pause");
+              stopHeartbeat();
+            }
+            if (event.data === youtubeApi.PlayerState.ENDED) {
+              sendProgress("ended");
+              stopHeartbeat();
+            }
+          },
+        },
+      });
+    }).catch(() => {
+      if (!cancelled) setPlayerError("Pemutar video gagal dimuat. Periksa koneksi lalu coba lagi.");
+    });
+
+    function handlePageHide() {
+      stopHeartbeat();
+      sendProgress("pause");
+    }
+
+    function handleVisibilityChange() {
+      if (document.visibilityState === "hidden") {
+        stopHeartbeat();
+        sendProgress("pause");
+        return;
+      }
+      if (playerRef.current?.getPlayerState?.() === window.YT?.PlayerState.PLAYING) {
+        sendProgress("play");
+        startHeartbeat();
+      }
+    }
+
+    window.addEventListener("pagehide", handlePageHide);
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    return () => {
+      cancelled = true;
+      window.removeEventListener("pagehide", handlePageHide);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      stopHeartbeat();
+      sendProgress("pause");
+      playerRef.current?.destroy?.();
+    };
+  }, [initialPositionSeconds, isCompleted, retryKey, sendProgress, startHeartbeat, stopHeartbeat, videoId, youtubeId]);
+
+  if (playerError) {
+    return (
+      <div
+        className="aspect-video w-full bg-[#0c1827] rounded-2xl overflow-hidden shadow-[0_20px_60px_rgba(12,24,39,0.25)] flex flex-col items-center justify-center gap-4 px-6 text-center"
+        data-testid="youtube-player-error"
+      >
+        <p className="text-sm font-bold text-white">{playerError}</p>
+        <button
+          type="button"
+          onClick={() => {
+            setPlayerError(null);
+            setRetryKey((value) => value + 1);
+          }}
+          className="rounded-xl bg-white px-4 py-2 text-xs font-black uppercase tracking-wider text-slate-900 hover:bg-slate-100 transition-colors"
+        >
+          Coba lagi
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <div className="aspect-video w-full bg-[#0c1827] rounded-2xl overflow-hidden shadow-[0_20px_60px_rgba(12,24,39,0.25)]" data-testid="youtube-player-shell">
+      <div id={`youtube-player-${videoId}`} title={title} className="h-full w-full" />
+    </div>
+  );
+}
 
 export default function VideoPlayerPage({ params }: { params: Promise<{ groupId: string; playlistId: string; videoId: string }> }) {
   const { groupId, playlistId, videoId } = use(params);
@@ -33,17 +254,9 @@ export default function VideoPlayerPage({ params }: { params: Promise<{ groupId:
   const commentsEndRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (video?.note !== undefined) setNoteText(video.note ?? "");
   }, [video?.note]);
-
-  const markCompleteMutation = trpc.video.markComplete.useMutation({
-    onSuccess: () => {
-      utils.video.getVideo.invalidate({ videoId });
-      utils.video.getPlaylist.invalidate({ playlistId });
-      utils.video.listPlaylists.invalidate();
-      utils.video.listGroups.invalidate();
-    },
-  });
 
   const saveNoteMutation = trpc.video.saveNote.useMutation({
     onSuccess: () => {
@@ -166,15 +379,13 @@ export default function VideoPlayerPage({ params }: { params: Promise<{ groupId:
             <div className="space-y-4">
 
               {/* Player */}
-              <div className="aspect-video w-full bg-[#0c1827] rounded-2xl overflow-hidden shadow-[0_20px_60px_rgba(12,24,39,0.25)]">
-                <iframe
-                  src={`https://www.youtube.com/embed/${video.youtubeId}?rel=0&modestbranding=1`}
-                  title={video.title}
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowFullScreen
-                  className="w-full h-full"
-                />
-              </div>
+              <VideoTracker
+                videoId={videoId}
+                youtubeId={video.youtubeId}
+                title={video.title}
+                initialPositionSeconds={video.progress?.lastPositionSeconds ?? 0}
+                isCompleted={video.isCompleted}
+              />
 
               {/* Video info card */}
               <div className="bg-white rounded-3xl border border-orange-100/30 p-5 shadow-[0_12px_40px_rgba(249,115,22,0.02)]">
@@ -199,12 +410,10 @@ export default function VideoPlayerPage({ params }: { params: Promise<{ groupId:
                     </div>
                   </div>
 
-                  <button
-                    onClick={() => markCompleteMutation.mutate({ videoId, isCompleted: !video.isCompleted })}
-                    disabled={markCompleteMutation.isPending}
-                    className={`w-full sm:w-auto shrink-0 flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition-all duration-200 cursor-pointer active:scale-95 ${video.isCompleted
-                        ? "bg-green-50 text-green-700 border border-green-200 hover:bg-green-100"
-                        : "bg-[#F97316] text-white hover:bg-[#EA580C] shadow-[0_4px_14px_rgba(249,115,22,0.35)] hover:shadow-[0_6px_20px_rgba(249,115,22,0.4)] hover:-translate-y-0.5"
+                  <div
+                    className={`w-full sm:w-auto shrink-0 flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider ${video.isCompleted
+                        ? "bg-green-50 text-green-700 border border-green-200"
+                        : "bg-orange-50 text-[#C2410C] border border-orange-100"
                       }`}
                   >
                     {video.isCompleted ? (
@@ -219,10 +428,10 @@ export default function VideoPlayerPage({ params }: { params: Promise<{ groupId:
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="h-3.5 w-3.5">
                           <circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" />
                         </svg>
-                        Tandai Selesai
+                        {video.progress?.progressPercent ?? 0}% ditonton
                       </>
                     )}
-                  </button>
+                  </div>
                 </div>
               </div>
             </div>

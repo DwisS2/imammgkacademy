@@ -43,20 +43,20 @@ async function openFirstQuestionPembahasanTab(page: Page) {
   const firstEditBtn = page.getByRole("button", { name: "Edit" }).first();
   await expect(firstEditBtn).toBeVisible({ timeout: 15_000 });
 
-  // Grab question ID for later verification
   const firstRow = page.locator("tbody tr").first();
-  const questionId = await firstRow.locator("td").first().locator(".font-extrabold").textContent();
+  const questionLabel = await firstRow.locator("input[type='checkbox']").first().getAttribute("aria-label");
+  const questionId = questionLabel?.replace(/^Pilih soal\s+/i, "").trim() ?? "";
 
-  await firstEditBtn.click();
+  await firstRow.getByRole("button", { name: "Edit" }).click();
 
   // Wait for the modal/form to open
-  await expect(page.getByRole("button", { name: /Simpan Perubahan Soal/i })).toBeVisible({ timeout: 10_000 });
+  await expect(page.getByRole("button", { name: /Simpan Perubahan/i })).toBeVisible({ timeout: 10_000 });
 
   // Click Tab 3: Pembahasan Soal
   const pembahasanTab = page.getByRole("button", { name: /Pembahasan Soal/i });
   await pembahasanTab.click();
 
-  return questionId?.trim() ?? "";
+  return questionId;
 }
 
 // ─── Tests ───────────────────────────────────────────────────────────────────
@@ -203,14 +203,14 @@ test.describe("PembahasanEditor — verifikasi DB via tRPC setelah simpan", () =
     await suppressLoadingOverlay(page);
     await expect(page.getByRole("button", { name: "Edit" }).first()).toBeVisible({ timeout: 15_000 });
 
-    // Grab the first question's ID from the table
     const firstRow = page.locator("tbody tr").first();
-    const questionId = (await firstRow.locator("td").first().locator(".font-extrabold").textContent())?.trim();
+    const questionLabel = await firstRow.locator("input[type='checkbox']").first().getAttribute("aria-label");
+    const questionId = questionLabel?.replace(/^Pilih soal\s+/i, "").trim();
     expect(questionId).toBeTruthy();
 
     // Edit via structured form
-    await page.getByRole("button", { name: "Edit" }).first().click();
-    await expect(page.getByRole("button", { name: /Simpan Perubahan Soal/i })).toBeVisible();
+    await firstRow.getByRole("button", { name: "Edit" }).click();
+    await expect(page.getByRole("button", { name: /Simpan Perubahan/i })).toBeVisible();
     await page.getByRole("button", { name: /Pembahasan Soal/i }).click();
 
     const uniqueMarker = `api-verify-e2e-${Date.now()}`;

@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import aboutPoster from "@/public/images/about.webp";
 
 export const metadata: Metadata = {
   title: "Tentang Kami | imammgkacademy.com",
@@ -11,37 +13,20 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen bg-white text-[#172033]">
+    <div className="min-h-screen bg-[#fffaf5] flex flex-col text-slate-900">
       <Navbar />
 
-      <main className="overflow-hidden">
-        {/* ── HERO IMAGE ── */}
-        <section className="pt-[72px]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/hero_about.webp"
-            alt="Belajar Kaigofukushi Tanpa Takut Kanji - IMAMMGK Academy"
-            className="block h-auto w-full"
+      <main className="flex-grow flex items-center justify-center px-4 pt-28 pb-16 sm:px-6 lg:px-8">
+        <div className="w-full max-w-[1200px] mx-auto flex justify-center">
+          <Image
+            src={aboutPoster}
+            alt="Poster Resmi KaigoLearn - Media branding dan penjelasan singkat program kursus bahasa Jepang JLPT dan Kaigofukushi di imammgkacademy.com"
+            placeholder="blur"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 1200px"
+            className="w-full h-auto rounded-2xl shadow-lg object-contain"
+            loading="lazy"
           />
-        </section>
-
-        {/* ── VISI SECTION ── */}
-        <section className="bg-white">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/visi.webp"
-            alt="Belajar Kaigofukushi Lebih Mudah, Belajar Tanpa Takut Kanji, Dibuat Oleh Praktisi - IMAMMGK Academy"
-            className="block h-auto w-full"
-          />
-        </section>
-
-        {/* ── BRAND FOOTER STRIP ── */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/imam_about.webp"
-          alt="IMAMMGK Academy - Singkat, Jelas, Lulus"
-          className="block h-auto w-full"
-        />
+        </div>
       </main>
 
       <WhatsAppButton />
@@ -49,3 +34,4 @@ export default function AboutPage() {
     </div>
   );
 }
+

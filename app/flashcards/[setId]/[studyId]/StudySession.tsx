@@ -147,7 +147,7 @@ function CompletionScreen({ total, setTitle, onRestart, backHref }: { total: num
   );
 }
 
-export default function StudySession({ setId, setTitle, cards, backHref }: StudySessionProps) {
+export default function StudySession({ setTitle, cards, backHref }: StudySessionProps) {
   const [settings, setSettings] = useState<Settings>({ frontFace: "term", trackProgress: false, showHint: false, autoPlayAudio: false, autoplaySpeed: 0 });
   const [isShuffled, setIsShuffled] = useState(false);
   const [deckOrder, setDeckOrder] = useState<number[]>([]);
@@ -177,7 +177,6 @@ export default function StudySession({ setId, setTitle, cards, backHref }: Study
   const isComplete = settings.trackProgress && deck.length > 0 && cardSequence.length === 0;
 
   useEffect(() => { cardSeqLenRef.current = cardSequence.length; }, [cardSequence.length]);
-  useEffect(() => { setPos((p) => Math.min(p, Math.max(0, cardSequence.length - 1))); }, [cardSequence.length]);
 
   useEffect(() => {
     if (!currentCard) return;
@@ -207,6 +206,25 @@ export default function StudySession({ setId, setTitle, cards, backHref }: Study
     });
   }, [settings.autoPlayAudio, currentCard]);
 
+  const toggleShuffle = useCallback(() => {
+    setIsShuffled((v) => { if (!v) setDeckOrder(shuffleArray(cards)); setPos(0); setIsFlipped(false); return !v; });
+  }, [cards]);
+
+  const markKnow = useCallback(() => {
+    if (!currentCard) return;
+    setKnownIds((s) => new Set([...s, currentCard.id]));
+    setFeedback("know");
+    if (feedbackTimerRef.current) clearTimeout(feedbackTimerRef.current);
+    feedbackTimerRef.current = setTimeout(() => { setFeedback(null); goNext(); }, 400);
+  }, [currentCard, goNext]);
+
+  const markStillLearning = useCallback(() => {
+    if (!currentCard) return;
+    setFeedback("still-learning");
+    if (feedbackTimerRef.current) clearTimeout(feedbackTimerRef.current);
+    feedbackTimerRef.current = setTimeout(() => { setFeedback(null); goNext(); }, 400);
+  }, [currentCard, goNext]);
+
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       if (showOptions) return;
@@ -226,7 +244,7 @@ export default function StudySession({ setId, setTitle, cards, backHref }: Study
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [showOptions, flipCard, goNext, goPrev, settings.trackProgress, isFlipped]);
+  }, [showOptions, flipCard, goNext, goPrev, settings.trackProgress, isFlipped, markKnow, markStillLearning, toggleShuffle]);
 
   useEffect(() => {
     if (!autoplayActive || settings.autoplaySpeed === 0) return;
@@ -241,22 +259,6 @@ export default function StudySession({ setId, setTitle, cards, backHref }: Study
     return () => clearInterval(timer);
   }, [autoplayActive, settings.autoplaySpeed]);
 
-  function toggleShuffle() {
-    setIsShuffled((v) => { if (!v) setDeckOrder(shuffleArray(cards)); setPos(0); setIsFlipped(false); return !v; });
-  }
-  function markKnow() {
-    if (!currentCard) return;
-    setKnownIds((s) => new Set([...s, currentCard.id]));
-    setFeedback("know");
-    if (feedbackTimerRef.current) clearTimeout(feedbackTimerRef.current);
-    feedbackTimerRef.current = setTimeout(() => { setFeedback(null); goNext(); }, 400);
-  }
-  function markStillLearning() {
-    if (!currentCard) return;
-    setFeedback("still-learning");
-    if (feedbackTimerRef.current) clearTimeout(feedbackTimerRef.current);
-    feedbackTimerRef.current = setTimeout(() => { setFeedback(null); goNext(); }, 400);
-  }
   function restartSession() {
     setKnownIds(new Set()); setPos(0); setIsFlipped(false); setFeedback(null); setHintVisible(false);
   }

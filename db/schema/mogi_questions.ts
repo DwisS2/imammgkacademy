@@ -1,4 +1,4 @@
-import { pgTable, text, integer, jsonb, timestamp, uuid, unique } from "drizzle-orm/pg-core";
+import { pgTable, text, integer, jsonb, timestamp, uuid, unique, boolean } from "drizzle-orm/pg-core";
 import { mogiExams } from "./mogi_exams";
 import { mogiSections } from "./mogi_sections";
 
@@ -35,6 +35,9 @@ export const mogiQuestions = pgTable("mogi_questions", {
   answer: integer("answer").notNull(), // correct option number 1-5
   answerCircle: text("answer_circle").notNull().default(""),
   explanation: jsonb("explanation").$type<MogiExplanation>().notNull(),
+  isArchived: boolean("is_archived").default(false).notNull(),
+  archivedAt: timestamp("archived_at"),
+  archivedBy: uuid("archived_by"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at"),
 }, (t) => [

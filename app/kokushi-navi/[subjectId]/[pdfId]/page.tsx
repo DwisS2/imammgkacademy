@@ -21,6 +21,11 @@ const KokushiPdfViewer = dynamic(() => import("@/components/KokushiPdfViewer"), 
   ),
 });
 
+type SessionUserAccess = {
+  role?: string | null;
+  allowedMenus?: string[];
+};
+
 export default function KokushiPdfViewerPage({
   params,
 }: {
@@ -35,12 +40,17 @@ export default function KokushiPdfViewerPage({
     if (status === "unauthenticated") router.replace("/login");
   }, [status, router]);
 
-  const allowedMenus: string[] = (session?.user as any)?.allowedMenus ?? [];
-  const role = (session?.user as any)?.role;
+  const sessionUser = session?.user as SessionUserAccess | undefined;
+  const allowedMenus: string[] = sessionUser?.allowedMenus ?? [];
+  const role = sessionUser?.role;
   const hasAccess = role === "admin" || allowedMenus.includes("kokushi-navi");
 
   const { data: subjectData, isLoading: subjectLoading } = trpc.kokushi.getSubject.useQuery(
     { subjectId },
+    { enabled: status === "authenticated" && hasAccess }
+  );
+  const { data: progress } = trpc.kokushi.getProgress.useQuery(
+    { pdfId },
     { enabled: status === "authenticated" && hasAccess }
   );
 
@@ -249,6 +259,10 @@ export default function KokushiPdfViewerPage({
             <KokushiPdfViewer
               fileUrl={`/api/kokushi-navi/pdf/${pdfId}`}
               title={pdf.title}
+              pdfId={pdfId}
+              initialPage={progress?.lastPage ?? 1}
+              initialProgressPercent={progress?.progressPercent ?? 0}
+              initialCompletedAt={progress?.completedAt ?? null}
             />
           ) : (
             <div className="flex-grow flex flex-col items-center justify-center gap-5 bg-[#1a1a2e] px-6 text-center">

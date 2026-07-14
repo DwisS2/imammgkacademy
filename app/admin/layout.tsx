@@ -5,8 +5,11 @@ import AdminSidebar from "@/components/admin/AdminSidebar";
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   // C-1: server-side auth guard — block non-admin before any HTML is sent
   const session = await auth();
-  if (!session?.user || (session.user as any).role !== "admin") {
+  if (!session?.user) {
     redirect("/login");
+  }
+  if ((session.user as { role?: string }).role !== "admin") {
+    redirect("/access-denied?admin=true");
   }
 
   return (

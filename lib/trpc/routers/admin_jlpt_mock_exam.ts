@@ -4,6 +4,7 @@ import { adminProcedure, router } from "../trpc";
 import { jlptMockExams, jlptMockExamAnswers, jlptMockExamAttempts, jlptMockExamAttemptQuestions, jlptMockExamQuestionOverrides, jlptMockExamQuestionReports } from "@/db/schema/jlpt_mock_exams";
 import { nihonezQuestions } from "@/db/schema/nihonez_questions";
 import { users } from "@/db/schema/users";
+import { sanitizeExplanationHtml } from "@/lib/jlpt/explanation-format";
 
 export const adminJlptMockExamRouter = router({
   listExams: adminProcedure.query(({ ctx }) => ctx.db.select().from(jlptMockExams).orderBy(jlptMockExams.level, jlptMockExams.orderIndex)),
@@ -32,7 +33,15 @@ export const adminJlptMockExamRouter = router({
     audioUrl: z.string().nullable(), status: z.enum(["imported", "reviewed", "published", "archived"]).nullable(),
     sectionCode: z.string().nullable(), subsectionName: z.string().nullable(), subsectionOrder: z.number().int().nullable(), orderIndex: z.number().int().nullable(),
   })).mutation(async ({ ctx, input }) => {
-    const values = { ...input, updatedBy: ctx.user.id, updatedAt: new Date() };
+    const values = {
+      ...input,
+      explanation: input.explanation ? sanitizeExplanationHtml(input.explanation) : input.explanation,
+      questionHtml: input.questionHtml ? sanitizeExplanationHtml(input.questionHtml) : input.questionHtml,
+      optionsHtml: input.optionsHtml ? input.optionsHtml.map((html) => sanitizeExplanationHtml(html)) : input.optionsHtml,
+      passageHtml: input.passageHtml ? sanitizeExplanationHtml(input.passageHtml) : input.passageHtml,
+      updatedBy: ctx.user.id,
+      updatedAt: new Date(),
+    };
     await ctx.db.insert(jlptMockExamQuestionOverrides).values(values).onConflictDoUpdate({ target: jlptMockExamQuestionOverrides.questionId, set: values });
     return { saved: true };
   }),

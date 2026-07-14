@@ -3,6 +3,7 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { trpc } from "@/lib/trpc/client";
+import { JlptExplanation } from "@/components/jlpt/JlptExplanation";
 import { ExamAudio, QuestionTools } from "./AttemptTools";
 
 type Notice = { type: "error" | "success"; message: string };
@@ -178,7 +179,7 @@ export default function JlptExamAttemptPage() {
                 const correct = completed && current.correctAnswer === letter;
                 return <button role="radio" aria-checked={selected} disabled={completed || save.isPending} key={`${letter}-${option}`} onClick={(event) => saveChoice(current.id, letter, event.timeStamp)} className={`flex items-start gap-4 rounded-xl border p-4 text-left transition active:scale-[0.995] disabled:cursor-wait disabled:opacity-70 ${correct ? "border-emerald-400 bg-emerald-50" : completed && selected ? "border-red-400 bg-red-50" : selected ? "border-[#F97316] bg-orange-50" : "border-slate-200 hover:border-orange-300"}`}><span className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg text-sm font-black ${selected || correct ? "bg-[#F97316] text-white" : "bg-slate-100 text-slate-600"}`}>{letter}</span>{current.optionsHtml?.[optionIndex] ? <span className="pt-1 font-semibold leading-6" dangerouslySetInnerHTML={{ __html: current.optionsHtml[optionIndex] }} /> : <span className="whitespace-pre-wrap pt-1 font-semibold leading-6">{option}</span>}</button>;
               })}</div>
-              {completed ? <div className="mt-8 rounded-xl border border-orange-200 bg-orange-50 p-5"><h3 className="font-black">Pembahasan</h3><p className="mt-2 whitespace-pre-wrap text-sm font-semibold leading-7 text-slate-700">{current.explanation || "Pembahasan belum tersedia."}</p></div> : null}
+              {completed ? <ExplanationBox explanation={current.explanation} sectionName={current.sectionName} /> : null}
               {toolsVisible && current.sourceQuestionId ? <QuestionTools key={current.sourceQuestionId} attemptId={attemptId} questionId={current.sourceQuestionId} initialNote={data.data.notes[current.sourceQuestionId] ?? ""} bookmarked={bookmarked} /> : null}
               <div className="mt-8 flex items-center justify-between gap-3"><button disabled={safeIndex === 0} onClick={(event) => { questionEnteredAt.current = event.timeStamp; setIndex((value) => Math.max(0, value - 1)); }} className="rounded-xl border border-slate-200 px-5 py-3 text-sm font-black disabled:opacity-30">Sebelumnya</button><button disabled={safeIndex >= visibleQuestions.length - 1} onClick={(event) => { questionEnteredAt.current = event.timeStamp; setIndex((value) => Math.min(visibleQuestions.length - 1, value + 1)); }} className="rounded-xl bg-slate-950 px-5 py-3 text-sm font-black text-white disabled:opacity-30">Berikutnya</button></div>
             </div>
@@ -188,6 +189,25 @@ export default function JlptExamAttemptPage() {
           {!completed && attempt.mode === "practice" ? <div className="mt-10 border-t border-slate-200 pt-6 text-right"><button disabled={complete.isPending} onClick={() => { if (!unanswered || window.confirm(`${unanswered} soal belum dijawab. Selesaikan latihan?`)) complete.mutate({ attemptId }); }} className="rounded-xl bg-[#F97316] px-7 py-3.5 text-sm font-black text-white active:scale-[0.98] disabled:opacity-50">Submit Latihan</button></div> : null}
         </section>
       </main>
+    </div>
+  );
+}
+
+function ExplanationBox({ explanation, sectionName }: { explanation: string | null; sectionName: string }) {
+  const hasExplanation = Boolean(explanation && explanation.trim());
+  const isListening = /listening|menyimak/i.test(sectionName);
+  return (
+    <div className="mt-8 rounded-2xl border border-orange-200 bg-orange-50/50 p-5 md:p-6">
+      <h3 className="font-black">Pembahasan</h3>
+      {hasExplanation ? (
+        <JlptExplanation content={explanation} className="mt-3" />
+      ) : (
+        <p className="mt-2 text-sm font-semibold leading-7 text-slate-500">
+          {isListening
+            ? "Pembahasan untuk soal listening ini belum tersedia dari sumber. Periksa kembali jawaban benar yang ditampilkan."
+            : "Pembahasan belum tersedia."}
+        </p>
+      )}
     </div>
   );
 }

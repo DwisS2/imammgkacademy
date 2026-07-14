@@ -1,0 +1,494 @@
+{
+  "file": "scripts/output/translation-batches/batch-2026-07-11T19-24-42-714Z-N2.json",
+  "stats": {
+    "success": 120,
+    "failed": 0,
+    "skipped": 0,
+    "alreadyTranslated": 0
+  },
+  "success": [
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10431",
+      "preview": "**Jawaban yang Benar**\nJawaban 2: きちょう adalah jawaban yang b"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10432",
+      "preview": "**Jawaban yang Benar**\nJawaban 4: あやしい adalah jawaban yang b"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10433",
+      "preview": "**Jawaban yang Benar**\nJawaban 2: ようし adalah jawaban yang be"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10434",
+      "preview": "**Jawaban yang Benar**\nJawaban 3: ともなう adalah jawaban yang b"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10435",
+      "preview": "**Jawaban yang Benar**\nJawaban 1: がんぼう adalah jawaban yang b"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10436",
+      "preview": "**Jawaban yang Benar**\nJawaban 2: 招いた adalah jawaban yang be"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10437",
+      "preview": "**Jawaban yang Benar**\nJawaban 3: 保証 adalah jawaban yang ben"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10438",
+      "preview": "**Jawaban yang Benar**\nJawaban 2: 催し adalah jawaban yang ben"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10439",
+      "preview": "**Jawaban yang Benar**\nJawaban 1: 硬貨 adalah jawaban yang ben"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10440",
+      "preview": "**Jawaban yang Benar**\nJawaban 4: 製造 adalah jawaban yang ben"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10441",
+      "preview": "**Jawaban yang Benar**\nJawaban 1 adalah jawaban yang benar, "
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10442",
+      "preview": "**Jawaban yang Benar**\nJawaban 3 adalah jawaban yang benar, "
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10443",
+      "preview": "**Jawaban yang Benar**\nJawaban 3 adalah jawaban yang benar, "
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10444",
+      "preview": "**Jawaban yang Benar**\nJawaban 4 adalah jawaban yang benar, "
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10445",
+      "preview": "**Jawaban yang Benar**\nJawaban 1 adalah jawaban yang benar, "
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10446",
+      "preview": "**Jawaban yang Benar**\nJawaban 2 adalah jawaban yang benar. "
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10447",
+      "preview": "**Jawaban yang Benar**\nJawaban 1 adalah jawaban yang benar. "
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10448",
+      "preview": "**Jawaban yang Benar**\nJawaban 3 adalah jawaban yang benar. "
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10449",
+      "preview": "**Jawaban yang Benar**\nJawaban 2 adalah jawaban yang benar. "
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10450",
+      "preview": "**Jawaban yang Benar**\nJawaban 3 adalah jawaban yang benar. "
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10451",
+      "preview": "**Jawaban yang Benar**\nJawaban 1 benar. 活発に — \"secara aktif/"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10452",
+      "preview": "**Jawaban yang Benar**\nJawaban 4 benar. 割り込んで — \"menyerobot "
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10453",
+      "preview": "**Jawaban yang Benar**\nJawaban 1 benar. 面白い — \"lucu/menghibu"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10454",
+      "preview": "**Jawaban yang Benar**\nJawaban 4 benar. しかたない — \"tidak bisa "
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10455",
+      "preview": "**Jawaban yang Benar**\nJawaban 3 benar. 休んだ — \"beristirahat."
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10456",
+      "preview": "**Jawaban yang Benar**\nJawaban 4 benar. 運がよかった — \"beruntung."
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10457",
+      "preview": "**Jawaban yang Benar**\nJawaban 2 benar. いつも — \"selalu.\"\n\n**T"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10458",
+      "preview": "**Jawaban yang Benar**\nJawaban 3 benar.\n\n**Terjemahan Kata**"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10459",
+      "preview": "**Jawaban yang Benar**\nJawaban 4 benar.\n\n**Terjemahan Kata**"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10460",
+      "preview": "**Jawaban yang Benar**\nJawaban 1 benar.\n\n**Terjemahan Kata**"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10461",
+      "preview": "**Jawaban yang Benar**\nJawaban 4 benar.\n\n**Terjemahan Kata**"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10462",
+      "preview": "**Jawaban yang Benar**\nJawaban 2 benar.\n\n**Terjemahan Kata**"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10463",
+      "preview": "**Jawaban yang Benar**\nJawaban 1 benar. Artinya \"(saya) hamp"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10464",
+      "preview": "**Jawaban yang Benar**\nJawaban 1 benar. Menandai keterangan "
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10465",
+      "preview": "**Jawaban yang Benar**\nJawaban 2 benar. **〜において** berarti \"d"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10466",
+      "preview": "**Jawaban yang Benar**\nJawaban 3 benar. **そのうち** berarti \"ti"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10467",
+      "preview": "**Jawaban yang Benar**\nJawaban 1 benar. **〜以上（は）** berarti \""
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10468",
+      "preview": "**Jawaban yang Benar**\nJawaban 4 benar. **お越しになりました** = bent"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10469",
+      "preview": "**Jawaban yang Benar**\nJawaban 2 benar. **〜とします** = \"anggapl"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10470",
+      "preview": "**Jawaban yang Benar**\nJawaban 2 benar. **だけなら** = \"kalau ha"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10472",
+      "preview": "**Jawaban yang Benar**\n\nJawaban 4 benar. **〜ことになってしまって** = \""
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10473",
+      "preview": "**Jawaban yang Benar**\n\nJawaban 3 benar. **見られそうにない** = \"sep"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10474",
+      "preview": "**Jawaban yang Benar**\n\nJawaban 4 benar. **してるんだって？** = \"kat"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10475",
+      "preview": "**Jawaban (Posisi ★)**\n\nJawaban 3: **大切か**\n\n**Urutan yang Be"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10476",
+      "preview": "**Jawaban (Posisi ★)**\n\nJawaban 4: **使っていた**\n\n**Urutan yang "
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10477",
+      "preview": "**Jawaban (Posisi ★)**\n\nJawaban 1: **思うのに**\n\n**Urutan yang B"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10478",
+      "preview": "**Jawaban (Posisi ★)**\n\nJawaban 2: **そうな**\n\n**Urutan yang Be"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10479",
+      "preview": "**Jawaban (Posisi ★)**\n\nJawaban 3: **にある**\n\n**Urutan yang Be"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10485",
+      "preview": "**Jawaban yang Benar**\n\nJawaban 2 benar. Artinya \"Aturan ada"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10486",
+      "preview": "**Jawaban yang Benar**\n\nJawaban 3 benar. Artinya \"Mereka mem"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10487",
+      "preview": "**Jawaban yang Benar**\n\nJawaban 4 benar. Artinya \"Jika kamu "
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10488",
+      "preview": "**Jawaban yang Benar**\n\nJawaban 2 benar. Artinya \"Pelanggan "
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10489",
+      "preview": "**Jawaban yang Benar**\n\nJawaban 1 benar. Artinya \"Kamu mulai"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10490",
+      "preview": "**Jawaban yang Benar**\n\nJawaban 1 benar. Artinya \"Kata terse"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10491",
+      "preview": "**Jawaban yang Benar**\n\nJawaban 3 benar. Artinya \"Setiap man"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10492",
+      "preview": "**Jawaban yang Benar**\n\nJawaban 1 benar. Artinya \"Ikuti kata"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10493",
+      "preview": "**Jawaban yang Benar**\n\nJawaban 4 benar. Artinya \"Pembicara "
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10494",
+      "preview": "**Jawaban yang Benar**\n\nJawaban 1 benar. Artinya \"Ketika kam"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10495",
+      "preview": "**Jawaban yang Benar**\n\nJawaban 2 benar. Artinya \"Penting un"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10496",
+      "preview": "**Jawaban yang Benar**\n\nJawaban 2 benar. Artinya \"Selama bis"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10497",
+      "preview": "**Jawaban yang Benar**\n\nJawaban 3 benar. Artinya \"Apakah kam"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10498",
+      "preview": "**Jawaban yang Benar**\n\nJawaban 1 benar. Artinya \"Merancang "
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10499",
+      "preview": "**Jawaban yang Benar**\n\nJawaban 4 benar. Artinya \"A mengatak"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10500",
+      "preview": "**Jawaban yang Benar**\n\nJawaban 3 benar. Artinya \"A: mendeka"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10501",
+      "preview": "**Jawaban yang Benar**\n\nJawaban 2 benar. Artinya \"Menggunaka"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10502",
+      "preview": "**Jawaban yang Benar**\n\nJawaban 4 benar. Artinya \"Hal-hal ya"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10503",
+      "preview": "**Jawaban yang Benar**\n\nJawaban 3 benar. Artinya \"Semakin ka"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10504",
+      "preview": "**Jawaban yang Benar**\n\nJawaban 4 benar. Artinya \"Prasmanan "
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10505",
+      "preview": "**Jawaban yang Benar**\n\nJawaban 3 benar. Artinya \"Enrique ¥6"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10508",
+      "preview": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\""
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10509",
+      "preview": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\""
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10510",
+      "preview": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\""
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10511",
+      "preview": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\""
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10512",
+      "preview": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\""
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10513",
+      "preview": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\""
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10514",
+      "preview": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\""
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10515",
+      "preview": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\""
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10516",
+      "preview": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\""
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10517",
+      "preview": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\""
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10518",
+      "preview": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\""
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10519",
+      "preview": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\""
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10520",
+      "preview": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\""
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10521",
+      "preview": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\""
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10522",
+      "preview": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\""
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10523",
+      "preview": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\""
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10524",
+      "preview": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\""
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10525",
+      "preview": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\""
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10526",
+      "preview": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\""
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10527",
+      "preview": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\""
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10528",
+      "preview": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\""
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10529",
+      "preview": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\""
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10530",
+      "preview": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\""
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10531",
+      "preview": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\""
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10532",
+      "preview": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\""
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10533",
+      "preview": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\""
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10534",
+      "preview": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\""
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10535",
+      "preview": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\""
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10536",
+      "preview": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\""
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10537",
+      "preview": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\""
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10538",
+      "preview": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\""
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2016-10539",
+      "preview": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\""
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9189",
+      "preview": "**Jawaban yang Benar**\n\nJawaban 1: みだれて adalah jawaban yang "
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9190",
+      "preview": "**Jawaban yang Benar**\n\nJawaban 3: じゅうなん adalah jawaban yang"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9191",
+      "preview": "**Jawaban yang Benar**\n\nJawaban 4: つよび adalah jawaban yang b"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9192",
+      "preview": "**Jawaban yang Benar**\n\nJawaban 2: かかえる adalah jawaban yang "
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9193",
+      "preview": "**Jawaban yang Benar**\n\nJawaban 2: きゅうじん adalah jawaban yang"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9194",
+      "preview": "**Jawaban yang Benar**\n\nJawaban 3 adalah jawaban yang benar."
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9195",
+      "preview": "**Jawaban yang Benar**\n\nJawaban 2 adalah jawaban yang benar."
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9196",
+      "preview": "**Jawaban yang Benar**\n\nJawaban 4 adalah jawaban yang benar."
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9197",
+      "preview": "**Jawaban yang Benar**\n\nJawaban 1 adalah jawaban yang benar."
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9198",
+      "preview": "**Jawaban yang Benar**\n\nJawaban 3 adalah jawaban yang benar."
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9204",
+      "preview": "**Jawaban yang Benar**\n\nJawaban 4 adalah jawaban yang benar."
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9205",
+      "preview": "**Jawaban yang Benar**\n\nJawaban 4 adalah jawaban yang benar."
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9206",
+      "preview": "**Jawaban yang Benar**\n\nJawaban 2 adalah jawaban yang benar."
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9207",
+      "preview": "**Jawaban yang Benar**\n\nJawaban 1 adalah jawaban yang benar."
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9208",
+      "preview": "**Jawaban yang Benar**\n\nJawaban 3 adalah jawaban yang benar."
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9209",
+      "preview": "**Jawaban yang Benar**\n\nJawaban 1 adalah jawaban yang benar."
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9210",
+      "preview": "**Jawaban yang Benar**\n\nJawaban 1 adalah jawaban yang benar."
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9211",
+      "preview": "**Jawaban yang Benar**\n\nJawaban 2 adalah jawaban yang benar."
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9212",
+      "preview": "**Jawaban yang Benar**\n\nJawaban 3 adalah jawaban yang benar."
+    }
+  ],
+  "failed": [],
+  "skipped": [],
+  "alreadyTranslated": []
+}

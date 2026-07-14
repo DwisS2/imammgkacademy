@@ -866,7 +866,7 @@ export default function AdminTheoryPage() {
               onChange={(e) => setFilterUnit(e.target.value ? Number(e.target.value) : undefined)}
             >
               <option value="">Semua unit</option>
-              {units.map((u) => (
+              {units.map((u: number) => (
                 <option key={u} value={u}>Unit {u}</option>
               ))}
             </select>

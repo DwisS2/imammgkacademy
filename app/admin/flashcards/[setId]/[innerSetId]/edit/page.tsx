@@ -32,6 +32,7 @@ export default function EditFlashcardSetInGroupPage({
 
   const initialCards: CardDraft[] = data.cards.map((c) => ({
     _key: newKey(),
+    id: c.id,
     term: c.term,
     reading: c.reading ?? "",
     definition: c.definition,

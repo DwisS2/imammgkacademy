@@ -51,6 +51,47 @@ body {
   display: none;
 }
 
+.jlpt-rich-text {
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.jlpt-rich-text ruby {
+  ruby-position: over;
+}
+
+.jlpt-rich-text:has(rt) {
+  line-height: 2.25;
+}
+
+.jlpt-rich-text rt {
+  color: #f97316;
+  font-size: 0.62em;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.jlpt-rich-text table {
+  display: block;
+  overflow-x: auto;
+  max-width: 100%;
+  border-collapse: collapse;
+  margin: 0.75rem 0;
+}
+
+.jlpt-rich-text th,
+.jlpt-rich-text td {
+  border: 1px solid #e2e8f0;
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  font-size: 0.8rem;
+}
+
+.jlpt-explanation-editor .tiptap {
+  min-height: 360px;
+  max-height: 640px;
+}
+
 .kaigo-rich-text .kaigo-id-explanation {
   display: grid;
   gap: 0.9rem;

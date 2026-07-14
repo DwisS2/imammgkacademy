@@ -1,0 +1,495 @@
+{
+  "file": "scripts/output/translation-batches/batch-2026-07-12T03-30-10-907Z-N1.json",
+  "stats": {
+    "success": 90,
+    "failed": 0,
+    "skipped": 30,
+    "alreadyTranslated": 0
+  },
+  "success": [
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13520",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2 benar. Artinya \"pengumuman\""
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13521",
+      "preview": "## Jawaban yang Benar\n\nJawaban 1 benar. Artinya \"hancur\" ata"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13522",
+      "preview": "## Jawaban yang Benar\n\nJawaban 4 benar. Artinya \"kelekatan\" "
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13523",
+      "preview": "## Jawaban yang Benar\n\nJawaban 1 benar. Artinya \"utang\" atau"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13524",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2 benar. Artinya \"kontribusi\""
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13525",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3 benar. Artinya \"anggun\", \"j"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13526",
+      "preview": "## Jawaban yang Benar\n\nJawaban 4 benar. Artinya \"pernyataan\""
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13527",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2 benar. Artinya \"dengan penu"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13528",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3 benar. Artinya \"kekhawatira"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13529",
+      "preview": "## Jawaban yang Benar\n\nJawaban 1 benar. Artinya \"perubahan/p"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13530",
+      "preview": "## Jawaban yang Benar\n\nJawaban 4 benar. Artinya \"dikhawatirk"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13531",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3 benar. Artinya \"berat sekal"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13532",
+      "preview": "## Jawaban yang Benar\n\nJawaban 1 benar. Artinya \"jelas\" atau"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13534",
+      "preview": "## Jawaban yang Benar\n\nJawaban 1 benar. Artinya \"langka\" ata"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13535",
+      "preview": "## Jawaban yang Benar\n\nJawaban 4 benar. Artinya \"tenggelam d"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13536",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2 benar. Artinya \"ceroboh\" at"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13537",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3 benar. Artinya \"secara rinc"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13538",
+      "preview": "## Jawaban yang Benar\n\nJawaban 4 benar. Artinya \"keterkaitan"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13539",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3 benar. Artinya \"pertimbanga"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13540",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2 benar.\n\n## Terjemahan Kata\n"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13541",
+      "preview": "## Jawaban yang Benar\n\nJawaban 4 benar.\n\n## Terjemahan Kata\n"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13542",
+      "preview": "## Jawaban yang Benar\n\nJawaban 1 benar.\n\n## Terjemahan Kata\n"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13543",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3 benar.\n\n## Terjemahan Kata\n"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13544",
+      "preview": "## Jawaban yang Benar\n\nJawaban 4 benar.\n\n## Terjemahan Kata\n"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13545",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2 benar.\n\n## Terjemahan Kata\n"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13546",
+      "preview": "## Jawaban yang Benar\n\nJawaban 1 benar. Artinya \"terpaksa me"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13547",
+      "preview": "## Jawaban yang Benar\n\nJawaban 1 benar. Artinya \"tidak semud"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13548",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2 benar. Artinya \"menjelang ~"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13549",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3 benar. Artinya \"bukannya ~\""
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13550",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3 benar. Artinya \"saya kira/m"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13586",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2 benar.\n\n## Terjemahan Soal\n"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13587",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3 benar.\n\n## Terjemahan Soal\n"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13588",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2 benar.\n\n## Terjemahan Soal\n"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13589",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2 benar.\n\n## Terjemahan Soal\n"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2020-8919",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2: かんしょう benar.\n\n## Terjemaha"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2020-8920",
+      "preview": "## Jawaban yang Benar\n\nJawaban 1: ねばって benar.\n\n## Terjemahan"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2020-8921",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3: こうみょう benar.\n\n## Terjemaha"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2020-8922",
+      "preview": "## Jawaban yang Benar\n\nJawaban 4: うながした benar.\n\n## Terjemaha"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2020-8923",
+      "preview": "## Jawaban yang Benar\n\nJawaban 1: そち benar.\n\n## Terjemahan S"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2020-8924",
+      "preview": "## Jawaban yang Benar\n\nJawaban 4: しんこう benar.\n\n## Terjemahan"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2020-8925",
+      "preview": "## Jawaban yang Benar\n\nJawaban 4 benar.\n\n## Terjemahan Soal\n"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2020-8926",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2 benar.\n\n## Terjemahan Soal\n"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2020-8927",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2 benar.\n\n## Terjemahan Soal\n"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2020-8928",
+      "preview": "## Jawaban yang Benar\n\nJawaban 1 benar.\n\n## Terjemahan Soal\n"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2020-8929",
+      "preview": "## Jawaban yang Benar\n\nJawaban 4 benar.\n\n## Terjemahan Soal\n"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2020-8930",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2 benar.\n\n## Terjemahan Soal\n"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2020-8931",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3 benar.\n\n## Terjemahan Soal\n"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2020-8932",
+      "preview": "## Jawaban yang Benar\n\nJawaban 4 benar.\n\n## Terjemahan Soal\n"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2020-8933",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2 benar.\n\n## Terjemahan Soal\n"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2020-8934",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3 benar.\n\n## Terjemahan Soal\n"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2020-8935",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2 benar.\n\n## Terjemahan Soal\n"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2020-8936",
+      "preview": "## Jawaban yang Benar\n\nJawaban 1 benar.\n\n## Terjemahan Soal\n"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2020-8937",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3 benar.\n\n## Terjemahan Soal\n"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2020-8938",
+      "preview": "## Jawaban yang Benar\n\nJawaban 1 benar.\n\n## Terjemahan Kata\n"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2020-8939",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2 benar.\n\n## Terjemahan Kata\n"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2020-8940",
+      "preview": "## Jawaban yang Benar\n\nJawaban 4 benar.\n\n## Terjemahan Kata\n"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2020-8941",
+      "preview": "## Jawaban yang Benar\n\nJawaban 1 benar.\n\n## Terjemahan Kata\n"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2020-8942",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3 benar.\n\n## Terjemahan Kata\n"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2020-8943",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3 benar.\n\n## Terjemahan Kata\n"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2020-8944",
+      "preview": "## Jawaban yang Benar\n\nJawaban 4: ならではの benar. Artinya \"khas"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2020-8945",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3: ばかりに adalah jawaban yang b"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2020-8946",
+      "preview": "## Jawaban yang Benar\n\nJawaban 4: それが adalah jawaban yang be"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2020-8947",
+      "preview": "## Jawaban yang Benar\n\nJawaban 4: をもってすれば adalah jawaban yan"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2020-8948",
+      "preview": "## Jawaban yang Benar\n\nJawaban 1: やってもいないうちから adalah jawaban"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2020-8949",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3: ないくせに adalah jawaban yang "
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2020-8950",
+      "preview": "## Jawaban yang Benar\n\nJawaban 1: 対戦している adalah jawaban yang"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2020-8951",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2: あがります adalah jawaban yang "
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2020-8952",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3: 楽しむどころではなかった adalah jawaba"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2020-8953",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3: 無理ってもんだ adalah jawaban yan"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2020-8954",
+      "preview": "## Jawaban (Posisi ★)\n\nJawaban 4: イベント\n\n## Urutan yang Benar"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2020-8955",
+      "preview": "## Jawaban (Posisi ★)\n\nJawaban 2: やらせる (posisi ke-3)\n\n## Uru"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2020-8956",
+      "preview": "## Jawaban (Posisi ★)\n\nJawaban 4: 起きません\n\n## Urutan yang Bena"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2020-8957",
+      "preview": "## Jawaban (Posisi ★)\n\nJawaban 3: 人材を確保することが\n\n## Urutan yang"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2020-8958",
+      "preview": "## Jawaban (Posisi ★)\n\nJawaban 1: 建設を進めていた\n\n## Urutan yang B"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2020-8964",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2 benar. Artinya \"majalah yan"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2020-8965",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3 benar. Artinya \"pepohonan d"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2020-8966",
+      "preview": "## Jawaban yang Benar\n\nJawaban 1 benar. Artinya \"ketika 'zam"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2020-8967",
+      "preview": "## Jawaban yang Benar\n\nJawaban 1 benar. Artinya \"membuat pem"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2020-8968",
+      "preview": "## Jawaban yang Benar\n\nJawaban 4 benar. Artinya \"menyampaika"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2020-8969",
+      "preview": "## Jawaban yang Benar\n\nJawaban 1 benar. Artinya \"orang meras"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2020-8970",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2 benar. Artinya \"berdasarkan"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2020-8971",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3 benar. Artinya \"menyampaika"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2020-8972",
+      "preview": "## Jawaban yang Benar\n\nJawaban 1 benar. Artinya \"tanpa disad"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2020-8973",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3 benar. Artinya \"tingkat pen"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2020-8974",
+      "preview": "## Jawaban yang Benar\n\nJawaban 1 benar. Artinya \"ikatan khus"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2020-8975",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3 benar. Artinya \"murid (弟子) "
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2020-8976",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2 benar. Artinya \"dalam siste"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2020-8977",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2 benar. Artinya \"sekitar 500"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2020-8978",
+      "preview": "## Jawaban yang Benar\n\nJawaban 4 benar. Artinya \"tindakan ma"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2020-8979",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2 benar. Artinya \"jika manusi"
+    }
+  ],
+  "failed": [],
+  "skipped": [
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13551",
+      "reason": "explanationId kosong / belum diisi"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13552",
+      "reason": "explanationId kosong / belum diisi"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13553",
+      "reason": "explanationId kosong / belum diisi"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13554",
+      "reason": "explanationId kosong / belum diisi"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13555",
+      "reason": "explanationId kosong / belum diisi"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13556",
+      "reason": "explanationId kosong / belum diisi"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13557",
+      "reason": "explanationId kosong / belum diisi"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13558",
+      "reason": "explanationId kosong / belum diisi"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13559",
+      "reason": "explanationId kosong / belum diisi"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13560",
+      "reason": "explanationId kosong / belum diisi"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13566",
+      "reason": "explanationId kosong / belum diisi"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13567",
+      "reason": "explanationId kosong / belum diisi"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13568",
+      "reason": "explanationId kosong / belum diisi"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13569",
+      "reason": "explanationId kosong / belum diisi"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13570",
+      "reason": "explanationId kosong / belum diisi"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13571",
+      "reason": "explanationId kosong / belum diisi"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13572",
+      "reason": "explanationId kosong / belum diisi"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13573",
+      "reason": "explanationId kosong / belum diisi"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13574",
+      "reason": "explanationId kosong / belum diisi"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13575",
+      "reason": "explanationId kosong / belum diisi"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13576",
+      "reason": "explanationId kosong / belum diisi"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13577",
+      "reason": "explanationId kosong / belum diisi"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13578",
+      "reason": "explanationId kosong / belum diisi"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13579",
+      "reason": "explanationId kosong / belum diisi"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13580",
+      "reason": "explanationId kosong / belum diisi"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13581",
+      "reason": "explanationId kosong / belum diisi"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13582",
+      "reason": "explanationId kosong / belum diisi"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13583",
+      "reason": "explanationId kosong / belum diisi"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13584",
+      "reason": "explanationId kosong / belum diisi"
+    },
+    {
+      "id": "nihonez-n1-jlpt-n1-mock-test-december-2019-13585",
+      "reason": "explanationId kosong / belum diisi"
+    }
+  ],
+  "alreadyTranslated": []
+}

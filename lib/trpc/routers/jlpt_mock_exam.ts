@@ -6,10 +6,10 @@ import { router, jlptActiveProcedure } from "../trpc";
 import { jlptMockExams, jlptMockExamAttempts, jlptMockExamAttemptQuestions, jlptMockExamAnswers, jlptMockExamQuestionBookmarks, jlptMockExamQuestionNotes, jlptMockExamQuestionOverrides, jlptMockExamQuestionReports, jlptMockExamRateLimits, type MockExamSectionCode } from "@/db/schema/jlpt_mock_exams";
 import { nihonezQuestions } from "@/db/schema/nihonez_questions";
 import { r2 } from "@/lib/r2";
-import sanitizeHtml from "sanitize-html";
 import { randomUUID } from "node:crypto";
 import { canCompletePractice, canStartSection, canSubmitSection, sectionDeadline } from "@/lib/jlpt/mock-exam-state";
 import { answersForClient } from "@/lib/jlpt/mock-exam-security";
+import { sanitizeExplanationHtml } from "@/lib/jlpt/explanation-format";
 
 const modeSchema = z.enum(["exam", "practice"]);
 const reportCategorySchema = z.enum(["typo", "wrong_answer", "bad_options", "broken_media", "other"]);
@@ -30,10 +30,7 @@ async function enforceRateLimit(db: AppDb, userId: string, operation: string, li
   }
 }
 
-const sanitizeRichText = (value: string | null) => value ? sanitizeHtml(value, {
-  allowedTags: ["p", "br", "span", "strong", "b", "em", "i", "u", "ruby", "rt", "rp", "div", "ul", "ol", "li", "table", "thead", "tbody", "tr", "th", "td", "blockquote", "sub", "sup"],
-  allowedAttributes: { "*": ["class"], td: ["colspan", "rowspan"], th: ["colspan", "rowspan"] },
-}) : null;
+const sanitizeRichText = (value: string | null) => value ? sanitizeExplanationHtml(value) : null;
 
 function effectiveQuestion(question: typeof nihonezQuestions.$inferSelect, override?: typeof jlptMockExamQuestionOverrides.$inferSelect) {
   return {
@@ -43,7 +40,7 @@ function effectiveQuestion(question: typeof nihonezQuestions.$inferSelect, overr
     options: override?.options ?? question.options,
     optionsHtml: override?.optionsHtml ?? question.optionsHtml,
     correctAnswer: override?.correctAnswer ?? question.correctAnswer,
-    explanation: override?.explanation ?? question.explanation,
+    explanation: override?.explanation ?? question.explanationId ?? question.explanation,
     passageHtml: override?.passageHtml ?? question.passageHtml,
     imageUrls: override?.imageUrls ?? question.imageUrls,
     audioUrl: override?.audioUrl ?? question.audioUrl,
@@ -221,7 +218,7 @@ export const jlptMockExamRouter = router({
         subsectionName: question.subsectionName, questionNumber: question.questionNumber, orderIndex,
         questionText: question.questionText, questionHtml: sanitizeRichText(question.questionHtml),
         options: question.options, optionsHtml: question.optionsHtml?.map((option) => sanitizeRichText(option) ?? ""),
-        correctAnswer: question.correctAnswer, explanation: question.explanation,
+        correctAnswer: question.correctAnswer, explanation: sanitizeRichText(question.explanation),
         passageHtml: sanitizeRichText(question.passageHtml),
         imageUrls: question.imageUrls?.map((_, index) => `/api/jlpt-exam/media/${question.id}/image/${index}`),
         audioUrl: question.audioUrl ? `/api/jlpt-exam/media/${question.id}/audio/0` : null,

@@ -61,10 +61,27 @@ export default function AdminVideoPlaylistPage({ params }: { params: Promise<{ g
     onSuccess: () => { utils.adminVideo.listVideos.invalidate({ playlistId }); setDeleteVideoId(null); },
   });
   const replyMutation = trpc.adminVideo.replyComment.useMutation({
-    onSuccess: () => { utils.adminVideo.listComments.invalidate({ videoId: selectedVideoForComments! }); setReplyId(null); setReplyText(""); },
+    onSuccess: () => {
+      utils.adminVideo.listComments.invalidate({ videoId: selectedVideoForComments! });
+      utils.adminVideo.listVideos.invalidate({ playlistId });
+      utils.adminVideo.commentBadge.invalidate();
+      setReplyId(null);
+      setReplyText("");
+    },
+  });
+  const markReadMutation = trpc.adminVideo.markCommentRead.useMutation({
+    onSuccess: () => {
+      utils.adminVideo.listComments.invalidate({ videoId: selectedVideoForComments! });
+      utils.adminVideo.listVideos.invalidate({ playlistId });
+      utils.adminVideo.commentBadge.invalidate();
+    },
   });
   const deleteCommentMutation = trpc.adminVideo.deleteComment.useMutation({
-    onSuccess: () => { utils.adminVideo.listComments.invalidate({ videoId: selectedVideoForComments! }); },
+    onSuccess: () => {
+      utils.adminVideo.listComments.invalidate({ videoId: selectedVideoForComments! });
+      utils.adminVideo.listVideos.invalidate({ playlistId });
+      utils.adminVideo.commentBadge.invalidate();
+    },
   });
 
   function openCreate() {
@@ -134,6 +151,8 @@ export default function AdminVideoPlaylistPage({ params }: { params: Promise<{ g
   const isSaving = createMutation.isPending || updateMutation.isPending;
   const videoList = data?.videos ?? [];
   const playlist = data?.playlist;
+  const playlistCommentCount = videoList.reduce((total, video) => total + (video.commentCount ?? 0), 0);
+  const playlistUnansweredCount = videoList.reduce((total, video) => total + (video.unansweredCommentCount ?? 0), 0);
 
   return (
     <div className="max-w-4xl mx-auto space-y-6">
@@ -167,7 +186,16 @@ export default function AdminVideoPlaylistPage({ params }: { params: Promise<{ g
             onClick={() => setActiveTab(tab)}
             className={`px-4 py-1.5 rounded-lg text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${activeTab === tab ? "bg-white text-slate-900 shadow-sm" : "text-slate-500 hover:text-slate-700"}`}
           >
-            {tab === "videos" ? "Video" : "Komentar"}
+            {tab === "videos" ? "Video" : (
+              <span className="inline-flex items-center gap-2">
+                Komentar
+                {playlistCommentCount > 0 ? (
+                  <span className="rounded-full bg-orange-100 px-2 py-0.5 text-[9px] text-orange-700">
+                    {playlistUnansweredCount > 0 ? playlistUnansweredCount : playlistCommentCount}
+                  </span>
+                ) : null}
+              </span>
+            )}
           </button>
         ))}
       </div>
@@ -205,12 +233,17 @@ export default function AdminVideoPlaylistPage({ params }: { params: Promise<{ g
                 <div className="flex items-center gap-1 shrink-0">
                   <button
                     onClick={() => { setSelectedVideoForComments(v.id); setActiveTab("comments"); }}
-                    className="p-2 rounded-xl text-slate-400 hover:text-blue-500 hover:bg-blue-50 transition-all cursor-pointer"
+                    className="relative p-2 rounded-xl text-slate-400 hover:text-blue-500 hover:bg-blue-50 transition-all cursor-pointer"
                     title="Lihat komentar"
                   >
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4">
                       <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
                     </svg>
+                    {v.unansweredCommentCount > 0 ? (
+                      <span className="absolute -right-1 -top-1 min-w-4 rounded-full bg-orange-600 px-1 text-[9px] font-black text-white">
+                        {v.unansweredCommentCount}
+                      </span>
+                    ) : null}
                   </button>
                   <button onClick={() => openEdit(v)} className="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-50 transition-all cursor-pointer">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4">
@@ -232,16 +265,28 @@ export default function AdminVideoPlaylistPage({ params }: { params: Promise<{ g
       {/* Tab: Comments */}
       {activeTab === "comments" && (
         <div className="space-y-4">
-          <div>
-            <label className="block text-[9px] font-black uppercase tracking-widest text-slate-400 mb-1.5">Pilih Video</label>
-            <select
-              className={inputCls}
-              value={selectedVideoForComments ?? ""}
-              onChange={(e) => setSelectedVideoForComments(e.target.value || null)}
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div className="flex-1">
+              <label className="block text-[9px] font-black uppercase tracking-widest text-slate-400 mb-1.5">Pilih Video</label>
+              <select
+                className={inputCls}
+                value={selectedVideoForComments ?? ""}
+                onChange={(e) => setSelectedVideoForComments(e.target.value || null)}
+              >
+                <option value="">-- pilih video --</option>
+                {videoList.map((v) => (
+                  <option key={v.id} value={v.id}>
+                    {v.title}{v.unansweredCommentCount > 0 ? ` (${v.unansweredCommentCount} perlu dibalas)` : ""}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <Link
+              href={`/admin/video/komentar?playlistId=${playlistId}`}
+              className="rounded-xl border border-orange-200 bg-orange-50 px-4 py-2.5 text-xs font-black uppercase tracking-wider text-orange-700 hover:bg-orange-100"
             >
-              <option value="">-- pilih video --</option>
-              {videoList.map((v) => <option key={v.id} value={v.id}>{v.title}</option>)}
-            </select>
+              Buka Inbox Global
+            </Link>
           </div>
 
           {!selectedVideoForComments ? (
@@ -254,20 +299,34 @@ export default function AdminVideoPlaylistPage({ params }: { params: Promise<{ g
                 <div key={c.id} className="bg-white rounded-2xl border border-slate-100 p-4 space-y-3">
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex-grow">
-                      <div className="flex items-center gap-2 mb-1">
+                      <div className="flex flex-wrap items-center gap-2 mb-1">
                         <span className="text-xs font-black text-slate-800">{c.userName ?? "Murid"}</span>
                         <span className="text-[9px] font-bold text-slate-400">{new Date(c.createdAt).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" })}</span>
+                        <span className={`rounded-full px-2 py-0.5 text-[9px] font-black uppercase tracking-wider ${c.isRead ? "bg-slate-100 text-slate-500" : "bg-amber-50 text-amber-700"}`}>
+                          {c.isRead ? "Sudah dibaca" : "Belum dibaca"}
+                        </span>
+                        <span className={`rounded-full px-2 py-0.5 text-[9px] font-black uppercase tracking-wider ${c.adminRepliedAt ? "bg-emerald-50 text-emerald-700" : "bg-orange-50 text-orange-700"}`}>
+                          {c.adminRepliedAt ? "Sudah dibalas" : "Belum dibalas"}
+                        </span>
                       </div>
                       <p className="text-xs text-slate-700 font-semibold leading-relaxed">{c.content}</p>
                     </div>
-                    <button
-                      onClick={() => deleteCommentMutation.mutate({ id: c.id })}
-                      className="shrink-0 p-1.5 rounded-lg text-slate-300 hover:text-red-500 hover:bg-red-50 transition-all cursor-pointer"
-                    >
-                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-3.5 w-3.5">
-                        <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
-                      </svg>
-                    </button>
+                    <div className="flex shrink-0 items-center gap-1">
+                      <button
+                        onClick={() => markReadMutation.mutate({ commentId: c.id, isRead: !c.isRead })}
+                        className="rounded-lg px-2 py-1.5 text-[9px] font-black uppercase tracking-wider text-slate-500 hover:bg-slate-50 hover:text-slate-800"
+                      >
+                        {c.isRead ? "Belum dibaca" : "Dibaca"}
+                      </button>
+                      <button
+                        onClick={() => deleteCommentMutation.mutate({ id: c.id })}
+                        className="p-1.5 rounded-lg text-slate-300 hover:text-red-500 hover:bg-red-50 transition-all cursor-pointer"
+                      >
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-3.5 w-3.5">
+                          <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
+                        </svg>
+                      </button>
+                    </div>
                   </div>
 
                   {c.adminReply ? (

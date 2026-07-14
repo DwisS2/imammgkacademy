@@ -1,20 +1,38 @@
-import { pgTable, text, integer, timestamp, uuid } from "drizzle-orm/pg-core";
+import { index, integer, pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core";
 import { users } from "./users";
 
 export const tryoutSessions = pgTable("tryout_sessions", {
-  id: text("id").primaryKey(), // unique session ID, e.g. nanoid or custom uuid
+  id: text("id").primaryKey(),
   userId: uuid("user_id").references(() => users.id, { onDelete: "cascade" }).notNull(),
   title: text("title").notNull(),
-  mode: text("mode").notNull(), // "year" | "subject" | "selection"
-  status: text("status").default("active").notNull(), // active, completed, abandoned
+  mode: text("mode").notNull(),
+  examYear: integer("exam_year"),
+  subjectId: integer("subject_id"),
+  subjectName: text("subject_name"),
+  unitId: uuid("unit_id"),
+  unitCode: text("unit_code"),
+  unitNameJa: text("unit_name_ja"),
+  unitNameId: text("unit_name_id"),
+  attemptNumber: integer("attempt_number").default(1).notNull(),
+  status: text("status").default("active").notNull(),
   totalQuestions: integer("total_questions").notNull(),
   answered: integer("answered").default(0).notNull(),
   correct: integer("correct").default(0).notNull(),
   skipped: integer("skipped").default(0).notNull(),
   scorePercent: integer("score_percent").default(0).notNull(),
-  timeLimitSeconds: integer("time_limit_seconds"), // null means no limit
+  timeLimitSeconds: integer("time_limit_seconds"),
   timeSpentSeconds: integer("time_spent_seconds").default(0).notNull(),
   startedAt: timestamp("started_at").defaultNow().notNull(),
   completedAt: timestamp("completed_at"),
   lastActivityAt: timestamp("last_activity_at").defaultNow().notNull(),
-});
+}, (t) => ({
+  userIdx: index("tryout_sessions_user_id_idx").on(t.userId),
+  statusIdx: index("tryout_sessions_status_idx").on(t.status),
+  startedAtIdx: index("tryout_sessions_started_at_idx").on(t.startedAt),
+  completedAtIdx: index("tryout_sessions_completed_at_idx").on(t.completedAt),
+  lastActivityAtIdx: index("tryout_sessions_last_activity_at_idx").on(t.lastActivityAt),
+  examYearIdx: index("tryout_sessions_exam_year_idx").on(t.examYear),
+  subjectIdIdx: index("tryout_sessions_subject_id_idx").on(t.subjectId),
+  unitIdIdx: index("tryout_sessions_unit_id_idx").on(t.unitId),
+  userStartedAtIdx: index("tryout_sessions_user_started_at_idx").on(t.userId, t.startedAt),
+}));

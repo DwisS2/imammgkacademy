@@ -2,6 +2,8 @@
 
 import { useState, useCallback, useEffect, useRef } from "react";
 import { Document, Page, pdfjs } from "react-pdf";
+import { trpc } from "@/lib/trpc/client";
+import { PDF_PROGRESS_CONFIG } from "@/lib/kokushi-navi/monitoring";
 import "react-pdf/dist/Page/AnnotationLayer.css";
 import "react-pdf/dist/Page/TextLayer.css";
 
@@ -13,9 +15,20 @@ pdfjs.GlobalWorkerOptions.workerSrc = new URL(
 type Props = {
   fileUrl: string;
   title: string;
+  pdfId: string;
+  initialPage?: number;
+  initialProgressPercent?: number;
+  initialCompletedAt?: Date | string | null;
 };
 
-export default function KokushiPdfViewer({ fileUrl, title }: Props) {
+export default function KokushiPdfViewer({
+  fileUrl,
+  title,
+  pdfId,
+  initialPage = 1,
+  initialProgressPercent = 0,
+  initialCompletedAt = null,
+}: Props) {
   const [numPages, setNumPages] = useState<number>(0);
   const [currentPage, setCurrentPage] = useState(1);
   const [userScale, setUserScale] = useState(1.0);
@@ -25,8 +38,30 @@ export default function KokushiPdfViewer({ fileUrl, title }: Props) {
 
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const observerRef = useRef<IntersectionObserver | null>(null);
+  const mutation = trpc.kokushi.trackPdfProgress.useMutation();
+  const tabIdRef = useRef("");
+  const lastActivityAtRef = useRef(0);
+  const lastHeartbeatAtRef = useRef(0);
+  const lastTrackedPageRef = useRef(0);
+  const openedRef = useRef(false);
+  const resumedRef = useRef(false);
+  const currentPageRef = useRef(1);
+  const sequenceRef = useRef(0);
   // Track latest intersection ratio per page across observer batches
   const ratiosRef = useRef<Map<number, number>>(new Map());
+
+  useEffect(() => {
+    const now = Date.now();
+    tabIdRef.current = `pdf-tab-${now}-${crypto.randomUUID?.() ?? Math.random().toString(36).slice(2)}`;
+    lastActivityAtRef.current = now;
+    lastHeartbeatAtRef.current = now;
+  }, []);
+
+  const progressLabel = initialCompletedAt
+    ? "Selesai"
+    : initialProgressPercent > 0
+      ? `${initialProgressPercent}% terbaca`
+      : "Belum mulai";
 
   // Measure container width so PDF always fits the viewport at 100% zoom
   useEffect(() => {
@@ -42,16 +77,41 @@ export default function KokushiPdfViewer({ fileUrl, title }: Props) {
   // pageWidth = available width × user zoom; 32px padding accounts for py/px gutters
   const pageWidth = containerWidth > 0 ? Math.max(80, (containerWidth - 32) * userScale) : 0;
 
+  const sendTracking = useCallback((eventType: "open" | "page_view" | "heartbeat" | "complete", activeSeconds = 0) => {
+    if (numPages <= 0) return;
+    const sequence = sequenceRef.current + 1;
+    sequenceRef.current = sequence;
+    const sessionId = tabIdRef.current || "pdf-tab-pending";
+    mutation.mutate({
+      pdfId,
+      eventType,
+      page: currentPageRef.current,
+      totalPages: numPages,
+      activeSeconds,
+      isVisible: document.visibilityState === "visible",
+      isIdle: Date.now() - lastActivityAtRef.current > PDF_PROGRESS_CONFIG.idleTimeoutSeconds * 1000,
+      sessionId,
+      sequence,
+      eventId: `${sessionId}:${sequence}`,
+      clientTimestamp: new Date().toISOString(),
+    });
+  }, [mutation, numPages, pdfId]);
+
   function onDocumentLoadSuccess({ numPages }: { numPages: number }) {
     setNumPages(numPages);
     setIsLoading(false);
+    const resumePage = Math.max(1, Math.min(initialPage, numPages));
+    setCurrentPage(resumePage);
+    setPageInput(String(resumePage));
   }
 
   function goToPage(page: number) {
     const clamped = Math.max(1, Math.min(page, numPages));
     setCurrentPage(clamped);
+    currentPageRef.current = clamped;
     setPageInput(String(clamped));
     document.getElementById(`pdf-page-${clamped}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    lastActivityAtRef.current = Date.now();
   }
 
   // Set up IntersectionObserver to track which page is most visible while scrolling
@@ -76,6 +136,7 @@ export default function KokushiPdfViewer({ fileUrl, title }: Props) {
         });
         if (maxRatio > 0) {
           setCurrentPage(maxPage);
+          currentPageRef.current = maxPage;
           setPageInput(String(maxPage));
         }
       },
@@ -89,6 +150,90 @@ export default function KokushiPdfViewer({ fileUrl, title }: Props) {
 
     return () => observerRef.current?.disconnect();
   }, [numPages]);
+
+  useEffect(() => {
+    const markActive = () => {
+      lastActivityAtRef.current = Date.now();
+    };
+    const root = scrollContainerRef.current;
+    window.addEventListener("mousemove", markActive, { passive: true });
+    window.addEventListener("keydown", markActive);
+    window.addEventListener("focus", markActive);
+    root?.addEventListener("scroll", markActive, { passive: true });
+    return () => {
+      window.removeEventListener("mousemove", markActive);
+      window.removeEventListener("keydown", markActive);
+      window.removeEventListener("focus", markActive);
+      root?.removeEventListener("scroll", markActive);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (numPages <= 0 || openedRef.current) return;
+    openedRef.current = true;
+    currentPageRef.current = Math.max(1, Math.min(initialPage, numPages));
+    sendTracking("open", 0);
+  }, [initialPage, numPages, sendTracking]);
+
+  useEffect(() => {
+    if (numPages <= 0 || resumedRef.current) return;
+    const page = Math.max(1, Math.min(initialPage, numPages));
+    resumedRef.current = true;
+    requestAnimationFrame(() => {
+      document.getElementById(`pdf-page-${page}`)?.scrollIntoView({ behavior: "auto", block: "start" });
+    });
+  }, [initialPage, numPages]);
+
+  useEffect(() => {
+    if (numPages <= 0 || currentPage === lastTrackedPageRef.current) return;
+    lastTrackedPageRef.current = currentPage;
+    currentPageRef.current = currentPage;
+    sendTracking(currentPage >= numPages ? "complete" : "page_view", 0);
+  }, [currentPage, numPages, sendTracking]);
+
+  useEffect(() => {
+    if (numPages <= 0) return;
+    const leaseKey = `kokushi-pdf-active-tab:${pdfId}`;
+    const interval = window.setInterval(() => {
+      const now = Date.now();
+      const isVisible = document.visibilityState === "visible";
+      const isIdle = now - lastActivityAtRef.current > PDF_PROGRESS_CONFIG.idleTimeoutSeconds * 1000;
+      const rawLease = localStorage.getItem(leaseKey);
+      let activeTab = "";
+      let expiresAt = 0;
+      if (rawLease) {
+        try {
+          const parsed = JSON.parse(rawLease) as { tabId?: string; expiresAt?: number };
+          activeTab = parsed.tabId ?? "";
+          expiresAt = parsed.expiresAt ?? 0;
+        } catch {
+          activeTab = "";
+        }
+      }
+      if (isVisible && !isIdle && (!activeTab || activeTab === tabIdRef.current || expiresAt < now)) {
+        localStorage.setItem(leaseKey, JSON.stringify({ tabId: tabIdRef.current, expiresAt: now + PDF_PROGRESS_CONFIG.heartbeatSeconds * 1500 }));
+        const elapsed = Math.floor((now - lastHeartbeatAtRef.current) / 1000);
+        const credited = Math.min(Math.max(elapsed, 0), PDF_PROGRESS_CONFIG.maxCreditedHeartbeatSeconds);
+        if (credited > 0) sendTracking("heartbeat", credited);
+      }
+      lastHeartbeatAtRef.current = now;
+    }, PDF_PROGRESS_CONFIG.heartbeatSeconds * 1000);
+
+    const flush = () => {
+      const now = Date.now();
+      if (document.visibilityState === "visible" && now - lastActivityAtRef.current <= PDF_PROGRESS_CONFIG.idleTimeoutSeconds * 1000) {
+        const credited = Math.min(Math.floor((now - lastHeartbeatAtRef.current) / 1000), PDF_PROGRESS_CONFIG.maxCreditedHeartbeatSeconds);
+        if (credited > 0) sendTracking("heartbeat", credited);
+      }
+    };
+    window.addEventListener("pagehide", flush);
+    document.addEventListener("visibilitychange", flush);
+    return () => {
+      window.clearInterval(interval);
+      window.removeEventListener("pagehide", flush);
+      document.removeEventListener("visibilitychange", flush);
+    };
+  }, [numPages, pdfId, sendTracking]);
 
   const handleZoomIn = useCallback(() => setUserScale((s: number) => Math.min(s + 0.2, 3)), []);
   const handleZoomOut = useCallback(() => setUserScale((s: number) => Math.max(s - 0.2, 0.3)), []);
@@ -152,6 +297,7 @@ export default function KokushiPdfViewer({ fileUrl, title }: Props) {
         {/* Center: title */}
         <div className="hidden sm:block flex-1 min-w-0 px-4">
           <p className="text-[11px] font-black text-white/50 truncate text-center">{title}</p>
+          <p className="text-[9px] font-bold text-white/25 truncate text-center">{progressLabel}</p>
         </div>
 
         {/* Right: zoom controls */}

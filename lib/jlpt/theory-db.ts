@@ -6,6 +6,10 @@ import type { MigiiTheoryItem, MigiiTheoryType, JlptTheoryOverviewItem, JlptTheo
 
 type DbTheoryRow = typeof theoryItems.$inferSelect;
 
+function activeTheoryItemConditions() {
+  return [eq(theoryItems.status, "published"), eq(theoryItems.isArchived, false)];
+}
+
 function reconstructItem(row: DbTheoryRow, overrideFields: Record<string, unknown> | null = null): MigiiTheoryItem {
   const data = (row.data as Record<string, unknown>) ?? {};
   const base: MigiiTheoryItem = {
@@ -40,8 +44,8 @@ export async function getTheoryItemsFromDb(
   const rows = await db
     .select()
     .from(theoryItems)
-    .where(and(eq(theoryItems.levelNumber, levelNumber), eq(theoryItems.type, type)))
-    .orderBy(theoryItems.unit, theoryItems.itemId);
+    .where(and(eq(theoryItems.levelNumber, levelNumber), eq(theoryItems.type, type), ...activeTheoryItemConditions()))
+    .orderBy(theoryItems.unit, theoryItems.position, theoryItems.itemId);
 
   if (rows.length === 0) return [];
 
@@ -67,7 +71,7 @@ export async function getTheoryUnitSummariesFromDb(
       total: sql<number>`COUNT(*)::int`,
     })
     .from(theoryItems)
-    .where(and(eq(theoryItems.levelNumber, levelNumber), eq(theoryItems.type, type)))
+    .where(and(eq(theoryItems.levelNumber, levelNumber), eq(theoryItems.type, type), ...activeTheoryItemConditions()))
     .groupBy(theoryItems.unit)
     .orderBy(theoryItems.unit);
 
@@ -83,6 +87,7 @@ export async function getTheoryOverviewFromDb(): Promise<JlptTheoryOverviewItem[
       total: sql<number>`COUNT(*)::int`,
     })
     .from(theoryItems)
+    .where(and(...activeTheoryItemConditions()))
     .groupBy(theoryItems.levelNumber, theoryItems.type);
 
   return rows.map((r) => ({

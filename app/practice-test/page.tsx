@@ -337,7 +337,7 @@ export default function PracticeTestPage() {
           {/* Right Mascot Cheer Image */}
           <div className="relative shrink-0 w-64 h-64 sm:w-80 sm:h-80 lg:w-[360px] lg:h-[360px] flex items-center justify-center z-10 animate-slideUp">
             <img
-              src="/mascot_cheerleader.png"
+              src="/mascot_cheerleader.webp"
               alt="Mascot Cheerleader"
               className="w-full h-auto object-contain max-h-[340px] mix-blend-multiply"
             />

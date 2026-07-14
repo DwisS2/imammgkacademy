@@ -1,7 +1,19 @@
 import { router, publicProcedure, protectedProcedure, kaigoActiveProcedure } from "../trpc";
 import { questions } from "@/db/schema/questions";
+import { kaigoUnits } from "@/db/schema/kaigo_units";
 import { eq, inArray, and, asc, desc, sql } from "drizzle-orm";
 import { z } from "zod";
+import { normalizeQuestionChoices } from "@/lib/kaigofukushi/choices";
+
+function normalizeQuestionRow<T extends { id: string; choices: unknown }>(question: T) {
+  return {
+    ...question,
+    choices: normalizeQuestionChoices(question.choices, {
+      questionId: question.id,
+      warn: (message) => console.warn(`[kaigo choices] ${message}`),
+    }),
+  };
+}
 
 export const questionsRouter = router({
   list: protectedProcedure
@@ -9,6 +21,7 @@ export const questionsRouter = router({
       z.object({
         year: z.number().optional(),
         subjectId: z.number().optional(),
+        unitId: z.string().uuid().optional(),
         source: z.string().optional(),
         ids: z.array(z.string()).optional(),
       }).optional()
@@ -22,6 +35,9 @@ export const questionsRouter = router({
       if (input?.subjectId !== undefined) {
         conditions.push(eq(questions.subjectId, input.subjectId));
       }
+      if (input?.unitId !== undefined) {
+        conditions.push(eq(questions.unitId, input.unitId));
+      }
       if (input?.source !== undefined) {
         conditions.push(eq(questions.source, input.source));
       }
@@ -29,11 +45,13 @@ export const questionsRouter = router({
         conditions.push(inArray(questions.id, input.ids));
       }
 
-      return ctx.db
+      const result = await ctx.db
         .select()
         .from(questions)
         .where(and(...conditions))
         .orderBy(asc(questions.number));
+
+      return result.map(normalizeQuestionRow);
     }),
 
   byId: protectedProcedure
@@ -49,7 +67,7 @@ export const questionsRouter = router({
           )
         )
         .limit(1);
-      return result[0] || null;
+      return result[0] ? normalizeQuestionRow(result[0]) : null;
     }),
 
   years: protectedProcedure.query(async ({ ctx }) => {
@@ -73,6 +91,7 @@ export const questionsRouter = router({
       z.object({
         year: z.number().optional(),
         subjectId: z.number().optional(),
+        unitId: z.string().uuid().optional(),
       }).optional()
     )
     .query(async ({ ctx, input }) => {
@@ -84,6 +103,9 @@ export const questionsRouter = router({
       if (input?.subjectId !== undefined) {
         conditions.push(eq(questions.subjectId, input.subjectId));
       }
+      if (input?.unitId !== undefined) {
+        conditions.push(eq(questions.unitId, input.unitId));
+      }
 
       return ctx.db
         .select({
@@ -92,6 +114,7 @@ export const questionsRouter = router({
           examRound: questions.examRound,
           subjectId: questions.subjectId,
           subjectName: questions.subjectName,
+          unitId: questions.unitId,
           number: questions.number,
           promptHtml: questions.promptHtml,
         })
@@ -115,6 +138,34 @@ export const questionsRouter = router({
 
     return result;
   }),
+
+  units: kaigoActiveProcedure
+    .input(z.object({ subjectId: z.number().int().optional() }).optional())
+    .query(async ({ ctx, input }) => {
+      const conditions = [
+        eq(kaigoUnits.isActive, true),
+        eq(kaigoUnits.isArchived, false),
+      ];
+      if (input?.subjectId !== undefined) conditions.push(eq(kaigoUnits.subjectId, input.subjectId));
+
+      return ctx.db
+        .select({
+          id: kaigoUnits.id,
+          subjectId: kaigoUnits.subjectId,
+          subjectName: kaigoUnits.subjectNameSnapshot,
+          code: kaigoUnits.code,
+          nameJa: kaigoUnits.nameJa,
+          nameId: kaigoUnits.nameId,
+          position: kaigoUnits.position,
+          questionCount: sql<number>`count(${questions.id})::integer`,
+        })
+        .from(kaigoUnits)
+        .innerJoin(questions, and(eq(questions.unitId, kaigoUnits.id), eq(questions.isVerified, true)))
+        .where(and(...conditions))
+        .groupBy(kaigoUnits.id)
+        .having(sql`count(${questions.id}) > 0`)
+        .orderBy(asc(kaigoUnits.subjectId), asc(kaigoUnits.position), asc(kaigoUnits.code));
+    }),
 
   randomIds: kaigoActiveProcedure
     .input(
@@ -159,7 +210,6 @@ export const questionsRouter = router({
         .orderBy(asc(questions.number))
         .limit(5);
 
-      return result;
+      return result.map(normalizeQuestionRow);
     }),
 });
-

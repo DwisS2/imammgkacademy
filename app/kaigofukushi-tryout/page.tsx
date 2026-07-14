@@ -17,7 +17,7 @@ import {
 import type { KaigoTryoutConfig } from "@/lib/kaigofukushi/types";
 
 
-type CatalogMode = "year" | "subject";
+type CatalogMode = "year" | "subject" | "unit";
 
 export default function KaigofukushiTryoutPage() {
   const { data: session, status } = useSession();
@@ -46,6 +46,10 @@ export default function KaigofukushiTryoutPage() {
     undefined,
     { enabled: isAuthenticated }
   );
+  const { data: kaigoUnits = [] } = trpc.questions.units.useQuery(
+    { subjectId: mode === "unit" ? undefined : undefined },
+    { enabled: isAuthenticated }
+  );
   const { data: history = [] } = trpc.progress.history.useQuery(undefined, {
     enabled: isAuthenticated,
   });
@@ -53,6 +57,9 @@ export default function KaigofukushiTryoutPage() {
     enabled: isAuthenticated,
   });
   const { data: statsBySubject = [] } = trpc.stats.bySubject.useQuery(undefined, {
+    enabled: isAuthenticated,
+  });
+  const { data: statsByUnit = [] } = trpc.stats.byUnit.useQuery(undefined, {
     enabled: isAuthenticated,
   });
 
@@ -72,7 +79,7 @@ export default function KaigofukushiTryoutPage() {
   });
 
   // Selection list query on-demand
-  const [selectionFilter, setSelectionFilter] = useState<{ year?: number; subjectId?: number } | null>(null);
+  const [selectionFilter, setSelectionFilter] = useState<{ year?: number; subjectId?: number; unitId?: string } | null>(null);
   const { data: selectionQuestions = [], isLoading: isLoadingSelectionQuestions } = trpc.questions.listSummary.useQuery(
     selectionFilter ?? undefined,
     { enabled: isAuthenticated && selectionFilter !== null }
@@ -89,6 +96,7 @@ export default function KaigofukushiTryoutPage() {
       });
     },
   });
+  const abandonSessionMutation = trpc.progress.abandonSession.useMutation();
 
   useEffect(() => {
     if (status === "loading") return;
@@ -136,6 +144,7 @@ export default function KaigofukushiTryoutPage() {
   const confirmAbandonSession = () => {
     const prevSessionId = localStorage.getItem("kaigofukushi_active_session_id");
     if (prevSessionId) {
+      abandonSessionMutation.mutate({ sessionId: prevSessionId });
       localStorage.removeItem(`kaigofukushi_time_spent_${prevSessionId}`);
       localStorage.removeItem("kaigofukushi_active_session_id");
     }
@@ -168,7 +177,7 @@ export default function KaigofukushiTryoutPage() {
     return () => document.removeEventListener("keydown", handleEscape);
   }, [isReviewModalOpen, showAbandonConfirm, selectionOpen]);
 
-  const openSelection = (title: string, filter: { year?: number; subjectId?: number }) => {
+  const openSelection = (title: string, filter: { year?: number; subjectId?: number; unitId?: string }) => {
     setSelectionTitle(title);
     setSelectionFilter(filter);
     setSelectedQuestionIds([]);
@@ -251,7 +260,7 @@ export default function KaigofukushiTryoutPage() {
                   <p className="mt-1 text-xs font-black">Furigana ON/OFF</p>
                 </div>
                 <Image
-                  src="/images/kaigo/kaigo-study-mascot.png"
+                  src="/images/kaigo/kaigo-study-mascot.webp"
                   alt="Maskot belajar kaigofukushishi"
                   width={330}
                   height={330}
@@ -314,7 +323,7 @@ export default function KaigofukushiTryoutPage() {
                 <p className="mt-1 text-xs font-black">Furigana ON/OFF</p>
               </div>
               <Image
-                src="/images/kaigo/kaigo-study-mascot.png"
+                src="/images/kaigo/kaigo-study-mascot.webp"
                 alt="Maskot belajar kaigofukushishi"
                 width={330}
                 height={330}
@@ -335,7 +344,7 @@ export default function KaigofukushiTryoutPage() {
               <div className="text-left">
                 <p className="text-[10px] font-black uppercase tracking-[0.18em] text-[#F97316]">Pilih jalur latihan</p>
                 <h2 className="mt-1 text-xl font-black tracking-tight text-slate-950 sm:text-2xl">
-                  {mode === "year" ? "Paket ujian per tahun" : "Latihan fokus per bidang"}
+                  {mode === "year" ? "Paket ujian per tahun" : mode === "subject" ? "Latihan fokus per bidang" : "Latihan fokus per Bab"}
                 </h2>
               </div>
               <div className="inline-flex w-full sm:w-fit rounded-xl bg-white border border-orange-100/30 p-1 shadow-[0_4px_20px_-4px_rgba(127,64,15,0.02)]">
@@ -358,6 +367,16 @@ export default function KaigofukushiTryoutPage() {
                   }`}
                 >
                   Bidang
+                </button>
+                <button
+                  onClick={() => setMode("unit")}
+                  className={`flex-1 sm:flex-none px-4 py-2 rounded-lg text-[11px] sm:text-xs font-black uppercase tracking-wider transition-all active:scale-[0.98] cursor-pointer ${
+                    mode === "unit"
+                      ? "bg-slate-900 text-white"
+                      : "text-slate-500 hover:text-slate-900 hover:bg-orange-50/50"
+                  }`}
+                >
+                  Bab
                 </button>
               </div>
             </div>
@@ -383,7 +402,7 @@ export default function KaigofukushiTryoutPage() {
                         onSelect={() => openSelection(`${item.examRound} (${item.year})`, { year: item.year })}
                       />
                     ))
-                  : kaigoSubjects.map((item) => (
+                  : mode === "subject" ? kaigoSubjects.map((item) => (
                       <CatalogRow
                         key={item.id}
                         title={item.name}
@@ -401,7 +420,30 @@ export default function KaigofukushiTryoutPage() {
                         }
                         onSelect={() => openSelection(item.name, { subjectId: item.id })}
                       />
-                    ))}
+                    ))
+                  : kaigoUnits.map((item) => {
+                      const unitStats = statsByUnit.find((stat) => stat.unitId === item.id);
+                      return (
+                        <CatalogRow
+                          key={item.id}
+                          title={item.nameJa}
+                          description={`${item.subjectName}${item.nameId ? ` / ${item.nameId}` : ""}${unitStats ? ` / Akurasi ${unitStats.accuracy}%` : ""}`}
+                          count={item.questionCount}
+                          secondaryCount={unitStats?.total ?? 0}
+                          secondaryLabel="dikerjakan"
+                          disabled={item.questionCount === 0}
+                          onStart={() =>
+                            startTryout({
+                              mode: "unit",
+                              title: item.nameJa,
+                              subjectId: item.subjectId,
+                              unitId: item.id,
+                            })
+                          }
+                          onSelect={() => openSelection(item.nameJa, { subjectId: item.subjectId, unitId: item.id })}
+                        />
+                      );
+                    })}
             </div>
 
             {/* Soal yang Ditandai (Bookmarks List) */}
@@ -531,7 +573,7 @@ export default function KaigofukushiTryoutPage() {
                 </span>
               </div>
               <Image
-                src="/images/kaigo/kaigo-study-mascot.png"
+                src="/images/kaigo/kaigo-study-mascot.webp"
                 alt=""
                 width={170}
                 height={170}

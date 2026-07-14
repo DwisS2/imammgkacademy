@@ -2,7 +2,7 @@
 /* eslint-disable react-hooks/set-state-in-effect */
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
@@ -104,6 +104,7 @@ export default function KaigofukushiQuizPage() {
       ? {
           year: config.mode === "year" ? config.year : undefined,
           subjectId: config.mode === "subject" ? config.subjectId : undefined,
+          unitId: config.mode === "unit" ? config.unitId : undefined,
           ids: config.mode === "selection" ? config.questionIds : undefined,
         }
       : undefined,
@@ -120,8 +121,13 @@ export default function KaigofukushiQuizPage() {
 
   const questions = isGuest ? guestQuestions : (resumedData?.questions || loadedQuestions);
   const isPageLoading = isGuest ? isLoadingGuestQuestions : (isLoadingQuestions || (!!activeSessionId && isLoadingResume));
+  const questionIds = useMemo(() => questions.map((question) => question.id), [questions]);
 
-  const startSessionMutation = trpc.progress.startSession.useMutation({
+  const {
+    mutate: startSession,
+    isPending: isStartingSession,
+    isSuccess: hasStartedSession,
+  } = trpc.progress.startSession.useMutation({
     onSuccess: (data) => {
       setSessionId(data.sessionId);
       localStorage.setItem("kaigofukushi_active_session_id", data.sessionId);
@@ -184,20 +190,29 @@ export default function KaigofukushiQuizPage() {
   useEffect(() => {
     if (
       config &&
-      questions.length > 0 &&
+      questionIds.length > 0 &&
       !sessionId &&
       !activeSessionId &&
-      !startSessionMutation.isPending &&
-      !startSessionMutation.isSuccess
+      !isStartingSession &&
+      !hasStartedSession
     ) {
-      startSessionMutation.mutate({
+      startSession({
         title: config.title || "過去問",
         mode: config.mode,
-        totalQuestions: questions.length,
-        questionIds: questions.map((q) => q.id),
+        totalQuestions: questionIds.length,
+        unitId: config.mode === "unit" ? config.unitId : undefined,
+        questionIds,
       });
     }
-  }, [config, questions.length, sessionId, activeSessionId]);
+  }, [
+    activeSessionId,
+    config,
+    hasStartedSession,
+    isStartingSession,
+    questionIds,
+    sessionId,
+    startSession,
+  ]);
 
   const currentQuestion = questions[currentIndex];
   const answeredCount = Object.keys(answers).filter((id) => answers[id]).length;

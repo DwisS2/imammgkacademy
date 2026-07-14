@@ -22,7 +22,7 @@ export const metadata: Metadata = {
       "Situs web pembelajaran bahasa Jepang yang lengkap dengan kursus persiapan ujian JLPT dan JFT online, materi pembelajaran berkualitas, flashcard kosakata yang efektif, serta alat latihan ujian yang cerdas. Cocok untuk semua level – dari N5 hingga N1, mendukung belajar kapan saja dan di mana saja.",
     images: [
       {
-        url: "/logo.jpeg",
+        url: "/images/logo.webp",
         width: 1600,
         height: 878,
         alt: "imammgkacademy.com Logo",
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     title: "imammgkacademy.com",
     description:
       "Situs web pembelajaran bahasa Jepang yang lengkap dengan kursus persiapan ujian JLPT dan JFT online, materi pembelajaran berkualitas, flashcard kosakata yang efektif, serta alat latihan ujian yang cerdas.",
-    images: ["/logo.jpeg"],
+    images: ["/images/logo.webp"],
   },
   icons: {
     icon: "/favicon.ico",

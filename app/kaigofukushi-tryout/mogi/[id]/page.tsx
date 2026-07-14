@@ -461,8 +461,8 @@ export default function MogiExamPage() {
                             const userAns = answers[q.number];
                             const isCorrect = userAns === q.answer;
                             const isSkipped = userAns === undefined;
-                            const opts = q.options as Array<{ no: number; text_ja: string; explanation_id: string }>;
-                            const expl = q.explanation as { cara_cepat: string; penjelasan_id: string; keyword_kokushi: string[]; inti_soal: string; jebakan_soal: string; penjelasan_ja: string; hafalan_10detik: string };
+                            const opts = q.options as Array<{ no: number; text_ja: string; explanation_id: string; explanation_ja?: string }>;
+                            const expl = q.explanation as { cara_cepat: string; penjelasan_id: string; keyword_kokushi: string[]; inti_soal: string; jebakan_soal: string; penjelasan_ja: string; materi_inti?: string; hafalan_10detik: string };
 
                             return (
                               <div key={q.number} id={`question-${q.number}`} className={`p-4 transition-colors duration-500 ${highlightedQuestion === q.number ? "bg-orange-50/60" : ""}`}>
@@ -515,8 +515,8 @@ export default function MogiExamPage() {
                                               isRightAnswer ? "text-emerald-800 font-bold" : isUserChoice ? "text-red-700" : "text-slate-600"
                                             }`}>{opt.text_ja}</p>
                                           )}
-                                          {opt.explanation_id && (
-                                            <p className="mt-1 text-[10px] font-semibold text-slate-500 leading-relaxed kaigo-rich-text" dangerouslySetInnerHTML={{ __html: `→ ${opt.explanation_id}` }} />
+                                          {(opt.explanation_id || opt.explanation_ja) && (
+                                            <p className="mt-1 text-[10px] font-semibold text-slate-500 leading-relaxed kaigo-rich-text" dangerouslySetInnerHTML={{ __html: `? ${opt.explanation_id || opt.explanation_ja}` }} />
                                           )}
                                         </div>
                                         {isRightAnswer && (
@@ -548,8 +548,14 @@ export default function MogiExamPage() {
                                     )}
                                     {expl.jebakan_soal && (
                                       <div className="rounded-lg bg-red-50 border border-red-100/60 px-2.5 py-2">
-                                        <span className="text-[9px] font-black uppercase tracking-widest text-red-500">Jebakan Soal</span>
+                                        <span className="text-[9px] font-black uppercase tracking-widest text-red-500">Penjelasan Hasil</span>
                                         <p className="mt-0.5 text-[10px] font-semibold text-red-700 kaigo-rich-text" dangerouslySetInnerHTML={{ __html: expl.jebakan_soal }} />
+                                      </div>
+                                    )}
+                                    {expl.materi_inti && (
+                                      <div className="rounded-lg bg-rose-50 border border-rose-100/60 px-2.5 py-2">
+                                        <span className="text-[9px] font-black uppercase tracking-widest text-rose-600">Jawaban Soal</span>
+                                        <p className="mt-0.5 text-[10px] font-semibold text-rose-800 kaigo-rich-text" dangerouslySetInnerHTML={{ __html: expl.materi_inti }} />
                                       </div>
                                     )}
                                     {expl.penjelasan_ja && (

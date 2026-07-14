@@ -1,0 +1,494 @@
+{
+  "file": "scripts/output/translation-batches/batch-2026-07-11T19-24-42-066Z-N4.json",
+  "stats": {
+    "success": 120,
+    "failed": 0,
+    "skipped": 0,
+    "alreadyTranslated": 0
+  },
+  "success": [
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10081",
+      "preview": "**Jawaban yang Benar** Jawaban 2: じぶん sudah tepat. **Terjema"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10082",
+      "preview": "**Jawaban yang Benar** Jawaban 3: りょかん sudah tepat. **Terjem"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10083",
+      "preview": "**Jawaban yang Benar** Jawaban 4: とくに sudah tepat. **Terjema"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10084",
+      "preview": "**Jawaban yang Benar** Jawaban 2: きまりました sudah tepat. **Terj"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10085",
+      "preview": "**Jawaban yang Benar** Jawaban 4: すすんで sudah tepat. **Terjem"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10086",
+      "preview": "**Jawaban yang Benar** はこんで sudah tepat. **Terjemahan Soal**"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10087",
+      "preview": "**Jawaban yang Benar** Jawaban 4: くうこう sudah tepat. **Terjem"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10088",
+      "preview": "**Jawaban yang Benar** Jawaban 1: よわく sudah tepat. **Terjema"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10089",
+      "preview": "**Jawaban yang Benar** Jawaban 1: じゅうしょ sudah tepat. **Terje"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10090",
+      "preview": "**Jawaban yang Benar** Jawaban 3: 説明（せつめい） sudah tepat. Arti"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10091",
+      "preview": "**Jawaban yang Benar** Jawaban 1: 起きます sudah tepat. Artinya "
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10092",
+      "preview": "**Jawaban yang Benar** Jawaban 2: 遠い（とおい） sudah tepat. Artin"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10093",
+      "preview": "**Jawaban yang Benar** Jawaban 4: 野菜（やさい） sudah tepat. Artin"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10094",
+      "preview": "**Jawaban yang Benar** Jawaban 2: 閉じて sudah tepat. Ini adala"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10095",
+      "preview": "**Jawaban yang Benar** Jawaban 2: 営業（えいぎょう） sudah tepat. Art"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10096",
+      "preview": "**Jawaban yang Benar** Jawaban 1 sudah tepat. 先輩（せんぱい） artin"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10097",
+      "preview": "**Jawaban yang Benar** Jawaban 4 sudah tepat. チェック（する） artin"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10098",
+      "preview": "**Jawaban yang Benar** Jawaban 2 sudah tepat. 案内（あんない） artin"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10099",
+      "preview": "**Jawaban yang Benar** Jawaban 3 sudah tepat. 謝りませんでした artin"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10100",
+      "preview": "**Jawaban yang Benar** Jawaban 2 sudah tepat. 太って（いる） artiny"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10101",
+      "preview": "**Jawaban yang Benar** Jawaban 1: アイディア sudah tepat. Artinya"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10102",
+      "preview": "**Jawaban yang Benar** Jawaban 3: おくりました sudah tepat. Artiny"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10103",
+      "preview": "**Jawaban yang Benar** Jawaban 3 sudah tepat. **味がする** artin"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10104",
+      "preview": "**Jawaban yang Benar** Jawaban 4: なおって sudah tepat. Artinya "
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10105",
+      "preview": "**Jawaban yang Benar** Jawaban 1 sudah tepat. **傘をさす** artin"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10106",
+      "preview": "**Jawaban yang Benar** Jawaban 4 sudah tepat. 「いっしょに～いきませんか」"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10107",
+      "preview": "**Jawaban yang Benar** Jawaban 1 sudah tepat. **取られました** men"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10108",
+      "preview": "**Jawaban yang Benar** Jawaban 1 sudah tepat. 「ヨーロッパで**作られてい"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10109",
+      "preview": "**Jawaban yang Benar** Jawaban 3 sudah tepat. **字が細かい** ≈ **"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10110",
+      "preview": "**Jawaban yang Benar** Jawaban 2 sudah tepat. **～以外は** artin"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10111",
+      "preview": "**Jawaban yang Benar** Jawaban 4 sudah tepat. **Terjemahan K"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10112",
+      "preview": "**Jawaban yang Benar** Jawaban 3 sudah tepat. **Terjemahan K"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10113",
+      "preview": "**Jawaban yang Benar** Jawaban 2 sudah tepat. **Terjemahan K"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10114",
+      "preview": "**Jawaban yang Benar** Jawaban 1 sudah tepat. **Terjemahan K"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10115",
+      "preview": "**Jawaban yang Benar** Jawaban 2 sudah tepat. **Terjemahan K"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10116",
+      "preview": "**Jawaban yang Benar** Jawaban 1 sudah tepat. Artinya \"dari."
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10117",
+      "preview": "**Jawaban yang Benar** Jawaban 2 sudah tepat. Artinya \"dalam"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10118",
+      "preview": "**Jawaban yang Benar** Jawaban 3 sudah tepat. Artinya \"oleh "
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10119",
+      "preview": "**Jawaban yang Benar** Jawaban 3 sudah tepat. Artinya \"apa s"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10120",
+      "preview": "**Jawaban yang Benar** Jawaban 1 sudah tepat. Artinya \"seben"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10121",
+      "preview": "**Jawaban yang Benar** Jawaban 2 sudah tepat. Artinya \"seper"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10122",
+      "preview": "**Jawaban yang Benar** Jawaban 2 sudah tepat. Ini mengubah f"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10123",
+      "preview": "**Jawaban yang Benar** Jawaban 3 sudah tepat. Artinya \"apaka"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10124",
+      "preview": "**Jawaban yang Benar** Jawaban 1 sudah tepat. Artinya \"ada ("
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10125",
+      "preview": "**Jawaban yang Benar** Jawaban 4 sudah tepat. Artinya \"dijua"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10126",
+      "preview": "**Jawaban yang Benar** Jawaban 3 sudah tepat. Artinya \"Bagai"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10127",
+      "preview": "**Jawaban yang Benar** Jawaban 4 sudah tepat. Artinya \"padah"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10128",
+      "preview": "**Jawaban yang Benar** Jawaban 1 sudah tepat. Ini adalah ben"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10129",
+      "preview": "**Jawaban yang Benar** Jawaban 3 sudah tepat. Artinya \"(saya"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10130",
+      "preview": "**Jawaban yang Benar** Jawaban 4 sudah tepat. Artinya \"Bisak"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10131",
+      "preview": "**Jawaban (Posisi ★)** Jawaban 4: 買った人 **Urutan yang Benar**"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10132",
+      "preview": "**Jawaban (Posisi ★)** Jawaban 1: 早く **Urutan yang Benar** 2"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10133",
+      "preview": "**Jawaban (Posisi ★)** Jawaban 2: 教えて **Urutan yang Benar** "
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10134",
+      "preview": "**Jawaban (Posisi ★)** Jawaban 3: いません **Urutan yang Benar**"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10135",
+      "preview": "**Jawaban (Posisi ★)** Jawaban 4: と **Urutan yang Benar** 2 "
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10142",
+      "preview": "**Jawaban yang Benar** Jawaban 3 sudah tepat. Artinya \"Dia h"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10143",
+      "preview": "**Jawaban yang Benar** Jawaban 4 sudah tepat. Artinya \"Tolon"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10144",
+      "preview": "**Jawaban yang Benar** Jawaban 1 sudah tepat. Artinya \"Saya "
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10145",
+      "preview": "**Jawaban yang Benar** Jawaban 1 sudah tepat. Artinya \"apel "
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10146",
+      "preview": "**Jawaban yang Benar** Jawaban 4 sudah tepat. Artinya \"Karen"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10147",
+      "preview": "**Jawaban yang Benar** Jawaban 2 sudah tepat. Artinya \"**Say"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10148",
+      "preview": "**Jawaban yang Benar** Jawaban 4 sudah tepat. Artinya \"Karen"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10149",
+      "preview": "**Jawaban yang Benar** Jawaban 2 sudah tepat. Artinya \"Bahwa"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10150",
+      "preview": "**Terjemahan Bahasa Indonesia:** Maria yang bersekolah di se"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10151",
+      "preview": "**Terjemahan Bahasa Indonesia:** Allen, seorang mahasiswa di"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10160",
+      "preview": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\""
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10169",
+      "preview": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\""
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10170",
+      "preview": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\""
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10171",
+      "preview": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\""
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10172",
+      "preview": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\""
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10176",
+      "preview": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\""
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10177",
+      "preview": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\""
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10178",
+      "preview": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\""
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10179",
+      "preview": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\""
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10180",
+      "preview": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\""
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10181",
+      "preview": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\""
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-2010-2011-10182",
+      "preview": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\""
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9663",
+      "preview": "**Jawaban yang Benar** Jawaban 3: ゆび sudah tepat. **Terjemah"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9664",
+      "preview": "**Jawaban yang Benar** Jawaban 2: りょこう sudah tepat. **Terjem"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9665",
+      "preview": "**Jawaban yang Benar** Jawaban 2: いそがなくても sudah tepat. **Ter"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9666",
+      "preview": "**Jawaban yang Benar** Jawaban 4: こうじょう sudah tepat. **Terje"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9667",
+      "preview": "**Jawaban yang Benar** Jawaban 1: いもうと sudah tepat. **Terjem"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9668",
+      "preview": "**Jawaban yang Benar** Jawaban 1: まって sudah tepat. **Terjema"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9669",
+      "preview": "**Jawaban yang Benar** Jawaban 3: つよく sudah tepat. **Terjema"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9670",
+      "preview": "**Jawaban yang Benar** Jawaban 4: えきいん sudah tepat. **Terjem"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9671",
+      "preview": "**Jawaban yang Benar** Jawaban 2: いしゃ sudah tepat. **Terjema"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9672",
+      "preview": "**Jawaban yang Benar** Jawaban 1: 反対 sudah tepat. **Terjemah"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9673",
+      "preview": "**Jawaban yang Benar** Jawaban 4: 開いて sudah tepat. **Terjema"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9674",
+      "preview": "**Jawaban yang Benar** Jawaban 3: 赤い sudah tepat. **Terjemah"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9675",
+      "preview": "**Jawaban yang Benar** Jawaban 2: 走って sudah tepat. **Terjema"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9676",
+      "preview": "**Jawaban yang Benar** Jawaban 1: 暗い sudah tepat. **Terjemah"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9677",
+      "preview": "**Jawaban yang Benar** Jawaban 4: 野菜 sudah tepat. **Terjemah"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9678",
+      "preview": "**Jawaban yang Benar** Jawaban 1: なれましたか sudah tepat. **Terj"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9679",
+      "preview": "**Jawaban yang Benar** Jawaban 3: やんで sudah tepat. **Terjema"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9680",
+      "preview": "**Jawaban yang Benar** Jawaban 2: おとなしい sudah tepat. **Terje"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9681",
+      "preview": "**Jawaban yang Benar** Jawaban 1: おみまい sudah tepat. **Terjem"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9682",
+      "preview": "**Jawaban yang Benar** Jawaban 2: よやく sudah tepat. **Terjema"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9683",
+      "preview": "**Jawaban yang Benar** Jawaban 3: まじめに sudah tepat. **Terjem"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9684",
+      "preview": "**Jawaban yang Benar** Jawaban 4: おとして sudah tepat. **Terjem"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9685",
+      "preview": "**Jawaban yang Benar** Jawaban 2: しゅうかん sudah tepat. **Terje"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9686",
+      "preview": "**Jawaban yang Benar** Jawaban 4: スイッチ sudah tepat. **Terjem"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9687",
+      "preview": "**Jawaban yang Benar** Jawaban 1: きめましょう sudah tepat. **Terj"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9688",
+      "preview": "**Jawaban yang Benar** Jawaban 2 sudah tepat. **Terjemahan S"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9689",
+      "preview": "**Jawaban yang Benar** Jawaban 1 sudah tepat. **Terjemahan S"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9690",
+      "preview": "**Jawaban yang Benar** Jawaban 4 sudah tepat. **Terjemahan S"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9691",
+      "preview": "**Jawaban yang Benar** Jawaban 3 sudah tepat. **Terjemahan S"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9692",
+      "preview": "**Jawaban yang Benar** Jawaban 2 sudah tepat. **Terjemahan S"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9694",
+      "preview": "**Jawaban yang Benar** Jawaban 4 sudah tepat. **Terjemahan K"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9695",
+      "preview": "**Jawaban yang Benar** Jawaban 4 sudah tepat. **Terjemahan K"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9696",
+      "preview": "**Jawaban yang Benar** Jawaban 2 sudah tepat. **Terjemahan K"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9697",
+      "preview": "**Jawaban yang Benar** Jawaban 1 sudah tepat. **Terjemahan K"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9698",
+      "preview": "**Jawaban yang Benar** Jawaban 1 sudah tepat. **Terjemahan K"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9699",
+      "preview": "**Jawaban yang Benar** Jawaban 3 sudah tepat. Artinya \"denga"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9700",
+      "preview": "**Jawaban yang Benar** Jawaban 1 sudah tepat. Artinya \"Tolon"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9701",
+      "preview": "**Jawaban yang Benar** Jawaban 4 sudah tepat. Artinya \"Saya "
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9702",
+      "preview": "**Jawaban yang Benar** Jawaban 1 sudah tepat. Artinya \"Saya "
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9703",
+      "preview": "**Jawaban yang Benar** Jawaban 4 sudah tepat. Artinya \"Hanya"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9704",
+      "preview": "**Jawaban yang Benar** Jawaban 4 sudah tepat. Artinya \"**Har"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9705",
+      "preview": "**Jawaban yang Benar** Jawaban 2 sudah tepat. Artinya \"dalam"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9706",
+      "preview": "**Jawaban yang Benar** Jawaban 4 sudah tepat. Artinya \"tenta"
+    }
+  ],
+  "failed": [],
+  "skipped": [],
+  "alreadyTranslated": []
+}

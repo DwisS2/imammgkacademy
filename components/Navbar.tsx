@@ -84,7 +84,7 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
 
   const jlptItems = [
     { label: "Teori JLPT", href: "/theory" },
-    { label: "Latihan JLPT", href: "/practice-test" },
+    // { label: "Latihan JLPT", href: "/practice-test" },
     { label: "Ujian JLPT", href: "/jlpt-exam" },
   ];
 
@@ -95,11 +95,10 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
 
   return (
     <header
-      className={`fixed left-0 top-0 z-50 w-full transition-all duration-300 ${
-        solid
-          ? "border-b border-orange-100/20 bg-[#fffaf5]/95 shadow-[0_10px_35px_rgba(15,23,42,0.06)] backdrop-blur-xl"
-          : "border-b border-transparent bg-transparent"
-      }`}
+      className={`fixed left-0 top-0 z-50 w-full transition-all duration-300 ${solid
+        ? "border-b border-orange-100/20 bg-[#fffaf5]/95 shadow-[0_10px_35px_rgba(15,23,42,0.06)] backdrop-blur-xl"
+        : "border-b border-transparent bg-transparent"
+        }`}
     >
       {showGraceWarning && (
         <div className="bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 text-white py-2 px-4 text-center text-[10px] sm:text-xs font-black uppercase tracking-wider relative z-50 flex flex-wrap items-center justify-center gap-1.5 shadow-sm">
@@ -107,8 +106,8 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
             {remainingDays === 0
               ? "Masa aktif belajar Anda akan berakhir HARI INI."
               : remainingDays === 1
-              ? "Masa aktif belajar Anda akan berakhir BESOK."
-              : `Akses Anda akan berakhir dalam ${remainingDays} hari.`}
+                ? "Masa aktif belajar Anda akan berakhir BESOK."
+                : `Akses Anda akan berakhir dalam ${remainingDays} hari.`}
           </span>
           <a
             href="https://wa.me/6285780123448?text=Halo%20imammgkacademy.com%2C%20saya%20ingin%20memperpanjang%20masa%20aktif%20akses%20belajar%20saya."
@@ -132,7 +131,7 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
           aria-label="Imam MGK Academy home"
         >
           <Image
-            src="/logo.webp"
+            src="/images/logo.webp"
             alt="ImamMGK Academy"
             width={160}
             height={48}
@@ -143,21 +142,19 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
 
         {/* Desktop Nav */}
         <nav
-          className={`hidden items-center gap-1 rounded-full p-1.5 text-[11px] font-black uppercase tracking-[0.12em] md:flex ${
-            solid
-              ? "border border-orange-100/30 bg-white/80 text-slate-700 shadow-inner shadow-orange-50/50"
-              : "border border-white/10 bg-white/5 text-white/90"
-          }`}
+          className={`hidden items-center gap-1 rounded-full p-1.5 text-[11px] font-black uppercase tracking-[0.12em] md:flex ${solid
+            ? "border border-orange-100/30 bg-white/80 text-slate-700 shadow-inner shadow-orange-50/50"
+            : "border border-white/10 bg-white/5 text-white/90"
+            }`}
           aria-label="Primary navigation"
         >
           {/* Beranda */}
           <Link
             href="/"
-            className={`rounded-full px-4 py-2.5 transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] ${
-              pathname === "/"
-                ? "bg-[#F97316] text-white shadow-[0_10px_22px_rgba(249,115,22,0.18)]"
-                : solid ? "hover:bg-orange-50 hover:text-[#EA580C]" : "hover:bg-white/15 hover:text-white"
-            }`}
+            className={`rounded-full px-4 py-2.5 transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] ${pathname === "/"
+              ? "bg-[#F97316] text-white shadow-[0_10px_22px_rgba(249,115,22,0.18)]"
+              : solid ? "hover:bg-orange-50 hover:text-[#EA580C]" : "hover:bg-white/15 hover:text-white"
+              }`}
           >
             Beranda
           </Link>
@@ -166,11 +163,10 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
           <div className="relative" ref={jlptRef}>
             <button
               onClick={() => { setJlptOpen(!jlptOpen); setKaigoOpen(false); }}
-              className={`flex items-center gap-1 rounded-full px-4 py-2.5 transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] ${
-                pathname.startsWith("/practice-test") || pathname.startsWith("/jlpt-exam") || pathname.startsWith("/theory")
-                  ? "bg-[#F97316] text-white shadow-[0_10px_22px_rgba(249,115,22,0.18)]"
-                  : solid ? "hover:bg-orange-50 hover:text-[#EA580C]" : "hover:bg-white/15 hover:text-white"
-              }`}
+              className={`flex items-center gap-1 rounded-full px-4 py-2.5 transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] ${pathname.startsWith("/practice-test") || pathname.startsWith("/jlpt-exam") || pathname.startsWith("/theory")
+                ? "bg-[#F97316] text-white shadow-[0_10px_22px_rgba(249,115,22,0.18)]"
+                : solid ? "hover:bg-orange-50 hover:text-[#EA580C]" : "hover:bg-white/15 hover:text-white"
+                }`}
             >
               JLPT
               <svg className={`w-3 h-3 transition-transform duration-200 ${jlptOpen ? "rotate-180" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -198,11 +194,10 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
           <div className="relative" ref={kaigoRef}>
             <button
               onClick={() => { setKaigoOpen(!kaigoOpen); setJlptOpen(false); }}
-              className={`flex items-center gap-1 rounded-full px-4 py-2.5 transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] ${
-                pathname.startsWith("/kaigofukushi")
-                  ? "bg-[#F97316] text-white shadow-[0_10px_22px_rgba(249,115,22,0.18)]"
-                  : solid ? "hover:bg-orange-50 hover:text-[#EA580C]" : "hover:bg-white/15 hover:text-white"
-              }`}
+              className={`flex items-center gap-1 rounded-full px-4 py-2.5 transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] ${pathname.startsWith("/kaigofukushi")
+                ? "bg-[#F97316] text-white shadow-[0_10px_22px_rgba(249,115,22,0.18)]"
+                : solid ? "hover:bg-orange-50 hover:text-[#EA580C]" : "hover:bg-white/15 hover:text-white"
+                }`}
             >
               介護福祉士
               <svg className={`w-3 h-3 transition-transform duration-200 ${kaigoOpen ? "rotate-180" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -228,33 +223,30 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
 
           <Link
             href="/video"
-            className={`rounded-full px-4 py-2.5 transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] ${
-              pathname.startsWith("/video")
-                ? "bg-[#F97316] text-white shadow-[0_10px_22px_rgba(249,115,22,0.18)]"
-                : solid ? "hover:bg-orange-50 hover:text-[#EA580C]" : "hover:bg-white/15 hover:text-white"
-            }`}
+            className={`rounded-full px-4 py-2.5 transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] ${pathname.startsWith("/video")
+              ? "bg-[#F97316] text-white shadow-[0_10px_22px_rgba(249,115,22,0.18)]"
+              : solid ? "hover:bg-orange-50 hover:text-[#EA580C]" : "hover:bg-white/15 hover:text-white"
+              }`}
           >
             Video
           </Link>
 
           <Link
             href="/flashcards"
-            className={`rounded-full px-4 py-2.5 transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] ${
-              pathname.startsWith("/flashcards")
-                ? "bg-[#F97316] text-white shadow-[0_10px_22px_rgba(249,115,22,0.18)]"
-                : solid ? "hover:bg-orange-50 hover:text-[#EA580C]" : "hover:bg-white/15 hover:text-white"
-            }`}
+            className={`rounded-full px-4 py-2.5 transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] ${pathname.startsWith("/flashcards")
+              ? "bg-[#F97316] text-white shadow-[0_10px_22px_rgba(249,115,22,0.18)]"
+              : solid ? "hover:bg-orange-50 hover:text-[#EA580C]" : "hover:bg-white/15 hover:text-white"
+              }`}
           >
             Flashcard
           </Link>
 
           <Link
             href="/kokushi-navi"
-            className={`rounded-full px-4 py-2.5 transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] ${
-              pathname.startsWith("/kokushi-navi")
-                ? "bg-[#F97316] text-white shadow-[0_10px_22px_rgba(249,115,22,0.18)]"
-                : solid ? "hover:bg-orange-50 hover:text-[#EA580C]" : "hover:bg-white/15 hover:text-white"
-            }`}
+            className={`rounded-full px-4 py-2.5 transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] ${pathname.startsWith("/kokushi-navi")
+              ? "bg-[#F97316] text-white shadow-[0_10px_22px_rgba(249,115,22,0.18)]"
+              : solid ? "hover:bg-orange-50 hover:text-[#EA580C]" : "hover:bg-white/15 hover:text-white"
+              }`}
           >
             国試ナビ
           </Link>
@@ -262,11 +254,10 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
           {/* Tentang Kami */}
           <Link
             href="/tentang-kami"
-            className={`rounded-full px-4 py-2.5 transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] ${
-              pathname === "/tentang-kami"
-                ? "bg-[#F97316] text-white shadow-[0_10px_22px_rgba(249,115,22,0.18)]"
-                : solid ? "hover:bg-orange-50 hover:text-[#EA580C]" : "hover:bg-white/15 hover:text-white"
-            }`}
+            className={`rounded-full px-4 py-2.5 transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] ${pathname === "/tentang-kami"
+              ? "bg-[#F97316] text-white shadow-[0_10px_22px_rgba(249,115,22,0.18)]"
+              : solid ? "hover:bg-orange-50 hover:text-[#EA580C]" : "hover:bg-white/15 hover:text-white"
+              }`}
           >
             Tentang Kami
           </Link>
@@ -274,7 +265,7 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
 
         {/* Desktop Auth Area */}
         <div className="hidden items-center gap-3 md:flex">
-{isLoggedIn ? (
+          {isLoggedIn ? (
             <div className="relative flex items-center gap-3" ref={profileRef}>
               <button
                 onClick={() => setIsProfileOpen(!isProfileOpen)}
@@ -309,11 +300,10 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
             <div className="flex items-center gap-2">
               <Link
                 href="/login"
-                className={`rounded-full px-5 py-2.5 text-xs font-black uppercase tracking-[0.08em] transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-offset-2 border ${
-                  solid
-                    ? "border-slate-300 bg-white text-slate-700 hover:border-[#F97316]/40 hover:text-[#F97316]"
-                    : "border-white/30 bg-white/10 text-white hover:bg-white/20"
-                }`}
+                className={`rounded-full px-5 py-2.5 text-xs font-black uppercase tracking-[0.08em] transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-offset-2 border ${solid
+                  ? "border-slate-300 bg-white text-slate-700 hover:border-[#F97316]/40 hover:text-[#F97316]"
+                  : "border-white/30 bg-white/10 text-white hover:bg-white/20"
+                  }`}
               >
                 Masuk
               </Link>
@@ -324,9 +314,8 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
         {/* Mobile hamburger */}
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className={`flex h-11 w-11 items-center justify-center rounded-2xl border transition-all duration-200 md:hidden active:scale-95 ${
-            solid ? "border-orange-100/30 bg-white text-slate-700 shadow-sm" : "border-white/10 bg-white/5 text-white"
-          } focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]`}
+          className={`flex h-11 w-11 items-center justify-center rounded-2xl border transition-all duration-200 md:hidden active:scale-95 ${solid ? "border-orange-100/30 bg-white text-slate-700 shadow-sm" : "border-white/10 bg-white/5 text-white"
+            } focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]`}
           aria-label="Toggle Menu"
         >
           {mobileMenuOpen ? (

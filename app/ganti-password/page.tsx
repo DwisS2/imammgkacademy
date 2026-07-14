@@ -118,7 +118,7 @@ export default function ChangePasswordPage() {
             
             <div className="relative w-48 h-48 sm:w-64 sm:h-64 lg:w-80 lg:h-80 flex items-center justify-center">
               <img
-                src="/images/mascot/password-fox-mascot.png"
+                src="/images/mascot/password-fox-mascot.webp"
                 alt="Maskot Rubah Ganti Sandi"
                 className="w-full h-auto object-contain max-h-[300px] drop-shadow-xl animate-none"
               />

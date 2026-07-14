@@ -1,4 +1,6 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test as base, type Page } from "@playwright/test";
+import { execFileSync } from "node:child_process";
+import postgres from "postgres";
 
 // ─── Credentials (seeded by scripts/seed-flashcards.mjs) ─────────────────────
 
@@ -24,6 +26,20 @@ const SET_DRAFT    = "fc000003-0000-4000-a000-000000000003"; // N4, draft, 1 kar
 const SET_DETAIL_URL = `/flashcards/${GROUP_N5}/${SET_KOSAKATA}`;
 const STUDY_URL      = `/flashcards/${GROUP_N5}/${SET_KOSAKATA}/study?filter=semua`;
 const KANJI_STUDY_URL = `/flashcards/${GROUP_N5}/${SET_KANJI}/study?filter=semua`;
+const DATABASE_URL = process.env.DATABASE_URL || "postgresql://postgres:root@localhost:5432/kursus_jepang";
+const e2eSql = postgres(DATABASE_URL, { prepare: false, max: 1 });
+const test = base.extend<object, { flashcardSeed: void }>({
+  flashcardSeed: [
+    async ({}, use) => {
+      await resetFlashcardE2EState();
+      seedFlashcardsOnce();
+      await use();
+      await resetFlashcardE2EState();
+      await e2eSql.end();
+    },
+    { scope: "worker", auto: true },
+  ],
+});
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
@@ -50,10 +66,10 @@ async function suppressLoadingOverlay(page: Page) {
 }
 
 function navPrevBtn(page: Page) {
-  return page.locator("span").filter({ hasText: /^\d+ \/ \d+$/ }).locator("..").locator("button").first();
+  return page.locator(".mt-6.flex.items-center.justify-between").last().locator("button").first();
 }
 function navNextBtn(page: Page) {
-  return page.locator("span").filter({ hasText: /^\d+ \/ \d+$/ }).locator("..").locator("button").last();
+  return page.locator(".mt-6.flex.items-center.justify-between").last().locator("button").last();
 }
 
 function optionToggle(page: Page, label: string) {
@@ -73,6 +89,55 @@ async function clickOutsideModal(page: Page) {
 
 function groupLink(page: Page, groupId: string) {
   return page.locator(`a[href="/flashcards/${groupId}"]`);
+}
+
+function seedFlashcardsOnce() {
+  execFileSync("node", ["scripts/seed-flashcards.mjs"], {
+    cwd: process.cwd(),
+    stdio: "ignore",
+  });
+}
+
+async function resetFlashcardTracking() {
+  await e2eSql.begin(async (tx) => {
+    await tx`delete from flashcard_review_events`;
+    await tx`delete from flashcard_sessions`;
+    await tx`delete from flashcard_card_bookmarks`;
+    await tx`delete from flashcard_card_progress`;
+    await tx`update flashcard_cards set is_archived = false, archived_at = null, archived_by = null`;
+  });
+}
+
+async function resetFlashcardE2EState() {
+  await e2eSql.begin(async (tx) => {
+    await tx`delete from flashcard_review_events`;
+    await tx`delete from flashcard_sessions`;
+    await tx`delete from flashcard_card_bookmarks`;
+    await tx`delete from flashcard_card_progress`;
+    await tx`
+      delete from flashcard_sets
+      where title like 'Set E2E Dalam Grup%'
+        or title = 'Set Test Tanpa Kartu'
+    `;
+    await tx`
+      delete from flashcard_groups
+      where name like 'Grup E2E Test%'
+        or name = 'Grup yang Dibatalkan'
+    `;
+    await tx`
+      update flashcard_groups
+      set name = 'N4 Menengah', description = 'Materi flashcard level JLPT N4', status = 'published'
+      where id = ${GROUP_N4}
+    `;
+    await tx`update flashcard_cards set is_archived = false, archived_at = null, archived_by = null`;
+  });
+}
+
+async function waitForFlashcardReview(page: Page, action: () => Promise<void>) {
+  await Promise.all([
+    page.waitForResponse((response) => response.url().includes("/api/trpc/flashcard.recordReview") && response.ok()),
+    action(),
+  ]);
 }
 
 // ─── STUDENT: Halaman Groups (/flashcards) ────────────────────────────────────
@@ -156,6 +221,7 @@ test.describe("flashcard - halaman sets dalam grup (murid)", () => {
 
 test.describe("flashcard - halaman detail set (murid)", () => {
   test.beforeEach(async ({ page }) => {
+    await resetFlashcardTracking();
     await login(page, student, SET_DETAIL_URL);
     await suppressLoadingOverlay(page);
     await expect(page.getByText("Kosakata N5")).toBeVisible();
@@ -256,6 +322,10 @@ test.describe("flashcard - halaman detail set (murid)", () => {
 // ─── STUDENT: Filter Masih Dipelajari di set detail setelah sesi ─────────────
 
 test.describe("flashcard - ring counter terupdate setelah sesi belajar (murid)", () => {
+  test.beforeEach(async () => {
+    await resetFlashcardTracking();
+  });
+
   test("ring Masih Dipelajari bertambah setelah klik Masih Belajar di sesi", async ({ page }) => {
     // Mulai sesi
     await login(page, student, STUDY_URL);
@@ -265,8 +335,7 @@ test.describe("flashcard - ring counter terupdate setelah sesi belajar (murid)",
     // Balik kartu lalu klik Masih Belajar
     await page.locator(".flashcard-scene").click();
     await expect(page.getByRole("button", { name: /Masih Belajar/ })).toBeVisible();
-    await page.getByRole("button", { name: /Masih Belajar/ }).click();
-    await page.waitForTimeout(600);
+    await waitForFlashcardReview(page, () => page.getByRole("button", { name: /Masih Belajar/ }).click());
 
     // Kembali ke set detail
     await page.goto(SET_DETAIL_URL);
@@ -280,24 +349,31 @@ test.describe("flashcard - ring counter terupdate setelah sesi belajar (murid)",
     expect(count).toBeGreaterThanOrEqual(1);
   });
 
-  test("ring Dikuasai bertambah setelah klik Tahu di sesi", async ({ page }) => {
+  test("satu klik Tahu tidak langsung menaikkan ring Dikuasai", async ({ page }) => {
+    await login(page, student, SET_DETAIL_URL);
+    await suppressLoadingOverlay(page);
+    const initialDikuasaiText = await page.locator("a").filter({ hasText: "Dikuasai" }).textContent();
+    const initialDikuasaiCount = parseInt(initialDikuasaiText?.match(/\d+/)?.[0] ?? "0");
+
     await login(page, student, STUDY_URL);
     await suppressLoadingOverlay(page);
     await expect(page.getByText("食べる")).toBeVisible();
 
     await page.locator(".flashcard-scene").click();
     await expect(page.getByRole("button", { name: /Tahu/ })).toBeVisible();
-    await page.getByRole("button", { name: /Tahu/ }).click();
-    await page.waitForTimeout(600);
+    await waitForFlashcardReview(page, () => page.getByRole("button", { name: /Tahu/ }).click());
 
     await page.goto(SET_DETAIL_URL);
     await suppressLoadingOverlay(page);
     await expect(page.getByText("Kosakata N5")).toBeVisible();
 
-    const dikuasaiRow = page.locator("a").filter({ hasText: "Dikuasai" });
-    const text = await dikuasaiRow.textContent();
-    const count = parseInt(text?.match(/\d+/)?.[0] ?? "0");
-    expect(count).toBeGreaterThanOrEqual(1);
+    const dikuasaiText = await page.locator("a").filter({ hasText: "Dikuasai" }).textContent();
+    const dikuasaiCount = parseInt(dikuasaiText?.match(/\d+/)?.[0] ?? "0");
+    expect(dikuasaiCount).toBe(initialDikuasaiCount);
+
+    const masihText = await page.locator("a").filter({ hasText: "Masih Dipelajari" }).textContent();
+    const masihCount = parseInt(masihText?.match(/\d+/)?.[0] ?? "0");
+    expect(masihCount).toBeGreaterThanOrEqual(1);
   });
 });
 
@@ -305,6 +381,7 @@ test.describe("flashcard - ring counter terupdate setelah sesi belajar (murid)",
 
 test.describe("flashcard - sesi belajar Kosakata N5 (murid)", () => {
   test.beforeEach(async ({ page }) => {
+    await resetFlashcardTracking();
     await login(page, student, STUDY_URL);
     await suppressLoadingOverlay(page);
     await expect(page.getByText("食べる")).toBeVisible();
@@ -347,8 +424,9 @@ test.describe("flashcard - sesi belajar Kosakata N5 (murid)", () => {
 
   test("next di kartu terakhir disabled", async ({ page }) => {
     while (!(await navNextBtn(page).isDisabled())) {
-      await page.keyboard.press("ArrowRight");
-      await page.waitForTimeout(50);
+      const current = await page.getByText(/^\d+ \/ \d+$/).first().textContent();
+      await navNextBtn(page).click();
+      await expect.poll(async () => page.getByText(/^\d+ \/ \d+$/).first().textContent()).not.toBe(current);
     }
     await expect(navNextBtn(page)).toBeDisabled();
     const counterText = await page.getByText(/^\d+ \/ \d+$/).first().textContent();
@@ -399,12 +477,11 @@ test.describe("flashcard - sesi belajar Kosakata N5 (murid)", () => {
   });
 
   test("progress bar bergerak saat pindah kartu", async ({ page }) => {
-    const bar = page.locator(".h-1.bg-slate-100 > div");
+    const bar = page.locator(".sticky .h-1.bg-slate-100 > div");
     const widthBefore = await bar.evaluate((el) => (el as HTMLElement).style.width);
     await page.keyboard.press("ArrowRight");
     await expect(page.getByText(/^2 \/ \d+$/).first()).toBeVisible();
-    const widthAfter = await bar.evaluate((el) => (el as HTMLElement).style.width);
-    expect(widthBefore).not.toBe(widthAfter);
+    await expect.poll(async () => bar.evaluate((el) => (el as HTMLElement).style.width)).not.toBe(widthBefore);
   });
 
   test("link kembali mengarah ke halaman detail set", async ({ page }) => {
@@ -489,6 +566,7 @@ test.describe("flashcard - opsi modal (murid)", () => {
 
 test.describe("flashcard - track progress & completion (murid)", () => {
   test.beforeEach(async ({ page }) => {
+    await resetFlashcardTracking();
     await login(page, student, STUDY_URL);
     await suppressLoadingOverlay(page);
     await expect(page.getByText("食べる")).toBeVisible();
@@ -531,8 +609,7 @@ test.describe("flashcard - track progress & completion (murid)", () => {
     while (!(await page.getByRole("heading", { name: "Semua Kartu Dikuasai!" }).isVisible())) {
       await page.locator(".flashcard-scene").click();
       await expect(page.getByRole("button", { name: /Tahu/ })).toBeVisible({ timeout: 5000 });
-      await page.getByRole("button", { name: /Tahu/ }).click();
-      await page.waitForTimeout(600);
+      await waitForFlashcardReview(page, () => page.getByRole("button", { name: /Tahu/ }).click());
     }
   }
 
@@ -562,6 +639,10 @@ test.describe("flashcard - track progress & completion (murid)", () => {
 // ─── STUDENT: Filter Sesi Belajar ────────────────────────────────────────────
 
 test.describe("flashcard - filter sesi belajar (murid)", () => {
+  test.beforeEach(async () => {
+    await resetFlashcardTracking();
+  });
+
   test("filter masih_dipelajari tanpa progress → empty state", async ({ page }) => {
     // Tidak ada kartu masih_dipelajari di awal → halaman kosong
     await login(page, student, `${SET_DETAIL_URL}/study?filter=masih_dipelajari`);
@@ -763,7 +844,7 @@ test.describe("flashcard - sets dalam grup (admin)", () => {
   });
 
   test("menampilkan breadcrumb dan heading grup", async ({ page }) => {
-    await expect(page.getByRole("link", { name: "Flashcard" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Flashcard", exact: true })).toBeVisible();
     await expect(page.getByText("N5 Dasar").first()).toBeVisible();
     await expect(page.getByRole("heading", { name: "N5 Dasar" })).toBeVisible();
   });
@@ -809,7 +890,7 @@ test.describe("flashcard - sets dalam grup (admin)", () => {
   });
 
   test("link breadcrumb kembali ke daftar grup", async ({ page }) => {
-    await page.getByRole("link", { name: "Flashcard" }).click();
+    await page.getByRole("link", { name: "Flashcard", exact: true }).click();
     await expect(page).toHaveURL("/admin/flashcards");
   });
 });
@@ -820,6 +901,8 @@ test.describe("flashcard - buat set dalam grup (admin)", () => {
   test.beforeEach(async ({ page }) => {
     await login(page, admin, `/admin/flashcards/${GROUP_N5}/new`);
     await suppressLoadingOverlay(page);
+    await expect(page.getByRole("heading", { name: "Buat Flashcard Set" })).toBeVisible();
+    await expect(page.locator("select")).toHaveValue(GROUP_N5);
   });
 
   test("form buat set tampil lengkap dengan grup terpilih", async ({ page }) => {
@@ -842,17 +925,25 @@ test.describe("flashcard - buat set dalam grup (admin)", () => {
     await expect(page.getByRole("button", { name: "Buat Set" })).toBeDisabled();
   });
 
-  test("bisa membuat set baru dalam grup", async ({ page }) => {
-    await page.getByPlaceholder(/Kata Kerja Dasar N5/i).fill("Set E2E Dalam Grup");
-    await page.getByPlaceholder("日本語").first().fill("テスト");
-    await page.getByPlaceholder("にほんご").first().fill("てすと");
-    await page.getByPlaceholder("Bahasa Jepang").first().fill("Tes");
+  test("bisa membuat set baru dalam grup", async ({ page }, testInfo) => {
+    const title = `Set E2E Dalam Grup ${testInfo.repeatEachIndex}-${Date.now()}`;
+    const firstCard = page.locator(".group.relative.rounded-2xl").first();
 
-    await page.getByRole("button", { name: "Buat Set" }).click();
+    const titleInput = page.getByPlaceholder(/Kata Kerja Dasar N5/i);
+    await titleInput.fill(title);
+    await expect(titleInput).toHaveValue(title);
+    await firstCard.locator("textarea").nth(0).fill("テスト");
+    await firstCard.locator("textarea").nth(1).fill("てすと");
+    await firstCard.locator("textarea").nth(2).fill("Tes");
+    await expect(page.getByText("1 kartu valid")).toBeVisible();
+
+    const createButton = page.getByRole("button", { name: "Buat Set" });
+    await expect(createButton).toBeEnabled();
+    await createButton.click();
 
     await expect(page).toHaveURL(new RegExp(`/admin/flashcards/${GROUP_N5}/.+/edit`));
     await expect(page.getByRole("heading", { name: "Edit Flashcard Set" })).toBeVisible();
-    await expect(page.getByPlaceholder(/Kata Kerja Dasar N5/i)).toHaveValue("Set E2E Dalam Grup");
+    await expect(page.getByPlaceholder(/Kata Kerja Dasar N5/i)).toHaveValue(title);
   });
 
   test("tombol Batal kembali ke halaman sets dalam grup", async ({ page }) => {

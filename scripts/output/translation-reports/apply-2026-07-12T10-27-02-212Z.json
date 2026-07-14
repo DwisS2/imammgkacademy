@@ -1,0 +1,495 @@
+{
+  "file": "scripts/output/translation-batches/batch-2026-07-12T03-30-10-368Z-N4.json",
+  "stats": {
+    "success": 90,
+    "failed": 0,
+    "skipped": 30,
+    "alreadyTranslated": 0
+  },
+  "success": [
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9707",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2 benar. Artinya \"terus-mener"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9708",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2 benar. Artinya \"itu (yang d"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9709",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3 benar. Artinya \"bisa bermai"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9710",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2 benar. Artinya \"kira-kira/s"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9711",
+      "preview": "## Jawaban yang Benar\n\nJawaban 1 benar. Artinya \"kalau perem"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9712",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3 benar. Artinya \"tidak ada ("
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9713",
+      "preview": "## Jawaban yang Benar\n\nJawaban 1 benar. Artinya \"Tidak boleh"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9714",
+      "preview": "## Jawaban yang Benar (Posisi ★)\n\nJawaban 2: でも\n\n## Urutan y"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9715",
+      "preview": "## Jawaban yang Benar (Posisi ★)\n\nJawaban 1: なれた\n\n## Urutan "
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9716",
+      "preview": "## Jawaban yang Benar (Posisi ★)\n\nJawaban 3: 家に\n\n## Urutan y"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9717",
+      "preview": "## Jawaban yang Benar (Posisi ★)\n\nJawaban 3: 気を つけて\n\n## Urut"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9718",
+      "preview": "## Jawaban yang Benar (Posisi ★)\n\nJawaban 4: 最も 長い\n\n## Uruta"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9724",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2 benar. Artinya \"Mengembalik"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9725",
+      "preview": "## Jawaban yang Benar\n\nJawaban 1 benar. Artinya \"Karena seja"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9726",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3 benar. Artinya \"Pukul 7:05."
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9727",
+      "preview": "## Jawaban yang Benar\n\nJawaban 4 benar. Artinya \"Buku catata"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9728",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2 benar. Artinya \"Bahwa anak-"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9729",
+      "preview": "## Jawaban yang Benar\n\nJawaban 1 benar. Artinya \"Dia khawati"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9730",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2 benar. Artinya \"Dia senang "
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9731",
+      "preview": "## Jawaban yang Benar\n\nJawaban 4 benar. Artinya \"Terima kasi"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9732",
+      "preview": "## Terjemahan Soal\n\nMai berencana menginap sendirian pada ha"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9733",
+      "preview": "## Terjemahan Soal\n\nBagi tamu yang menginap di Yama no Mori "
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9734",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3 benar. Berdasarkan transkri"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9735",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2 benar. Sesuai instruksi pri"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9736",
+      "preview": "## Jawaban yang Benar\n\nJawaban 4 (10 buah) benar — 9 hadiah "
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9737",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2 benar — pria itu memutuskan"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9738",
+      "preview": "## Jawaban yang Benar\n\nJawaban 4 (teh dan sumpit) benar — da"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9739",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3 benar — siswa hanya perlu m"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9740",
+      "preview": "## Jawaban yang Benar\n\nJawaban 4 (tomat dan apel) benar — an"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9741",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3 benar — anak perempuan itu "
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9747",
+      "preview": "## Jawaban yang Benar\n\nBerdasarkan percakapan, perempuan aka"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9748",
+      "preview": "## Jawaban yang Benar\n\nMurid laki-laki meminta murid perempu"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9749",
+      "preview": "## Jawaban yang Benar\n\nLaki-laki itu hanya berolahraga (main"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9750",
+      "preview": "## Jawaban yang Benar\n\nKarena murid laki-laki sedang dalam p"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9751",
+      "preview": "## Jawaban yang Benar\n\nLaki-laki itu akan memberikan **kulka"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9752",
+      "preview": "## Jawaban yang Benar\n\nYang tidak berubah adalah **bangunan "
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9753",
+      "preview": "## Jawaban yang Benar\n\nLaki-laki itu belajar **cara belajar/"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9754",
+      "preview": "## Jawaban yang Benar\n\nPilihan 2 adalah jawaban yang benar. "
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9755",
+      "preview": "## Jawaban yang Benar\n\nPilihan 2 adalah jawaban yang benar. "
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9756",
+      "preview": "## Jawaban yang Benar\n\nPilihan 3 adalah jawaban yang benar. "
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9757",
+      "preview": "## Jawaban yang Benar\n\nPilihan 1 adalah jawaban yang benar. "
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9758",
+      "preview": "## Jawaban yang Benar\n\nPilihan 2 adalah jawaban yang benar. "
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9764",
+      "preview": "## Jawaban yang Benar\n\nPilihan 1 adalah jawaban yang benar. "
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9765",
+      "preview": "## Jawaban yang Benar\n\nPilihan 2 adalah jawaban yang benar. "
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9766",
+      "preview": "## Jawaban yang Benar\n\nPilihan 3 adalah jawaban yang benar. "
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9767",
+      "preview": "## Jawaban yang Benar\n\nPilihan 3 adalah jawaban yang benar. "
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9768",
+      "preview": "## Jawaban yang Benar\n\nPilihan 1 adalah jawaban yang benar. "
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9769",
+      "preview": "## Jawaban yang Benar\n\nPilihan 1 adalah jawaban yang benar. "
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9770",
+      "preview": "## Jawaban yang Benar\n\nPilihan 3 adalah jawaban yang benar. "
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9771",
+      "preview": "## Jawaban yang Benar\n\nPilihan 2 adalah jawaban yang benar. "
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4206",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3: しゅっぱつ adalah jawaban yang "
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4207",
+      "preview": "## Jawaban yang Benar\n\nJawaban 4: こたえて adalah jawaban yang b"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4208",
+      "preview": "## Jawaban yang Benar\n\nJawaban 4: こころ adalah jawaban yang be"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4209",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2: さいご adalah jawaban yang be"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4210",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3: とおい adalah jawaban yang be"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4211",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2: ふゆ adalah jawaban yang ben"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4212",
+      "preview": "## Jawaban yang Benar\n\nJawaban 1: よしゅう adalah jawaban yang b"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4224",
+      "preview": "## Jawaban yang Benar\n\nJawaban 4: 映画 adalah jawaban yang ben"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4225",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3: 作って adalah jawaban yang be"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4226",
+      "preview": "## Jawaban yang Benar\n\nJawaban 1: 運動 adalah jawaban yang ben"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4227",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2: 船 adalah jawaban yang bena"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4228",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3: 調べる adalah jawaban yang be"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4229",
+      "preview": "## Jawaban yang Benar\n\nJawaban 1: のど adalah jawaban yang ben"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4230",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2: こんで adalah jawaban yang be"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4231",
+      "preview": "## Jawaban yang Benar\n\nJawaban 1: けいけん adalah jawaban yang b"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4232",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3: アンケート adalah jawaban yang "
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4233",
+      "preview": "## Jawaban yang Benar\n\nJawaban 4: やちん（家賃）adalah jawaban yang"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4234",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3: うつって（映って）adalah jawaban ya"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4235",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2: おうふく adalah jawaban yang b"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4236",
+      "preview": "## Jawaban yang Benar\n\nJawaban 4: つつんで adalah jawaban yang b"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4237",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2: この話はだれにも言わないでください。 adalah "
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4238",
+      "preview": "## Jawaban yang Benar\n\nJawaban 4: もりさんはわらっていました adalah jawab"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4239",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2: たなかさんはけっこんしていません adalah ja"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4240",
+      "preview": "## Jawaban yang Benar\n\nJawaban 1: これはかたくないですね。 adalah jawaba"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4241",
+      "preview": "## Jawaban yang Benar\n\nJawaban 4 adalah jawaban yang benar.\n"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4242",
+      "preview": "## Jawaban yang Benar\n\nJawaban 1 adalah jawaban yang benar.\n"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4243",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3 adalah jawaban yang benar.\n"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4244",
+      "preview": "## Jawaban yang Benar\n\nJawaban 1 adalah jawaban yang benar.\n"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4245",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3: に adalah jawaban yang bena"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4246",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2: しか adalah jawaban yang ben"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4247",
+      "preview": "## Jawaban yang Benar\n\nJawaban 4: と adalah jawaban yang bena"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4248",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2: も adalah jawaban yang bena"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4249",
+      "preview": "## Jawaban yang Benar\n\nJawaban 4: どうして adalah jawaban yang b"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4250",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2: かならず adalah jawaban yang b"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4251",
+      "preview": "## Jawaban yang Benar\n\nJawaban 4: 中（ちゅう）adalah jawaban yang "
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4252",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3: なおしても adalah jawaban yang "
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4253",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3: ほめられて adalah jawaban yang "
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4254",
+      "preview": "## Jawaban yang Benar\n\nJawaban 1: なる adalah jawaban yang ben"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4255",
+      "preview": "## Jawaban yang Benar\n\nJawaban 1: 教えてくれませんか adalah jawaban y"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4256",
+      "preview": "## Jawaban yang Benar\n\nJawaban 4: 開かれます adalah jawaban yang "
+    }
+  ],
+  "failed": [],
+  "skipped": [
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4257",
+      "reason": "explanationId kosong / belum diisi"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4258",
+      "reason": "explanationId kosong / belum diisi"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4259",
+      "reason": "explanationId kosong / belum diisi"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4260",
+      "reason": "explanationId kosong / belum diisi"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4261",
+      "reason": "explanationId kosong / belum diisi"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4266",
+      "reason": "explanationId kosong / belum diisi"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4267",
+      "reason": "explanationId kosong / belum diisi"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4268",
+      "reason": "explanationId kosong / belum diisi"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4269",
+      "reason": "explanationId kosong / belum diisi"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4270",
+      "reason": "explanationId kosong / belum diisi"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4271",
+      "reason": "explanationId kosong / belum diisi"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4272",
+      "reason": "explanationId kosong / belum diisi"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4273",
+      "reason": "explanationId kosong / belum diisi"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4274",
+      "reason": "explanationId kosong / belum diisi"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4275",
+      "reason": "explanationId kosong / belum diisi"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4276",
+      "reason": "explanationId kosong / belum diisi"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4277",
+      "reason": "explanationId kosong / belum diisi"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4278",
+      "reason": "explanationId kosong / belum diisi"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4279",
+      "reason": "explanationId kosong / belum diisi"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4280",
+      "reason": "explanationId kosong / belum diisi"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4281",
+      "reason": "explanationId kosong / belum diisi"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4286",
+      "reason": "explanationId kosong / belum diisi"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4287",
+      "reason": "explanationId kosong / belum diisi"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4288",
+      "reason": "explanationId kosong / belum diisi"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4289",
+      "reason": "explanationId kosong / belum diisi"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4290",
+      "reason": "explanationId kosong / belum diisi"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4291",
+      "reason": "explanationId kosong / belum diisi"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2021-4292",
+      "reason": "explanationId kosong / belum diisi"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2024-10856",
+      "reason": "explanationId kosong / belum diisi"
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2024-10857",
+      "reason": "explanationId kosong / belum diisi"
+    }
+  ],
+  "alreadyTranslated": []
+}

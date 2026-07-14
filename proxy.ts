@@ -41,5 +41,5 @@ export default auth((req) => {
 });
 
 export const config = {
-  matcher: ["/((?!api|_next/static|_next/image|favicon.ico|images|logo.jpeg|mascot_cheerleader.png|kuromoji-dict).*)"],
+  matcher: ["/((?!api|_next/static|_next/image|favicon.ico|images|logo.jpeg|mascot_cheerleader.webp|kuromoji-dict).*)"],
 };

@@ -24,9 +24,7 @@ const GROUP_JLPT  = "a1b2c3d4-0001-4000-8000-000000000001";
 const GROUP_KAIGO = "a1b2c3d4-0002-4000-8000-000000000002";
 
 const PLAYLIST_N5_STARTER = "8d35252b-4e58-43ad-9dc8-6f09f9b60f1f"; // published, JLPT
-const PLAYLIST_N5_GRAMMAR = "9fbdf283-5d16-48f8-a0dc-d53fe7c49091"; // published, JLPT
 const PLAYLIST_KAIGO       = "e5a28b5d-2495-43fc-a607-51e7f2cf4ec1"; // published, Kaigofukushi
-const PLAYLIST_DRAFT       = "f7778efe-bf06-49cf-bd5e-3fdaf72c1fb7"; // draft, JLPT
 
 // N5 Starter videos (in order)
 const VIDEO_HIRAGANA = "d0766d21-1c59-4fe8-8c74-74f36dd7a4c2"; // completed, has PDF, seeded note + comment-with-reply
@@ -268,18 +266,14 @@ test.describe("video - player: video hiragana (completed + has PDF)", () => {
     await expect(page).toHaveURL(`/video/${GROUP_JLPT}/${PLAYLIST_N5_STARTER}`);
   });
 
-  test("iframe YouTube dengan video ID yang benar", async ({ page }) => {
-    const iframe = page.locator(
-      "iframe[title='01 - Cara belajar hiragana dengan urutan yang benar']"
-    );
-    await expect(iframe).toBeVisible();
-    await expect(iframe).toHaveAttribute("src", /youtube\.com\/embed\/jNQXAC9IVRw/);
+  test("pemutar YouTube otomatis tersedia", async ({ page }) => {
+    await expect(page.getByTestId("youtube-player-shell")).toBeVisible();
   });
 
-  test("video completed menampilkan tombol Selesai (hijau)", async ({ page }) => {
-    const btn = page.getByRole("button", { name: "Selesai" });
-    await expect(btn).toBeVisible();
-    await expect(btn).toHaveClass(/text-green-700/);
+  test("video completed menampilkan status Selesai (hijau)", async ({ page }) => {
+    const status = page.locator("div").filter({ hasText: /^Selesai$/ }).first();
+    await expect(status).toBeVisible();
+    await expect(status).toHaveClass(/text-green-700/);
   });
 
   test("tab Catatan default dan menampilkan catatan tersimpan", async ({ page }) => {
@@ -317,14 +311,13 @@ test.describe("video - player: video pola kalimat (belum selesai, tanpa PDF)", (
     await expect(page.getByRole("heading", { name: /Pola kalimat/i })).toBeVisible();
   });
 
-  test("menampilkan tombol Tandai Selesai (bukan Selesai)", async ({ page }) => {
-    await expect(page.getByRole("button", { name: "Tandai Selesai" })).toBeVisible();
+  test("menampilkan status progress ditonton, bukan selesai manual", async ({ page }) => {
+    await expect(page.getByText(/\d+% ditonton/)).toBeVisible();
+    await expect(page.getByText("Tandai Selesai")).not.toBeVisible();
   });
 
-  test("klik Tandai Selesai mengubah status menjadi Selesai (hijau)", async ({ page }) => {
-    await page.getByRole("button", { name: "Tandai Selesai" }).click();
-    await expect(page.getByRole("button", { name: "Selesai" })).toBeVisible();
-    await expect(page.getByRole("button", { name: "Selesai" })).toHaveClass(/text-green-700/);
+  test("player otomatis tersedia untuk tracking lifecycle", async ({ page }) => {
+    await expect(page.getByTestId("youtube-player-shell")).toBeVisible();
   });
 
   test("tab Materi tidak tersedia karena tidak ada PDF", async ({ page }) => {
@@ -485,7 +478,7 @@ test.describe("video - admin - daftar grup", () => {
 test.describe("video - admin - daftar playlist JLPT", () => {
   test.beforeEach(async ({ page }) => {
     await login(page, admin, `/admin/video/${GROUP_JLPT}`);
-    await expect(page.getByRole("heading", { name: "Playlist" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Playlist", exact: true })).toBeVisible();
   });
 
   test("menampilkan semua playlist termasuk draft", async ({ page }) => {

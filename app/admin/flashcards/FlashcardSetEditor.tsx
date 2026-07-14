@@ -8,11 +8,14 @@ import { trpc } from "@/lib/trpc/client";
 
 export interface CardDraft {
   _key: string; // local stable key (not DB id)
+  id?: string;
   term: string;
   reading: string;
   definition: string;
   audioUrl: string;
 }
+
+type EditableCardField = "term" | "reading" | "definition" | "audioUrl";
 
 interface FlashcardSetEditorProps {
   mode: "new" | "edit";
@@ -31,7 +34,7 @@ function ImportModal({
   onImport,
   onClose,
 }: {
-  onImport: (cards: Omit<CardDraft, "_key">[]) => void;
+  onImport: (cards: Omit<CardDraft, "_key" | "id">[]) => void;
   onClose: () => void;
 }) {
   const [text, setText] = useState("");
@@ -40,7 +43,7 @@ function ImportModal({
   const [customTermDef, setCustomTermDef] = useState(",");
   const [error, setError] = useState("");
 
-  function parseText(): Omit<CardDraft, "_key">[] | null {
+  function parseText(): Omit<CardDraft, "_key" | "id">[] | null {
     const rowSep = cardSep === "newline" ? "\n" : ";";
     const colSep =
       termDefSep === "tab" ? "\t" : termDefSep === "comma" ? "," : customTermDef;
@@ -52,7 +55,7 @@ function ImportModal({
 
     if (rows.length === 0) return null;
 
-    const cards: Omit<CardDraft, "_key">[] = [];
+    const cards: Omit<CardDraft, "_key" | "id">[] = [];
     for (const row of rows) {
       const parts = row.split(colSep);
       if (parts.length < 2) return null;
@@ -253,7 +256,7 @@ function CardRow({
   card: CardDraft;
   index: number;
   total: number;
-  onChange: (key: string, field: keyof CardDraft, value: string) => void;
+  onChange: (key: string, field: EditableCardField, value: string) => void;
   onDelete: (key: string) => void;
   onMoveUp: (key: string) => void;
   onMoveDown: (key: string) => void;
@@ -426,7 +429,7 @@ export default function FlashcardSetEditor({
     },
   });
 
-  function handleCardChange(key: string, field: keyof CardDraft, value: string) {
+  function handleCardChange(key: string, field: EditableCardField, value: string) {
     setCards((prev) =>
       prev.map((c) => (c._key === key ? { ...c, [field]: value } : c))
     );
@@ -476,7 +479,7 @@ export default function FlashcardSetEditor({
     prevCardCount.current = cards.length;
   }, [cards.length]);
 
-  function handleImport(imported: Omit<CardDraft, "_key">[]) {
+  function handleImport(imported: Omit<CardDraft, "_key" | "id">[]) {
     setCards((prev) => [
       ...prev.filter((c) => c.term || c.definition), // keep non-empty existing
       ...imported.map((c) => ({ ...c, _key: newKey() })),
@@ -494,6 +497,7 @@ export default function FlashcardSetEditor({
       cards: cards
         .filter((c) => c.term.trim() && c.definition.trim())
         .map((c) => ({
+          id: c.id,
           term: c.term.trim(),
           reading: c.reading.trim() || undefined,
           definition: c.definition.trim(),

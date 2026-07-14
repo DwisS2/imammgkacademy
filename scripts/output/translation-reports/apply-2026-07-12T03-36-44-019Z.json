@@ -1,0 +1,494 @@
+{
+  "file": "scripts/output/translation-batches/batch-2026-07-12T03-30-10-734Z-N2.json",
+  "stats": {
+    "success": 120,
+    "failed": 0,
+    "skipped": 0,
+    "alreadyTranslated": 0
+  },
+  "success": [
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9213",
+      "preview": "## Jawaban yang Benar\n\nJawaban 4 benar. Artinya adalah **有利*"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9214",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2 benar. Artinya adalah **打ち消"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9215",
+      "preview": "## Jawaban yang Benar\n\nJawaban 4 benar. Artinya adalah **そそっ"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9221",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3 benar. Artinya adalah **覚えて"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9222",
+      "preview": "## Jawaban yang Benar\n\nJawaban 1 benar. Artinya adalah **文句*"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9223",
+      "preview": "## Jawaban yang Benar\n\nJawaban 1 benar. Artinya adalah **怒る*"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9224",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2 benar. Artinya adalah **わがま"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9225",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3 benar. Artinya adalah **ほとん"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9226",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2 benar.\n\n## Terjemahan Kata\n"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9227",
+      "preview": "## Jawaban yang Benar\n\nJawaban 4 benar.\n\n## Terjemahan Kata\n"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9228",
+      "preview": "## Jawaban yang Benar\n\nJawaban 4 benar.\n\n## Terjemahan Kata\n"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9229",
+      "preview": "## Jawaban yang Benar\n\nJawaban 1 benar.\n\n## Terjemahan Kata\n"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9230",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3 benar.\n\n## Terjemahan Kata\n"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9231",
+      "preview": "## Jawaban yang Benar\n\nJawaban 4: を通して — \"melalui / lewat.\"\n"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9232",
+      "preview": "## Jawaban yang Benar\n\nJawaban 1: パンフレットなら — \"kalau soal pam"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9233",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2: まさか — \"masa sih… / sama se"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9234",
+      "preview": "## Jawaban yang Benar\n\nJawaban 1: 続けるうちに — \"sambil terus mel"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9235",
+      "preview": "## Jawaban yang Benar\n\nJawaban 1: 負けてばかりだった — \"terus-menerus"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9236",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3: ということだ — \"(konon) / menuru"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9237",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3: ございます — bentuk sopan dari "
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9238",
+      "preview": "## Jawaban yang Benar\n\nJawaban 1: 解いたか — klausa pertanyaan t"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9239",
+      "preview": "## Jawaban yang Benar\n\nJawaban 4: 泳ごうとしないで — \"tanpa berusaha"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9240",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3: もらってくれない — \"maukah kamu me"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9241",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3: 入れたほうがよかったかな — \"mungkin le"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9242",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2: してくださいました — bentuk hormat "
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9243",
+      "preview": "## Jawaban (Posisi ★)\n\nJawaban 1: のに (★ berada tepat setelah"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9244",
+      "preview": "## Jawaban (Posisi ★)\n\nJawaban 4: 性格や能力の問題 (Posisi ★: ke-2)\n"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9245",
+      "preview": "## Jawaban (Posisi ★)\n\nJawaban 4: 音楽コンサートを (★ = posisi ke-2)"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9246",
+      "preview": "## Jawaban (Posisi ★)\n\nJawaban 2: おなかが鳴るのは (posisi ke-3)\n\n##"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9247",
+      "preview": "## Jawaban (Posisi ★)\n\nJawaban 1: 泊まっている (posisi ketiga)\n\n##"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9253",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2 benar. Artinya \"Kamu bisa m"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9254",
+      "preview": "## Jawaban yang Benar\n\nJawaban 4 benar. Artinya \"Kamu tidak "
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9255",
+      "preview": "## Jawaban yang Benar\n\nJawaban 1 benar. Artinya \"Mengajukan "
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9256",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3 benar. Artinya \"Jika kamu m"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9257",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2 benar. Artinya \"Kamu bisa b"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9258",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2 benar. Artinya \"Ada kuliah "
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9259",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2 benar. Artinya \"Menggunakan"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9260",
+      "preview": "## Jawaban yang Benar\n\nJawaban 4 benar. Artinya \"Untuk membu"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9261",
+      "preview": "## Jawaban yang Benar\n\nJawaban 1 benar. Artinya \"Berbicara d"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9262",
+      "preview": "## Jawaban yang Benar\n\nJawaban 4 benar. Artinya \"Perasaan su"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9263",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3 benar. Artinya \"Saat pertem"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9264",
+      "preview": "## Jawaban yang Benar\n\nJawaban 4 benar. Artinya \"Karena sket"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9265",
+      "preview": "## Jawaban yang Benar\n\nJawaban 1 benar. Artinya \"Melepaskan "
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9266",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3 benar. Artinya \"Karena air "
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9267",
+      "preview": "## Jawaban yang Benar\n\nJawaban 4 benar. Artinya \"A: memuji u"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9268",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3 benar. Artinya \"A: anak men"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9269",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3 benar. Artinya \"Jika berlan"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9270",
+      "preview": "## Jawaban yang Benar\n\nJawaban 1 benar. Artinya \"Kesulitan m"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9271",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2 benar. Artinya \"Menjalani h"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9272",
+      "preview": "## Jawaban yang Benar\n\nJawaban 4 (Kursus D) benar. Artinya \""
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2017-9273",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3 benar. Artinya \"Meskipun pe"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8354",
+      "preview": "## Jawaban yang Benar\n\nJawaban 1: はなれて benar.\n\n## Terjemahan"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8355",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2: きかく benar.\n\n## Terjemahan "
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8356",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2: さいど benar.\n\n## Terjemahan "
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8357",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3: なごやか benar.\n\n## Terjemahan"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8358",
+      "preview": "## Jawaban yang Benar\n\nJawaban 4: しょり benar.\n\n## Terjemahan "
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8359",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3 benar. Artinya **迎え** (menj"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8360",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2 benar. Artinya **介護** (pera"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8361",
+      "preview": "## Jawaban yang Benar\n\nJawaban 1 benar. Artinya **系統** (sist"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8362",
+      "preview": "## Jawaban yang Benar\n\nJawaban 4 benar. Artinya **束ねた** (dii"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8363",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3 benar. Artinya **精算** (meny"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8364",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3 benar. Artinya **無計画** (tan"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8365",
+      "preview": "## Jawaban yang Benar\n\nJawaban 1 benar. Membentuk kata **送信元"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8366",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2 benar. Membentuk kata **働き手"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8367",
+      "preview": "## Jawaban yang Benar\n\nJawaban 1 benar. Artinya **スペース** (ru"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8368",
+      "preview": "## Jawaban yang Benar\n\nJawaban 4 benar. Artinya **点検** (peme"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8369",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2 benar. Artinya **にっこり** (te"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8370",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2 benar. Artinya **続出** (berm"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8371",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3 benar. Artinya **飛び散って** (b"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8372",
+      "preview": "## Jawaban yang Benar\n\nJawaban 1 benar. Artinya **地元** (kamp"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8373",
+      "preview": "## Jawaban yang Benar\n\nJawaban 4 benar. Artinya **敏感** (sens"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8374",
+      "preview": "## Jawaban yang Benar\n\nJawaban 1 benar. Artinya **技術** (tekn"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8375",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3 benar. Artinya **下を向いて** (m"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8376",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2 benar. Artinya **頭がいい** (pi"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8377",
+      "preview": "## Jawaban yang Benar\n\nJawaban 4 benar. Artinya **気をつけた** (b"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8378",
+      "preview": "## Jawaban yang Benar\n\nJawaban 4 benar. Artinya **しつこくて** (b"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8379",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3 benar.\n\n## Terjemahan Kata\n"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8380",
+      "preview": "## Jawaban yang Benar\n\nJawaban 4 benar.\n\n## Terjemahan Kata\n"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8381",
+      "preview": "## Jawaban yang Benar\n\nJawaban 4 benar.\n\n## Terjemahan Kata\n"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8382",
+      "preview": "## Jawaban yang Benar\n\nJawaban 1 benar.\n\n## Terjemahan Kata\n"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8383",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3 benar.\n\n## Terjemahan Kata\n"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8384",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2 benar. Artinya \"bahkan tida"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8385",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3 benar. Artinya \"sambil mela"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8386",
+      "preview": "## Jawaban yang Benar\n\nJawaban 4 benar. Artinya \"sebenarnya/"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8387",
+      "preview": "## Jawaban yang Benar\n\nJawaban 1 benar. Artinya \"seiring (us"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8388",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3 benar. Artinya \"terus-mener"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8389",
+      "preview": "## Jawaban yang Benar\n\nJawaban 1 benar. Artinya \"tidak punya"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8390",
+      "preview": "## Jawaban yang Benar\n\nJawaban 1 benar. Artinya \"sedang menu"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8391",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3 benar. Artinya \"hanya bisa "
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8392",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2 benar. Artinya \"dibanding p"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8393",
+      "preview": "## Jawaban yang Benar\n\nJawaban 1 benar. Artinya \"jangan memb"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8394",
+      "preview": "## Jawaban yang Benar\n\nJawaban 4 benar. Artinya \"kamu tidak "
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8395",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3 benar. Artinya \"telah diizi"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8396",
+      "preview": "## Jawaban (Posisi ★)\n\nJawaban 2: の (★ berada di posisi ke-4"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8397",
+      "preview": "## Jawaban (Posisi ★)\n\nJawaban 1: のは\n\n## Urutan yang Benar\n\n"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8398",
+      "preview": "## Jawaban (Posisi ★)\n\nJawaban 3: によって\n\n## Urutan yang Benar"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8399",
+      "preview": "## Jawaban (Posisi ★)\n\nJawaban 2: 字になる\n\n## Urutan yang Benar"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8400",
+      "preview": "## Jawaban (Posisi ★)\n\nJawaban 4: CMなどで何度か見ている\n\n## Urutan ya"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8411",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2 benar.\n\nTerjemahan pilihan "
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8412",
+      "preview": "## Jawaban yang Benar\n\nJawaban 4 benar.\n\nTerjemahan: 「保証期間が過"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8413",
+      "preview": "## Jawaban yang Benar\n\nJawaban 1 benar. 「地域や時代によって異なる。」→ \"Be"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8414",
+      "preview": "## Jawaban yang Benar\n\nJawaban 1 benar. 「インターネット販売は11月30日で中止"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8415",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3 benar. 「同じ出来事でも、捉え方によってその意味"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8416",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3 benar. 「叱った後の子どもの行動が予測できている"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8417",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2 benar. 「間違った行動を取り上げて叱る。」→ \""
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8418",
+      "preview": "## Jawaban yang Benar\n\nJawaban 4 benar. 「効果的に叱るには、伝えたいことをしっか"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8419",
+      "preview": "## Jawaban yang Benar\n\nJawaban 4 benar. 「他人の欠点を話すのはよくないことだと指"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8420",
+      "preview": "## Jawaban yang Benar\n\nJawaban 1 benar. 「欠点も個性だと言える。」→ \"Keku"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8421",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3 benar. 「いいとされる個性を獲得しても、それは個"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8422",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2 benar. 「調べればわかることのほとんど。」→ \""
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8423",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2 benar. 「同じ話を二度と聞けないと考えて、集中し"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8424",
+      "preview": "## Jawaban yang Benar\n\nJawaban 1 benar. 「記憶していなければ、知識を得たとはいえ"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8425",
+      "preview": "## Jawaban yang Benar\n\nJawaban 4 benar. 「Aは仕事で失敗することを恐れていると述"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8426",
+      "preview": "## Jawaban yang Benar\n\nJawaban 1 benar. 「若者との違いを認め、理解しようとするこ"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8427",
+      "preview": "## Jawaban yang Benar\n\nJawaban 4 benar. Artinya \"Dengan memp"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8428",
+      "preview": "## Jawaban yang Benar\n\nJawaban 2 benar. Artinya \"Manusia mem"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8429",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3 benar. Artinya \"Kita harus "
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8430",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3 benar. 「4,000円。」\n\n## Terjem"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8431",
+      "preview": "## Jawaban yang Benar\n\nJawaban 3 benar. 「電話で、明日（出発日の5日前）の午後1"
+    },
+    {
+      "id": "nihonez-n2-jlpt-n2-mock-test-december-2018-8435",
+      "preview": "<p><strong>Transkrip Audio (Jepang)</strong></p><div class=\""
+    }
+  ],
+  "failed": [],
+  "skipped": [],
+  "alreadyTranslated": []
+}

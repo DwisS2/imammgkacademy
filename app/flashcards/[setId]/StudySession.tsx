@@ -233,12 +233,10 @@ function OptionsModal({
 function CompletionScreen({
   total,
   setTitle,
-  setId,
   onRestart,
 }: {
   total: number;
   setTitle: string;
-  setId: string;
   onRestart: () => void;
 }) {
   return (
@@ -276,7 +274,7 @@ function CompletionScreen({
 
 // ─── Main ─────────────────────────────────────────────────────────────────────
 
-export default function StudySession({ setId, setTitle, cards }: StudySessionProps) {
+export default function StudySession({ setTitle, cards }: StudySessionProps) {
   const [settings, setSettings] = useState<Settings>({
     frontFace: "term",
     trackProgress: false,
@@ -316,10 +314,6 @@ export default function StudySession({ setId, setTitle, cards }: StudySessionPro
 
   useEffect(() => {
     cardSeqLenRef.current = cardSequence.length;
-  }, [cardSequence.length]);
-
-  useEffect(() => {
-    setPos((p) => Math.min(p, Math.max(0, cardSequence.length - 1)));
   }, [cardSequence.length]);
 
   // Reset flip/hint when card changes
@@ -375,6 +369,38 @@ export default function StudySession({ setId, setTitle, cards }: StudySessionPro
     });
   }, [settings.autoPlayAudio, currentCard]);
 
+  const toggleShuffle = useCallback(() => {
+    setIsShuffled((v) => {
+      if (!v) {
+        setDeckOrder(shuffleArray(cards));
+      }
+      setPos(0);
+      setIsFlipped(false);
+      return !v;
+    });
+  }, [cards]);
+
+  const markKnow = useCallback(() => {
+    if (!currentCard) return;
+    setKnownIds((s) => new Set([...s, currentCard.id]));
+    setFeedback("know");
+    if (feedbackTimerRef.current) clearTimeout(feedbackTimerRef.current);
+    feedbackTimerRef.current = setTimeout(() => {
+      setFeedback(null);
+      goNext();
+    }, 400);
+  }, [currentCard, goNext]);
+
+  const markStillLearning = useCallback(() => {
+    if (!currentCard) return;
+    setFeedback("still-learning");
+    if (feedbackTimerRef.current) clearTimeout(feedbackTimerRef.current);
+    feedbackTimerRef.current = setTimeout(() => {
+      setFeedback(null);
+      goNext();
+    }, 400);
+  }, [currentCard, goNext]);
+
   // Keyboard
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
@@ -424,7 +450,7 @@ export default function StudySession({ setId, setTitle, cards }: StudySessionPro
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [showOptions, flipCard, goNext, goPrev, settings.trackProgress, isFlipped]);
+  }, [showOptions, flipCard, goNext, goPrev, settings.trackProgress, isFlipped, markKnow, markStillLearning, toggleShuffle]);
 
   // Autoplay
   useEffect(() => {
@@ -445,38 +471,6 @@ export default function StudySession({ setId, setTitle, cards }: StudySessionPro
     return () => clearInterval(timer);
   }, [autoplayActive, settings.autoplaySpeed]);
 
-  function toggleShuffle() {
-    setIsShuffled((v) => {
-      if (!v) {
-        setDeckOrder(shuffleArray(cards));
-      }
-      setPos(0);
-      setIsFlipped(false);
-      return !v;
-    });
-  }
-
-  function markKnow() {
-    if (!currentCard) return;
-    setKnownIds((s) => new Set([...s, currentCard.id]));
-    setFeedback("know");
-    if (feedbackTimerRef.current) clearTimeout(feedbackTimerRef.current);
-    feedbackTimerRef.current = setTimeout(() => {
-      setFeedback(null);
-      goNext();
-    }, 400);
-  }
-
-  function markStillLearning() {
-    if (!currentCard) return;
-    setFeedback("still-learning");
-    if (feedbackTimerRef.current) clearTimeout(feedbackTimerRef.current);
-    feedbackTimerRef.current = setTimeout(() => {
-      setFeedback(null);
-      goNext();
-    }, 400);
-  }
-
   function restartSession() {
     setKnownIds(new Set());
     setPos(0);
@@ -490,7 +484,6 @@ export default function StudySession({ setId, setTitle, cards }: StudySessionPro
       <CompletionScreen
         total={deck.length}
         setTitle={setTitle}
-        setId={setId}
         onRestart={restartSession}
       />
     );
@@ -506,7 +499,6 @@ export default function StudySession({ setId, setTitle, cards }: StudySessionPro
 
   const progress = cardSequence.length > 0 ? ((safePos) / cardSequence.length) * 100 : 0;
   const knownCount = knownIds.size;
-  const stillLearningCount = cardSequence.length - (isFlipped ? 0 : 0);
 
   return (
     <div className="min-h-screen bg-[#fffaf5] flex flex-col">

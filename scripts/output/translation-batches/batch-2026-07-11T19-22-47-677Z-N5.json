@@ -1,0 +1,50 @@
+[
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-2010-2011-8693",
+    "level": "N5",
+    "sectionName": "Vocabulary",
+    "questionNumber": 1,
+    "questionText": "先週 デパートに かいものに いきました。",
+    "options": [
+      "せんしゅ",
+      "せんしゅう",
+      "ぜんしゅ",
+      "ぜんしゅう"
+    ],
+    "correctAnswer": "B",
+    "explanation": "**Correct Answer** Answer 2: せんしゅう is correct. **Question Translation** 「先週 デパートに かいものに いきました。」 → \"I went shopping at a department store last week.\" **Explanation** The kanji **先週** is read **せんしゅう**, meaning *last week*. This is the natural reading and meaning in this context. **Other Options** 1. せんしゅ — Missing the long vowel う. 3. ぜんしゅ — 先 is read せん, not ぜん. 4. ぜんしゅう — Wrong initial sound; 先 = せん.",
+    "explanationId": "**Jawaban yang benar** Jawaban 2: せんしゅう benar. **Terjemahan Soal** 「先週 デパートに かいものに いきました。」 → \"Minggu lalu saya pergi belanja ke department store.\" **Pembahasan** Kanji **先週** dibaca **せんしゅう**, artinya *minggu lalu*. Ini adalah cara baca dan makna yang tepat untuk konteks kalimat ini. **Pilihan Lain** 1. せんしゅ — Kekurangan bunyi panjang う. 3. ぜんしゅ — 先 dibaca せん, bukan ぜん. 4. ぜんしゅう — Bunyi awal salah; 先 = せん."
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-2010-2011-8694",
+    "level": "N5",
+    "sectionName": "Vocabulary",
+    "questionNumber": 2,
+    "questionText": "ごはんの 後で さんぽ します。",
+    "options": [
+      "つぎ",
+      "うしろ",
+      "まえ",
+      "あと"
+    ],
+    "correctAnswer": "D",
+    "explanation": "**Correct Answer** Answer 4: あと is correct. **Question Translation** 「ごはんの 後で さんぽ します。」 → \"I take a walk after the meal.\" **Explanation** The kanji **後** is read **あと** when referring to *time* meaning “after.” **Other Options** 1. つぎ — Means “next,” not a reading of 後. 2. うしろ — Means “behind” (spatial). 3. まえ — Means “before/in front.”",
+    "explanationId": "**Jawaban yang benar** Jawaban 4: あと benar. **Terjemahan Soal** 「ごはんの 後で さんぽ します。」 → \"Saya jalan-jalan setelah makan.\" **Pembahasan** Kanji **後** dibaca **あと** ketika mengacu pada *waktu*, artinya \"setelah.\" **Pilihan Lain** 1. つぎ — Artinya \"berikutnya,\" bukan cara baca 後. 2. うしろ — Artinya \"di belakang\" (posisi/tempat). 3. まえ — Artinya \"sebelum/di depan.\""
+  },
+  {
+    "id": "nihonez-n5-jlpt-n5-mock-test-2010-2011-8695",
+    "level": "N5",
+    "sectionName": "Vocabulary",
+    "questionNumber": 3,
+    "questionText": "もう いちど 言って ください。",
+    "options": [
+      "いって",
+      "きって",
+      "まって",
+      "たって"
+    ],
+    "correctAnswer": "A",
+    "explanation": "**Correct Answer** Answer 1: いって is correct. **Question Translation** 「もう いちど 言って ください。」 → \"Please say it once more.\" **Explanation** The verb **言う（いう）** changes to **言って（いって）** in its て-form. It means “say” or “tell.” **Other Options** 2. きって — From 切る (to cut). 3. まって — From 待つ (to wait). 4. たって — From 立つ (to stand).",
+    "explanationId": "**Jawaban yang benar** Jawaban 1: いって benar. **Terjemahan Soal** 「もう いちど 言って ください。」 → \"Tolong katakan sekali lagi.\" **Pembahasan** Kata kerja **言う（いう）** berubah menjadi **言って（いって）** dalam bentuk て. Artinya \"mengatakan\" atau \"memberitahu.\" **Pilihan Lain** 2. きって — Berasal dari 切る (memotong). 3. まって — Berasal dari 待つ (menunggu). 4. たって — Berasal dari 立つ (berdiri)."
+  }
+]
