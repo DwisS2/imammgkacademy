@@ -3,6 +3,8 @@
 import { useState, use } from "react";
 import { trpc } from "@/lib/trpc/client";
 import Link from "next/link";
+import Image from "next/image";
+import { formatVideoDuration } from "@/lib/video/monitoring";
 
 const inputCls = "w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-semibold text-slate-800 focus:border-[#F97316] focus:outline-none focus:ring-2 focus:ring-orange-100 placeholder:text-slate-300 transition-all";
 
@@ -23,10 +25,11 @@ interface VideoForm {
   orderIndex: number;
   attachmentUrl: string;
   attachmentName: string;
+  durationSeconds: string;
 }
 
 function emptyForm(orderIndex: number): VideoForm {
-  return { title: "", description: "", youtubeUrl: "", orderIndex, attachmentUrl: "", attachmentName: "" };
+  return { title: "", description: "", youtubeUrl: "", orderIndex, attachmentUrl: "", attachmentName: "", durationSeconds: "" };
 }
 
 type VideoModalState = { mode: "create" } | { mode: "edit"; id: string } | null;
@@ -97,6 +100,7 @@ export default function AdminVideoPlaylistPage({ params }: { params: Promise<{ g
       orderIndex: v.orderIndex,
       attachmentUrl: v.attachmentUrl ?? "",
       attachmentName: v.attachmentName ?? "",
+      durationSeconds: v.durationSeconds ? String(v.durationSeconds) : "",
     });
     setVideoModal({ mode: "edit", id: v.id });
   }
@@ -140,6 +144,7 @@ export default function AdminVideoPlaylistPage({ params }: { params: Promise<{ g
       orderIndex: form.orderIndex,
       attachmentUrl: form.attachmentUrl || undefined,
       attachmentName: form.attachmentName || undefined,
+      durationSeconds: form.durationSeconds.trim() ? Number(form.durationSeconds) : null,
     };
     if (videoModal?.mode === "create") {
       createMutation.mutate(payload);
@@ -215,9 +220,11 @@ export default function AdminVideoPlaylistPage({ params }: { params: Promise<{ g
             {videoList.map((v, i) => (
               <div key={v.id} className="bg-white rounded-2xl border border-slate-100 p-4 flex items-center gap-4 hover:border-orange-100 transition-all">
                 <div className="h-10 w-10 rounded-xl bg-slate-50 flex items-center justify-center shrink-0 text-sm font-black text-slate-400">{i + 1}</div>
-                <img
+                <Image
                   src={`https://img.youtube.com/vi/${v.youtubeId}/mqdefault.jpg`}
                   alt={v.title}
+                  width={96}
+                  height={56}
                   className="h-14 w-24 object-cover rounded-lg shrink-0"
                 />
                 <div className="flex-grow min-w-0">
@@ -226,6 +233,14 @@ export default function AdminVideoPlaylistPage({ params }: { params: Promise<{ g
                   <div className="flex items-center gap-2 mt-1">
                     {v.attachmentUrl && (
                       <span className="text-[9px] font-black uppercase tracking-wider bg-blue-50 text-blue-600 px-2 py-0.5 rounded-full">PDF</span>
+                    )}
+                    <span className="text-[9px] font-black uppercase tracking-wider bg-slate-50 text-slate-500 px-2 py-0.5 rounded-full">
+                      {formatVideoDuration(v.durationSeconds)}
+                    </span>
+                    {v.durationSource && (
+                      <span className="text-[9px] font-black uppercase tracking-wider bg-emerald-50 text-emerald-600 px-2 py-0.5 rounded-full">
+                        {v.durationSource === "manual" ? "Manual" : "Player"}
+                      </span>
                     )}
                     <a href={v.youtubeUrl} target="_blank" rel="noopener noreferrer" className="text-[9px] font-black text-slate-400 hover:text-[#F97316] uppercase tracking-wider">YouTube ↗</a>
                   </div>
@@ -382,6 +397,19 @@ export default function AdminVideoPlaylistPage({ params }: { params: Promise<{ g
 
             <Field label="URL YouTube" hint="Contoh: https://www.youtube.com/watch?v=xxxxx atau https://youtu.be/xxxxx">
               <input className={inputCls} value={form.youtubeUrl} onChange={(e) => setForm((f) => ({ ...f, youtubeUrl: e.target.value }))} placeholder="https://www.youtube.com/watch?v=..." required />
+            </Field>
+
+            <Field label="Durasi manual (detik)" hint="Opsional. Kosongkan agar durasi otomatis dari player dipakai saat tersedia.">
+              <input
+                type="number"
+                className={inputCls}
+                value={form.durationSeconds}
+                onChange={(e) => setForm((f) => ({ ...f, durationSeconds: e.target.value }))}
+                min={0}
+                max={86400}
+                inputMode="numeric"
+                placeholder="Contoh: 420"
+              />
             </Field>
 
             {form.youtubeUrl.includes("youtube") || form.youtubeUrl.includes("youtu.be") ? (

@@ -31,6 +31,37 @@ export function progressPercent(positionSeconds: number, watchedSeconds: number,
   return Math.min(100, Math.max(0, Math.round((bestProgress / durationSeconds) * 100)));
 }
 
+export function formatVideoTimestamp(totalSeconds: number) {
+  const seconds = clampVideoSeconds(totalSeconds);
+  const hours = Math.floor(seconds / 3600);
+  const minutes = Math.floor((seconds % 3600) / 60);
+  const remainingSeconds = seconds % 60;
+
+  if (hours > 0) {
+    return `${hours}:${String(minutes).padStart(2, "0")}:${String(remainingSeconds).padStart(2, "0")}`;
+  }
+
+  return `${minutes}:${String(remainingSeconds).padStart(2, "0")}`;
+}
+
+export function formatVideoDuration(totalSeconds: number | null | undefined) {
+  if (totalSeconds === null || totalSeconds === undefined) return "Durasi belum tersedia";
+  const seconds = clampVideoSeconds(totalSeconds);
+  if (seconds <= 0) return "Durasi belum tersedia";
+
+  const hours = Math.floor(seconds / 3600);
+  const minutes = Math.floor((seconds % 3600) / 60);
+  const remainingSeconds = seconds % 60;
+
+  if (hours > 0) {
+    return `${hours}j ${String(minutes).padStart(2, "0")}m`;
+  }
+  if (minutes > 0) {
+    return `${minutes}m ${String(remainingSeconds).padStart(2, "0")}d`;
+  }
+  return `${remainingSeconds}d`;
+}
+
 export function watchedPercent(watchedSeconds: number, durationSeconds: number) {
   if (durationSeconds <= 0) return 0;
   return Math.min(100, Math.max(0, Math.round((watchedSeconds / durationSeconds) * 100)));

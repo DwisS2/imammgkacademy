@@ -11,6 +11,7 @@ import { z } from "zod";
 import { TRPCError } from "@trpc/server";
 import { sanitizeCsvCell } from "@/lib/kaigofukushi/csv";
 import {
+  VIDEO_PROGRESS_CONFIG,
   resolveVideoActivityStatus,
   resolveVideoProgressStatus,
   type VideoStudentProgressStatus,
@@ -73,6 +74,13 @@ const commentInboxInput = z.object({
   dateTo: z.string().optional(),
   sortBy: z.enum(["priority", "newest", "oldest"]).default("priority"),
 });
+
+const videoDurationInput = z.number()
+  .int()
+  .min(0)
+  .max(VIDEO_PROGRESS_CONFIG.maxReasonableDurationSeconds)
+  .nullable()
+  .optional();
 
 type CommentInboxInput = z.infer<typeof commentInboxInput>;
 
@@ -387,6 +395,7 @@ export const adminVideoRouter = router({
       orderIndex: z.number().int().default(0),
       attachmentUrl: z.string().optional(),
       attachmentName: z.string().optional(),
+      durationSeconds: videoDurationInput,
     }))
     .mutation(async ({ ctx, input }) => {
       const youtubeId = extractYoutubeId(input.youtubeUrl);
@@ -402,6 +411,9 @@ export const adminVideoRouter = router({
           orderIndex: input.orderIndex,
           attachmentUrl: input.attachmentUrl ?? null,
           attachmentName: input.attachmentName ?? null,
+          durationSeconds: input.durationSeconds ?? null,
+          durationSource: input.durationSeconds ? "manual" : null,
+          durationUpdatedAt: input.durationSeconds ? new Date() : null,
         })
         .returning();
 
@@ -417,6 +429,7 @@ export const adminVideoRouter = router({
       orderIndex: z.number().int().optional(),
       attachmentUrl: z.string().nullable().optional(),
       attachmentName: z.string().nullable().optional(),
+      durationSeconds: videoDurationInput,
     }))
     .mutation(async ({ ctx, input }) => {
       const { id, ...data } = input;
@@ -427,6 +440,11 @@ export const adminVideoRouter = router({
       if (data.orderIndex !== undefined) updateData.orderIndex = data.orderIndex;
       if (data.attachmentUrl !== undefined) updateData.attachmentUrl = data.attachmentUrl;
       if (data.attachmentName !== undefined) updateData.attachmentName = data.attachmentName;
+      if (data.durationSeconds !== undefined) {
+        updateData.durationSeconds = data.durationSeconds;
+        updateData.durationSource = data.durationSeconds ? "manual" : null;
+        updateData.durationUpdatedAt = data.durationSeconds ? new Date() : null;
+      }
       if (data.youtubeUrl !== undefined) {
         updateData.youtubeUrl = data.youtubeUrl;
         updateData.youtubeId = extractYoutubeId(data.youtubeUrl);

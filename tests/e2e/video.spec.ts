@@ -1,4 +1,10 @@
 import { expect, test, type Page } from "@playwright/test";
+import postgres from "postgres";
+
+const sql = postgres(process.env.DATABASE_URL ?? "postgresql://postgres:root@localhost:5432/kursus_jepang", {
+  max: 1,
+  prepare: false,
+});
 
 // ─── Credentials (seeded by scripts/seed-video.mjs) ──────────────────────────
 
@@ -69,6 +75,61 @@ async function suppressLoadingOverlay(page: Page) {
   });
 }
 
+async function seededStudentId() {
+  const [row] = await sql<{ id: string }[]>`select id from users where email = ${student.email} limit 1`;
+  if (!row) throw new Error("Seeded video student not found");
+  return row.id;
+}
+
+async function seedIncompleteProgress(videoId: string, playlistId = PLAYLIST_N5_STARTER) {
+  const userId = await seededStudentId();
+  await sql`
+    insert into video_progress (
+      user_id,
+      video_id,
+      playlist_id,
+      status,
+      started_at,
+      last_activity_at,
+      last_position_seconds,
+      watched_seconds,
+      highest_position_seconds,
+      duration_seconds,
+      progress_percent,
+      is_completed,
+      play_count,
+      updated_at
+    )
+    values (
+      ${userId},
+      ${videoId},
+      ${playlistId},
+      'in_progress',
+      now(),
+      now(),
+      45,
+      45,
+      45,
+      120,
+      38,
+      false,
+      1,
+      now()
+    )
+    on conflict (user_id, video_id) do update set
+      playlist_id = excluded.playlist_id,
+      status = 'in_progress',
+      last_activity_at = now(),
+      last_position_seconds = excluded.last_position_seconds,
+      watched_seconds = excluded.watched_seconds,
+      highest_position_seconds = excluded.highest_position_seconds,
+      duration_seconds = excluded.duration_seconds,
+      progress_percent = excluded.progress_percent,
+      is_completed = false,
+      updated_at = now()
+  `;
+}
+
 // ─── MURID: Beranda (/video) ──────────────────────────────────────────────────
 
 test.describe("video - beranda grup bidang (murid)", () => {
@@ -121,6 +182,17 @@ test.describe("video - beranda grup bidang (murid)", () => {
   test("klik kartu Kaigofukushi navigasi ke halaman grup", async ({ page }) => {
     await page.locator(`a[href="/video/${GROUP_KAIGO}"]`).click();
     await expect(page).toHaveURL(`/video/${GROUP_KAIGO}`);
+  });
+
+  test("section Lanjutkan Belajar menampilkan video terakhir incomplete", async ({ page }) => {
+    await seedIncompleteProgress(VIDEO_POLA);
+    await page.reload();
+    const section = page.locator("section").filter({ hasText: "Lanjutkan Belajar" });
+    await expect(section).toBeVisible();
+    await expect(section.getByText("03 - Pola kalimat A wa B desu")).toBeVisible();
+    await expect(section.getByText(/Terakhir ditonton di 0:45/)).toBeVisible();
+    await section.getByRole("link", { name: "Lanjutkan" }).click();
+    await expect(page).toHaveURL(`/video/${GROUP_JLPT}/${PLAYLIST_N5_STARTER}/${VIDEO_POLA}`);
   });
 });
 
@@ -225,6 +297,35 @@ test.describe("video - detail playlist N5 Starter (murid)", () => {
     await page.locator(`a[href="/video/${GROUP_JLPT}/${PLAYLIST_N5_STARTER}/${VIDEO_HIRAGANA}"]`).click();
     await expect(page).toHaveURL(`/video/${GROUP_JLPT}/${PLAYLIST_N5_STARTER}/${VIDEO_HIRAGANA}`);
   });
+
+  test("row video memakai CTA kontekstual sesuai progress", async ({ page }) => {
+    await seedIncompleteProgress(VIDEO_POLA);
+    await page.reload();
+
+    const hiraganaRow = page.locator(`a[href="/video/${GROUP_JLPT}/${PLAYLIST_N5_STARTER}/${VIDEO_HIRAGANA}"]`);
+    await expect(hiraganaRow.getByText("Tonton Ulang")).toBeVisible();
+    await expect(hiraganaRow.getByText("Selesai").first()).toBeVisible();
+
+    const polaRow = page.locator(`a[href="/video/${GROUP_JLPT}/${PLAYLIST_N5_STARTER}/${VIDEO_POLA}"]`);
+    await expect(polaRow.getByText("Lanjutkan")).toBeVisible();
+    await expect(polaRow.getByText("Sedang Dipelajari")).toBeVisible();
+
+    const grammarRow = page.locator(`a[href="/video/${GROUP_JLPT}/${PLAYLIST_N5_STARTER}/${VIDEO_SALAM}"]`);
+    await expect(grammarRow.getByText("Tonton Ulang")).toBeVisible();
+  });
+
+  test("row video menampilkan badge Balasan baru dari read state murid", async ({ page }) => {
+    await sql`
+      update video_comments
+      set student_reply_read_at = null,
+          reply_updated_at = now(),
+          updated_at = now()
+      where id = '60e2374b-9841-43af-bd41-988ce74d6911'
+    `;
+    await page.reload();
+    const hiraganaRow = page.locator(`a[href="/video/${GROUP_JLPT}/${PLAYLIST_N5_STARTER}/${VIDEO_HIRAGANA}"]`);
+    await expect(hiraganaRow.getByText("Balasan baru")).toBeVisible();
+  });
 });
 
 // ─── MURID: Video player ──────────────────────────────────────────────────────
@@ -276,6 +377,12 @@ test.describe("video - player: video hiragana (completed + has PDF)", () => {
     await expect(status).toHaveClass(/text-green-700/);
   });
 
+  test("video selesai menampilkan CTA lanjut ke video berikutnya", async ({ page }) => {
+    const nextCta = page.getByRole("link", { name: "Lanjut ke Video Berikutnya" });
+    await expect(nextCta).toBeVisible();
+    await expect(nextCta).toHaveAttribute("href", `/video/${GROUP_JLPT}/${PLAYLIST_N5_STARTER}/${VIDEO_SALAM}`);
+  });
+
   test("tab Catatan default dan menampilkan catatan tersimpan", async ({ page }) => {
     const noteArea = page.getByPlaceholder(/Tulis catatan dari video ini/i);
     await expect(noteArea).toBeVisible();
@@ -283,7 +390,7 @@ test.describe("video - player: video hiragana (completed + has PDF)", () => {
   });
 
   test("tab Diskusi menampilkan komentar murid dan balasan instruktur", async ({ page }) => {
-    await page.getByRole("button", { name: /Diskusi/i }).click();
+    await page.getByRole("tab", { name: /Diskusi/i }).click();
     await expect(
       page.getByText("Sensei, kalau huruf mirip seperti sa dan chi")
     ).toBeVisible();
@@ -291,13 +398,49 @@ test.describe("video - player: video hiragana (completed + has PDF)", () => {
     await expect(page.getByText("Pisahkan latihan bentuk dan bunyi")).toBeVisible();
   });
 
+  test("Balasan baru hilang setelah murid membuka Diskusi dan muncul lagi saat reply diperbarui", async ({ page }) => {
+    await sql`
+      update video_comments
+      set student_reply_read_at = null,
+          reply_updated_at = now(),
+          updated_at = now()
+      where id = '60e2374b-9841-43af-bd41-988ce74d6911'
+    `;
+    await page.reload();
+    await expect(page.getByRole("tab", { name: /Diskusi.*Balasan baru/ })).toBeVisible();
+
+    await page.getByRole("tab", { name: /Diskusi/i }).click();
+    await expect(page.locator("#video-panel-comments").getByText("Balasan baru")).toBeVisible();
+
+    await expect.poll(async () => {
+      const [row] = await sql<{ is_read: boolean }[]>`
+        select student_reply_read_at is not null as is_read
+        from video_comments
+        where id = '60e2374b-9841-43af-bd41-988ce74d6911'
+      `;
+      return row?.is_read ?? false;
+    }).toBe(true);
+
+    await page.reload();
+    await expect(page.getByText("Balasan baru")).not.toBeVisible();
+
+    await sql`
+      update video_comments
+      set reply_updated_at = now() + interval '1 second',
+          updated_at = now()
+      where id = '60e2374b-9841-43af-bd41-988ce74d6911'
+    `;
+    await page.reload();
+    await expect(page.getByRole("tab", { name: /Diskusi.*Balasan baru/ })).toBeVisible();
+  });
+
   test("tab Materi tersedia karena video punya PDF", async ({ page }) => {
     // Gunakan exact:true agar tidak match tombol "+ Materi PDF" di video info card
-    await expect(page.getByRole("button", { name: "Materi", exact: true })).toBeVisible();
+    await expect(page.getByRole("tab", { name: "Materi", exact: true })).toBeVisible();
   });
 
   test("klik tab Materi menampilkan iframe PDF", async ({ page }) => {
-    await page.getByRole("button", { name: "Materi", exact: true }).click();
+    await page.getByRole("tab", { name: "Materi", exact: true }).click();
     await expect(page.locator("iframe[title='Materi PDF']")).toBeVisible();
   });
 });
@@ -321,7 +464,7 @@ test.describe("video - player: video pola kalimat (belum selesai, tanpa PDF)", (
   });
 
   test("tab Materi tidak tersedia karena tidak ada PDF", async ({ page }) => {
-    await expect(page.getByRole("button", { name: /Materi/ })).not.toBeVisible();
+    await expect(page.getByRole("tab", { name: /Materi/ })).not.toBeVisible();
   });
 });
 
@@ -351,7 +494,7 @@ test.describe("video - player: tambah dan hapus komentar (murid)", () => {
     await expect(page.getByRole("heading", { name: /Pola kalimat/i })).toBeVisible();
 
     // Buka tab diskusi
-    await page.getByRole("button", { name: /Diskusi/i }).click();
+    await page.getByRole("tab", { name: /Diskusi/i }).click();
 
     // Kirim komentar baru
     await page.getByPlaceholder(/Tulis pertanyaan atau komentar/i).fill(
@@ -372,7 +515,7 @@ test.describe("video - player: tambah dan hapus komentar (murid)", () => {
       page, student,
       `/video/${GROUP_JLPT}/${PLAYLIST_N5_STARTER}/${VIDEO_POLA}`
     );
-    await page.getByRole("button", { name: /Diskusi/i }).click();
+    await page.getByRole("tab", { name: /Diskusi/i }).click();
 
     await expect(page.getByRole("button", { name: "Kirim" })).toBeDisabled();
   });
@@ -554,7 +697,7 @@ test.describe("video - admin - kelola video N5 Starter", () => {
 
   test("tab Video dan Komentar tersedia", async ({ page }) => {
     await expect(page.getByRole("button", { name: "Video", exact: true })).toBeVisible();
-    await expect(page.getByRole("button", { name: "Komentar", exact: true })).toBeVisible();
+    await expect(page.getByRole("button", { name: /^Komentar/ })).toBeVisible();
   });
 
   test("tombol Tambah Video membuka form modal", async ({ page }) => {
@@ -601,15 +744,14 @@ test.describe("video - admin - kelola video N5 Starter", () => {
   });
 
   test("tab Komentar menampilkan dropdown pilih video", async ({ page }) => {
-    // exact: true agar tidak match per-video "Lihat komentar" icon buttons
-    await page.getByRole("button", { name: "Komentar", exact: true }).click();
+    await page.getByRole("button", { name: /^Komentar/ }).click();
     // exact: true agar tidak match "pilih video" (option) atau "Pilih video untuk melihat komentar" (placeholder div)
     await expect(page.getByText("Pilih Video", { exact: true })).toBeVisible();
     await expect(page.locator("select")).toBeVisible();
   });
 
   test("memilih video di tab Komentar menampilkan komentar murid + balasan admin", async ({ page }) => {
-    await page.getByRole("button", { name: "Komentar", exact: true }).click();
+    await page.getByRole("button", { name: /^Komentar/ }).click();
     await page.locator("select").selectOption(VIDEO_HIRAGANA);
 
     await expect(
@@ -621,7 +763,7 @@ test.describe("video - admin - kelola video N5 Starter", () => {
   });
 
   test("komentar dengan balasan menampilkan tombol Edit Balasan", async ({ page }) => {
-    await page.getByRole("button", { name: "Komentar", exact: true }).click();
+    await page.getByRole("button", { name: /^Komentar/ }).click();
     await page.locator("select").selectOption(VIDEO_HIRAGANA);
     await expect(page.getByRole("button", { name: "Edit Balasan" }).first()).toBeVisible();
   });
@@ -633,7 +775,7 @@ test.describe("video - admin - balas komentar di Kaigofukushi", () => {
   test.beforeEach(async ({ page }) => {
     await login(page, admin, `/admin/video/${GROUP_KAIGO}/${PLAYLIST_KAIGO}`);
     await expect(page.getByRole("heading", { name: /Kaigofukushi/i })).toBeVisible();
-    await page.getByRole("button", { name: "Komentar", exact: true }).click();
+    await page.getByRole("button", { name: /^Komentar/ }).click();
     await page.locator("select").selectOption(VIDEO_KAIGO_1);
   });
 

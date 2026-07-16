@@ -4,6 +4,7 @@ import postgres from "postgres";
 import bcrypt from "bcryptjs";
 
 const DEFAULT_DATABASE_URL = "postgresql://postgres:root@localhost:5432/kursus_jepang";
+const LOCAL_SEED_ATTACHMENT_URL = "/images/Proporsi_Penelitian_Dosen_2026.pdf";
 
 function loadEnv() {
   const envPath = path.resolve(".env");
@@ -29,6 +30,13 @@ function r2AttachmentUrl(key) {
   const baseUrl = process.env.NEXT_PUBLIC_R2_URL;
   if (!baseUrl) return null;
   return `https://${baseUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")}/${key}`;
+}
+
+function seedAttachmentUrl(key) {
+  if (process.env.VIDEO_SEED_ATTACHMENT_MODE === "r2") {
+    return r2AttachmentUrl(key) ?? `https://r2-seed-placeholder.test/${key}`;
+  }
+  return LOCAL_SEED_ATTACHMENT_URL;
 }
 
 // ── Groups (bidang) ──────────────────────────────────────────────────────────
@@ -244,7 +252,7 @@ async function main() {
 
   const connectionString = process.env.DATABASE_URL || DEFAULT_DATABASE_URL;
   const sql = postgres(connectionString);
-  const r2Enabled = Boolean(process.env.NEXT_PUBLIC_R2_URL);
+  const r2Enabled = process.env.VIDEO_SEED_ATTACHMENT_MODE === "r2" && Boolean(process.env.NEXT_PUBLIC_R2_URL);
 
   const studentUser = {
     id: "b7d9ba7e-7841-48d6-ac7d-67433ab81b38",
@@ -328,11 +336,7 @@ async function main() {
       youtube_url: video.youtubeUrl,
       youtube_id: youtubeIdFromUrl(video.youtubeUrl),
       order_index: video.orderIndex,
-      // Use real R2 URL when configured; fall back to a placeholder so that
-      // hasAttachment stays true in test environments without R2.
-      attachment_url: video.attachmentKey
-        ? (r2AttachmentUrl(video.attachmentKey) ?? `https://r2-seed-placeholder.test/${video.attachmentKey}`)
-        : null,
+      attachment_url: video.attachmentKey ? seedAttachmentUrl(video.attachmentKey) : null,
       attachment_name: video.attachmentKey ? (video.attachmentName ?? null) : null,
     }));
 
@@ -392,27 +396,32 @@ async function main() {
     // Comments
     await sql`
       INSERT INTO video_comments ${sql(
-        commentsSeed.map((c) => ({
-          id: c.id,
-          video_id: c.videoId,
-          user_id: student.id,
-          content: c.content,
-          admin_reply: c.adminReply,
-          admin_replied_at: c.adminReply ? new Date() : null,
-        })),
-        "id", "video_id", "user_id", "content", "admin_reply", "admin_replied_at"
+        commentsSeed.map((c) => {
+          const repliedAt = c.adminReply ? new Date() : null;
+          return {
+            id: c.id,
+            video_id: c.videoId,
+            user_id: student.id,
+            content: c.content,
+            admin_reply: c.adminReply,
+            admin_replied_at: repliedAt,
+            student_reply_read_at: repliedAt,
+          };
+        }),
+        "id", "video_id", "user_id", "content", "admin_reply", "admin_replied_at", "student_reply_read_at"
       )}
       ON CONFLICT (id) DO UPDATE SET
         video_id = EXCLUDED.video_id,
         user_id = EXCLUDED.user_id,
         content = EXCLUDED.content,
         admin_reply = EXCLUDED.admin_reply,
-        admin_replied_at = EXCLUDED.admin_replied_at
+        admin_replied_at = EXCLUDED.admin_replied_at,
+        student_reply_read_at = EXCLUDED.student_reply_read_at
     `;
     console.log(`Comments upserted: ${commentsSeed.length}`);
 
     if (!r2Enabled) {
-      console.log("\nNEXT_PUBLIC_R2_URL is not set — attachment metadata skipped.");
+      console.log(`\nVideo seed attachments use local fixture: ${LOCAL_SEED_ATTACHMENT_URL}`);
     }
 
     console.log("\nVideo seed credentials:");

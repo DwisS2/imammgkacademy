@@ -7,6 +7,14 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import GuestBlurOverlay from "@/components/GuestBlurOverlay";
+import { formatVideoDuration } from "@/lib/video/monitoring";
+import { resolveStudentVideoCtaState, type StudentVideoProgressSnapshot } from "@/lib/video/student-ui";
+
+type Batch2VideoRow = {
+  isLocked?: boolean;
+  progress?: StudentVideoProgressSnapshot | null;
+  hasUnreadReply?: boolean;
+};
 
 function VideoItemSkeleton() {
   return (
@@ -55,7 +63,7 @@ export default function PlaylistPage({ params }: { params: Promise<{ groupId: st
 
   return (
     <>
-      <Navbar transparentOnTop={true} />
+      <Navbar />
 
       <div className="min-h-screen bg-[#fffaf5] bg-[url('/bghero.webp')] bg-cover bg-right-bottom bg-no-repeat pt-[84px] pb-16">
         {/* Playlist header */}
@@ -130,17 +138,22 @@ export default function PlaylistPage({ params }: { params: Promise<{ groupId: st
             </div>
           ) : (
             data.videos.map((v, i) => {
-              const mockDurations = ["10:15", "12:40", "09:30", "15:20", "08:45", "11:10"];
-              const videoDuration = mockDurations[i % mockDurations.length];
+              const videoState = v as typeof v & Batch2VideoRow;
               const displayTitle = v.title.match(/^\d+/) ? v.title : `${String(i + 1).padStart(2, "0")} - ${v.title}`;
-              const isLocked = isGuest && (v as any).isLocked === true;
+              const isLocked = isGuest && videoState.isLocked === true;
+              const ctaState = resolveStudentVideoCtaState(videoState.progress ?? {
+                isCompleted: v.isCompleted,
+                progressPercent: v.isCompleted ? 100 : 0,
+              });
+              const hasUnreadReply = Boolean(videoState.hasUnreadReply);
 
               const videoCard = (
                 <Link
                   key={v.id}
                   href={isLocked ? "#" : `/video/${groupId}/${playlistId}/${v.id}`}
                   onClick={isLocked ? (e) => e.preventDefault() : undefined}
-                  className="group flex items-center justify-between gap-4 rounded-3xl p-5 border border-slate-100/50 hover:border-orange-100 hover:shadow-[0_8px_30px_rgba(249,115,22,0.04)] transition-all duration-300 bg-white"
+                  className="group flex flex-col gap-4 rounded-3xl p-4 sm:p-5 border border-slate-100/50 hover:border-orange-100 hover:shadow-[0_8px_30px_rgba(249,115,22,0.04)] transition-all duration-300 bg-white focus:outline-none focus:ring-2 focus:ring-orange-200 sm:flex-row sm:items-center sm:justify-between"
+                  aria-label={`${ctaState.label}: ${v.title}`}
                 >
                   <div className="flex flex-1 gap-4 items-center min-w-0">
                     <div className={`h-11 w-11 rounded-full flex items-center justify-center shrink-0 text-sm font-black transition-colors ${v.isCompleted ? "bg-[#F97316] text-white" : "bg-slate-50 text-slate-700 group-hover:bg-orange-50 group-hover:text-[#F97316]"}`}>
@@ -152,32 +165,60 @@ export default function PlaylistPage({ params }: { params: Promise<{ groupId: st
                     </div>
 
                     <div className="relative shrink-0 h-16 w-28 sm:h-20 sm:w-36 rounded-2xl overflow-hidden bg-slate-50 border border-slate-100/30">
-                      <img src={`https://img.youtube.com/vi/${v.youtubeId}/mqdefault.jpg`} alt={v.title} className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" />
-                      <div className="absolute bottom-1.5 right-1.5 bg-black/60 backdrop-blur-[2px] px-1.5 py-0.5 rounded-lg text-[9px] font-black text-white">{videoDuration}</div>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={`https://img.youtube.com/vi/${v.youtubeId}/mqdefault.jpg`} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" />
                     </div>
 
                     <div className="flex-grow min-w-0 space-y-1">
-                      <h3 className={`text-sm sm:text-base font-black truncate transition-colors group-hover:text-[#F97316] ${v.isCompleted ? "text-slate-600" : "text-slate-900"}`}>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h3 className={`text-sm sm:text-base font-black truncate transition-colors group-hover:text-[#F97316] ${v.isCompleted ? "text-slate-600" : "text-slate-900"}`}>
                         {displayTitle}
-                      </h3>
+                        </h3>
+                        {hasUnreadReply && (
+                          <span className="rounded-full bg-orange-50 px-2 py-0.5 text-[9px] font-black text-[#F97316] ring-1 ring-orange-100" aria-label="Balasan baru dari instruktur">
+                            Balasan baru
+                          </span>
+                        )}
+                      </div>
                       {v.description && <p className="text-xs text-slate-500 font-semibold line-clamp-1 leading-relaxed">{v.description}</p>}
-                      {v.hasAttachment && (
-                        <div className="pt-1">
+                      <div className="flex flex-wrap items-center gap-2 pt-1">
+                        <span className="rounded-full bg-slate-50 px-2 py-0.5 text-[10px] font-black text-slate-500">{ctaState.status}</span>
+                        {v.hasAttachment && (
                           <div className="inline-flex items-center gap-1 text-[9px] font-black uppercase tracking-wider text-blue-600 bg-blue-50 border border-blue-100 rounded px-2 py-0.5 shadow-sm">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="h-2.5 w-2.5">
                               <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" />
                             </svg>
                             PDF
                           </div>
-                        </div>
-                      )}
+                        )}
+                        <span className="rounded-full bg-slate-50 px-2 py-0.5 text-[10px] font-black text-slate-500">
+                          {formatVideoDuration(v.durationSeconds)}
+                        </span>
+                      </div>
                     </div>
                   </div>
 
-                  <div className="h-8 w-8 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 group-hover:bg-orange-50 group-hover:text-[#F97316] transition-all duration-300 shrink-0 self-center hidden sm:flex">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="h-4 w-4">
-                      <polyline points="9 18 15 12 9 6" />
-                    </svg>
+                  <div className="flex w-full items-center justify-between gap-3 border-t border-slate-50 pt-3 sm:w-auto sm:min-w-[180px] sm:flex-col sm:items-end sm:border-t-0 sm:pt-0">
+                    <div className="w-full sm:w-36">
+                      <div className="mb-1 flex items-center justify-between text-[10px] font-black text-slate-400">
+                        <span>Progress</span>
+                        <span>{ctaState.progressPercent}%</span>
+                      </div>
+                      <div
+                        className="h-1.5 overflow-hidden rounded-full bg-slate-100"
+                        role="progressbar"
+                        aria-label={`Progress ${ctaState.progressPercent}%`}
+                        aria-valuemin={0}
+                        aria-valuemax={100}
+                        aria-valuenow={ctaState.progressPercent}
+                        aria-valuetext={`${ctaState.progressPercent}% ditonton`}
+                      >
+                        <div className="h-full rounded-full bg-[#F97316] transition-[width] duration-300" style={{ width: `${ctaState.progressPercent}%` }} />
+                      </div>
+                    </div>
+                    <span className="inline-flex shrink-0 items-center justify-center rounded-xl border border-orange-100 bg-orange-50 px-3 py-2 text-[10px] font-black text-[#F97316] transition-colors group-hover:bg-[#F97316] group-hover:text-white">
+                      {ctaState.label}
+                    </span>
                   </div>
                 </Link>
               );

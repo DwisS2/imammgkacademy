@@ -6,7 +6,11 @@ import { trpc } from "@/lib/trpc/client";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { getColor } from "@/lib/colors";
+
+type VideoSessionUser = {
+  allowedMenus?: string[];
+  role?: string | null;
+};
 
 function PlaylistSkeleton() {
   return (
@@ -28,8 +32,9 @@ export default function VideoGroupPage({ params }: { params: Promise<{ groupId: 
   const { data: session, status } = useSession();
   const isGuest = status === "unauthenticated";
 
-  const allowedMenus: string[] = (session?.user as any)?.allowedMenus ?? [];
-  const role = (session?.user as any)?.role;
+  const sessionUser = session?.user as VideoSessionUser | undefined;
+  const allowedMenus: string[] = sessionUser?.allowedMenus ?? [];
+  const role = sessionUser?.role;
   const hasAccess = role === "admin" || allowedMenus.includes("video-learning");
 
   const { data: authPlaylists = [], isLoading: isLoadingAuth } = trpc.video.listPlaylists.useQuery(
@@ -68,7 +73,7 @@ export default function VideoGroupPage({ params }: { params: Promise<{ groupId: 
 
   return (
     <>
-      <Navbar transparentOnTop={true} />
+      <Navbar />
 
       <div className="min-h-screen bg-[#fffaf5] bg-[url('/bghero.webp')] bg-cover bg-right-bottom bg-no-repeat pt-[84px] pb-16">
         {/* Header */}

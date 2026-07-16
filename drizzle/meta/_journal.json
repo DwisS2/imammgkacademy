@@ -246,6 +246,34 @@
       "when": 1784080000000,
       "tag": "0034_kaigo_units",
       "breakpoints": true
+    },
+    {
+      "idx": 35,
+      "version": "7",
+      "when": 1784115600000,
+      "tag": "0035_video_student_reply_read_state",
+      "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "7",
+      "when": 1784119200000,
+      "tag": "0036_video_production_final_hardening",
+      "breakpoints": true
+    },
+    {
+      "idx": 37,
+      "version": "7",
+      "when": 1784170800000,
+      "tag": "0037_kokushi_page_count_source",
+      "breakpoints": true
+    },
+    {
+      "idx": 38,
+      "version": "7",
+      "when": 1784174400000,
+      "tag": "0038_kokushi_progress_timestamp_repair",
+      "breakpoints": true
     }
   ]
 }

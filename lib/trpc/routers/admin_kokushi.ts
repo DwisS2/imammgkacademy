@@ -179,6 +179,9 @@ export const adminKokushiRouter = router({
           fileUrl: input.fileUrl,
           fileName: input.fileName,
           pageCount: input.pageCount ?? null,
+          pageCountSource: input.pageCount ? "admin" : "unknown",
+          pageCountVerifiedAt: null,
+          pageCountMismatch: false,
           orderIndex: input.orderIndex,
           status: input.status,
         })
@@ -206,7 +209,12 @@ export const adminKokushiRouter = router({
       if (data.description !== undefined) patch.description = data.description;
       if (data.fileUrl !== undefined) patch.fileUrl = data.fileUrl;
       if (data.fileName !== undefined) patch.fileName = data.fileName;
-      if (data.pageCount !== undefined) patch.pageCount = data.pageCount;
+      if (data.pageCount !== undefined) {
+        patch.pageCount = data.pageCount;
+        patch.pageCountSource = data.pageCount == null ? "unknown" : "admin";
+        patch.pageCountVerifiedAt = null;
+        patch.pageCountMismatch = false;
+      }
       if (data.orderIndex !== undefined) patch.orderIndex = data.orderIndex;
       if (data.status !== undefined) patch.status = data.status;
 

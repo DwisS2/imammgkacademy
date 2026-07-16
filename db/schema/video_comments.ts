@@ -15,6 +15,7 @@ export const videoComments = pgTable("video_comments", {
   repliedBy: uuid("replied_by").references(() => users.id, { onDelete: "set null" }),
   replyUpdatedAt: timestamp("reply_updated_at"),
   replyUpdatedBy: uuid("reply_updated_by").references(() => users.id, { onDelete: "set null" }),
+  studentReplyReadAt: timestamp("student_reply_read_at"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });

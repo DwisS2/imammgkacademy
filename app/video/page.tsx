@@ -6,6 +6,12 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { getColor } from "@/lib/colors";
+import { formatContinuePosition } from "@/lib/video/student-ui";
+
+type VideoSessionUser = {
+  allowedMenus?: string[];
+  role?: string | null;
+};
 
 function SkeletonCard() {
   return (
@@ -23,8 +29,9 @@ function SkeletonCard() {
 export default function VideoPage() {
   const { data: session, status } = useSession();
 
-  const allowedMenus: string[] = (session?.user as any)?.allowedMenus ?? [];
-  const role = (session?.user as any)?.role;
+  const sessionUser = session?.user as VideoSessionUser | undefined;
+  const allowedMenus: string[] = sessionUser?.allowedMenus ?? [];
+  const role = sessionUser?.role;
   const hasAccess = role === "admin" || allowedMenus.includes("video-learning");
   const isGuest = status === "unauthenticated";
   const isLoggedInWithAccess = status === "authenticated" && hasAccess;
@@ -37,6 +44,11 @@ export default function VideoPage() {
   const { data: guestGroups = [], isLoading: isLoadingGuest } = trpc.video.guestListGroups.useQuery(undefined, {
     enabled: isGuest,
     staleTime: 5 * 60 * 1000,
+  });
+
+  const { data: continueVideo } = trpc.video.getContinueWatching.useQuery(undefined, {
+    enabled: isLoggedInWithAccess,
+    staleTime: 30 * 1000,
   });
 
   const groups = isGuest ? guestGroups : authGroups;
@@ -178,6 +190,43 @@ export default function VideoPage() {
         {/* ── Group Grid ───────────────────────────────────────────── */}
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           {trialBanner}
+          {continueVideo && continueVideo.groupId && (
+            <section className="mb-8 rounded-3xl border border-orange-100 bg-white p-4 shadow-[0_12px_40px_rgba(249,115,22,0.04)]" aria-labelledby="continue-video-heading">
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex min-w-0 gap-4">
+                  <div className="relative h-20 w-32 shrink-0 overflow-hidden rounded-2xl border border-slate-100 bg-slate-50">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={`https://img.youtube.com/vi/${continueVideo.youtubeId}/mqdefault.jpg`} alt="" loading="lazy" className="h-full w-full object-cover" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/45 to-transparent" />
+                    <span className="absolute bottom-1.5 left-1.5 rounded-lg bg-black/65 px-2 py-0.5 text-[10px] font-black text-white">{continueVideo.progressPercent}%</span>
+                  </div>
+                  <div className="min-w-0 py-1">
+                    <h2 id="continue-video-heading" className="text-sm font-black text-slate-900">Lanjutkan Belajar</h2>
+                    <p className="mt-1 truncate text-sm font-black text-slate-800">{continueVideo.title}</p>
+                    <p className="mt-1 text-xs font-semibold text-slate-500 line-clamp-1">{continueVideo.playlistTitle}</p>
+                    <p className="mt-2 text-[11px] font-bold text-slate-400">Terakhir ditonton di {formatContinuePosition(continueVideo.lastPositionSeconds)}</p>
+                    <div
+                      className="mt-2 h-1.5 max-w-xs overflow-hidden rounded-full bg-slate-100"
+                      role="progressbar"
+                      aria-label={`Progress ${continueVideo.progressPercent}%`}
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                      aria-valuenow={continueVideo.progressPercent}
+                      aria-valuetext={`${continueVideo.progressPercent}% ditonton`}
+                    >
+                      <div className="h-full rounded-full bg-[#F97316] transition-[width] duration-300" style={{ width: `${continueVideo.progressPercent}%` }} />
+                    </div>
+                  </div>
+                </div>
+                <Link
+                  href={`/video/${continueVideo.groupId}/${continueVideo.playlistId}/${continueVideo.videoId}`}
+                  className="inline-flex items-center justify-center rounded-xl bg-[#F97316] px-4 py-2.5 text-xs font-black text-white transition-colors hover:bg-[#EA580C] focus:outline-none focus:ring-2 focus:ring-orange-200"
+                >
+                  Lanjutkan
+                </Link>
+              </div>
+            </section>
+          )}
           <div className="mb-6 flex items-center justify-between">
             <h2 className="text-base font-black text-slate-700">Pilih Bidang</h2>
             {!isLoading && <span className="text-[11px] font-bold text-slate-400">{groups.length} bidang</span>}

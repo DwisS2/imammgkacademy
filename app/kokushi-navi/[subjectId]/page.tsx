@@ -8,6 +8,17 @@ import Footer from "@/components/Footer";
 import { trpc } from "@/lib/trpc/client";
 import { getColor } from "@/lib/kokushi-navi/colors";
 import GuestLimitModal from "@/components/GuestLimitModal";
+import {
+  resolveDocumentCta,
+  resolveDocumentStatusLabel,
+  resolveProgressLabel,
+  type KokushiDocumentStatus,
+} from "@/lib/kokushi-navi/student-ui";
+
+type SessionUserAccess = {
+  role?: string | null;
+  allowedMenus?: string[];
+};
 
 export default function KokushiSubjectPage({
   params,
@@ -19,8 +30,9 @@ export default function KokushiSubjectPage({
   const [showGuestModal, setShowGuestModal] = useState(false);
   const isGuest = status === "unauthenticated";
 
-  const allowedMenus: string[] = (session?.user as any)?.allowedMenus ?? [];
-  const role = (session?.user as any)?.role;
+  const sessionUser = session?.user as SessionUserAccess | undefined;
+  const allowedMenus = sessionUser?.allowedMenus ?? [];
+  const role = sessionUser?.role;
   const hasAccess = role === "admin" || allowedMenus.includes("kokushi-navi");
 
   const { data: authData, isLoading: isLoadingAuth } = trpc.kokushi.getSubject.useQuery(
@@ -139,6 +151,10 @@ export default function KokushiSubjectPage({
           ) : (
             <div className="space-y-3">
               {data.pdfs.map((pdf, idx) => {
+                const learningStatus = ("learningStatus" in pdf ? pdf.learningStatus : "not_started") as KokushiDocumentStatus;
+                const progressPercent = Number("progressPercent" in pdf ? pdf.progressPercent : 0);
+                const lastPage = Number("lastPage" in pdf ? pdf.lastPage : 0);
+                const totalPages = Number("totalPages" in pdf ? pdf.totalPages : pdf.pageCount ?? 0);
                 const pdfItemContent = (
                   <>
                     <div className={`shrink-0 h-10 w-10 rounded-xl ${color.bg} flex items-center justify-center`}>
@@ -157,15 +173,31 @@ export default function KokushiSubjectPage({
                           {pdf.description}
                         </p>
                       )}
+                      {!isGuest && (
+                        <div className="mt-2 space-y-1.5">
+                          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[10px] font-bold">
+                            <span className={learningStatus === "completed" ? "text-emerald-600" : learningStatus === "in_progress" ? "text-[#F97316]" : "text-slate-400"}>
+                              {resolveDocumentStatusLabel(learningStatus)}
+                            </span>
+                            <span className="text-slate-300">·</span>
+                            <span className="text-slate-400">
+                              {resolveProgressLabel({ status: learningStatus, progressPercent, lastPage, totalPages })}
+                            </span>
+                          </div>
+                          <div className="h-1 overflow-hidden rounded-full bg-slate-100" role="progressbar" aria-label={`Progres ${pdf.titleId}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={progressPercent}>
+                            <div className={`h-full rounded-full ${learningStatus === "completed" ? "bg-emerald-500" : "bg-[#F97316]"}`} style={{ width: `${progressPercent}%` }} />
+                          </div>
+                        </div>
+                      )}
                     </div>
 
                     <div className="shrink-0 flex flex-col items-end gap-2">
-                      {pdf.pageCount && (
+                      {totalPages > 0 && (
                         <div className="flex items-center gap-1.5 text-[10px] font-black text-slate-300">
                           <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                             <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                           </svg>
-                          {pdf.pageCount} hal
+                          {totalPages} hal
                         </div>
                       )}
                       {isGuest ? (
@@ -180,7 +212,7 @@ export default function KokushiSubjectPage({
                           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="h-3 w-3">
                             <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" /><circle cx="12" cy="12" r="3" />
                           </svg>
-                          Baca
+                          {resolveDocumentCta(learningStatus)}
                         </div>
                       ) : (
                         <div className="flex items-center gap-1.5 bg-slate-50 text-slate-300 rounded-lg px-2.5 py-1.5 text-[10px] font-black">

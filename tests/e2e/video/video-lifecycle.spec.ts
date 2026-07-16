@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import bcrypt from "bcryptjs";
 import postgres from "postgres";
 
 const sql = postgres(process.env.DATABASE_URL ?? "postgresql://postgres:root@localhost:5432/kursus_jepang", {
@@ -7,8 +8,8 @@ const sql = postgres(process.env.DATABASE_URL ?? "postgresql://postgres:root@loc
 });
 
 const student = {
-  email: "video.student@example.com",
-  password: "videopassword123",
+  email: "video.lifecycle@example.com",
+  password: "videolifecycle123",
 };
 
 const admin = {
@@ -77,9 +78,77 @@ async function studentId() {
   return row.id;
 }
 
+async function ensureLifecycleStudent() {
+  const passwordHash = await bcrypt.hash(student.password, 10);
+  await sql`
+    insert into users (name, email, password_hash, role, allowed_menus, access_expiration_date)
+    values ('Video Lifecycle Student', ${student.email}, ${passwordHash}, 'user', '["video-learning"]'::jsonb, now() + interval '30 days')
+    on conflict (email) do update set
+      name = excluded.name,
+      password_hash = excluded.password_hash,
+      role = excluded.role,
+      allowed_menus = excluded.allowed_menus,
+      access_expiration_date = excluded.access_expiration_date
+  `;
+}
+
 async function resetProgress() {
   const userId = await studentId();
   await sql`delete from video_progress where user_id = ${userId} and video_id = ${VIDEO_POLA}`;
+}
+
+async function seedProgress(input: {
+  lastPositionSeconds: number;
+  watchedSeconds: number;
+  highestPositionSeconds: number;
+  durationSeconds: number;
+  progressPercent: number;
+}) {
+  const userId = await studentId();
+  await sql`
+    insert into video_progress (
+      user_id,
+      video_id,
+      playlist_id,
+      status,
+      started_at,
+      last_activity_at,
+      last_position_seconds,
+      watched_seconds,
+      highest_position_seconds,
+      duration_seconds,
+      progress_percent,
+      is_completed,
+      play_count,
+      updated_at
+    )
+    values (
+      ${userId},
+      ${VIDEO_POLA},
+      ${PLAYLIST_N5_STARTER},
+      'in_progress',
+      now(),
+      now(),
+      ${input.lastPositionSeconds},
+      ${input.watchedSeconds},
+      ${input.highestPositionSeconds},
+      ${input.durationSeconds},
+      ${input.progressPercent},
+      false,
+      1,
+      now()
+    )
+    on conflict (user_id, video_id) do update set
+      status = 'in_progress',
+      last_activity_at = now(),
+      last_position_seconds = excluded.last_position_seconds,
+      watched_seconds = excluded.watched_seconds,
+      highest_position_seconds = excluded.highest_position_seconds,
+      duration_seconds = excluded.duration_seconds,
+      progress_percent = excluded.progress_percent,
+      is_completed = false,
+      updated_at = now()
+  `;
 }
 
 async function progressRow() {
@@ -183,6 +252,10 @@ async function tickPlayer(page: Page, seconds: number) {
 }
 
 test.describe("video tracking lifecycle", () => {
+  test.beforeAll(async () => {
+    await ensureLifecycleStudent();
+  });
+
   test.beforeEach(async () => {
     await resetProgress();
   });
@@ -220,7 +293,28 @@ test.describe("video tracking lifecycle", () => {
     await expectProgress((row) => row.watched_seconds === 30, "duplicate play did not add credit");
 
     await controlPlayer(page, "pause", 15);
-    await expectProgress((row) => row.last_position_seconds === 15 && row.watched_seconds === 30, "delayed lower position did not add credit");
+    await expectProgress((row) => row.last_position_seconds === 30 && row.watched_seconds === 30, "delayed lower position did not lower resume or add credit");
+  });
+
+  test("keeps resume position monotonic when a late lower heartbeat arrives", async ({ page }) => {
+    await openVideoWithFakePlayer(page, 180);
+
+    await controlPlayer(page, "play", 0);
+    await tickPlayer(page, 40);
+    await page.waitForTimeout(16_000);
+    await expectProgress((row) => row.last_position_seconds === 40, "initial heartbeat persisted 40 seconds");
+
+    await controlPlayer(page, "pause", 80);
+    await expectProgress((row) => row.last_position_seconds === 80, "valid forward pause persisted 80 seconds");
+
+    await controlPlayer(page, "pause", 120);
+    await expectProgress((row) => row.last_position_seconds === 120, "valid forward pause persisted 120 seconds");
+
+    await controlPlayer(page, "pause", 90);
+    await expectProgress(
+      (row) => row.last_position_seconds === 120 && row.highest_position_seconds === 120,
+      "late lower pause did not reduce resume point",
+    );
   });
 
   test("seek-to-end does not complete without enough watched time", async ({ page }) => {
@@ -229,9 +323,33 @@ test.describe("video tracking lifecycle", () => {
     await page.evaluate((playerId) => {
       window.__videoTestPlayers?.[playerId]?.seek(118);
     }, PLAYER_ID);
+    await expect(page.getByTestId("anti-seek-feedback")).toContainText("Bagian ini belum tercatat ditonton");
     await controlPlayer(page, "end");
 
     await expectProgress((row) => !row.is_completed && row.watched_seconds < 72, "seek-to-end stayed below completion threshold");
+  });
+
+  test("shows resume prompt and can start from the beginning without clearing progress", async ({ page }) => {
+    await seedProgress({
+      lastPositionSeconds: 25,
+      watchedSeconds: 25,
+      highestPositionSeconds: 25,
+      durationSeconds: 120,
+      progressPercent: 21,
+    });
+
+    await installFakeYouTube(page, 120);
+    await login(page, student);
+    await page.waitForFunction((playerId) => Boolean(window.__videoTestPlayers?.[playerId]), PLAYER_ID);
+
+    await expect(page.getByTestId("resume-prompt")).toContainText("Lanjutkan dari 0:25");
+    await page.getByRole("button", { name: "Mulai dari Awal" }).click();
+    await expect(page.getByTestId("resume-prompt")).not.toBeVisible();
+
+    await expectProgress(
+      (row) => row.last_position_seconds === 25 && row.highest_position_seconds === 25,
+      "starting over did not erase backend resume history",
+    );
   });
 
   test("hidden page events persist position but do not credit watched seconds", async ({ page }) => {
@@ -257,16 +375,15 @@ test.describe("video tracking lifecycle", () => {
 
     await controlPlayer(page, "play", 12);
     await tickPlayer(page, 22);
-    await page.evaluate(() => window.dispatchEvent(new Event("pagehide")));
+    await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent("pagehide")));
 
     await expectProgress((row) => row.last_position_seconds === 22, "pagehide persisted final pause position");
   });
 
   test("recovers after a failed tracking request", async ({ page }) => {
-    let failed = false;
+    let shouldFail = true;
     await page.route(/\/api\/trpc\/video\.trackProgress/, async (route) => {
-      if (!failed) {
-        failed = true;
+      if (shouldFail) {
         await route.fulfill({ status: 500, body: "forced tracking failure" });
         return;
       }
@@ -275,9 +392,12 @@ test.describe("video tracking lifecycle", () => {
 
     await openVideoWithFakePlayer(page, 120);
     await controlPlayer(page, "play", 20);
-    await controlPlayer(page, "pause", 25);
+    await expect(page.getByTestId("progress-save-status")).toContainText("Koneksi terputus", { timeout: 10_000 });
 
+    shouldFail = false;
+    await controlPlayer(page, "pause", 25);
     await expectProgress((row) => row.last_position_seconds === 25 && row.watched_seconds >= 20, "later tracking request recovered after failure");
+    await expect(page.getByTestId("progress-save-status")).toContainText("Progres tersimpan", { timeout: 10_000 });
   });
 
   test("shows an error and creates no progress row when the YouTube API cannot load", async ({ page }) => {
@@ -294,7 +414,10 @@ test.describe("video tracking lifecycle", () => {
 
   test("admin monitoring reconciles with raw progress data", async ({ page }) => {
     await openVideoWithFakePlayer(page, 30);
-    await controlPlayer(page, "play", 30);
+    await controlPlayer(page, "play", 0);
+    await tickPlayer(page, 27);
+    await page.waitForTimeout(16_000);
+    await expectProgress((row) => row.watched_seconds >= 27, "valid watch progress reached completion threshold");
     await controlPlayer(page, "end");
     await expectProgress((row) => row.is_completed, "student progress completed before admin check");
 

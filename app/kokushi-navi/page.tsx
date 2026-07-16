@@ -6,6 +6,11 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { trpc } from "@/lib/trpc/client";
 import { getColor } from "@/lib/kokushi-navi/colors";
+import {
+  resolveSubjectCta,
+  resolveSubjectStatusLabel,
+  type KokushiSubjectStatus,
+} from "@/lib/kokushi-navi/student-ui";
 
 function SkeletonCard() {
   return (
@@ -21,12 +26,18 @@ function SkeletonCard() {
   );
 }
 
+type SessionUserAccess = {
+  role?: string | null;
+  allowedMenus?: string[];
+};
+
 export default function KokushiNaviPage() {
   const { data: session, status } = useSession();
   const isGuest = status === "unauthenticated";
 
-  const allowedMenus: string[] = (session?.user as any)?.allowedMenus ?? [];
-  const role = (session?.user as any)?.role;
+  const sessionUser = session?.user as SessionUserAccess | undefined;
+  const allowedMenus = sessionUser?.allowedMenus ?? [];
+  const role = sessionUser?.role;
   const hasAccess = role === "admin" || allowedMenus.includes("kokushi-navi");
 
   const { data: authSubjects = [], isLoading: isLoadingAuth } = trpc.kokushi.listSubjects.useQuery(undefined, {
@@ -37,6 +48,10 @@ export default function KokushiNaviPage() {
   const { data: guestSubjects = [], isLoading: isLoadingGuest } = trpc.kokushi.guestListSubjects.useQuery(undefined, {
     enabled: isGuest,
     staleTime: 5 * 60 * 1000,
+  });
+  const { data: continueReading } = trpc.kokushi.getContinueReading.useQuery(undefined, {
+    enabled: status === "authenticated" && hasAccess,
+    staleTime: 60 * 1000,
   });
 
   const subjects = isGuest ? guestSubjects : authSubjects;
@@ -151,6 +166,39 @@ export default function KokushiNaviPage() {
 
         {/* ── Subject Grid ─────────────────────────────────────────── */}
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          {!isGuest && continueReading && (
+            <section className="mb-8" aria-labelledby="continue-reading-heading">
+              <div className="mb-3 flex items-center justify-between gap-4">
+                <h2 id="continue-reading-heading" className="text-base font-black text-slate-800">
+                  Lanjutkan Belajar
+                </h2>
+                {continueReading.lastActivityAt && (
+                  <span className="text-[10px] font-bold text-slate-400">
+                    {new Intl.DateTimeFormat("id-ID", { dateStyle: "medium" }).format(new Date(continueReading.lastActivityAt))}
+                  </span>
+                )}
+              </div>
+              <Link
+                href={`/kokushi-navi/${continueReading.subjectId}/${continueReading.id}`}
+                className="group flex flex-col gap-4 rounded-2xl bg-slate-900 p-5 text-white shadow-[0_12px_30px_rgba(15,23,42,0.12)] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_36px_rgba(15,23,42,0.16)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-offset-2 sm:flex-row sm:items-center"
+              >
+                <div className="min-w-0 flex-1">
+                  <p className="text-[10px] font-bold text-orange-300">{continueReading.subjectNameId}</p>
+                  <h3 className="mt-1 truncate text-sm font-black">{continueReading.title}</h3>
+                  <p className="mt-0.5 truncate text-[11px] font-semibold text-white/50">{continueReading.titleId}</p>
+                  <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/10" role="progressbar" aria-label={`Progres ${continueReading.titleId}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={continueReading.progressPercent}>
+                    <div className="h-full rounded-full bg-[#F97316]" style={{ width: `${continueReading.progressPercent}%` }} />
+                  </div>
+                  <p className="mt-2 text-[10px] font-bold text-white/50">
+                    Halaman {continueReading.lastPage} dari {continueReading.totalPages} · {continueReading.progressPercent}% terbaca
+                  </p>
+                </div>
+                <span className="inline-flex min-h-10 shrink-0 items-center justify-center rounded-xl bg-[#F97316] px-4 text-xs font-black text-white transition-colors group-hover:bg-orange-600">
+                  Lanjutkan
+                </span>
+              </Link>
+            </section>
+          )}
           {isGuest && (
             <div className="mb-6 flex items-center gap-3 rounded-2xl border border-orange-100 bg-orange-50/60 px-4 py-3">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4 text-[#F97316] shrink-0">
@@ -179,17 +227,21 @@ export default function KokushiNaviPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {subjects.map((subject, idx) => {
                 const color = getColor(subject.colorKey);
+                const learningStatus = ("learningStatus" in subject ? subject.learningStatus : "not_started") as KokushiSubjectStatus;
+                const totalDocuments = Number("totalDocuments" in subject ? subject.totalDocuments : subject.pdfCount);
+                const completedDocuments = Number("completedDocuments" in subject ? subject.completedDocuments : 0);
+                const progressPercent = Number("progressPercent" in subject ? subject.progressPercent : 0);
                 return (
                   <Link
                     key={subject.id}
                     href={`/kokushi-navi/${subject.id}`}
-                    className="group relative bg-white rounded-3xl p-5 border border-slate-100/70 hover:border-orange-100 hover:shadow-[0_8px_30px_rgba(249,115,22,0.06)] transition-all duration-300 flex flex-col gap-4 overflow-hidden"
+                    className="group relative bg-white rounded-3xl p-5 border border-slate-100/70 hover:border-orange-100 hover:shadow-[0_8px_30px_rgba(249,115,22,0.06)] transition-[border-color,box-shadow,transform] duration-200 flex flex-col gap-4 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-offset-2"
                   >
                     <div className="absolute top-4 right-4 text-[10px] font-black text-slate-300 tabular-nums">
                       {String(idx + 1).padStart(2, "0")}
                     </div>
 
-                    <div className={`h-12 w-12 rounded-2xl ${color.bg} flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110`}>
+                    <div className={`h-12 w-12 rounded-2xl ${color.bg} flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5`}>
                       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={`h-6 w-6 ${color.text}`}>
                         <path d={subject.iconPath} />
                       </svg>
@@ -212,12 +264,19 @@ export default function KokushiNaviPage() {
                         </svg>
                         <span className="text-[11px] font-black text-slate-400">{subject.pdfCount} Dokumen</span>
                       </div>
-                      <div className={`h-6 w-6 rounded-full ${color.bg} flex items-center justify-center ${color.text} opacity-0 group-hover:opacity-100 transition-all duration-300 translate-x-1 group-hover:translate-x-0`}>
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="h-3 w-3">
-                          <polyline points="9 18 15 12 9 6" />
-                        </svg>
-                      </div>
+                      {!isGuest && <span className={`text-[10px] font-black ${color.text}`}>{resolveSubjectStatusLabel(learningStatus)}</span>}
                     </div>
+                    {!isGuest && (
+                      <div className="space-y-2">
+                        <div className="h-1.5 overflow-hidden rounded-full bg-slate-100" role="progressbar" aria-label={`Progres bidang ${subject.nameId}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={progressPercent}>
+                          <div className="h-full rounded-full bg-[#F97316]" style={{ width: `${progressPercent}%` }} />
+                        </div>
+                        <div className="flex items-center justify-between gap-3 text-[10px] font-bold">
+                          <span className="text-slate-400">{completedDocuments} dari {totalDocuments} materi selesai</span>
+                          <span className="shrink-0 text-slate-700">{resolveSubjectCta(learningStatus)} →</span>
+                        </div>
+                      </div>
+                    )}
                   </Link>
                 );
               })}

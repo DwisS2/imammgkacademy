@@ -20,6 +20,7 @@ type ServeProtectedPdfOptions = {
   notFoundMessage: string;
   unavailableMessage: string;
   fallbackFileName: string;
+  requestUrl?: string;
 };
 
 type EntitledSessionUser = {
@@ -88,6 +89,7 @@ export async function serveProtectedPdf({
   notFoundMessage,
   unavailableMessage,
   fallbackFileName,
+  requestUrl,
 }: ServeProtectedPdfOptions) {
   const access = await assertMenuAccess(menuKey);
   if (access.error) return access.error;
@@ -106,6 +108,13 @@ export async function serveProtectedPdf({
     return jsonError(unavailableMessage, 404);
   }
 
+  const fileName = pdf.fileName?.trim() || fallbackFileName;
+  if (pdf.fileUrl.startsWith("/") && requestUrl) {
+    const response = NextResponse.redirect(new URL(pdf.fileUrl, requestUrl), 307);
+    response.headers.set("Content-Disposition", contentDisposition(fileName));
+    return response;
+  }
+
   const key = r2KeyFromUrl(pdf.fileUrl);
   if (!key) {
     console.error("R2 key extraction failed for fileUrl:", pdf.fileUrl);
@@ -121,8 +130,6 @@ export async function serveProtectedPdf({
   if (!byteArray) {
     return jsonError("File tidak dapat dibaca", 500);
   }
-
-  const fileName = pdf.fileName?.trim() || fallbackFileName;
 
   return new NextResponse(Buffer.from(byteArray), {
     headers: {

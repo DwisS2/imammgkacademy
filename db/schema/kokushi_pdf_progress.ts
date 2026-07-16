@@ -44,6 +44,7 @@ export const kokushiPdfProgressPages = pgTable("kokushi_pdf_progress_pages", {
   firstViewedAt: timestamp("first_viewed_at").defaultNow().notNull(),
   lastViewedAt: timestamp("last_viewed_at").defaultNow().notNull(),
   activeSeconds: integer("active_seconds").notNull().default(0),
+  excludedByPageCountReconciliation: boolean("excluded_by_page_count_reconciliation").notNull().default(false),
 }, (t) => ({
   unq: unique().on(t.progressId, t.pageNumber),
   progressIdx: index("kokushi_pdf_progress_pages_progress_idx").on(t.progressId),

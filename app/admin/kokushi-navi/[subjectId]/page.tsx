@@ -40,6 +40,10 @@ type Pdf = {
   fileUrl: string;
   fileName: string;
   pageCount: number | null;
+  pageCountSource: string;
+  pageCountVerifiedAt: Date | string | null;
+  pageCountMismatch: boolean;
+  previousPageCount: number | null;
   orderIndex: number;
   status: string;
 };
@@ -125,6 +129,11 @@ function SortablePdfRow({
             <p className="text-[10px] text-slate-400 font-bold shrink-0">{pdf.pageCount} hal</p>
           )}
         </div>
+        {pdf.pageCountMismatch && (
+          <p className="mt-1 text-[10px] font-black text-amber-600">
+            Jumlah halaman perlu ditinjau
+          </p>
+        )}
       </div>
 
       {/* Actions */}
@@ -206,8 +215,8 @@ export default function AdminKokushiSubjectPage({
       if (!putRes.ok) throw new Error("Upload ke storage gagal");
 
       setForm((f) => ({ ...f, fileUrl: presignJson.publicUrl, fileName: file.name }));
-    } catch (err: any) {
-      setUploadError(err.message);
+    } catch (err: unknown) {
+      setUploadError(err instanceof Error ? err.message : "Upload gagal");
     } finally {
       setIsUploading(false);
     }

@@ -354,8 +354,8 @@ const navSections: NavSection[] = [
         title: "Pengguna",
         items: [
           { href: "/admin/users", label: "Siswa", icon: "people" },
-          { label: "Pengajar", icon: "people", badge: "Segera", disabled: true },
-          { label: "Role & Permission", icon: "settings", badge: "Segera", disabled: true },
+          // { label: "Pengajar", icon: "people", badge: "Segera", disabled: true },
+          // { label: "Role & Permission", icon: "settings", badge: "Segera", disabled: true },
         ],
       },
     ],
@@ -617,9 +617,9 @@ function SidebarContent({
 
   return (
     <nav aria-label="Navigasi admin" className="space-y-2">
-      <div className="px-2 pb-2">
+      {/* <div className="px-2 pb-2">
         <NavLink item={dashboardItem} isActive={isActivePath(pathname, dashboardItem.href, dashboardItem.activeRoutes)} onNavigate={onNavigate} />
-      </div>
+      </div> */}
 
       {navSections.map((section) => {
         const hasActiveItem =
@@ -730,11 +730,6 @@ function UserFooter({ compact = false }: { compact?: boolean }) {
           </button>
         </div>
       </div>
-      {!compact ? (
-        <div className="mt-2 rounded-xl bg-white px-3 py-2 text-[10px] font-semibold leading-4 text-slate-500">
-          Navigasi disusun berdasarkan workflow admin, bukan struktur database.
-        </div>
-      ) : null}
     </div>
   );
 }

@@ -5,7 +5,7 @@ import { eq } from "drizzle-orm";
 import { serveProtectedPdf } from "@/lib/protected-pdf";
 
 export async function GET(
-  _req: NextRequest,
+  req: NextRequest,
   { params }: { params: Promise<{ videoId: string }> }
 ) {
   const { videoId } = await params;
@@ -16,6 +16,7 @@ export async function GET(
     notFoundMessage: "Attachment tidak ditemukan",
     unavailableMessage: "Attachment tidak ditemukan",
     fallbackFileName: "materi.pdf",
+    requestUrl: req.url,
     loadPdf: async (id) => {
       const [video] = await db
         .select({
