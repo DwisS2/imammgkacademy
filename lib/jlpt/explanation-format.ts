@@ -14,16 +14,27 @@ export const EXPLANATION_ALLOWED_TAGS = [
 ];
 
 export const EXPLANATION_ALLOWED_ATTRIBUTES: sanitizeHtml.IOptions["allowedAttributes"] = {
-  "*": ["class"],
+  "*": ["class", "style"],
   td: ["colspan", "rowspan"],
   th: ["colspan", "rowspan"],
   a: ["href", "target", "rel"],
+};
+
+// Source content (scraped nihonez questions) marks the target word/kanji with
+// inline `text-decoration: underline` rather than a class, so the style
+// attribute must survive sanitizing — but only this one property, to avoid
+// opening up arbitrary CSS injection via `style`.
+export const EXPLANATION_ALLOWED_STYLES: sanitizeHtml.IOptions["allowedStyles"] = {
+  "*": {
+    "text-decoration": [/^underline$/],
+  },
 };
 
 export function sanitizeExplanationHtml(html: string): string {
   return sanitizeHtml(html, {
     allowedTags: EXPLANATION_ALLOWED_TAGS,
     allowedAttributes: EXPLANATION_ALLOWED_ATTRIBUTES,
+    allowedStyles: EXPLANATION_ALLOWED_STYLES,
     allowedSchemes: ["http", "https", "mailto"],
     transformTags: {
       a: sanitizeHtml.simpleTransform("a", { rel: "noopener noreferrer", target: "_blank" }),

@@ -83,6 +83,12 @@ body {
   font-size: 0.8rem;
 }
 
+.jlpt-rich-text u,
+.jlpt-rich-text span[style*="underline"] {
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+}
+
 .jlpt-explanation-editor .tiptap {
   min-height: 360px;
   max-height: 640px;
