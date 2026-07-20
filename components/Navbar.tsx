@@ -110,7 +110,7 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
                 : `Akses Anda akan berakhir dalam ${remainingDays} hari.`}
           </span>
           <a
-            href="https://wa.me/6285780123448?text=Halo%20imammgkacademy.com%2C%20saya%20ingin%20memperpanjang%20masa%20aktif%20akses%20belajar%20saya."
+            href="https://wa.me/6285780123448?text=Halo%20kaigolearn.com%2C%20saya%20ingin%20memperpanjang%20masa%20aktif%20akses%20belajar%20saya."
             target="_blank"
             rel="noopener noreferrer"
             className="underline hover:text-amber-100 transition-colors flex items-center gap-1"
@@ -287,10 +287,25 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
                       </span>
                     )}
                   </div>
-                  <Link href="/ganti-password" onClick={() => setIsProfileOpen(false)} className="mt-1 block rounded-2xl px-4 py-2.5 text-left transition-colors hover:bg-slate-50 text-slate-700">
+                  {userRole === "admin" && (
+                    <Link
+                      href="/admin"
+                      onClick={() => setIsProfileOpen(false)}
+                      className="mt-1 flex items-center gap-2.5 rounded-2xl px-4 py-2.5 text-left text-slate-700 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-inset"
+                    >
+                      <svg className="h-3.5 w-3.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+                        <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                        <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                        <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                        <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                      </svg>
+                      Dashboard Admin
+                    </Link>
+                  )}
+                  <Link href="/ganti-password" onClick={() => setIsProfileOpen(false)} className="mt-1 block rounded-2xl px-4 py-2.5 text-left transition-colors hover:bg-slate-50 text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-inset">
                     Ganti Password
                   </Link>
-                  <button onClick={handleLogout} className="mt-1 w-full rounded-2xl px-4 py-2.5 text-left font-black text-red-500 transition-colors hover:bg-red-50">
+                  <button onClick={handleLogout} className="mt-1 w-full rounded-2xl px-4 py-2.5 text-left font-black text-red-500 transition-colors hover:bg-red-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-inset">
                     Keluar
                   </button>
                 </div>

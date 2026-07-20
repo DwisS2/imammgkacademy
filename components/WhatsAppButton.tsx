@@ -9,7 +9,7 @@ export default function WhatsAppButton() {
         className="hidden sm:inline-block px-3 py-1.5 bg-[#111827] text-white font-bold text-xs rounded-lg shadow-lg translate-x-3 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-300 pointer-events-none"
         aria-hidden="true"
       >
-        Tanya imammgkacademy.com di WhatsApp!
+        Tanya kaigolearn.com di WhatsApp!
       </span>
 
       {/* Floating Button Green Sphere */}

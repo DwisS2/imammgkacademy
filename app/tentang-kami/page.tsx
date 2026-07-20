@@ -6,9 +6,9 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import aboutPoster from "@/public/images/about.webp";
 
 export const metadata: Metadata = {
-  title: "Tentang Kami | imammgkacademy.com",
+  title: "Tentang Kami | kaigolearn.com",
   description:
-    "Kenali imammgkacademy.com, platform belajar bahasa Jepang untuk persiapan JLPT, JFT, dan karier di Jepang dengan materi terarah dan latihan yang praktis.",
+    "Kenali kaigolearn.com, platform belajar bahasa Jepang untuk persiapan JLPT, JFT, dan karier di Jepang dengan materi terarah dan latihan yang praktis.",
 };
 
 export default function AboutPage() {
@@ -20,7 +20,7 @@ export default function AboutPage() {
         <div className="w-full max-w-[1200px] mx-auto flex justify-center">
           <Image
             src={aboutPoster}
-            alt="Poster Resmi KaigoLearn - Media branding dan penjelasan singkat program kursus bahasa Jepang JLPT dan Kaigofukushi di imammgkacademy.com"
+            alt="Poster Resmi KaigoLearn - Media branding dan penjelasan singkat program kursus bahasa Jepang JLPT dan Kaigofukushi di kaigolearn.com"
             placeholder="blur"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 1200px"
             className="w-full h-auto rounded-2xl shadow-lg object-contain"

@@ -5,7 +5,7 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: process.env.NEXT_PUBLIC_R2_URL ?? "assets.imammgkacademy.com",
+        hostname: process.env.NEXT_PUBLIC_R2_URL ?? "assets.kaigolearn.com",
       },
       {
         protocol: "https",

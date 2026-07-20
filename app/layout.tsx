@@ -12,12 +12,12 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://imammgkacademy.com"),
-  title: "imammgkacademy.com",
+  metadataBase: new URL("https://kaigolearn.com"),
+  title: "kaigolearn.com",
   description:
     "Situs web pembelajaran bahasa Jepang yang lengkap dengan kursus persiapan ujian JLPT dan JFT online, materi pembelajaran berkualitas, flashcard kosakata yang efektif, serta alat latihan ujian yang cerdas. Cocok untuk semua level – dari N5 hingga N1, mendukung belajar kapan saja dan di mana saja.",
   openGraph: {
-    title: "imammgkacademy.com",
+    title: "kaigolearn.com",
     description:
       "Situs web pembelajaran bahasa Jepang yang lengkap dengan kursus persiapan ujian JLPT dan JFT online, materi pembelajaran berkualitas, flashcard kosakata yang efektif, serta alat latihan ujian yang cerdas. Cocok untuk semua level – dari N5 hingga N1, mendukung belajar kapan saja dan di mana saja.",
     images: [
@@ -25,13 +25,13 @@ export const metadata: Metadata = {
         url: "/images/logo.webp",
         width: 1600,
         height: 878,
-        alt: "imammgkacademy.com Logo",
+        alt: "kaigolearn.com Logo",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "imammgkacademy.com",
+    title: "kaigolearn.com",
     description:
       "Situs web pembelajaran bahasa Jepang yang lengkap dengan kursus persiapan ujian JLPT dan JFT online, materi pembelajaran berkualitas, flashcard kosakata yang efektif, serta alat latihan ujian yang cerdas.",
     images: ["/images/logo.webp"],

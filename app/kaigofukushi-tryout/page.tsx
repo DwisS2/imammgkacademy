@@ -356,7 +356,7 @@ export default function KaigofukushiTryoutPage() {
                       : "text-slate-500 hover:text-slate-900 hover:bg-orange-50/50"
                   }`}
                 >
-                  Tahun
+                  年度別
                 </button>
                 <button
                   onClick={() => setMode("subject")}
@@ -366,7 +366,7 @@ export default function KaigofukushiTryoutPage() {
                       : "text-slate-500 hover:text-slate-900 hover:bg-orange-50/50"
                   }`}
                 >
-                  Bidang
+                  科目別
                 </button>
                 <button
                   onClick={() => setMode("unit")}
@@ -376,7 +376,7 @@ export default function KaigofukushiTryoutPage() {
                       : "text-slate-500 hover:text-slate-900 hover:bg-orange-50/50"
                   }`}
                 >
-                  Bab
+                  単元
                 </button>
               </div>
             </div>

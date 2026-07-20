@@ -5,7 +5,7 @@ export function OwlMascot({ className }: { className?: string }) {
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
-      aria-label="Maskot burung hantu imammgkacademy.com"
+      aria-label="Maskot burung hantu kaigolearn.com"
       role="img"
     >
       {/* Decorative sparkles */}
