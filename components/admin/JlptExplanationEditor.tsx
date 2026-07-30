@@ -3,7 +3,7 @@
 import { useState } from "react";
 import TiptapEditor from "./TiptapEditor";
 import { JlptExplanation } from "@/components/jlpt/JlptExplanation";
-import { EXPLANATION_TEMPLATE_HTML } from "@/lib/jlpt/explanation-format";
+import { EXPLANATION_TEMPLATE_HTML, LISTENING_EXPLANATION_TEMPLATE_HTML } from "@/lib/jlpt/explanation-format";
 
 type Mode = "edit" | "preview";
 
@@ -19,12 +19,15 @@ export function JlptExplanationEditor({
   value,
   onChange,
   error,
+  isListening = false,
 }: {
   value: string;
   onChange: (value: string) => void;
   error?: string | null;
+  isListening?: boolean;
 }) {
   const [mode, setMode] = useState<Mode>("edit");
+  const listeningMode = isListening || /transkrip audio|tips review listening/i.test(value);
 
   return (
     <div>
@@ -33,7 +36,7 @@ export function JlptExplanationEditor({
         <div className="flex items-center gap-2">
           <button
             type="button"
-            onClick={() => onChange(EXPLANATION_TEMPLATE_HTML)}
+            onClick={() => onChange(listeningMode ? LISTENING_EXPLANATION_TEMPLATE_HTML : EXPLANATION_TEMPLATE_HTML)}
             className="rounded-lg border border-orange-200 bg-orange-50 px-3 py-1.5 text-[10px] font-black uppercase tracking-wider text-[#F97316] transition hover:bg-orange-100"
           >
             Gunakan Template Pembahasan

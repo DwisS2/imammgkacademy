@@ -1,0 +1,129 @@
+- generic [ref=f92e2]:
+  - banner [ref=f92e4]:
+    - generic [ref=f92e6]:
+      - generic [ref=f92e7]:
+        - button "Guide" [active] [ref=f92e9] [cursor=pointer]
+        - generic [ref=f92e11]:
+          - link:
+            - /url: /
+      - search [ref=f92e13]:
+        - generic [ref=f92e15]:
+          - generic [ref=f92e16]:
+            - combobox [expanded] [ref=f92e18]: JLPT N3 listening December 2019 2020 2021 2022 2024 2025
+            - button [ref=f92e20] [cursor=pointer]
+          - button "Search" [ref=f92e25] [cursor=pointer]
+  - navigation [ref=f92e32]
+  - main [ref=f92e34]:
+    - generic [ref=f92e35]:
+      - generic [ref=f92e37]:
+        - generic [ref=f92e40]:
+          - tablist [ref=f92e42]:
+            - tab "All" [selected] [ref=f92e46] [cursor=pointer]
+            - tab "Shorts" [ref=f92e55] [cursor=pointer]
+            - tab "Unwatched" [ref=f92e64] [cursor=pointer]
+            - tab "Watched" [ref=f92e73] [cursor=pointer]
+            - tab "Videos" [ref=f92e82] [cursor=pointer]
+            - tab "Recently uploaded" [ref=f92e91] [cursor=pointer]
+            - tab "Live" [ref=f92e100] [cursor=pointer]
+          - button "Next" [ref=f92e110] [cursor=pointer]
+        - generic [ref=f92e115]:
+          - button "Search filters" [ref=f92e117] [cursor=pointer]:
+            - generic: Filters
+          - tooltip "tooltip"
+      - generic [ref=f92e126]:
+        - generic [ref=f92e128]:
+          - link [ref=f92e130] [cursor=pointer]:
+            - /url: /watch?v=PaVGk9_11Xg&pp=ygU4SkxQVCBOMyBsaXN0ZW5pbmcgRGVjZW1iZXIgMjAxOSAyMDIwIDIwMjEgMjAyMiAyMDI0IDIwMjU%3D
+          - generic [ref=f92e132] [cursor=pointer]:
+            - generic [ref=f92e133]:
+              - heading [level=3] [ref=f92e135]:
+                - link "N3 Choukai JLPT Listening 2024 33 minutes" [ref=f92e136]:
+                  - /url: /watch?v=PaVGk9_11Xg&pp=ygU4SkxQVCBOMyBsaXN0ZW5pbmcgRGVjZW1iZXIgMjAxOSAyMDIwIDIwMjEgMjAyMiAyMDI0IDIwMjU%3D
+                  - text: N3 Choukai JLPT Listening 2024
+              - generic [ref=f92e139]:
+                - generic [ref=f92e140]: 359K views
+                - generic [ref=f92e141]: •2 years ago
+            - generic [ref=f92e142]:
+              - link "Go to channel Japanese Language Practice" [ref=f92e143]:
+                - /url: /@JapaneseLanguagePractice
+              - link "Japanese Language Practice" [ref=f92e148]:
+                - /url: /@JapaneseLanguagePractice
+            - generic [ref=f92e149]:
+              - generic [ref=f92e150]: "Japanese n3 listening practice 2024. Join this channel to get access to perks: ..."
+              - tooltip "tooltip"
+        - generic [ref=f92e152]:
+          - link [ref=f92e154] [cursor=pointer]:
+            - /url: /watch?v=9CkeQGOhznQ&pp=ygU4SkxQVCBOMyBsaXN0ZW5pbmcgRGVjZW1iZXIgMjAxOSAyMDIwIDIwMjEgMjAyMiAyMDI0IDIwMjU%3D
+          - generic [ref=f92e156] [cursor=pointer]:
+            - generic [ref=f92e157]:
+              - heading [level=3] [ref=f92e159]:
+                - link "N3 JLPT listening 2025(聴解n3 ) 32 minutes" [ref=f92e160]:
+                  - /url: /watch?v=9CkeQGOhznQ&pp=ygU4SkxQVCBOMyBsaXN0ZW5pbmcgRGVjZW1iZXIgMjAxOSAyMDIwIDIwMjEgMjAyMiAyMDI0IDIwMjU%3D
+                  - text: N3 JLPT listening 2025(聴解n3 )
+              - generic [ref=f92e163]:
+                - generic [ref=f92e164]: 63K views
+                - generic [ref=f92e165]: •1 year ago
+            - generic [ref=f92e166]:
+              - link "Go to channel Japanese Language Practice" [ref=f92e167]:
+                - /url: /@JapaneseLanguagePractice
+              - link "Japanese Language Practice" [ref=f92e172]:
+                - /url: /@JapaneseLanguagePractice
+            - generic [ref=f92e173]:
+              - generic [ref=f92e174]: N3 JLPT listening 2025(聴解n3 ) Looking for N3 JLPT listening practice for the 2025 exam? This video has the listening section ...
+              - tooltip "tooltip"
+            - generic [ref=f92e176]:
+              - img "Closed captions" [ref=f92e179]:
+                - generic [ref=f92e180]: CC
+              - img "Advanced" [ref=f92e183]
+        - generic [ref=f92e186] [cursor=pointer]:
+          - link [ref=f92e187]:
+            - /url: /watch?v=X2ZGOAflfzY&list=PL_LiM95KRcbz7WhVaK9zdQPafD7gVEPpz
+            - generic [ref=f92e188]: 18 videos
+          - generic [ref=f92e202]:
+            - heading "JLPT N3 Listening With Answers" [level=3] [ref=f92e203]:
+              - link "JLPT N3 Listening With Answers" [ref=f92e204]:
+                - /url: /watch?v=X2ZGOAflfzY&list=PL_LiM95KRcbz7WhVaK9zdQPafD7gVEPpz
+            - generic [ref=f92e206]:
+              - group [ref=f92e207]:
+                - link "Grow Yourself" [ref=f92e210]:
+                  - /url: /@GrowYourself14
+                - generic [ref=f92e211]: •
+                - link "Playlist" [ref=f92e214]:
+                  - /url: /@GrowYourself14
+              - group [ref=f92e215]
+              - group [ref=f92e216]:
+                - link "JLPT N3 Japanese Language Listening 2017/12 · 36:25" [ref=f92e218]:
+                  - /url: /watch?v=X2ZGOAflfzY&list=PL_LiM95KRcbz7WhVaK9zdQPafD7gVEPpz
+              - group [ref=f92e219]:
+                - 'link "JLPT N3 Listening 2015/12 Old Question #jlpt #japan #n3 · 39:37" [ref=f92e221]':
+                  - /url: /watch?v=2C3_YLonbRI&list=PL_LiM95KRcbz7WhVaK9zdQPafD7gVEPpz
+              - group [ref=f92e222]
+              - group [ref=f92e223]:
+                - link "View full playlist" [ref=f92e226]:
+                  - /url: /playlist?list=PL_LiM95KRcbz7WhVaK9zdQPafD7gVEPpz
+        - generic [ref=f92e228] [cursor=pointer]:
+          - link [ref=f92e229]:
+            - /url: /watch?v=5FhTWbcmxvg&list=PLUc9XxXTwov1E4_fzw3VyorAQK50QqQOF
+            - generic [ref=f92e230]: 26 lessons
+          - generic [ref=f92e244]:
+            - heading "JLPT N3 Japanese Listening Test with answers 2010 - 2022." [level=3] [ref=f92e245]:
+              - link "JLPT N3 Japanese Listening Test with answers 2010 - 2022." [ref=f92e246]:
+                - /url: /watch?v=5FhTWbcmxvg&list=PLUc9XxXTwov1E4_fzw3VyorAQK50QqQOF
+            - generic [ref=f92e248]:
+              - group [ref=f92e249]:
+                - link "MoMo Nihongo" [ref=f92e252]:
+                  - /url: /@momo-nihongo
+                - generic [ref=f92e253]: •
+                - link "Course" [ref=f92e256]:
+                  - /url: /@momo-nihongo
+              - group [ref=f92e257]
+              - group [ref=f92e258]:
+                - link "#1 2010/7JLPT N3 Japanese Listening Test with answers. · 35:31" [ref=f92e260]:
+                  - /url: /watch?v=5FhTWbcmxvg&list=PLUc9XxXTwov1E4_fzw3VyorAQK50QqQOF
+              - group [ref=f92e261]:
+                - link "#2 2011/7 JLPT N3 Japanese Listening Test with answers. · 34:17" [ref=f92e263]:
+                  - /url: /watch?v=LZKOQzXWOUI&list=PLUc9XxXTwov1E4_fzw3VyorAQK50QqQOF
+              - group [ref=f92e264]
+              - group [ref=f92e265]:
+                - link "View full course" [ref=f92e268]:
+                  - /url: /playlist?list=PLUc9XxXTwov1E4_fzw3VyorAQK50QqQOF

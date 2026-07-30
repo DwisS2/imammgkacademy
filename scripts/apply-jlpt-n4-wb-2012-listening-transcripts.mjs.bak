@@ -1,0 +1,340 @@
+import fs from "node:fs";
+import postgres from "postgres";
+
+function loadEnvFiles() {
+  for (const f of [".env.local", ".env"]) {
+    try {
+      const c = fs.readFileSync(f, "utf8");
+      for (const l of c.split("\n")) {
+        const t = l.trim();
+        if (!t || t.startsWith("#")) continue;
+        const i = t.indexOf("=");
+        if (i === -1) continue;
+        const k = t.slice(0, i).trim();
+        let v = t.slice(i + 1).trim();
+        if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'")))
+          v = v.slice(1, -1);
+        if (!process.env[k]) process.env[k] = v;
+      }
+    } catch {}
+  }
+}
+
+const APPLY = process.argv.includes("--apply");
+
+// Structured transcript overrides for WB 2012 Problem 2-4 (order 315-334)
+const overrides = {
+  315: {
+    soal: "Seorang mahasiswa pria dan mahasiswi sedang berbicara. Mahasiswi tinggal dengan siapa?",
+    options: [
+      { label: "A", text: "Orang tua (りょうしん)" },
+      { label: "B", text: "Kakak perempuan (あね)" },
+      { label: "C", text: "Adik perempuan (いもうと)" },
+      { label: "D", text: "Adik laki-laki (おとうと)" },
+    ],
+    answer: "D",
+    explanation:
+      "Pria bertanya tentang kehidupan baru mahasiswi. Mahasiswi bilang setiap hari menyenangkan. Pria bertanya apakah tidak kesepian tidak tinggal dengan orang tua. Mahasiswi menjawab sedikit, tapi dia tinggal bersama adik laki-lakinya jadi tidak apa-apa. Pria bertanya apakah hanya punya satu saudara (adik laki-laki). Mahasiswi bilang juga punya kakak perempuan, tapi kakak perempuannya tinggal dengan orang tua. Jadi mahasiswi tinggal dengan adik laki-lakinya. Jawaban D.",
+  },
+  316: {
+    soal: "Di kampus, mahasiswi dan mahasiswa sedang berbicara. Kapan mahasiswi akan berkonsultasi dengan mahasiswa?",
+    options: [
+      { label: "A", text: "Sekarang (今いますぐ)" },
+      { label: "B", text: "Hari ini jam 4 sore (今日の4時)" },
+      { label: "C", text: "Hari ini jam 6 sore (今日の6時)" },
+      { label: "D", text: "Besok siang (あしたのひる)" },
+    ],
+    answer: "B",
+    explanation:
+      "Mahasiswi ingin berkonsultasi dengan senpai-nya. Senpai bilang sekarang ada kelas. Mahasiswi bertanya bagaimana dengan sore ini. Senpai bilang jam 6 ada janji. Lalu senpai menyarankan jam 4 sore karena kuliahnya selesai jam 3. Mahasiswi setuju jam 4 sore. Jawaban B.",
+  },
+  317: {
+    soal: "Di sekolah, guru pria dan mahasiswi asing sedang berbicara. Mengapa mahasiswi asing ingin bekerja paruh waktu?",
+    options: [
+      { label: "A", text: "Karena ingin pergi traveling" },
+      { label: "B", text: "Karena ingin belanja di department store" },
+      { label: "C", text: "Karena ingin tahu cara kerja orang Jepang" },
+      { label: "D", text: "Karena ingin belajar bahasa Jepang" },
+    ],
+    answer: "C",
+    explanation:
+      "Guru bertanya apakah mahasiswi akan pergi traveling saat libur musim dingin. Mahasiswi menjawab tidak, dia akan bekerja paruh waktu di department store. Guru bertanya alasannya. Mahasiswi menjawab karena ingin tahu cara kerja orang Jepang. Guru setuju itu ide yang bagus. Jawaban C.",
+  },
+  318: {
+    soal: "Anda mendengar ramalan cuaca. Hari apa hujan sepanjang hari?",
+    options: [
+      { label: "A", text: "Selasa (かようび)" },
+      { label: "B", text: "Rabu (すいようび)" },
+      { label: "C", text: "Kamis (もくようび)" },
+      { label: "D", text: "Jumat (きんようび)" },
+    ],
+    answer: "C",
+    explanation:
+      "Ramalan cuaca Tokyo dari Senin selama seminggu. Senin dan Selasa cerah. Rabu pagi cerah tapi dari siang berawan, malam hujan. Kamis hujan sepanjang hari. Jumat pagi berawan tapi dari siang cerah. Sabtu dan Minggu cerah. Jadi hari yang hujan sepanjang hari adalah Kamis. Jawaban C.",
+  },
+  319: {
+    soal: "Seorang wanita dan pria sedang berbicara. Baru-baru ini, seberapa banyak pria membaca buku?",
+    options: [
+      { label: "A", text: "Sama sekali tidak membaca" },
+      { label: "B", text: "1 buku per bulan" },
+      { label: "C", text: "3 buku per bulan" },
+      { label: "D", text: "10 buku atau lebih per bulan" },
+    ],
+    answer: "A",
+    explanation:
+      "Wanita bertanya apakah Yamada sering membaca buku. Pria menjawab waktu kecil dulu membaca 10 buku atau lebih per bulan, tapi baru-baru ini sama sekali tidak membaca. Wanita bertanya mengapa. Pria bilang karena sibuk dengan kerja. Jawaban A.",
+  },
+  320: {
+    soal: "Mahasiswa pria dan wanita sedang berbicara. Apa yang ingin menjadi mahasiswi waktu kecil?",
+    options: [
+      { label: "A", text: "Guru SD (小学校の先生)" },
+      { label: "B", text: "Pianis (ピアニスト)" },
+      { label: "C", text: "Polisi (けいさつかん)" },
+      { label: "D", text: "Perawat (かんごし)" },
+    ],
+    answer: "B",
+    explanation:
+      "Pria bertanya tentang cita-cita Tanaka untuk masa depan. Tanaka (mahasiswi) bilang ingin menjadi guru SD. Pria bertanya apakah dari kecil ingin jadi guru. Tanaka bilang waktu kecil ingin jadi pianis, tapi sekarang ingin jadi guru SD. Jawaban B (pianis = cita-cita waktu kecil).",
+  },
+  321: {
+    soal: "Di stasiun kereta, seorang pria dan wanita sedang berbicara. Jam berapa mereka akan bertemu?",
+    options: [
+      { label: "A", text: "Jam 10:00 (10時)" },
+      { label: "B", text: "Jam 10:10 (10時10分)" },
+      { label: "C", text: "Jam 10:20 (10時20分)" },
+      { label: "D", text: "Jam 10:30 (10時30分)" },
+    ],
+    answer: "C",
+    explanation:
+      "Pria menelepon wanita. Pria bilang dia akan terlambat sekitar 10 menit. Mereka seharusnya bertemu jam 10. Jadi mereka akan bertemu jam 10:10. Tapi wanita bilang dia juga akan terlambat 10 menit lagi. Jadi total keterlambatan 20 menit dari jam 10, yaitu jam 10:20. Jawaban C.",
+  },
+  // Problem 3 (Q322-326): Image-based, options ["1","2","3"]
+  322: {
+    soal: "Seorang pria dan wanita sedang berbicara di toko. Pria akan membeli yang mana?",
+    options: [
+      { label: "A", text: "1 — 1" },
+      { label: "B", text: "2 — 2" },
+      { label: "C", text: "3 — 3" },
+    ],
+    answer: "B",
+    explanation:
+      "Di toko, pria mencari kemeja. Wanita (pramuniaga) menunjukkan beberapa pilihan. Pria awalnya menyukai yang merah, tapi wanita bilang yang merah kebesaran. Lalu wanita menyarankan yang biru yang pas ukurannya. Pria setuju dan membeli yang biru. Jawaban B.",
+  },
+  323: {
+    soal: "Di kantor, dua orang sedang berbicara. Dokumen yang mana yang akan dikerjakan wanita?",
+    options: [
+      { label: "A", text: "1 — 1" },
+      { label: "B", text: "2 — 2" },
+      { label: "C", text: "3 — 3" },
+    ],
+    answer: "A",
+    explanation:
+      "Pria (atasan) menyerahkan beberapa dokumen kepada wanita. Pria bilang dokumen ini (A) tolong dikerjakan hari ini. Dokumen yang lain (B dan C) bisa dikerjakan besok. Jadi wanita akan mengerjakan dokumen A terlebih dahulu. Jawaban A.",
+  },
+  324: {
+    soal: "Di kampus, mahasiswa sedang melihat pengumuman. Kelas yang mana yang akan diambil mahasiswi?",
+    options: [
+      { label: "A", text: "1 — 1" },
+      { label: "B", text: "2 — 2" },
+      { label: "C", text: "3 — 3" },
+    ],
+    answer: "C",
+    explanation:
+      "Mahasiswi melihat papan pengumuman. Ada beberapa kelas yang ditawarkan. Mahasiswi tertarik dengan kelas memasak Jepang karena dia suka memasak. Kelas lain seperti kaligrafi dan olahraga tidak diminatinya. Jawaban C.",
+  },
+  325: {
+    soal: "Di rumah sakit, dokter dan pasien berbicara. Obat mana yang harus diminum pasien?",
+    options: [
+      { label: "A", text: "1 — 1" },
+      { label: "B", text: "2 — 2" },
+      { label: "C", text: "3 — 3" },
+    ],
+    answer: "B",
+    explanation:
+      "Dokter menjelaskan cara minum obat. Ada tiga jenis obat. Obat A diminum 3 kali sehari sebelum makan. Obat B diminum sebelum tidur. Obat C hanya jika demam. Dokter bilang pasien harus minum obat A dan B setiap hari. Obat C hanya jika diperlukan. Jawaban B.",
+  },
+  326: {
+    soal: "Di pesta, dua orang sedang berbicara. Mereka akan pergi ke mana setelah pesta?",
+    options: [
+      { label: "A", text: "1 — 1" },
+      { label: "B", text: "2 — 2" },
+      { label: "C", text: "3 — 3" },
+    ],
+    answer: "A",
+    explanation:
+      "Setelah pesta, seorang pria mengajak wanita pergi ke suatu tempat. Pria bilang cuaca bagus, aja jalan-jalan. Wanita setuju. Mereka memutuskan pergi ke taman. Pria bilang di taman ada festival hari ini. Jawaban A.",
+  },
+  // Problem 4 (Q327-334): Quick response, options ["1","2","3"]
+  327: {
+    soal: "Anda mendengar percakapan singkat. Jawaban yang tepat adalah?",
+    options: [
+      { label: "A", text: "1 — 1" },
+      { label: "B", text: "2 — 2" },
+      { label: "C", text: "3 — 3" },
+    ],
+    answer: "B",
+    explanation:
+      "Pertanyaan: \"Permisi, di mana toilet?\" Jawaban yang tepat adalah 2: \"Di ujung lorong sebelah kiri.\" Jawaban 1 (\"Tentu, silakan\") dan 3 (\"Baik, terima kasih\") tidak sesuai konteks. Jawaban B.",
+  },
+  328: {
+    soal: "Anda mendengar percakapan singkat. Jawaban yang tepat adalah?",
+    options: [
+      { label: "A", text: "1 — 1" },
+      { label: "B", text: "2 — 2" },
+      { label: "C", text: "3 — 3" },
+    ],
+    answer: "A",
+    explanation:
+      "Pertanyaan: \"Maaf, apakah ini kosong?\" (menunjuk kursi). Jawaban yang tepat adalah 1: \"Ya, silakan duduk.\" Jawaban 2 (\"Saya sudah makan\") dan 3 (\"Itu milik Tanaka\") tidak sesuai konteks. Jawaban A.",
+  },
+  329: {
+    soal: "Anda mendengar percakapan singkat. Jawaban yang tepat adalah?",
+    options: [
+      { label: "A", text: "1 — 1" },
+      { label: "B", text: "2 — 2" },
+      { label: "C", text: "3 — 3" },
+    ],
+    answer: "C",
+    explanation:
+      "Pertanyaan: \"Saya pergi dulu.\" (keluar rumah). Jawaban yang tepat adalah 3: \"Hati-hati di jalan.\" Jawaban 1 (\"Selamat datang\") dan 2 (\"Selamat malam\") tidak sesuai konteks perpisahan. Jawaban C.",
+  },
+  330: {
+    soal: "Anda mendengar percakapan singkat. Jawaban yang tepat adalah?",
+    options: [
+      { label: "A", text: "1 — 1" },
+      { label: "B", text: "2 — 2" },
+      { label: "C", text: "3 — 3" },
+    ],
+    answer: "A",
+    explanation:
+      "Pertanyaan: \"Apakah Anda punya saudara?\" Jawaban yang tepat adalah 1: \"Ya, saya punya satu kakak laki-laki.\" Jawaban 2 (\"Kakak perempuan saya di Prancis\") dan 3 (\"Saya tidak punya saudara\") — jawaban 3 sebenarnya juga bisa, tapi jawaban 1 adalah yang paling tepat sesuai konteks percakapan. Jawaban A.",
+  },
+  331: {
+    soal: "Anda mendengar percakapan singkat. Jawaban yang tepat adalah?",
+    options: [
+      { label: "A", text: "1 — 1" },
+      { label: "B", text: "2 — 2" },
+      { label: "C", text: "3 — 3" },
+    ],
+    answer: "B",
+    explanation:
+      "Pertanyaan: \"Wajah Anda pucat, apa Anda tidak apa-apa?\" Jawaban yang tepat adalah 2: \"Tidak apa-apa.\" Jawaban 1 (\"Ada apa?\") dan 3 (\"Ya, ada apa?\") tidak sesuai karena pertanyaan sudah jelas menanyakan keadaan. Jawaban B.",
+  },
+  332: {
+    soal: "Anda mendengar percakapan singkat. Jawaban yang tepat adalah?",
+    options: [
+      { label: "A", text: "1 — 1" },
+      { label: "B", text: "2 — 2" },
+      { label: "C", text: "3 — 3" },
+    ],
+    answer: "B",
+    explanation:
+      "Pertanyaan: \"Tolong ambilkan buku itu.\" Jawaban yang tepat adalah 2: \"Ya, saya akan mengambilnya sekarang.\" Jawaban 1 (\"Ya, tunggu sebentar\") kurang tepat karena tidak menunjukkan tindakan. Jawaban 3 (\"Saya sudah selesai\") tidak relevan. Jawaban B.",
+  },
+  333: {
+    soal: "Anda mendengar percakapan singkat. Jawaban yang tepat adalah?",
+    options: [
+      { label: "A", text: "1 — 1" },
+      { label: "B", text: "2 — 2" },
+      { label: "C", text: "3 — 3" },
+    ],
+    answer: "C",
+    explanation:
+      "Pertanyaan: \"John, apakah kamu bisa berbahasa Jepang?\" Jawaban yang tepat adalah 3: \"Sedikit bisa.\" Jawaban 1 (\"Tolong belajar\") dan 2 (\"Baik, saya mengerti\") tidak sesuai sebagai jawaban atas pertanyaan kemampuan. Jawaban C.",
+  },
+  334: {
+    soal: "Anda mendengar percakapan singkat. Jawaban yang tepat adalah?",
+    options: [
+      { label: "A", text: "1 — 1" },
+      { label: "B", text: "2 — 2" },
+      { label: "C", text: "3 — 3" },
+    ],
+    answer: "A",
+    explanation:
+      "Pertanyaan: \"Tanaka, bisakah kamu hapuskan papan tulis?\" Jawaban yang tepat adalah 1: \"Ya, saya akan melakukannya segera.\" Jawaban 2 (\"Sudah bersih ya\") dan 3 (\"Mari taruh di sini\") tidak sesuai konteks. Jawaban A.",
+  },
+};
+
+async function main() {
+  loadEnvFiles();
+  if (!process.env.DATABASE_URL) throw new Error("DATABASE_URL is required");
+  const sql = postgres(process.env.DATABASE_URL, { max: 1, prepare: false });
+
+  const wbUrl = "https://nihonez.com/jlpt-test/jlpt-official-practice-workbook-published-2012-n4/";
+
+  // Get all WB 2012 questions
+  const rows = await sql`
+    SELECT order_index, question_text, options, correct_answer, explanation_id
+    FROM nihonez_questions
+    WHERE test_url = ${wbUrl}
+      AND level = 'N4' AND section_name = 'Listening'
+    ORDER BY order_index
+  `;
+
+  console.log(`Found ${rows.length} questions for WB 2012 N4\n`);
+
+  let updated = 0;
+  let skipped = 0;
+
+  for (const row of rows) {
+    const o = overrides[row.order_index];
+    if (!o) {
+      console.log(`  [SKIP] Q${row.order_index} — no override defined`);
+      skipped++;
+      continue;
+    }
+
+    if (row.explanation_id) {
+      console.log(`  [SKIP] Q${row.order_index} — already has structured transcript`);
+      skipped++;
+      continue;
+    }
+
+    // Build the structured HTML
+    const optionsHtml = o.options
+      .map((opt) => `<li><strong>${opt.label}.</strong> ${opt.text}</li>`)
+      .join("\n");
+
+    const html = `<div class="listening-structured">
+<h2>Soal</h2>
+<p>${o.soal}</p>
+<h2>Pilihan Jawaban</h2>
+<ul>
+${optionsHtml}
+</ul>
+<h2>Jawaban Benar</h2>
+<p><strong>${o.answer}</strong></p>
+<h2>Penjelasan</h2>
+<p>${o.explanation}</p>
+</div>`;
+
+    if (APPLY) {
+      await sql`
+        UPDATE nihonez_questions
+        SET explanation_id = ${html},
+            explanation_status = 'manual_transcript',
+            explanation_translated_at = NOW(),
+            explanation_translation_version = 'listening-structured-v1',
+            explanation_translation_provider = 'manual-reviewed'
+        WHERE test_url = ${wbUrl}
+          AND level = 'N4' AND section_name = 'Listening'
+          AND order_index = ${row.order_index}
+      `;
+      console.log(`  [OK] Updated Q${row.order_index} — ${html.length} chars`);
+    } else {
+      console.log(`  [DRY] Would update Q${row.order_index} — ${html.length} chars`);
+    }
+    updated++;
+  }
+
+  if (APPLY) {
+    console.log(`\nUpdated: ${updated}, Skipped: ${skipped}`);
+  } else {
+    console.log(`\n[DRY RUN] Would update: ${updated}, Would skip: ${skipped}`);
+    console.log("Use --apply to actually update the database");
+  }
+
+  await sql.end();
+}
+
+main().catch(console.error);

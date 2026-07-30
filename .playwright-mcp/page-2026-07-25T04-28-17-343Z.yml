@@ -1,0 +1,948 @@
+- generic [ref=f43e88]:
+  - banner [ref=f43e66]:
+    - generic [ref=f43e68]:
+      - generic [ref=f43e69]:
+        - button "Guide" [ref=f43e71] [cursor=pointer]
+        - generic [ref=f43e73]:
+          - link "YouTube Home" [ref=f43e91] [cursor=pointer]:
+            - /url: /
+          - generic [ref=f43e97]: ID
+        - button "Skip navigation" [ref=f43e101] [cursor=pointer]
+      - generic [ref=f43e74]:
+        - search [ref=f43e75]:
+          - generic [ref=f43e77]:
+            - combobox "Search" [expanded] [ref=f43e105]
+            - button "Search" [ref=f43e81] [cursor=pointer]
+        - generic [ref=f43e109]:
+          - button "Search with your voice" [ref=f43e111] [cursor=pointer]
+          - tooltip "tooltip"
+      - generic [ref=f43e115]:
+        - button "Settings" [ref=f43e120] [cursor=pointer]
+        - link "Sign in" [ref=f43e126] [cursor=pointer]:
+          - /url: https://accounts.google.com/ServiceLogin?service=youtube&uilel=3&passive=true&continue=https%3A%2F%2Fwww.youtube.com%2Fsignin%3Faction_handle_signin%3Dtrue%26app%3Ddesktop%26hl%3Den%26next%3Dhttps%253A%252F%252Fwww.youtube.com%252Fwatch%253Fv%253DM1VdEzJbUfc&hl=en&ec=65620
+  - main [ref=f43e131]:
+    - generic [ref=f43e132]:
+      - generic [ref=f43e134]:
+        - complementary [ref=f43e141]:
+          - generic "YouTube Video Player" [active] [ref=f43e5]:
+            - button [ref=f43e12] [cursor=pointer]:
+              - img "Channel watermark" [ref=f43e13]
+            - generic [ref=f43e14]:
+              - generic [ref=f43e15] [cursor=pointer]:
+                - slider "Seek slider" [ref=f43e16]
+                - generic:
+                  - generic:
+                    - generic:
+                      - slider "Click or scroll the panel for the precise seeking."
+              - generic [ref=f43e25]:
+                - generic [ref=f43e26]:
+                  - button "Pause (k)" [ref=f43e27] [cursor=pointer]
+                  - generic [ref=f43e28]:
+                    - button "Mute (m)" [ref=f43e30] [cursor=pointer]
+                    - slider "Volume"
+                  - button "0 Minutes 2 Seconds of 2 Hours 23 Minutes 4 Seconds" [ref=f43e221] [cursor=pointer]: 0:02 / 2:23:04
+                  - button "07/2010 問題 1" [ref=f43e223] [cursor=pointer]
+                - generic [ref=f43e35]:
+                  - generic [ref=f43e36]:
+                    - button "Autoplay is on" [ref=f43e226] [cursor=pointer]
+                    - button "Subtitles/closed captions unavailable" [ref=f43e37] [cursor=pointer]
+                    - button "Settings" [ref=f43e39] [cursor=pointer]
+                  - generic [ref=f43e40]:
+                    - button "Theater mode (t)" [ref=f43e41] [cursor=pointer]
+                    - button "Full screen (f)" [ref=f43e42] [cursor=pointer]
+        - generic [ref=f43e229]:
+          - generic [ref=f43e230]:
+            - generic [ref=f43e232]:
+              - 'heading "[N2 聴解] Tổng Hợp Đề N2 2010-2020 問題１ - Listening N2 With Script & Answer #1 - Luyện Nghe N2" [level=1] [ref=f43e235]'
+              - generic [ref=f43e236]:
+                - generic [ref=f43e237]:
+                  - generic [ref=f43e238]:
+                    - link [ref=f43e239] [cursor=pointer]:
+                      - /url: /@mantentiengnhatanh7208
+                      - img "MANTEN Tiếng Nhật & Anh" [ref=f43e241]
+                    - generic [ref=f43e242]:
+                      - generic "MANTEN Tiếng Nhật & Anh" [ref=f43e246]:
+                        - link "MANTEN Tiếng Nhật & Anh" [ref=f43e247] [cursor=pointer]:
+                          - /url: /@mantentiengnhatanh7208
+                      - generic "19.9 thousand subscribers" [ref=f43e248]: 19.9K subscribers
+                  - button "Subscribe to MANTEN Tiếng Nhật & Anh." [ref=f43e254] [cursor=pointer]:
+                    - generic: Subscribe
+                - generic [ref=f43e261]:
+                  - generic [ref=f43e262]:
+                    - generic [ref=f43e266]:
+                      - button "like this video along with 972 other people" [ref=f43e270] [cursor=pointer]:
+                        - generic: "972"
+                      - button "Dislike this video" [ref=f43e277] [cursor=pointer]
+                    - button "Share" [ref=f43e283] [cursor=pointer]
+                  - generic [ref=f43e287]:
+                    - generic [ref=f43e289]:
+                      - button "Download" [ref=f43e291] [cursor=pointer]
+                      - tooltip "tooltip"
+                    - button "Save to playlist" [ref=f43e297] [cursor=pointer]:
+                      - generic: Save
+                  - button "More actions" [ref=f43e302] [cursor=pointer]
+              - generic [ref=f43e308] [cursor=pointer]:
+                - generic [ref=f43e309]:
+                  - generic [ref=f43e310]: 85K views 5 years ago
+                  - tooltip "tooltip"
+                - generic [ref=f43e312]:
+                  - generic [ref=f43e313]:
+                    - generic [ref=f43e314]: "[N2 聴解] Tổng Hợp Đề N2 2010-2020 問題１ - Listening N2 With Script & Answer #1 - Luyện Nghe N2 Mình tổng hợp lại đề thi của các năm vào thành 1 video, mọi người nghe cho quen giọng và nắm bắt được xu hướng đề nhé. Bộ này là đề nghe JLPT N2 từ 2010-2020 bản đẹp phần 問題１"
+                    - generic: …
+                  - button "...more" [ref=f43e317]
+            - text: •
+          - generic [ref=f43e320]:
+            - generic [ref=f43e322]:
+              - generic [ref=f43e323]:
+                - heading "34 Comments" [level=2] [ref=f43e325]
+                - generic [ref=f43e329]:
+                  - tooltip "tooltip"
+                  - group [ref=f43e331]:
+                    - button "Sort comments" [ref=f43e333] [cursor=pointer]:
+                      - generic [ref=f43e337]: Sort by
+              - generic [ref=f43e339]:
+                - img "Default profile photo" [ref=f43e341]
+                - textbox [ref=f43e343]
+            - generic [ref=f43e344]:
+              - generic [ref=f43e345]:
+                - generic [ref=f43e349]:
+                  - button "@mantentiengnhatanh7208" [ref=f43e351] [cursor=pointer]
+                  - generic [ref=f43e355]:
+                    - generic [ref=f43e356]:
+                      - generic [ref=f43e357]: Pinned by @mantentiengnhatanh7208
+                      - generic [ref=f43e363]:
+                        - heading [level=3]
+                        - link "@mantentiengnhatanh7208" [ref=f43e366] [cursor=pointer]:
+                          - /url: /@mantentiengnhatanh7208
+                          - generic "@mantentiengnhatanh7208" [ref=f43e370]
+                        - link "5 years ago (edited)" [ref=f43e372] [cursor=pointer]:
+                          - /url: /watch?v=M1VdEzJbUfc&lc=UgywvhwiwtwcEOxFc014AaABAg
+                    - generic [ref=f43e373]:
+                      - generic [ref=f43e374]: "Các bạn nhấn nút đăng ký và để lại comment phía dưới bình luận mình sẽ gửi 99+ bộ đề luyện thi JLPT N2 nhé! Donate để kênh phát triển và cho ra nhiều bài học hữu ích hơn nhé: - Ngân hàng Vietin Bank: STK: 108875030924 DAO THI THEM Mọi đóng góp của các bạn đều được trân trọng. Yêu thương và biết ơn tất cả!"
+                      - button "Read more" [ref=f43e378] [cursor=pointer]
+                    - generic [ref=f43e380]:
+                      - generic [ref=f43e381]:
+                        - button "Like this comment along with 9 other people" [ref=f43e383] [cursor=pointer]
+                        - tooltip "tooltip"
+                      - generic [ref=f43e387]: "9"
+                      - generic [ref=f43e388]:
+                        - button "Dislike this comment" [ref=f43e390] [cursor=pointer]
+                        - tooltip "tooltip"
+                      - generic [ref=f43e395]:
+                        - generic [ref=f43e396]:
+                          - button "Heart" [disabled]
+                        - tooltip "tooltip"
+                      - button "Reply" [ref=f43e399] [cursor=pointer]
+                - button "1 reply" [ref=f43e414] [cursor=pointer]
+              - generic [ref=f43e423]:
+                - button "@JLPT-AIsensei" [ref=f43e425] [cursor=pointer]
+                - generic [ref=f43e427]:
+                  - generic [ref=f43e429]:
+                    - heading [level=3] [ref=f43e430]:
+                      - link "@JLPT-AIsensei" [ref=f43e431] [cursor=pointer]:
+                        - /url: /@JLPT-AIsensei
+                    - link "4 years ago" [ref=f43e433] [cursor=pointer]:
+                      - /url: /watch?v=M1VdEzJbUfc&lc=UgwoauTrO9nkhOGITwB4AaABAg
+                  - generic [ref=f43e434]: có thêm script nữa thì toẹt vời
+                  - generic [ref=f43e438]:
+                    - generic [ref=f43e439]:
+                      - button "Like this comment along with 2 other people" [ref=f43e441] [cursor=pointer]
+                      - tooltip "tooltip"
+                    - generic [ref=f43e445]: "2"
+                    - generic [ref=f43e446]:
+                      - button "Dislike this comment" [ref=f43e448] [cursor=pointer]
+                      - tooltip "tooltip"
+                    - generic [ref=f43e453]:
+                      - generic [ref=f43e454]:
+                        - button "Heart" [disabled]
+                      - tooltip "tooltip"
+                    - button "Reply" [ref=f43e457] [cursor=pointer]
+              - generic [ref=f43e465]:
+                - button "@nhungnho1671" [ref=f43e467] [cursor=pointer]
+                - generic [ref=f43e469]:
+                  - generic [ref=f43e471]:
+                    - heading [level=3] [ref=f43e472]:
+                      - link "@nhungnho1671" [ref=f43e473] [cursor=pointer]:
+                        - /url: /@nhungnho1671
+                    - link "3 years ago" [ref=f43e475] [cursor=pointer]:
+                      - /url: /watch?v=M1VdEzJbUfc&lc=Ugx5DAOKhrvq2U9cmAt4AaABAg
+                  - generic [ref=f43e476]: ありがとうございます
+                  - generic [ref=f43e480]:
+                    - generic [ref=f43e481]:
+                      - button "Like this comment along with 1 other person" [ref=f43e483] [cursor=pointer]
+                      - tooltip "tooltip"
+                    - generic [ref=f43e487]: "1"
+                    - generic [ref=f43e488]:
+                      - button "Dislike this comment" [ref=f43e490] [cursor=pointer]
+                      - tooltip "tooltip"
+                    - generic [ref=f43e495]:
+                      - generic [ref=f43e496]:
+                        - button "Heart" [disabled]
+                      - tooltip "tooltip"
+                    - button "Reply" [ref=f43e499] [cursor=pointer]
+              - generic [ref=f43e507]:
+                - button "@vanthoavu5992" [ref=f43e509] [cursor=pointer]
+                - generic [ref=f43e511]:
+                  - generic [ref=f43e513]:
+                    - heading [level=3] [ref=f43e514]:
+                      - link "@vanthoavu5992" [ref=f43e515] [cursor=pointer]:
+                        - /url: /@vanthoavu5992
+                    - link "5 years ago" [ref=f43e517] [cursor=pointer]:
+                      - /url: /watch?v=M1VdEzJbUfc&lc=UgyqRluZLFMMv-rZkXF4AaABAg
+                  - generic [ref=f43e518]: cam on nhieu
+                  - generic [ref=f43e522]:
+                    - generic [ref=f43e523]:
+                      - button "Like this comment along with 0 other people" [ref=f43e525] [cursor=pointer]
+                      - tooltip "tooltip"
+                    - generic [ref=f43e529]:
+                      - button "Dislike this comment" [ref=f43e531] [cursor=pointer]
+                      - tooltip "tooltip"
+                    - generic [ref=f43e536]:
+                      - generic [ref=f43e537]:
+                        - button "Heart" [disabled]
+                      - tooltip "tooltip"
+                    - button "Reply" [ref=f43e540] [cursor=pointer]
+              - generic [ref=f43e548]:
+                - button "@hoanglonghl0397" [ref=f43e550] [cursor=pointer]
+                - generic [ref=f43e552]:
+                  - generic [ref=f43e554]:
+                    - heading [level=3] [ref=f43e555]:
+                      - link "@hoanglonghl0397" [ref=f43e556] [cursor=pointer]:
+                        - /url: /@hoanglonghl0397
+                    - link "5 years ago" [ref=f43e558] [cursor=pointer]:
+                      - /url: /watch?v=M1VdEzJbUfc&lc=UgytuYLh0JEwSnExQ654AaABAg
+                  - generic [ref=f43e559]: Cảm ơn bác đã chia sẻ
+                  - generic [ref=f43e563]:
+                    - generic [ref=f43e564]:
+                      - button "Like this comment along with 0 other people" [ref=f43e566] [cursor=pointer]
+                      - tooltip "tooltip"
+                    - generic [ref=f43e570]:
+                      - button "Dislike this comment" [ref=f43e572] [cursor=pointer]
+                      - tooltip "tooltip"
+                    - generic [ref=f43e577]:
+                      - generic [ref=f43e578]:
+                        - button "Heart" [disabled]
+                      - tooltip "tooltip"
+                    - button "Reply" [ref=f43e581] [cursor=pointer]
+              - generic [ref=f43e589]:
+                - button "@Im_energy89" [ref=f43e591] [cursor=pointer]
+                - generic [ref=f43e593]:
+                  - generic [ref=f43e595]:
+                    - heading [level=3] [ref=f43e596]:
+                      - link "@Im_energy89" [ref=f43e597] [cursor=pointer]:
+                        - /url: /@Im_energy89
+                    - link "5 years ago" [ref=f43e599] [cursor=pointer]:
+                      - /url: /watch?v=M1VdEzJbUfc&lc=UgzjirOD8TgIMKNaoPR4AaABAg
+                  - generic [ref=f43e600]: very nice
+                  - generic [ref=f43e604]:
+                    - generic [ref=f43e605]:
+                      - button "Like this comment along with 1 other person" [ref=f43e607] [cursor=pointer]
+                      - tooltip "tooltip"
+                    - generic [ref=f43e611]: "1"
+                    - generic [ref=f43e612]:
+                      - button "Dislike this comment" [ref=f43e614] [cursor=pointer]
+                      - tooltip "tooltip"
+                    - generic [ref=f43e619]:
+                      - generic [ref=f43e620]:
+                        - button "Heart" [disabled]
+                      - tooltip "tooltip"
+                    - button "Reply" [ref=f43e623] [cursor=pointer]
+              - generic [ref=f43e631]:
+                - button "@Bìnhboong-w7r" [ref=f43e633] [cursor=pointer]
+                - generic [ref=f43e635]:
+                  - generic [ref=f43e637]:
+                    - heading [level=3] [ref=f43e638]:
+                      - link "@Bìnhboong-w7r" [ref=f43e639] [cursor=pointer]:
+                        - /url: /@B%C3%ACnhboong-w7r
+                    - link "5 years ago" [ref=f43e641] [cursor=pointer]:
+                      - /url: /watch?v=M1VdEzJbUfc&lc=UgxxHoD4ytX_Ljg5LuR4AaABAg
+                  - generic [ref=f43e642]: có đáp án luôn thích thật,cảm ơn bạn đã chia sẽ
+                  - generic [ref=f43e646]:
+                    - generic [ref=f43e647]:
+                      - button "Like this comment along with 1 other person" [ref=f43e649] [cursor=pointer]
+                      - tooltip "tooltip"
+                    - generic [ref=f43e653]: "1"
+                    - generic [ref=f43e654]:
+                      - button "Dislike this comment" [ref=f43e656] [cursor=pointer]
+                      - tooltip "tooltip"
+                    - generic [ref=f43e661]:
+                      - generic [ref=f43e662]:
+                        - button "Heart" [disabled]
+                      - tooltip "tooltip"
+                    - button "Reply" [ref=f43e665] [cursor=pointer]
+              - generic [ref=f43e673]:
+                - button "@HuongLe-hp7zi" [ref=f43e675] [cursor=pointer]
+                - generic [ref=f43e677]:
+                  - generic [ref=f43e679]:
+                    - heading [level=3] [ref=f43e680]:
+                      - link "@HuongLe-hp7zi" [ref=f43e681] [cursor=pointer]:
+                        - /url: /@HuongLe-hp7zi
+                    - link "4 years ago" [ref=f43e683] [cursor=pointer]:
+                      - /url: /watch?v=M1VdEzJbUfc&lc=UgyGjrvPV-lEJNRmSPh4AaABAg&pp=0gcJCSIANpG00pGi
+                  - generic [ref=f43e684]: ss oi chua co londai5 a
+                  - generic [ref=f43e688]:
+                    - generic [ref=f43e689]:
+                      - button "Like this comment along with 0 other people" [ref=f43e691] [cursor=pointer]
+                      - tooltip "tooltip"
+                    - generic [ref=f43e695]:
+                      - button "Dislike this comment" [ref=f43e697] [cursor=pointer]
+                      - tooltip "tooltip"
+                    - generic [ref=f43e702]:
+                      - generic [ref=f43e703]:
+                        - button "Heart" [disabled]
+                      - tooltip "tooltip"
+                    - button "Reply" [ref=f43e706] [cursor=pointer]
+              - generic [ref=f43e714]:
+                - button "@kimcuong4788" [ref=f43e716] [cursor=pointer]
+                - generic [ref=f43e718]:
+                  - generic [ref=f43e720]:
+                    - heading [level=3] [ref=f43e721]:
+                      - link "@kimcuong4788" [ref=f43e722] [cursor=pointer]:
+                        - /url: /@kimcuong4788
+                    - link "4 years ago" [ref=f43e724] [cursor=pointer]:
+                      - /url: /watch?v=M1VdEzJbUfc&lc=UgxqjgC43l5daJaS0QR4AaABAg
+                  - generic [ref=f43e725]: Có script ko ad, sao em ko thấy ạ.
+                  - generic [ref=f43e729]:
+                    - generic [ref=f43e730]:
+                      - button "Like this comment along with 0 other people" [ref=f43e732] [cursor=pointer]
+                      - tooltip "tooltip"
+                    - generic [ref=f43e736]:
+                      - button "Dislike this comment" [ref=f43e738] [cursor=pointer]
+                      - tooltip "tooltip"
+                    - generic [ref=f43e743]:
+                      - generic [ref=f43e744]:
+                        - button "Heart" [disabled]
+                      - tooltip "tooltip"
+                    - button "Reply" [ref=f43e747] [cursor=pointer]
+              - generic [ref=f43e755]:
+                - button "@cuucuami6823" [ref=f43e757] [cursor=pointer]
+                - generic [ref=f43e759]:
+                  - generic [ref=f43e761]:
+                    - heading [level=3] [ref=f43e762]:
+                      - link "@cuucuami6823" [ref=f43e763] [cursor=pointer]:
+                        - /url: /@cuucuami6823
+                    - link "3 years ago" [ref=f43e765] [cursor=pointer]:
+                      - /url: /watch?v=M1VdEzJbUfc&lc=UgxXqKR1lrSHp33P_jl4AaABAg
+                  - link "1:14" [ref=f43e771] [cursor=pointer]:
+                    - /url: /watch?v=M1VdEzJbUfc&t=74s&pp=0gcJCTEAlc8ueATH
+                  - generic [ref=f43e773]:
+                    - generic [ref=f43e774]:
+                      - button "Like this comment along with 0 other people" [ref=f43e776] [cursor=pointer]
+                      - tooltip "tooltip"
+                    - generic [ref=f43e780]:
+                      - button "Dislike this comment" [ref=f43e782] [cursor=pointer]
+                      - tooltip "tooltip"
+                    - generic [ref=f43e787]:
+                      - generic [ref=f43e788]:
+                        - button "Heart" [disabled]
+                      - tooltip "tooltip"
+                    - button "Reply" [ref=f43e791] [cursor=pointer]
+              - generic [ref=f43e799]:
+                - button "@hongson-cuocsongnhatban1129" [ref=f43e801] [cursor=pointer]
+                - generic [ref=f43e803]:
+                  - generic [ref=f43e805]:
+                    - heading [level=3] [ref=f43e806]:
+                      - link "@hongson-cuocsongnhatban1129" [ref=f43e807] [cursor=pointer]:
+                        - /url: /@hongson-cuocsongnhatban1129
+                    - link "4 years ago" [ref=f43e809] [cursor=pointer]:
+                      - /url: /watch?v=M1VdEzJbUfc&lc=UgyGZ31ivewfF_2wXjF4AaABAg
+                  - generic [ref=f43e810]: Mondai 5 chưa có nhỉ
+                  - generic [ref=f43e814]:
+                    - generic [ref=f43e815]:
+                      - button "Like this comment along with 2 other people" [ref=f43e817] [cursor=pointer]
+                      - tooltip "tooltip"
+                    - generic [ref=f43e821]: "2"
+                    - generic [ref=f43e822]:
+                      - button "Dislike this comment" [ref=f43e824] [cursor=pointer]
+                      - tooltip "tooltip"
+                    - generic [ref=f43e829]:
+                      - generic [ref=f43e830]:
+                        - button "Heart" [disabled]
+                      - tooltip "tooltip"
+                    - button "Reply" [ref=f43e833] [cursor=pointer]
+              - generic [ref=f43e841]:
+                - button "@ngocnt6857" [ref=f43e843] [cursor=pointer]
+                - generic [ref=f43e845]:
+                  - generic [ref=f43e847]:
+                    - heading [level=3] [ref=f43e848]:
+                      - link "@ngocnt6857" [ref=f43e849] [cursor=pointer]:
+                        - /url: /@ngocnt6857
+                    - link "4 years ago" [ref=f43e851] [cursor=pointer]:
+                      - /url: /watch?v=M1VdEzJbUfc&lc=Ugz9cZxEXSeZGJsQQyN4AaABAg
+                  - generic [ref=f43e852]: Ad cho e hỏi script ở đâu vậy
+                  - generic [ref=f43e856]:
+                    - generic [ref=f43e857]:
+                      - button "Like this comment along with 0 other people" [ref=f43e859] [cursor=pointer]
+                      - tooltip "tooltip"
+                    - generic [ref=f43e863]:
+                      - button "Dislike this comment" [ref=f43e865] [cursor=pointer]
+                      - tooltip "tooltip"
+                    - generic [ref=f43e870]:
+                      - generic [ref=f43e871]:
+                        - button "Heart" [disabled]
+                      - tooltip "tooltip"
+                    - button "Reply" [ref=f43e874] [cursor=pointer]
+              - generic [ref=f43e882]:
+                - button "@englishmruoc2169" [ref=f43e884] [cursor=pointer]
+                - generic [ref=f43e886]:
+                  - generic [ref=f43e888]:
+                    - heading [level=3] [ref=f43e889]:
+                      - link "@englishmruoc2169" [ref=f43e890] [cursor=pointer]:
+                        - /url: /@englishmruoc2169
+                    - link "5 years ago" [ref=f43e892] [cursor=pointer]:
+                      - /url: /watch?v=M1VdEzJbUfc&lc=UgxU5AXY-Rjhj6zK9gh4AaABAg
+                  - generic [ref=f43e893]: Hay quá bạn ơi.giong tiếng hoa z bạn
+                  - generic [ref=f43e897]:
+                    - generic [ref=f43e898]:
+                      - button "Like this comment along with 0 other people" [ref=f43e900] [cursor=pointer]
+                      - tooltip "tooltip"
+                    - generic [ref=f43e904]:
+                      - button "Dislike this comment" [ref=f43e906] [cursor=pointer]
+                      - tooltip "tooltip"
+                    - generic [ref=f43e911]:
+                      - generic [ref=f43e912]:
+                        - button "Heart" [disabled]
+                      - tooltip "tooltip"
+                    - button "Reply" [ref=f43e915] [cursor=pointer]
+              - generic [ref=f43e923]:
+                - button "@subonkun6954" [ref=f43e925] [cursor=pointer]
+                - generic [ref=f43e927]:
+                  - generic [ref=f43e929]:
+                    - heading [level=3] [ref=f43e930]:
+                      - link "@subonkun6954" [ref=f43e931] [cursor=pointer]:
+                        - /url: /@subonkun6954
+                    - link "4 years ago" [ref=f43e933] [cursor=pointer]:
+                      - /url: /watch?v=M1VdEzJbUfc&lc=Ugyf913lZdHJhToklal4AaABAg
+                  - generic [ref=f43e934]: ad có file pdf k ạ
+                  - generic [ref=f43e938]:
+                    - generic [ref=f43e939]:
+                      - button "Like this comment along with 1 other person" [ref=f43e941] [cursor=pointer]
+                      - tooltip "tooltip"
+                    - generic [ref=f43e945]: "1"
+                    - generic [ref=f43e946]:
+                      - button "Dislike this comment" [ref=f43e948] [cursor=pointer]
+                      - tooltip "tooltip"
+                    - generic [ref=f43e953]:
+                      - generic [ref=f43e954]:
+                        - button "Heart" [disabled]
+                      - tooltip "tooltip"
+                    - button "Reply" [ref=f43e957] [cursor=pointer]
+              - generic [ref=f43e965]:
+                - button "@TiVicủamẹ" [ref=f43e967] [cursor=pointer]
+                - generic [ref=f43e969]:
+                  - generic [ref=f43e971]:
+                    - heading [level=3] [ref=f43e972]:
+                      - link "@TiVicủamẹ" [ref=f43e973] [cursor=pointer]:
+                        - /url: /@TiVic%E1%BB%A7am%E1%BA%B9
+                    - link "5 years ago" [ref=f43e975] [cursor=pointer]:
+                      - /url: /watch?v=M1VdEzJbUfc&lc=UgzPmHDCzn8IOYSbJbB4AaABAg
+                  - generic [ref=f43e976]: Mua biết bao nhiêu tài liệu tiếng Nhật mà học ko ra chữ nào hết trơn
+                  - generic [ref=f43e984]:
+                    - generic [ref=f43e985]:
+                      - button "Like this comment along with 7 other people" [ref=f43e987] [cursor=pointer]
+                      - tooltip "tooltip"
+                    - generic [ref=f43e991]: "7"
+                    - generic [ref=f43e992]:
+                      - button "Dislike this comment" [ref=f43e994] [cursor=pointer]
+                      - tooltip "tooltip"
+                    - generic [ref=f43e999]:
+                      - generic [ref=f43e1000]:
+                        - button "Heart" [disabled]
+                      - tooltip "tooltip"
+                    - button "Reply" [ref=f43e1003] [cursor=pointer]
+              - generic [ref=f43e1007]:
+                - generic [ref=f43e1011]:
+                  - button "@vanthoavu5992" [ref=f43e1013] [cursor=pointer]
+                  - generic [ref=f43e1017]:
+                    - generic [ref=f43e1019]:
+                      - heading [level=3] [ref=f43e1020]:
+                        - link "@vanthoavu5992" [ref=f43e1021] [cursor=pointer]:
+                          - /url: /@vanthoavu5992
+                      - link "5 years ago" [ref=f43e1023] [cursor=pointer]:
+                        - /url: /watch?v=M1VdEzJbUfc&lc=Ugx0aCC0s6ar28rFgxh4AaABAg
+                    - generic [ref=f43e1024]: ra mon dai 3 n2 nha
+                    - generic [ref=f43e1028]:
+                      - generic [ref=f43e1029]:
+                        - button "Like this comment along with 0 other people" [ref=f43e1031] [cursor=pointer]
+                        - tooltip "tooltip"
+                      - generic [ref=f43e1035]:
+                        - button "Dislike this comment" [ref=f43e1037] [cursor=pointer]
+                        - tooltip "tooltip"
+                      - generic [ref=f43e1042]:
+                        - generic [ref=f43e1043]:
+                          - button "Heart" [disabled]
+                        - tooltip "tooltip"
+                      - button "Reply" [ref=f43e1046] [cursor=pointer]
+                - generic [ref=f43e1058]:
+                  - generic [ref=f43e1061]: ·
+                  - button "2 replies" [ref=f43e1064] [cursor=pointer]
+              - generic [ref=f43e1069]:
+                - generic [ref=f43e1073]:
+                  - button "@りゅうとう-z1w" [ref=f43e1075] [cursor=pointer]
+                  - generic [ref=f43e1079]:
+                    - generic [ref=f43e1081]:
+                      - heading [level=3] [ref=f43e1082]:
+                        - link "@りゅうとう-z1w" [ref=f43e1083] [cursor=pointer]:
+                          - /url: /@%E3%82%8A%E3%82%85%E3%81%86%E3%81%A8%E3%81%86-z1w
+                      - link "4 years ago" [ref=f43e1085] [cursor=pointer]:
+                        - /url: /watch?v=M1VdEzJbUfc&lc=Ugy-1Kybe1Usjt1UANB4AaABAg&pp=0gcJCSIANpG00pGi
+                    - generic [ref=f43e1086]: EM XIN FILE DPF voi mp3 voi ad
+                    - generic [ref=f43e1090]:
+                      - generic [ref=f43e1091]:
+                        - button "Like this comment along with 0 other people" [ref=f43e1093] [cursor=pointer]
+                        - tooltip "tooltip"
+                      - generic [ref=f43e1097]:
+                        - button "Dislike this comment" [ref=f43e1099] [cursor=pointer]
+                        - tooltip "tooltip"
+                      - generic [ref=f43e1104]:
+                        - generic [ref=f43e1105]:
+                          - button "Heart" [disabled]
+                        - tooltip "tooltip"
+                      - button "Reply" [ref=f43e1108] [cursor=pointer]
+                - generic [ref=f43e1120]:
+                  - generic [ref=f43e1123]: ·
+                  - button "1 reply" [ref=f43e1126] [cursor=pointer]
+              - generic [ref=f43e1131]:
+                - generic [ref=f43e1135]:
+                  - button "@ngoanh-u3l" [ref=f43e1137] [cursor=pointer]
+                  - generic [ref=f43e1141]:
+                    - generic [ref=f43e1143]:
+                      - heading [level=3] [ref=f43e1144]:
+                        - link "@ngoanh-u3l" [ref=f43e1145] [cursor=pointer]:
+                          - /url: /@ngoanh-u3l
+                      - link "3 years ago" [ref=f43e1147] [cursor=pointer]:
+                        - /url: /watch?v=M1VdEzJbUfc&lc=UgydhBreTKOqPVHMmSt4AaABAg&pp=0gcJCSIANpG00pGi
+                    - generic [ref=f43e1148]: Cho e xin file nghe được không ạ
+                    - generic [ref=f43e1152]:
+                      - generic [ref=f43e1153]:
+                        - button "Like this comment along with 0 other people" [ref=f43e1155] [cursor=pointer]
+                        - tooltip "tooltip"
+                      - generic [ref=f43e1159]:
+                        - button "Dislike this comment" [ref=f43e1161] [cursor=pointer]
+                        - tooltip "tooltip"
+                      - generic [ref=f43e1166]:
+                        - generic [ref=f43e1167]:
+                          - button "Heart" [disabled]
+                        - tooltip "tooltip"
+                      - button "Reply" [ref=f43e1170] [cursor=pointer]
+                - generic [ref=f43e1182]:
+                  - generic [ref=f43e1185]: ·
+                  - button "1 reply" [ref=f43e1188] [cursor=pointer]
+              - generic [ref=f43e1193]:
+                - generic [ref=f43e1197]:
+                  - button "@NguyenKiet-qz9rt" [ref=f43e1199] [cursor=pointer]
+                  - generic [ref=f43e1203]:
+                    - generic [ref=f43e1205]:
+                      - heading [level=3] [ref=f43e1206]:
+                        - link "@NguyenKiet-qz9rt" [ref=f43e1207] [cursor=pointer]:
+                          - /url: /@NguyenKiet-qz9rt
+                      - link "3 years ago" [ref=f43e1209] [cursor=pointer]:
+                        - /url: /watch?v=M1VdEzJbUfc&lc=UgwAMl_TjaFyIPZW6wB4AaABAg
+                    - generic [ref=f43e1210]: có file pdf ko ạ. cho em xin với ạ.
+                    - generic [ref=f43e1214]:
+                      - generic [ref=f43e1215]:
+                        - button "Like this comment along with 0 other people" [ref=f43e1217] [cursor=pointer]
+                        - tooltip "tooltip"
+                      - generic [ref=f43e1221]:
+                        - button "Dislike this comment" [ref=f43e1223] [cursor=pointer]
+                        - tooltip "tooltip"
+                      - generic [ref=f43e1228]:
+                        - generic [ref=f43e1229]:
+                          - button "Heart" [disabled]
+                        - tooltip "tooltip"
+                      - button "Reply" [ref=f43e1232] [cursor=pointer]
+                - generic [ref=f43e1244]:
+                  - generic [ref=f43e1247]: ·
+                  - button "1 reply" [ref=f43e1250] [cursor=pointer]
+              - generic [ref=f43e1255]:
+                - generic [ref=f43e1259]:
+                  - button "@nhungnho1671" [ref=f43e1261] [cursor=pointer]
+                  - generic [ref=f43e1265]:
+                    - generic [ref=f43e1267]:
+                      - heading [level=3] [ref=f43e1268]:
+                        - link "@nhungnho1671" [ref=f43e1269] [cursor=pointer]:
+                          - /url: /@nhungnho1671
+                      - link "3 years ago" [ref=f43e1271] [cursor=pointer]:
+                        - /url: /watch?v=M1VdEzJbUfc&lc=UgwPw_H4APC4-QlnSaV4AaABAg
+                    - generic [ref=f43e1272]: cho e xin 92 bo de luyen n2 voi ak. dung co gui file pdf nh. de e conn coppy dc ak
+                    - generic [ref=f43e1276]:
+                      - generic [ref=f43e1277]:
+                        - button "Like this comment along with 0 other people" [ref=f43e1279] [cursor=pointer]
+                        - tooltip "tooltip"
+                      - generic [ref=f43e1283]:
+                        - button "Dislike this comment" [ref=f43e1285] [cursor=pointer]
+                        - tooltip "tooltip"
+                      - generic [ref=f43e1290]:
+                        - generic [ref=f43e1291]:
+                          - button "Heart" [disabled]
+                        - tooltip "tooltip"
+                      - button "Reply" [ref=f43e1294] [cursor=pointer]
+                - generic [ref=f43e1306]:
+                  - generic [ref=f43e1309]: ·
+                  - button "1 reply" [ref=f43e1312] [cursor=pointer]
+      - generic [ref=f43e1382]:
+        - generic [ref=f43e1384] [cursor=pointer]:
+          - link [ref=f43e1385]:
+            - /url: /watch?v=ey0_dPQERbo
+            - generic [ref=f43e1386]: 2:32:56
+          - generic [ref=f43e1394]:
+            - generic [ref=f43e1395]:
+              - 'heading "[N3 聴解 trọn bộ] Tổng Hợp Đề N3 2010-2020 問題 1 - Listening N3 With Script & Answer #1 - Luyện Nghe N3" [level=3] [ref=f43e1396]':
+                - 'link "[N3 聴解 trọn bộ] Tổng Hợp Đề N3 2010-2020 問題 1 - Listening N3 With Script & Answer #1 - Luyện Nghe N3 2 hours, 32 minutes" [ref=f43e1397]':
+                  - /url: /watch?v=ey0_dPQERbo
+                  - text: "[N3 聴解 trọn bộ] Tổng Hợp Đề N3 2010-2020 問題 1 - Listening N3 With Script & Answer #1 - Luyện Nghe N3"
+              - generic [ref=f43e1399]:
+                - group [ref=f43e1400]:
+                  - generic [ref=f43e1401]: MANTEN Tiếng Nhật & Anh
+                - group [ref=f43e1402]:
+                  - generic [ref=f43e1403]: 242K views
+                  - generic [ref=f43e1404]: •
+                  - generic "5 years ago" [ref=f43e1405]
+            - button "More actions" [ref=f43e1408]
+        - generic [ref=f43e1413] [cursor=pointer]:
+          - link [ref=f43e1414]:
+            - /url: /watch?v=BmJcB76vAvE
+            - generic [ref=f43e1415]: 35:29
+          - generic [ref=f43e1423]:
+            - generic [ref=f43e1424]:
+              - heading "30 PHÚT LUYỆN NGHE TIẾNG NHẬT N2 MONDAI 1,2,3 GẤP ĐÔI TỐC ĐỘ LÀM BÀI" [level=3] [ref=f43e1425]:
+                - link "30 PHÚT LUYỆN NGHE TIẾNG NHẬT N2 MONDAI 1,2,3 GẤP ĐÔI TỐC ĐỘ LÀM BÀI 35 minutes" [ref=f43e1426]:
+                  - /url: /watch?v=BmJcB76vAvE
+                  - text: 30 PHÚT LUYỆN NGHE TIẾNG NHẬT N2 MONDAI 1,2,3 GẤP ĐÔI TỐC ĐỘ LÀM BÀI
+              - generic [ref=f43e1428]:
+                - group [ref=f43e1429]:
+                  - generic [ref=f43e1430]: Nhật ngữ Riki
+                - group [ref=f43e1436]:
+                  - generic [ref=f43e1437]: 30K views
+                  - generic [ref=f43e1438]: •
+                  - generic "3 years ago" [ref=f43e1439]
+            - button "More actions" [ref=f43e1442]
+        - generic [ref=f43e1447] [cursor=pointer]:
+          - link [ref=f43e1448]:
+            - /url: /watch?v=M1VdEzJbUfc&list=PL4TLje--mypjyuPw7dNGfK9QfMYZXeDMn
+            - generic [ref=f43e1449]: 8 videos
+          - generic [ref=f43e1465]:
+            - heading "Tổng hợp đề JLPT N2 2010-2020" [level=3] [ref=f43e1466]:
+              - link "Tổng hợp đề JLPT N2 2010-2020" [ref=f43e1467]:
+                - /url: /watch?v=M1VdEzJbUfc&list=PL4TLje--mypjyuPw7dNGfK9QfMYZXeDMn
+            - generic [ref=f43e1469]:
+              - group [ref=f43e1470]:
+                - link "MANTEN Tiếng Nhật & Anh" [ref=f43e1473]:
+                  - /url: /@mantentiengnhatanh7208
+                - generic [ref=f43e1474]: •
+                - link "Playlist" [ref=f43e1476]:
+                  - /url: /@mantentiengnhatanh7208
+              - group [ref=f43e1477]:
+                - link "View full playlist" [ref=f43e1480]:
+                  - /url: /playlist?list=PL4TLje--mypjyuPw7dNGfK9QfMYZXeDMn
+        - generic [ref=f43e1482] [cursor=pointer]:
+          - link [ref=f43e1483]:
+            - /url: /watch?v=4mtt_904X2Q&pp=ugUHEgVlbi1VUw%3D%3D
+            - generic [ref=f43e1484]: 6:25
+          - generic [ref=f43e1492]:
+            - generic [ref=f43e1493]:
+              - heading "Listening Comprehension N2_Practice Problem 5_Question 01" [level=3] [ref=f43e1494]:
+                - link "Listening Comprehension N2_Practice Problem 5_Question 01 6 minutes, 25 seconds" [ref=f43e1495]:
+                  - /url: /watch?v=4mtt_904X2Q&pp=ugUHEgVlbi1VUw%3D%3D
+                  - text: Listening Comprehension N2_Practice Problem 5_Question 01
+              - generic [ref=f43e1497]:
+                - group [ref=f43e1498]:
+                  - generic [ref=f43e1499]: TeamJP
+                - group [ref=f43e1500]:
+                  - generic [ref=f43e1501]: 1 view
+                  - generic [ref=f43e1502]: •
+                  - generic "4 days ago" [ref=f43e1503]
+                - group [ref=f43e1504]:
+                  - generic [ref=f43e1505]: New
+                  - generic [ref=f43e1509]: Auto-dubbed
+            - button "More actions" [ref=f43e1518]
+        - generic [ref=f43e1523] [cursor=pointer]:
+          - link [ref=f43e1524]:
+            - /url: /watch?v=I1PUZKdODqU
+            - generic [ref=f43e1525]: 39:26
+          - generic [ref=f43e1533]:
+            - generic [ref=f43e1534]:
+              - heading "NUỐT GỌN NGHE HIỂU N2 - MONDAI 5 CÙNG CÔ GIÁO THẢO" [level=3] [ref=f43e1535]:
+                - link "NUỐT GỌN NGHE HIỂU N2 - MONDAI 5 CÙNG CÔ GIÁO THẢO 39 minutes" [ref=f43e1536]:
+                  - /url: /watch?v=I1PUZKdODqU
+                  - text: NUỐT GỌN NGHE HIỂU N2 - MONDAI 5 CÙNG CÔ GIÁO THẢO
+              - generic [ref=f43e1538]:
+                - group [ref=f43e1539]:
+                  - generic [ref=f43e1540]: Nhật ngữ Riki
+                - group [ref=f43e1546]:
+                  - generic [ref=f43e1547]: 46K views
+                  - generic [ref=f43e1548]: •
+                  - generic "6 years ago" [ref=f43e1549]
+            - button "More actions" [ref=f43e1552]
+        - generic [ref=f43e1557] [cursor=pointer]:
+          - link [ref=f43e1558]:
+            - /url: /watch?v=Da72DYQdDR0
+            - generic [ref=f43e1559]: 41:06
+          - generic [ref=f43e1567]:
+            - generic [ref=f43e1568]:
+              - heading "JLPT N2 聴解 Listening Practice with Answers [#1]" [level=3] [ref=f43e1569]:
+                - link "JLPT N2 聴解 Listening Practice with Answers [#1] 41 minutes" [ref=f43e1570]:
+                  - /url: /watch?v=Da72DYQdDR0
+                  - text: JLPT N2 聴解 Listening Practice with Answers [#1]
+              - generic [ref=f43e1572]:
+                - group [ref=f43e1573]:
+                  - generic [ref=f43e1574]: JLPT ListenUp
+                - group [ref=f43e1575]:
+                  - generic [ref=f43e1576]: 36K views
+                  - generic [ref=f43e1577]: •
+                  - generic "10 months ago" [ref=f43e1578]
+            - button "More actions" [ref=f43e1581]
+        - generic [ref=f43e1586] [cursor=pointer]:
+          - link [ref=f43e1587]:
+            - /url: /watch?v=zv3Tjaixg3w
+            - generic [ref=f43e1588]: 8:34
+          - generic [ref=f43e1596]:
+            - generic [ref=f43e1597]:
+              - heading "Can You Understand Real Japanese? A Fateful Homecoming Dialogue | Part 1 (N4-N3)" [level=3] [ref=f43e1598]:
+                - link "Can You Understand Real Japanese? A Fateful Homecoming Dialogue | Part 1 (N4-N3) 8 minutes, 34 seconds" [ref=f43e1599]:
+                  - /url: /watch?v=zv3Tjaixg3w
+                  - text: Can You Understand Real Japanese? A Fateful Homecoming Dialogue | Part 1 (N4-N3)
+              - generic [ref=f43e1601]:
+                - group [ref=f43e1602]:
+                  - generic [ref=f43e1603]: 30s Japanese Conversation Every Day
+                - group [ref=f43e1604]:
+                  - generic [ref=f43e1605]: 14K views
+                  - generic [ref=f43e1606]: •
+                  - generic "1 month ago" [ref=f43e1607]
+            - button "More actions" [ref=f43e1610]
+        - generic [ref=f43e1615] [cursor=pointer]:
+          - link [ref=f43e1616]:
+            - /url: /watch?v=_ubfV2E_soc
+            - generic [ref=f43e1617]: 2:54:06
+          - generic [ref=f43e1625]:
+            - generic [ref=f43e1626]:
+              - 'heading "[N2 聴解] Tổng Hợp Đề N2 2010-2020 問題5 - Listening N2 With Script & Answer #5 - Luyện Nghe N2" [level=3] [ref=f43e1627]':
+                - 'link "[N2 聴解] Tổng Hợp Đề N2 2010-2020 問題5 - Listening N2 With Script & Answer #5 - Luyện Nghe N2 2 hours, 54 minutes" [ref=f43e1628]':
+                  - /url: /watch?v=_ubfV2E_soc
+                  - text: "[N2 聴解] Tổng Hợp Đề N2 2010-2020 問題5 - Listening N2 With Script & Answer #5 - Luyện Nghe N2"
+              - generic [ref=f43e1630]:
+                - group [ref=f43e1631]:
+                  - generic [ref=f43e1632]: MANTEN Tiếng Nhật & Anh
+                - group [ref=f43e1633]:
+                  - generic [ref=f43e1634]: 38K views
+                  - generic [ref=f43e1635]: •
+                  - generic "4 years ago" [ref=f43e1636]
+            - button "More actions" [ref=f43e1639]
+        - generic [ref=f43e1644] [cursor=pointer]:
+          - link [ref=f43e1645]:
+            - /url: /watch?v=9paPWBl5ol8
+            - generic [ref=f43e1646]: 2:15:07
+          - generic [ref=f43e1654]:
+            - generic [ref=f43e1655]:
+              - heading "90 NGỮ PHÁP N2 BẮT BUỘC PHẢI HỌC JLPT 12/2025 chi tiết, đầy đủ nhất" [level=3] [ref=f43e1656]:
+                - link "90 NGỮ PHÁP N2 BẮT BUỘC PHẢI HỌC JLPT 12/2025 chi tiết, đầy đủ nhất 2 hours, 15 minutes" [ref=f43e1657]:
+                  - /url: /watch?v=9paPWBl5ol8
+                  - text: 90 NGỮ PHÁP N2 BẮT BUỘC PHẢI HỌC JLPT 12/2025 chi tiết, đầy đủ nhất
+              - generic [ref=f43e1659]:
+                - group [ref=f43e1660]:
+                  - generic [ref=f43e1661]: Nhật ngữ Riki
+                - group [ref=f43e1667]:
+                  - generic [ref=f43e1668]: 29K views
+                  - generic [ref=f43e1669]: •
+                  - generic "9 months ago" [ref=f43e1670]
+            - button "More actions" [ref=f43e1673]
+        - generic [ref=f43e1678] [cursor=pointer]:
+          - link [ref=f43e1679]:
+            - /url: /watch?v=i9bJchG_cBE&pp=0gcJCaMLAYcqIYzv
+            - generic [ref=f43e1680]: 39:24
+          - generic [ref=f43e1688]:
+            - generic [ref=f43e1689]:
+              - heading "雑談！オーストラリアへの移住、夫との出会い、今の気持ち etc Japanese Listening Practice N3・N2レベル【中級】Ep.707" [level=3] [ref=f43e1690]:
+                - link "雑談！オーストラリアへの移住、夫との出会い、今の気持ち etc Japanese Listening Practice N3・N2レベル【中級】Ep.707 39 minutes" [ref=f43e1691]:
+                  - /url: /watch?v=i9bJchG_cBE&pp=0gcJCaMLAYcqIYzv
+                  - text: 雑談！オーストラリアへの移住、夫との出会い、今の気持ち etc Japanese Listening Practice N3・N2レベル【中級】Ep.707
+              - generic [ref=f43e1693]:
+                - group [ref=f43e1694]:
+                  - generic [ref=f43e1695]: Bite Size Japanese
+                - group [ref=f43e1696]:
+                  - generic [ref=f43e1697]: 27K views
+                  - generic [ref=f43e1698]: •
+                  - generic "10 days ago" [ref=f43e1699]
+            - button "More actions" [ref=f43e1702]
+        - generic [ref=f43e1707] [cursor=pointer]:
+          - link [ref=f43e1708]:
+            - /url: /watch?v=mQd53awf-uQ
+            - generic [ref=f43e1709]: 57:43
+          - generic [ref=f43e1717]:
+            - generic [ref=f43e1718]:
+              - heading "第一季 精彩篇章合集 / 哈囉 小梅子" [level=3] [ref=f43e1719]:
+                - link "第一季 精彩篇章合集 / 哈囉 小梅子 57 minutes" [ref=f43e1720]:
+                  - /url: /watch?v=mQd53awf-uQ
+                  - text: 第一季 精彩篇章合集 / 哈囉 小梅子
+              - generic [ref=f43e1722]:
+                - group [ref=f43e1723]:
+                  - generic [ref=f43e1724]: 哈啰 小梅子 - Hello Jadoo
+                - group [ref=f43e1730]:
+                  - generic [ref=f43e1731]: 635K views
+                  - generic [ref=f43e1732]: •
+                  - generic "11 months ago" [ref=f43e1733]
+            - button "More actions" [ref=f43e1736]
+        - generic [ref=f43e1741] [cursor=pointer]:
+          - link [ref=f43e1742]:
+            - /url: /watch?v=mkVLIo0mVIE&list=RDmkVLIo0mVIE&start_radio=1&pp=oAcB
+            - generic [ref=f43e1743]: 1:14:23
+          - generic [ref=f43e1754]:
+            - generic [ref=f43e1755]:
+              - 'heading "Westlife Greatest Hits | Best Love Songs of All Time | Timeless Classics Everyone Loves #west1" [level=3] [ref=f43e1756]':
+                - 'link "Westlife Greatest Hits | Best Love Songs of All Time | Timeless Classics Everyone Loves #west1 1 hour, 14 minutes" [ref=f43e1757]':
+                  - /url: /watch?v=mkVLIo0mVIE&list=RDmkVLIo0mVIE&start_radio=1&pp=oAcB
+                  - text: "Westlife Greatest Hits | Best Love Songs of All Time | Timeless Classics Everyone Loves #west1"
+              - generic [ref=f43e1759]:
+                - group [ref=f43e1760]:
+                  - generic [ref=f43e1761]: Hitology
+                - group [ref=f43e1762]:
+                  - generic [ref=f43e1763]: 142K views
+                  - generic [ref=f43e1764]: •
+                  - generic "11 days ago" [ref=f43e1765]
+            - button "More actions" [ref=f43e1768]
+        - generic [ref=f43e1773] [cursor=pointer]:
+          - link [ref=f43e1774]:
+            - /url: /watch?v=qnbW-FxTE54
+            - generic [ref=f43e1775]: 34:13
+          - generic [ref=f43e1783]:
+            - generic [ref=f43e1784]:
+              - heading "DỰ ĐOÁN TIỀN TỐ & HẬU TỐ PHẢI HỌC TRƯỚC KHI THI JLPN N2" [level=3] [ref=f43e1785]:
+                - link "DỰ ĐOÁN TIỀN TỐ & HẬU TỐ PHẢI HỌC TRƯỚC KHI THI JLPN N2 34 minutes" [ref=f43e1786]:
+                  - /url: /watch?v=qnbW-FxTE54
+                  - text: DỰ ĐOÁN TIỀN TỐ & HẬU TỐ PHẢI HỌC TRƯỚC KHI THI JLPN N2
+              - generic [ref=f43e1788]:
+                - group [ref=f43e1789]:
+                  - generic [ref=f43e1790]: Nhật ngữ Riki
+                - group [ref=f43e1796]:
+                  - generic [ref=f43e1797]: 41K views
+                  - generic [ref=f43e1798]: •
+                  - generic "3 years ago" [ref=f43e1799]
+            - button "More actions" [ref=f43e1802]
+        - generic [ref=f43e1807] [cursor=pointer]:
+          - link [ref=f43e1808]:
+            - /url: /watch?v=549XEeaoIqA
+            - generic [ref=f43e1809]: 41:30
+          - generic [ref=f43e1817]:
+            - generic [ref=f43e1818]:
+              - heading "2025/12 JLPT N2 Listening Practice –With Script & Answers" [level=3] [ref=f43e1819]:
+                - link "2025/12 JLPT N2 Listening Practice –With Script & Answers 41 minutes" [ref=f43e1820]:
+                  - /url: /watch?v=549XEeaoIqA
+                  - text: 2025/12 JLPT N2 Listening Practice –With Script & Answers
+              - generic [ref=f43e1822]:
+                - group [ref=f43e1823]:
+                  - generic [ref=f43e1824]: Rio Nihongo
+                - group [ref=f43e1825]:
+                  - generic [ref=f43e1826]: 523 views
+                  - generic [ref=f43e1827]: •
+                  - generic "1 month ago" [ref=f43e1828]
+            - button "More actions" [ref=f43e1831]
+        - generic [ref=f43e1836] [cursor=pointer]:
+          - link [ref=f43e1837]:
+            - /url: /watch?v=xDNHl2zuK7k
+            - generic [ref=f43e1838]: 1:38:28
+          - generic [ref=f43e1846]:
+            - generic [ref=f43e1847]:
+              - heading "Tổng hợp TOÀN BỘ Ngữ pháp N2 - Đầy đủ nhất| Học tiếng Nhật miễn phí" [level=3] [ref=f43e1848]:
+                - link "Tổng hợp TOÀN BỘ Ngữ pháp N2 - Đầy đủ nhất| Học tiếng Nhật miễn phí 1 hour, 38 minutes" [ref=f43e1849]:
+                  - /url: /watch?v=xDNHl2zuK7k
+                  - text: Tổng hợp TOÀN BỘ Ngữ pháp N2 - Đầy đủ nhất| Học tiếng Nhật miễn phí
+              - generic [ref=f43e1851]:
+                - group [ref=f43e1852]:
+                  - generic [ref=f43e1853]: Dũng Mori
+                - group [ref=f43e1859]:
+                  - generic [ref=f43e1860]: 180K views
+                  - generic [ref=f43e1861]: •
+                  - generic "3 years ago" [ref=f43e1862]
+            - button "More actions" [ref=f43e1865]
+        - generic [ref=f43e1870] [cursor=pointer]:
+          - link [ref=f43e1871]:
+            - /url: /watch?v=WB1ShKGv1Pc
+            - generic [ref=f43e1872]: 28:35
+          - generic [ref=f43e1880]:
+            - generic [ref=f43e1881]:
+              - heading "日本語で考えるってどういう事？/ How to Think in Japanese" [level=3] [ref=f43e1882]:
+                - link "日本語で考えるってどういう事？/ How to Think in Japanese 28 minutes" [ref=f43e1883]:
+                  - /url: /watch?v=WB1ShKGv1Pc
+                  - text: 日本語で考えるってどういう事？/ How to Think in Japanese
+              - generic [ref=f43e1885]:
+                - group [ref=f43e1886]:
+                  - generic [ref=f43e1887]: YUYUの日本語Podcast
+                - group [ref=f43e1893]:
+                  - generic [ref=f43e1894]: 83K views
+                  - generic [ref=f43e1895]: •
+                  - generic "1 month ago" [ref=f43e1896]
+            - button "More actions" [ref=f43e1899]
+        - generic [ref=f43e1904] [cursor=pointer]:
+          - link [ref=f43e1905]:
+            - /url: /watch?v=00LFO2BXiCs
+            - generic [ref=f43e1906]: 1:00:46
+          - generic [ref=f43e1914]:
+            - generic [ref=f43e1915]:
+              - heading "第一個女兒不會哭 / 哈囉 小梅子" [level=3] [ref=f43e1916]:
+                - link "第一個女兒不會哭 / 哈囉 小梅子 1 hour" [ref=f43e1917]:
+                  - /url: /watch?v=00LFO2BXiCs
+                  - text: 第一個女兒不會哭 / 哈囉 小梅子
+              - generic [ref=f43e1919]:
+                - group [ref=f43e1920]:
+                  - generic [ref=f43e1921]: 哈啰 小梅子 - Hello Jadoo
+                - group [ref=f43e1927]:
+                  - generic [ref=f43e1928]: 644K views
+                  - generic [ref=f43e1929]: •
+                  - generic "3 years ago" [ref=f43e1930]
+            - button "More actions" [ref=f43e1933]
+        - generic [ref=f43e1938] [cursor=pointer]:
+          - link [ref=f43e1939]:
+            - /url: /watch?v=DhGmOcj8VJo
+            - generic [ref=f43e1940]: 43:25
+          - generic [ref=f43e1948]:
+            - generic [ref=f43e1949]:
+              - heading "JLPT N2 聴解 Listening Practice with Answers [#2]" [level=3] [ref=f43e1950]:
+                - link "JLPT N2 聴解 Listening Practice with Answers [#2] 43 minutes" [ref=f43e1951]:
+                  - /url: /watch?v=DhGmOcj8VJo
+                  - text: JLPT N2 聴解 Listening Practice with Answers [#2]
+              - generic [ref=f43e1953]:
+                - group [ref=f43e1954]:
+                  - generic [ref=f43e1955]: JLPT ListenUp
+                - group [ref=f43e1956]:
+                  - generic [ref=f43e1957]: 29K views
+                  - generic [ref=f43e1958]: •
+                  - generic "10 months ago" [ref=f43e1959]
+            - button "More actions" [ref=f43e1962]
+        - generic [ref=f43e1967] [cursor=pointer]:
+          - link [ref=f43e1968]:
+            - /url: /watch?v=tbrxQpysGjU
+            - generic [ref=f43e1969]: 10:53
+          - generic [ref=f43e1977]:
+            - generic [ref=f43e1978]:
+              - heading "Can You Understand Real Japanese? A Fateful Homecoming Dialogue | Part 4 (N4-N3)" [level=3] [ref=f43e1979]:
+                - link "Can You Understand Real Japanese? A Fateful Homecoming Dialogue | Part 4 (N4-N3) 10 minutes, 53 seconds" [ref=f43e1980]:
+                  - /url: /watch?v=tbrxQpysGjU
+                  - text: Can You Understand Real Japanese? A Fateful Homecoming Dialogue | Part 4 (N4-N3)
+              - generic [ref=f43e1982]:
+                - group [ref=f43e1983]:
+                  - generic [ref=f43e1984]: 30s Japanese Conversation Every Day
+                - group [ref=f43e1985]:
+                  - generic [ref=f43e1986]: 4.3K views
+                  - generic [ref=f43e1987]: •
+                  - generic "6 days ago" [ref=f43e1988]
+                - group [ref=f43e1989]:
+                  - generic [ref=f43e1990]: New
+            - button "More actions" [ref=f43e1996]
+        - generic [ref=f43e2001] [cursor=pointer]:
+          - link [ref=f43e2002]:
+            - /url: /watch?v=3ODnSAy_e10
+            - generic [ref=f43e2003]: 16:59
+          - generic [ref=f43e2011]:
+            - generic [ref=f43e2012]:
+              - heading "TIPS MEMO MONDAI 3 VÀ MONDAI 5 TRONG NGHE HIỂU N2" [level=3] [ref=f43e2013]:
+                - link "TIPS MEMO MONDAI 3 VÀ MONDAI 5 TRONG NGHE HIỂU N2 16 minutes" [ref=f43e2014]:
+                  - /url: /watch?v=3ODnSAy_e10
+                  - text: TIPS MEMO MONDAI 3 VÀ MONDAI 5 TRONG NGHE HIỂU N2
+              - generic [ref=f43e2016]:
+                - group [ref=f43e2017]:
+                  - generic [ref=f43e2018]: Nhật ngữ Riki
+                - group [ref=f43e2024]:
+                  - generic [ref=f43e2025]: 22K views
+                  - generic [ref=f43e2026]: •
+                  - generic "5 years ago" [ref=f43e2027]
+            - button "More actions" [ref=f43e2030]

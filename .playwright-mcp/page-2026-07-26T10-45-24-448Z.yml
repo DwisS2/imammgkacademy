@@ -1,0 +1,143 @@
+- generic [ref=f100e2]:
+  - banner [ref=f100e4]:
+    - generic [ref=f100e6]:
+      - generic [ref=f100e7]:
+        - button "Guide" [active] [ref=f100e9] [cursor=pointer]
+        - generic [ref=f100e11]:
+          - link "YouTube Home" [ref=f100e12] [cursor=pointer]:
+            - /url: /
+          - generic [ref=f100e16]: ID
+        - button "Skip navigation" [ref=f100e20] [cursor=pointer]
+      - generic [ref=f100e24]:
+        - search [ref=f100e25]:
+          - generic [ref=f100e27]:
+            - generic [ref=f100e28]:
+              - combobox "Search" [expanded] [ref=f100e30]: JLPT N2 2022 12月 聴解 listen
+              - button "Clear search query" [ref=f100e32] [cursor=pointer]
+            - button "Search" [ref=f100e37] [cursor=pointer]
+        - generic [ref=f100e40]:
+          - button "Search with your voice" [ref=f100e42] [cursor=pointer]
+          - tooltip "tooltip"
+  - navigation [ref=f100e51]
+  - main [ref=f100e53]:
+    - generic [ref=f100e54]:
+      - generic [ref=f100e56]:
+        - tablist [ref=f100e61]:
+          - tab "All" [selected] [ref=f100e65] [cursor=pointer]
+          - tab "Shorts" [ref=f100e74] [cursor=pointer]
+          - tab "Unwatched" [ref=f100e83] [cursor=pointer]
+          - tab "Watched" [ref=f100e92] [cursor=pointer]
+          - tab "Videos" [ref=f100e101] [cursor=pointer]
+          - tab "Recently uploaded" [ref=f100e110] [cursor=pointer]
+          - tab "Live" [ref=f100e119] [cursor=pointer]
+        - generic [ref=f100e126]:
+          - button "Search filters" [ref=f100e128] [cursor=pointer]:
+            - generic: Filters
+          - tooltip "tooltip"
+      - generic [ref=f100e137]:
+        - generic [ref=f100e139]:
+          - link [ref=f100e141] [cursor=pointer]:
+            - /url: /watch?v=1QXiYu5JHWU&pp=ygUgSkxQVCBOMiAyMDIyIDEy5pyIIOiBtOinoyBsaXN0ZW4%3D
+            - img [ref=f100e146]:
+              - generic [ref=f100e147]: 44:44
+            - generic: Now playing
+          - generic [ref=f100e148] [cursor=pointer]:
+            - generic [ref=f100e149]:
+              - heading [level=3] [ref=f100e151]:
+                - link "LISTENING JLPT N2 2022 年 12 月 44 minutes" [ref=f100e152]:
+                  - /url: /watch?v=1QXiYu5JHWU&pp=ygUgSkxQVCBOMiAyMDIyIDEy5pyIIOiBtOinoyBsaXN0ZW4%3D
+                  - text: LISTENING JLPT N2 2022 年 12 月
+              - generic [ref=f100e155]:
+                - generic [ref=f100e156]: 5K views
+                - generic [ref=f100e157]: •2 years ago
+            - generic [ref=f100e158]:
+              - link "Go to channel Japan Freelance" [ref=f100e159]:
+                - /url: /@JapanFreelance
+              - link "Japan Freelance" [ref=f100e165]:
+                - /url: /@JapanFreelance
+            - generic [ref=f100e166]:
+              - generic [ref=f100e167]: LISTENING JLPT N2 2010年7月https://youtu.be/0uj-P2A_vTw LISTENING JLPT N2 2010年12月https://youtu.be/ylGZZzk1vVE ...
+              - tooltip "tooltip"
+        - generic [ref=f100e169]:
+          - link [ref=f100e171] [cursor=pointer]:
+            - /url: /watch?v=szgGzr3cu2c&pp=ygUgSkxQVCBOMiAyMDIyIDEy5pyIIOiBtOinoyBsaXN0ZW4%3D
+            - img [ref=f100e176]:
+              - generic [ref=f100e177]: 45:01
+            - generic: Now playing
+          - generic [ref=f100e178] [cursor=pointer]:
+            - generic [ref=f100e179]:
+              - heading [level=3] [ref=f100e181]:
+                - link "Choukai JLPT N2 12/2022 (Question and Answer) - JLPT Listening N2 test questions and answers 12/2022 45 minutes" [ref=f100e182]:
+                  - /url: /watch?v=szgGzr3cu2c&pp=ygUgSkxQVCBOMiAyMDIyIDEy5pyIIOiBtOinoyBsaXN0ZW4%3D
+                  - text: Choukai JLPT N2 12/2022 (Question and Answer) - JLPT Listening N2 test questions and answers 12/2022
+              - generic [ref=f100e185]:
+                - generic [ref=f100e186]: 24K views
+                - generic [ref=f100e187]: •3 years ago
+            - generic [ref=f100e188]:
+              - link "Go to channel Ánh sensei" [ref=f100e189]:
+                - /url: /@Anhsensei
+              - link "Ánh sensei" [ref=f100e195]:
+                - /url: /@Anhsensei
+            - generic [ref=f100e196]:
+              - text: Video of a lesson in the online course Anh sensei. To see all the lessons, you can register for the online course by inboxing ...
+              - tooltip "tooltip"
+        - generic [ref=f100e198]:
+          - link [ref=f100e200] [cursor=pointer]:
+            - /url: /watch?v=QFr069x-XFs&pp=ygUgSkxQVCBOMiAyMDIyIDEy5pyIIOiBtOinoyBsaXN0ZW4%3D
+            - img [ref=f100e205]:
+              - generic [ref=f100e206]: 45:04
+            - generic: Now playing
+          - generic [ref=f100e207] [cursor=pointer]:
+            - generic [ref=f100e208]:
+              - heading [level=3] [ref=f100e210]:
+                - link "JLPT N2 Listening Section 12/2022 (Script) 45 minutes" [ref=f100e211]:
+                  - /url: /watch?v=QFr069x-XFs&pp=ygUgSkxQVCBOMiAyMDIyIDEy5pyIIOiBtOinoyBsaXN0ZW4%3D
+                  - text: JLPT N2 Listening Section 12/2022 (Script)
+              - generic [ref=f100e214]:
+                - generic [ref=f100e215]: 25K views
+                - generic [ref=f100e216]: •3 years ago
+            - generic [ref=f100e217]:
+              - link "Go to channel Ánh sensei" [ref=f100e218]:
+                - /url: /@Anhsensei
+              - link "Ánh sensei" [ref=f100e224]:
+                - /url: /@Anhsensei
+            - generic [ref=f100e225]:
+              - text: This video is a lesson from Anh Sensei's online course. To view all the lessons, you can register for the online course by ...
+              - tooltip "tooltip"
+        - generic [ref=f100e227]:
+          - link [ref=f100e229] [cursor=pointer]:
+            - /url: /watch?v=qAy-2VJGhok&pp=ygUgSkxQVCBOMiAyMDIyIDEy5pyIIOiBtOinoyBsaXN0ZW4%3D
+          - generic [ref=f100e231] [cursor=pointer]:
+            - generic [ref=f100e232]:
+              - heading [level=3] [ref=f100e234]:
+                - 'link "Choukai N2 12/2022 With Answer - Listening N2 - N2청취（回答-answer）#listening #jlpt #n2 37 minutes" [ref=f100e235]':
+                  - /url: /watch?v=qAy-2VJGhok&pp=ygUgSkxQVCBOMiAyMDIyIDEy5pyIIOiBtOinoyBsaXN0ZW4%3D
+                  - text: "Choukai N2 12/2022 With Answer - Listening N2 - N2청취（回答-answer）#listening #jlpt #n2"
+              - generic [ref=f100e238]:
+                - generic [ref=f100e239]: 15K views
+                - generic [ref=f100e240]: •4 years ago
+            - generic [ref=f100e241]:
+              - link "Go to channel Japanese Listening JLPT" [ref=f100e242]:
+                - /url: /@JapaneseListeningJLPT
+              - link "Japanese Listening JLPT" [ref=f100e248]:
+                - /url: /@JapaneseListeningJLPT
+        - generic [ref=f100e250]:
+          - link [ref=f100e252] [cursor=pointer]:
+            - /url: /watch?v=SmhzCTVwHhc&pp=ygUgSkxQVCBOMiAyMDIyIDEy5pyIIOiBtOinoyBsaXN0ZW4%3D
+          - generic [ref=f100e254] [cursor=pointer]:
+            - generic [ref=f100e255]:
+              - heading [level=3] [ref=f100e257]:
+                - link "JLPT N2 12/2022 Listening with IMPORTANT KEYWORDS ! 41 minutes" [ref=f100e258]:
+                  - /url: /watch?v=SmhzCTVwHhc&pp=ygUgSkxQVCBOMiAyMDIyIDEy5pyIIOiBtOinoyBsaXN0ZW4%3D
+                  - text: JLPT N2 12/2022 Listening with IMPORTANT KEYWORDS !
+              - generic [ref=f100e261]:
+                - generic [ref=f100e262]: 1.9K views
+                - generic [ref=f100e263]: •1 year ago
+            - generic [ref=f100e264]:
+              - link "Go to channel Sun Academy" [ref=f100e265]:
+                - /url: /@SunACA219
+              - link "Sun Academy" [ref=f100e270]:
+                - /url: /@SunACA219
+            - generic [ref=f100e271]:
+              - text: "#jlptstudy #jlpt #jlpt_n2 #jlptlistening ✨ Keywords shown on script – Answers at the end ✨ ================ 🎧 Improve your ..."
+              - tooltip "tooltip"

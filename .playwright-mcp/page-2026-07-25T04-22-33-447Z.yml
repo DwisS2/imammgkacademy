@@ -1,0 +1,25 @@
+- generic "YouTube Video Player" [ref=f28e5]:
+  - button "Play" [ref=f28e9] [cursor=pointer]
+  - button [ref=f28e12] [cursor=pointer]:
+    - img "Channel watermark" [ref=f28e13]
+  - generic [ref=f28e14]:
+    - generic [ref=f28e15] [cursor=pointer]:
+      - slider "Seek slider" [ref=f28e16]
+      - generic:
+        - generic:
+          - generic:
+            - slider "Click or scroll the panel for the precise seeking."
+    - generic [ref=f28e26]:
+      - generic [ref=f28e27]:
+        - button "Pause (k)" [ref=f28e28] [cursor=pointer]
+        - generic [ref=f28e29]:
+          - button "Mute (m)" [ref=f28e31] [cursor=pointer]
+          - slider "Volume"
+        - button "0 Minutes 0 Seconds of 38 Minutes 27 Seconds" [ref=f28e35] [cursor=pointer]: 0:00 / 38:27
+      - generic [ref=f28e36]:
+        - generic [ref=f28e37]:
+          - button "Subtitles/closed captions unavailable" [ref=f28e38] [cursor=pointer]
+          - button "Settings" [ref=f28e40] [cursor=pointer]
+        - generic [ref=f28e41]:
+          - button "Theater mode (t)" [ref=f28e42] [cursor=pointer]
+          - button "Full screen (f)" [ref=f28e43] [cursor=pointer]

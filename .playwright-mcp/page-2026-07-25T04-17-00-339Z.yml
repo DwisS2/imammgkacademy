@@ -1,0 +1,858 @@
+- generic [ref=e5]:
+  - alert
+  - generic [ref=e6]:
+    - generic:
+      - alert
+      - generic [ref=e8]:
+        - button "Skip to main content" [ref=e9] [cursor=pointer]
+        - generic [ref=e14]:
+          - generic [ref=e15]:
+            - link [ref=e16] [cursor=pointer]:
+              - /url: /
+              - img "Scribd" [ref=e18]
+            - search [ref=e19]:
+              - generic [ref=e20]:
+                - generic [ref=e21]:
+                  - generic [ref=e22]:
+                    - generic [ref=e23]: Search
+                    - combobox "Search" [ref=e24]
+                  - button "Search" [ref=e25] [cursor=pointer]
+                - alert [ref=e32]
+          - generic [ref=e33]:
+            - button "Change Language, English" [ref=e37] [cursor=pointer]:
+              - generic [ref=e43]:
+                - generic [ref=e44]: en
+                - generic [ref=e45]: Change Language, English
+            - link "Upload" [ref=e51] [cursor=pointer]:
+              - /url: /upload-document
+            - button "Sign in" [ref=e62] [cursor=pointer]
+            - link "Download free for 30 days" [ref=e69] [cursor=pointer]:
+              - /url: https://www.scribd.com/oauth/signup?doc_id=748078853
+    - generic [ref=e74]:
+      - generic [ref=e75]:
+        - generic [ref=e77]:
+          - generic [ref=e78]:
+            - generic [ref=e79]:
+              - generic [ref=e84]: 0 ratings
+              - generic [ref=e85]: 0% found this document useful (0 votes)
+            - text: ·
+            - generic [ref=e86]: 49 views
+            - text: ·
+            - generic [ref=e87]: 25 pages
+          - heading [level=1] [ref=e88]:
+            - paragraph [ref=e89]: JLPT n2 Listening Scipt 12 2023
+          - button "Document Information" [ref=e91] [cursor=pointer]
+          - generic [ref=e95]:
+            - generic [ref=e96]:
+              - heading "Uploaded by" [level=2] [ref=e97]
+              - link "Uploaded by tvothanhnisshokenzai" [ref=e98] [cursor=pointer]:
+                - /url: https://www.scribd.com/user/749669766/tvothanhnisshokenzai
+                - text: tvothanhnisshokenzai
+            - button [ref=e101] [cursor=pointer]:
+              - paragraph [ref=e106]: AI-enhanced title
+          - list [ref=e109]:
+            - listitem [ref=e110]:
+              - button "Download" [ref=e111] [cursor=pointer]
+            - listitem [ref=e117]:
+              - button "Save Jlpt n2 Listening Scipt 12 2023 For Later" [ref=e118] [cursor=pointer]:
+                - generic [ref=e123]:
+                  - text: Save
+                  - generic [ref=e124]: Save Jlpt n2 Listening Scipt 12 2023 For Later
+            - listitem [ref=e125]:
+              - button "Share" [ref=e127] [cursor=pointer]
+            - listitem [ref=e133]:
+              - button "0% found this document useful, Mark this document as useful" [ref=e134] [cursor=pointer]:
+                - generic [ref=e139]:
+                  - text: 0%
+                  - generic [ref=e140]: 0% found this document useful, Mark this document as useful
+            - listitem [ref=e141]:
+              - button "0% found this document not useful, Mark this document as not useful" [ref=e142] [cursor=pointer]:
+                - generic [ref=e147]:
+                  - text: 0%
+                  - generic [ref=e148]: 0% found this document not useful, Mark this document as not useful
+            - listitem [ref=e149]:
+              - button "Print" [ref=e150] [cursor=pointer]
+            - listitem [ref=e156]:
+              - button "Embed" [ref=e157] [cursor=pointer]
+            - listitem [ref=e163]:
+              - button "Report" [ref=e164] [cursor=pointer]
+        - generic [ref=e172]:
+          - generic [ref=e173]:
+            - generic [ref=e176]:
+              - button "Download" [ref=e177] [cursor=pointer]
+              - button "More options" [ref=e183] [cursor=pointer]
+            - button "Save Jlpt n2 Listening Scipt 12 2023 For Later" [ref=e186] [cursor=pointer]
+            - button "Share" [ref=e192] [cursor=pointer]
+            - button "More options" [ref=e198] [cursor=pointer]
+          - button "Fullscreen" [ref=e205] [cursor=pointer]
+        - generic [ref=e210]:
+          - generic [ref=e211]:
+            - button [ref=e213] [cursor=pointer]
+            - separator [ref=e220]
+            - generic [ref=e221]:
+              - button [disabled] [ref=e222] [cursor=pointer]
+              - textbox "Jump to Page" [ref=e229]: "1"
+              - generic [ref=e230]:
+                - generic [ref=e231]: You are on page 1
+                - generic [ref=e232]: "25"
+              - button [ref=e233] [cursor=pointer]
+            - separator [ref=e240]
+            - generic [ref=e241]:
+              - button "Zoom out" [disabled] [ref=e242]
+              - button "Zoom in" [ref=e247] [cursor=pointer]
+          - main [ref=e252]:
+            - region "Jlpt n2 Listening Scipt 12 2023" [ref=e254]:
+              - generic [ref=e259]:
+                - generic [ref=e260]:
+                  - generic [ref=e261]: Recommended
+                  - link "Download to read ad-free" [ref=e262] [cursor=pointer]:
+                    - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=748078853
+                - generic [ref=e267]:
+                  - link "EaseUS Data Recovery License Codes" [ref=e268] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/866410084/earseus-key
+                  - img [ref=e272]:
+                    - generic [ref=e274]: PDF
+                  - generic [ref=e277]:
+                    - generic [ref=e278]: From Scribd · 4 pages · 239K views
+                    - generic [ref=e279]: EaseUS Data Recovery License Codes
+                  - generic [ref=e280]: 55% (20)
+              - generic [ref=e291]:
+                - generic [ref=e292]:
+                  - generic [ref=e293]: Recommended
+                  - link "Download to read ad-free" [ref=e294] [cursor=pointer]:
+                    - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=748078853
+                - generic [ref=e299]:
+                  - link "Ledak 388 Login and References" [ref=e300] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/361635911/DAFTAR-PUSTAKA
+                  - img [ref=e304]:
+                    - generic [ref=e306]: PDF
+                  - generic [ref=e309]:
+                    - generic [ref=e310]: From Scribd · 2 pages · 160K views
+                    - generic [ref=e311]: Ledak 388 Login and References
+                  - generic [ref=e312]: 44% (9)
+              - generic [ref=e323]:
+                - generic [ref=e324]:
+                  - generic [ref=e325]: Recommended
+                  - link "Download to read ad-free" [ref=e326] [cursor=pointer]:
+                    - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=748078853
+                - generic [ref=e331]:
+                  - 'link "XXXX XXXXXXXX: X X X X X XX" [ref=e332] [cursor=pointer]':
+                    - /url: https://www.scribd.com/document/489625660/toyairplane-1
+                  - img [ref=e336]:
+                    - generic [ref=e338]: PDF
+                  - generic [ref=e341]:
+                    - generic [ref=e342]: From Scribd · 2 pages · 173K views
+                    - generic [ref=e343]: "XXXX XXXXXXXX: X X X X X XX"
+                  - generic [ref=e344]: 71% (14)
+              - generic [ref=e355]:
+                - generic [ref=e356]:
+                  - generic [ref=e357]: Recommended
+                  - link "Download to read ad-free" [ref=e358] [cursor=pointer]:
+                    - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=748078853
+                - generic [ref=e363]:
+                  - link "Owner Information for Phone Numbers" [ref=e364] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/466350283/all-numbers
+                  - img [ref=e368]:
+                    - generic [ref=e370]: PDF
+                  - generic [ref=e373]:
+                    - generic [ref=e374]: From Scribd · 59 pages · 617K views
+                    - generic [ref=e375]: Owner Information for Phone Numbers
+                  - generic [ref=e376]: 61% (41)
+              - generic [ref=e386]:
+                - generic [ref=e387]:
+                  - generic [ref=e388]: Recommended
+                  - link "Download to read ad-free" [ref=e389] [cursor=pointer]:
+                    - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=748078853
+                - generic [ref=e394]:
+                  - link "GTA Vice City Cheat Codes Guide" [ref=e395] [cursor=pointer]:
+                    - /url: https://www.scribd.com/doc/28703830/Cheat-Codes-of-Gta-Vice-city-by-Indrajeet-143
+                  - img [ref=e399]:
+                    - generic [ref=e401]: PDF
+                  - generic [ref=e404]:
+                    - generic [ref=e405]: From Scribd · 9 pages · 336K views
+                    - generic [ref=e406]: GTA Vice City Cheat Codes Guide
+                  - generic [ref=e407]: 73% (74)
+              - generic [ref=e417]:
+                - generic [ref=e418]:
+                  - generic [ref=e419]: Recommended
+                  - link "Download to read ad-free" [ref=e420] [cursor=pointer]:
+                    - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=748078853
+                - generic [ref=e425]:
+                  - link "Motorcycle Deed of Sale Template" [ref=e426] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/397960206/Open-Deed-of-Sale-of-a-Motor-Vehicle
+                  - img [ref=e430]:
+                    - generic [ref=e432]: PDF
+                  - generic [ref=e435]:
+                    - generic [ref=e436]: From Scribd · 1 page · 779K views
+                    - generic [ref=e437]: Motorcycle Deed of Sale Template
+                  - generic [ref=e438]: 80% (721)
+              - generic [ref=e448]:
+                - generic [ref=e449]:
+                  - generic [ref=e450]: Recommended
+                  - link "Download to read ad-free" [ref=e451] [cursor=pointer]:
+                    - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=748078853
+                - generic [ref=e456]:
+                  - link "CorelDRAW X7 Serial Numbers & Codes" [ref=e457] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/528017616/Corel-Draw-X7-Serial-Number-Activation-Code-Cracksmania-net
+                  - img [ref=e461]:
+                    - generic [ref=e463]: PDF
+                  - generic [ref=e466]:
+                    - generic [ref=e467]: From Scribd · 1 page · 426K views
+                    - generic [ref=e468]: CorelDRAW X7 Serial Numbers & Codes
+                  - generic [ref=e469]: 59% (44)
+              - generic [ref=e479]:
+                - generic [ref=e480]:
+                  - generic [ref=e481]: Recommended
+                  - link "Download to read ad-free" [ref=e482] [cursor=pointer]:
+                    - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=748078853
+                - generic [ref=e487]:
+                  - 'link "Meri Garam Family: Urdu Adult Stories" [ref=e488] [cursor=pointer]':
+                    - /url: https://www.scribd.com/document/670319686/میری-گرم-فیملی
+                  - img [ref=e492]:
+                    - generic [ref=e494]: PDF
+                  - generic [ref=e497]:
+                    - generic [ref=e498]: From Scribd · 133 pages · 770K views
+                    - generic [ref=e499]: "Meri Garam Family: Urdu Adult Stories"
+                  - generic [ref=e500]: 80% (55)
+              - generic [ref=e510]:
+                - generic [ref=e511]:
+                  - generic [ref=e512]: Recommended
+                  - link "Download to read ad-free" [ref=e513] [cursor=pointer]:
+                    - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=748078853
+                - generic [ref=e518]:
+                  - 'link "General Biology 1: Quarter 1 - Module 1: Title: Cell Theory" [ref=e519] [cursor=pointer]':
+                    - /url: https://www.scribd.com/document/482012009/ADMModule-Grade12-Quarter1STEM-BIO12-Ia-c-1
+                  - img [ref=e523]:
+                    - generic [ref=e525]: PDF
+                  - generic [ref=e528]:
+                    - generic [ref=e529]: From Scribd · 26 pages · 126K views
+                    - generic [ref=e530]: "General Biology 1: Quarter 1 - Module 1: Title: Cell Theory"
+                  - generic [ref=e531]: 97% (35)
+              - generic [ref=e541]:
+                - generic [ref=e542]:
+                  - generic [ref=e543]: Recommended
+                  - link "Download to read ad-free" [ref=e544] [cursor=pointer]:
+                    - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=748078853
+                - generic [ref=e549]:
+                  - link "Civil Service Exam Reviewer 2026" [ref=e550] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/932273954/Civil-Service-Exam-Reviewer-for-2026
+                  - img [ref=e554]:
+                    - generic [ref=e556]: PDF
+                  - generic [ref=e559]:
+                    - generic [ref=e560]: From Scribd · 162 pages · 98K views
+                    - generic [ref=e561]: Civil Service Exam Reviewer 2026
+                  - generic [ref=e562]: 97% (31)
+              - generic [ref=e572]:
+                - generic [ref=e573]:
+                  - generic [ref=e574]: Recommended
+                  - link "Download to read ad-free" [ref=e575] [cursor=pointer]:
+                    - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=748078853
+                - generic [ref=e580]:
+                  - link "User Guide" [ref=e581] [cursor=pointer]:
+                    - /url: https://www.scribd.com/doc/197614157/User-Guide
+                  - img [ref=e585]:
+                    - generic [ref=e587]: PDF
+                  - generic [ref=e590]:
+                    - generic [ref=e591]: From Scribd · 448 pages · 33K views
+                    - generic [ref=e592]: User Guide
+                  - generic [ref=e593]: 100% (9)
+              - generic [ref=e603]:
+                - generic [ref=e604]:
+                  - generic [ref=e605]: Recommended
+                  - link "Download to read ad-free" [ref=e606] [cursor=pointer]:
+                    - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=748078853
+                - generic [ref=e611]:
+                  - link "Sterling Espionage Case Appeal Decision" [ref=e612] [cursor=pointer]:
+                    - /url: https://www.scribd.com/doc/158751981/CIA泄密
+                  - img [ref=e616]:
+                    - generic [ref=e618]: PDF
+                  - generic [ref=e621]:
+                    - generic [ref=e622]: From Scribd · 118 pages · 61K views
+                    - generic [ref=e623]: Sterling Espionage Case Appeal Decision
+                  - generic [ref=e624]: 83% (12)
+              - generic [ref=e634]:
+                - generic [ref=e635]:
+                  - generic [ref=e636]: Recommended
+                  - link "Download to read ad-free" [ref=e637] [cursor=pointer]:
+                    - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=748078853
+                - generic [ref=e642]:
+                  - link "Advanced Vocabulary Word List" [ref=e643] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/140920727/1500-Vocabulary-Words
+                  - img [ref=e647]:
+                    - generic [ref=e649]: PDF
+                  - generic [ref=e652]:
+                    - generic [ref=e653]: From Scribd · 27 pages · 442K views
+                    - generic [ref=e654]: Advanced Vocabulary Word List
+                  - generic [ref=e655]: 78% (169)
+              - generic [ref=e665]:
+                - generic [ref=e666]:
+                  - generic [ref=e667]: Recommended
+                  - link "Download to read ad-free" [ref=e668] [cursor=pointer]:
+                    - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=748078853
+                - generic [ref=e673]:
+                  - link "Annual Reports on Chemistry 1962" [ref=e674] [cursor=pointer]:
+                    - /url: https://www.scribd.com/doc/137046478/Chemistry-Annual-Reports-Vol-59-1962
+                  - img [ref=e678]:
+                    - generic [ref=e680]: PDF
+                  - generic [ref=e683]:
+                    - generic [ref=e684]: From Scribd · 576 pages · 40K views
+                    - generic [ref=e685]: Annual Reports on Chemistry 1962
+                  - generic [ref=e686]: 94% (17)
+              - generic [ref=e696]:
+                - generic [ref=e697]:
+                  - generic [ref=e698]: Recommended
+                  - link "Download to read ad-free" [ref=e699] [cursor=pointer]:
+                    - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=748078853
+                - generic [ref=e704]:
+                  - link "Mobile Network Prefixes in the Philippines" [ref=e705] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/699163934/List-of-Mobile-Network-Prefixes-in-the-Philippines
+                  - img [ref=e709]:
+                    - generic [ref=e711]: PDF
+                  - generic [ref=e714]:
+                    - generic [ref=e715]: From Scribd · 4 pages · 107K views
+                    - generic [ref=e716]: Mobile Network Prefixes in the Philippines
+                  - generic [ref=e717]: 75% (4)
+              - generic [ref=e727]:
+                - generic [ref=e728]:
+                  - generic [ref=e729]: Recommended
+                  - link "Download to read ad-free" [ref=e730] [cursor=pointer]:
+                    - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=748078853
+                - generic [ref=e735]:
+                  - link "Sinhala Wal Katha Collection 2025" [ref=e736] [cursor=pointer]:
+                    - /url: https://www.scribd.com/doc/293985151/Dilhani-2
+                  - img [ref=e740]:
+                    - generic [ref=e742]: PDF
+                  - generic [ref=e745]:
+                    - generic [ref=e746]: From Scribd · 10 pages · 172K views
+                    - generic [ref=e747]: Sinhala Wal Katha Collection 2025
+                  - generic [ref=e748]: 78% (9)
+              - generic [ref=e758]:
+                - generic [ref=e759]:
+                  - generic [ref=e760]: Recommended
+                  - link "Download to read ad-free" [ref=e761] [cursor=pointer]:
+                    - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=748078853
+                - generic [ref=e766]:
+                  - link "Microsoft Office 2007 Activation Keys" [ref=e767] [cursor=pointer]:
+                    - /url: https://www.scribd.com/doc/78768208/Microsoft-Office-2007-Activation-Keys
+                  - img [ref=e771]:
+                    - generic [ref=e773]: PDF
+                  - generic [ref=e776]:
+                    - generic [ref=e777]: From Scribd · 2 pages · 608K views
+                    - generic [ref=e778]: Microsoft Office 2007 Activation Keys
+                  - generic [ref=e779]: 86% (37)
+              - generic [ref=e789]:
+                - generic [ref=e790]:
+                  - generic [ref=e791]: Recommended
+                  - link "Download to read ad-free" [ref=e792] [cursor=pointer]:
+                    - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=748078853
+                - generic [ref=e797]:
+                  - link "Kalyan Mumbai Final Ank Records" [ref=e798] [cursor=pointer]:
+                    - /url: https://www.scribd.com/doc/218559842/212576789-Satta-Matka-Result-Chart-With-Final-Figure-Ank-and-Pana-From-01-07-2012-to-15-04-2014-Kalyan-Day-Mumbai-Main-Night-Bazar
+                  - img [ref=e802]:
+                    - generic [ref=e804]: PDF
+                  - generic [ref=e807]:
+                    - generic [ref=e808]: From Scribd · 12 pages · 226K views
+                    - generic [ref=e809]: Kalyan Mumbai Final Ank Records
+                  - generic [ref=e810]: 60% (10)
+              - generic [ref=e820]:
+                - generic [ref=e821]:
+                  - generic [ref=e822]: Recommended
+                  - link "Download to read ad-free" [ref=e823] [cursor=pointer]:
+                    - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=748078853
+                - generic [ref=e828]:
+                  - link "Top 50 Engineering Colleges in Hyderabad" [ref=e829] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/865950884/TOP-50-COLLEGES-BY-SRISHANTH
+                  - img [ref=e833]:
+                    - generic [ref=e835]: PDF
+                  - generic [ref=e838]:
+                    - generic [ref=e839]: From Scribd · 2 pages · 50K views
+                    - generic [ref=e840]: Top 50 Engineering Colleges in Hyderabad
+                  - generic [ref=e841]: 80% (10)
+              - generic [ref=e851]:
+                - generic [ref=e852]:
+                  - generic [ref=e853]: Recommended
+                  - link "Download to read ad-free" [ref=e854] [cursor=pointer]:
+                    - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=748078853
+                - generic [ref=e859]:
+                  - link "Cutting and Fabric Management Formats" [ref=e860] [cursor=pointer]:
+                    - /url: https://www.scribd.com/doc/283576226/All-Format
+                  - img [ref=e864]:
+                    - generic [ref=e866]: PDF
+                  - generic [ref=e869]:
+                    - generic [ref=e870]: From Scribd · 1 page · 221K views
+                    - generic [ref=e871]: Cutting and Fabric Management Formats
+                  - generic [ref=e872]: 85% (47)
+              - generic [ref=e882]:
+                - generic [ref=e883]:
+                  - generic [ref=e884]: Recommended
+                  - link "Download to read ad-free" [ref=e885] [cursor=pointer]:
+                    - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=748078853
+                - generic [ref=e890]:
+                  - 'link "Scribd: Digital Publishing Architecture" [ref=e891] [cursor=pointer]':
+                    - /url: https://www.scribd.com/document/110241522/Scribd-Architecture-Overview
+                  - img [ref=e895]:
+                    - generic [ref=e897]: PDF
+                  - generic [ref=e900]:
+                    - generic [ref=e901]: From Scribd · 19 pages · 1.8K views
+                    - generic [ref=e902]: "Scribd: Digital Publishing Architecture"
+                  - generic [ref=e903]: 75% (8)
+              - generic [ref=e913]:
+                - generic [ref=e914]:
+                  - generic [ref=e915]: Recommended
+                  - link "Download to read ad-free" [ref=e916] [cursor=pointer]:
+                    - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=748078853
+                - generic [ref=e921]:
+                  - link "RD Sharma Class 11 Maths PDF Guide" [ref=e922] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/674959344/Rd-Sharma-Maths-Class-11-Volume-1-2023-2024
+                  - img [ref=e926]:
+                    - generic [ref=e928]: PDF
+                  - generic [ref=e931]:
+                    - generic [ref=e932]: From Scribd · 728 pages · 260K views
+                    - generic [ref=e933]: RD Sharma Class 11 Maths PDF Guide
+                  - generic [ref=e934]: 85% (111)
+              - generic [ref=e944]:
+                - generic [ref=e945]:
+                  - generic [ref=e946]: Recommended
+                  - link "Download to read ad-free" [ref=e947] [cursor=pointer]:
+                    - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=748078853
+                - generic [ref=e952]:
+                  - link "Apply for Smart KPKB Canteen Card" [ref=e953] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/963207606/Canteen-Card-Steps-Short
+                  - img [ref=e957]:
+                    - generic [ref=e959]: PDF
+                  - generic [ref=e962]:
+                    - generic [ref=e963]: From Scribd · 1 page · 164K views
+                    - generic [ref=e964]: Apply for Smart KPKB Canteen Card
+                  - generic [ref=e965]: 82% (17)
+              - generic [ref=e975]:
+                - generic [ref=e976]:
+                  - generic [ref=e977]: Recommended
+                  - link "Download to read ad-free" [ref=e978] [cursor=pointer]:
+                    - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=748078853
+                - generic [ref=e983]:
+                  - link "Class 12 Maths Formula Sheet" [ref=e984] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/489262829/class-12-mathematics-all-formulas
+                  - img [ref=e988]:
+                    - generic [ref=e990]: PDF
+                  - generic [ref=e993]:
+                    - generic [ref=e994]: From Scribd · 9 pages · 612K views
+                    - generic [ref=e995]: Class 12 Maths Formula Sheet
+                  - generic [ref=e996]: 88% (233)
+        - generic [ref=e1005]:
+          - generic [ref=e1006]:
+            - heading "Share this document" [level=2] [ref=e1007]
+            - list [ref=e1008]:
+              - listitem [ref=e1009]:
+                - link "Share on Facebook, opens a new window" [ref=e1010] [cursor=pointer]:
+                  - /url: "#"
+              - listitem [ref=e1018]:
+                - link "Share on LinkedIn, opens a new window" [ref=e1019] [cursor=pointer]:
+                  - /url: "#"
+              - listitem [ref=e1027]:
+                - link "Share with Email, opens mail client" [ref=e1028] [cursor=pointer]:
+                  - /url: "mailto:?subject=Read Jlpt n2 Listening Scipt 12 2023 on Scribd&body=I’m reading Jlpt n2 Listening Scipt 12 2023 on Scribd: https%3A%2F%2Fwww.scribd.com%2Fdocument%2F748078853%2FJlpt-n2-Listening-Scipt-12-2023"
+              - listitem [ref=e1036]:
+                - button "Copy link" [ref=e1037] [cursor=pointer]
+          - link "Millions of documents at your fingertips, ad-free Subscribe with a free trial" [ref=e1046] [cursor=pointer]:
+            - /url: https://www.scribd.com/oauth/signup?doc_id=748078853
+      - generic [ref=e1052]:
+        - heading "You might also like" [level=2] [ref=e1053]
+        - list [ref=e1054]:
+          - listitem [ref=e1055]:
+            - generic [ref=e1057]:
+              - link "EaseUS Data Recovery License Codes" [ref=e1058] [cursor=pointer]:
+                - /url: https://www.scribd.com/document/866410084/earseus-key
+              - img [ref=e1061]:
+                - generic [ref=e1063]: PDF
+              - generic [ref=e1066]:
+                - generic [ref=e1067]: 55% (20)
+                - generic [ref=e1074]: EaseUS Data Recovery License Codes
+                - generic [ref=e1076]: 4 pages
+          - listitem [ref=e1077]:
+            - generic [ref=e1079]:
+              - link "Ledak 388 Login and References" [ref=e1080] [cursor=pointer]:
+                - /url: https://www.scribd.com/document/361635911/DAFTAR-PUSTAKA
+              - img [ref=e1083]:
+                - generic [ref=e1085]: PDF
+              - generic [ref=e1088]:
+                - generic [ref=e1089]: 44% (9)
+                - generic [ref=e1096]: Ledak 388 Login and References
+                - generic [ref=e1098]: 2 pages
+          - listitem [ref=e1099]:
+            - generic [ref=e1101]:
+              - 'link "XXXX XXXXXXXX: X X X X X XX" [ref=e1102] [cursor=pointer]':
+                - /url: https://www.scribd.com/document/489625660/toyairplane-1
+              - img [ref=e1105]:
+                - generic [ref=e1107]: PDF
+              - generic [ref=e1110]:
+                - generic [ref=e1111]: 71% (14)
+                - generic [ref=e1118]: "XXXX XXXXXXXX: X X X X X XX"
+                - generic [ref=e1120]: 2 pages
+          - listitem [ref=e1121]:
+            - generic [ref=e1123]:
+              - link "Owner Information for Phone Numbers" [ref=e1124] [cursor=pointer]:
+                - /url: https://www.scribd.com/document/466350283/all-numbers
+              - img [ref=e1127]:
+                - generic [ref=e1129]: PDF
+              - generic [ref=e1132]:
+                - generic [ref=e1133]: 61% (41)
+                - generic [ref=e1140]: Owner Information for Phone Numbers
+                - generic [ref=e1142]: 59 pages
+          - listitem [ref=e1143]:
+            - generic [ref=e1145]:
+              - link "GTA Vice City Cheat Codes Guide" [ref=e1146] [cursor=pointer]:
+                - /url: https://www.scribd.com/doc/28703830/Cheat-Codes-of-Gta-Vice-city-by-Indrajeet-143
+              - img [ref=e1149]:
+                - generic [ref=e1151]: PDF
+              - generic [ref=e1154]:
+                - generic [ref=e1155]: 73% (74)
+                - generic [ref=e1162]: GTA Vice City Cheat Codes Guide
+                - generic [ref=e1164]: 9 pages
+          - listitem [ref=e1165]:
+            - generic [ref=e1167]:
+              - link "Motorcycle Deed of Sale Template" [ref=e1168] [cursor=pointer]:
+                - /url: https://www.scribd.com/document/397960206/Open-Deed-of-Sale-of-a-Motor-Vehicle
+              - img [ref=e1171]:
+                - generic [ref=e1173]: PDF
+              - generic [ref=e1176]:
+                - generic [ref=e1177]: 80% (721)
+                - generic [ref=e1184]: Motorcycle Deed of Sale Template
+                - generic [ref=e1186]: 1 page
+          - listitem [ref=e1187]:
+            - generic [ref=e1189]:
+              - link "CorelDRAW X7 Serial Numbers & Codes" [ref=e1190] [cursor=pointer]:
+                - /url: https://www.scribd.com/document/528017616/Corel-Draw-X7-Serial-Number-Activation-Code-Cracksmania-net
+              - img [ref=e1193]:
+                - generic [ref=e1195]: PDF
+              - generic [ref=e1198]:
+                - generic [ref=e1199]: 59% (44)
+                - generic [ref=e1206]: CorelDRAW X7 Serial Numbers & Codes
+                - generic [ref=e1208]: 1 page
+          - listitem [ref=e1209]:
+            - generic [ref=e1211]:
+              - 'link "Meri Garam Family: Urdu Adult Stories" [ref=e1212] [cursor=pointer]':
+                - /url: https://www.scribd.com/document/670319686/میری-گرم-فیملی
+              - img [ref=e1215]:
+                - generic [ref=e1217]: PDF
+              - generic [ref=e1220]:
+                - generic [ref=e1221]: 80% (55)
+                - generic [ref=e1228]: "Meri Garam Family: Urdu Adult Stories"
+                - generic [ref=e1230]: 133 pages
+          - listitem [ref=e1231]:
+            - generic [ref=e1233]:
+              - 'link "General Biology 1: Quarter 1 - Module 1: Title: Cell Theory" [ref=e1234] [cursor=pointer]':
+                - /url: https://www.scribd.com/document/482012009/ADMModule-Grade12-Quarter1STEM-BIO12-Ia-c-1
+              - img [ref=e1237]:
+                - generic [ref=e1239]: PDF
+              - generic [ref=e1242]:
+                - generic [ref=e1243]: 97% (35)
+                - generic [ref=e1250]: "General Biology 1: Quarter 1 - Module 1: Title: Cell Theory"
+                - generic [ref=e1252]: 26 pages
+          - listitem [ref=e1253]:
+            - generic [ref=e1255]:
+              - link "Civil Service Exam Reviewer 2026" [ref=e1256] [cursor=pointer]:
+                - /url: https://www.scribd.com/document/932273954/Civil-Service-Exam-Reviewer-for-2026
+              - img [ref=e1259]:
+                - generic [ref=e1261]: PDF
+              - generic [ref=e1264]:
+                - generic [ref=e1265]: 97% (31)
+                - generic [ref=e1272]: Civil Service Exam Reviewer 2026
+                - generic [ref=e1274]: 162 pages
+          - listitem [ref=e1275]:
+            - generic [ref=e1277]:
+              - link "User Guide" [ref=e1278] [cursor=pointer]:
+                - /url: https://www.scribd.com/doc/197614157/User-Guide
+              - img [ref=e1281]:
+                - generic [ref=e1283]: PDF
+              - generic [ref=e1286]:
+                - generic [ref=e1287]: 100% (9)
+                - generic [ref=e1294]: User Guide
+                - generic [ref=e1296]: 448 pages
+          - listitem [ref=e1297]:
+            - generic [ref=e1299]:
+              - link "Sterling Espionage Case Appeal Decision" [ref=e1300] [cursor=pointer]:
+                - /url: https://www.scribd.com/doc/158751981/CIA泄密
+              - img [ref=e1303]:
+                - generic [ref=e1305]: PDF
+              - generic [ref=e1308]:
+                - generic [ref=e1309]: 83% (12)
+                - generic [ref=e1316]: Sterling Espionage Case Appeal Decision
+                - generic [ref=e1318]: 118 pages
+          - listitem [ref=e1319]:
+            - generic [ref=e1321]:
+              - link "Advanced Vocabulary Word List" [ref=e1322] [cursor=pointer]:
+                - /url: https://www.scribd.com/document/140920727/1500-Vocabulary-Words
+              - img [ref=e1325]:
+                - generic [ref=e1327]: PDF
+              - generic [ref=e1330]:
+                - generic [ref=e1331]: 78% (169)
+                - generic [ref=e1338]: Advanced Vocabulary Word List
+                - generic [ref=e1340]: 27 pages
+          - listitem [ref=e1341]:
+            - generic [ref=e1343]:
+              - link "Annual Reports on Chemistry 1962" [ref=e1344] [cursor=pointer]:
+                - /url: https://www.scribd.com/doc/137046478/Chemistry-Annual-Reports-Vol-59-1962
+              - img [ref=e1347]:
+                - generic [ref=e1349]: PDF
+              - generic [ref=e1352]:
+                - generic [ref=e1353]: 94% (17)
+                - generic [ref=e1360]: Annual Reports on Chemistry 1962
+                - generic [ref=e1362]: 576 pages
+          - listitem [ref=e1363]:
+            - generic [ref=e1365]:
+              - link "Mobile Network Prefixes in the Philippines" [ref=e1366] [cursor=pointer]:
+                - /url: https://www.scribd.com/document/699163934/List-of-Mobile-Network-Prefixes-in-the-Philippines
+              - img [ref=e1369]:
+                - generic [ref=e1371]: PDF
+              - generic [ref=e1374]:
+                - generic [ref=e1375]: 75% (4)
+                - generic [ref=e1382]: Mobile Network Prefixes in the Philippines
+                - generic [ref=e1384]: 4 pages
+          - listitem [ref=e1385]:
+            - generic [ref=e1387]:
+              - link "Sinhala Wal Katha Collection 2025" [ref=e1388] [cursor=pointer]:
+                - /url: https://www.scribd.com/doc/293985151/Dilhani-2
+              - img [ref=e1391]:
+                - generic [ref=e1393]: PDF
+              - generic [ref=e1396]:
+                - generic [ref=e1397]: 78% (9)
+                - generic [ref=e1404]: Sinhala Wal Katha Collection 2025
+                - generic [ref=e1406]: 10 pages
+          - listitem [ref=e1407]:
+            - generic [ref=e1409]:
+              - link "Microsoft Office 2007 Activation Keys" [ref=e1410] [cursor=pointer]:
+                - /url: https://www.scribd.com/doc/78768208/Microsoft-Office-2007-Activation-Keys
+              - img [ref=e1413]:
+                - generic [ref=e1415]: PDF
+              - generic [ref=e1418]:
+                - generic [ref=e1419]: 86% (37)
+                - generic [ref=e1426]: Microsoft Office 2007 Activation Keys
+                - generic [ref=e1428]: 2 pages
+          - listitem [ref=e1429]:
+            - generic [ref=e1431]:
+              - link "Kalyan Mumbai Final Ank Records" [ref=e1432] [cursor=pointer]:
+                - /url: https://www.scribd.com/doc/218559842/212576789-Satta-Matka-Result-Chart-With-Final-Figure-Ank-and-Pana-From-01-07-2012-to-15-04-2014-Kalyan-Day-Mumbai-Main-Night-Bazar
+              - img [ref=e1435]:
+                - generic [ref=e1437]: PDF
+              - generic [ref=e1440]:
+                - generic [ref=e1441]: 60% (10)
+                - generic [ref=e1448]: Kalyan Mumbai Final Ank Records
+                - generic [ref=e1450]: 12 pages
+          - listitem [ref=e1451]:
+            - generic [ref=e1453]:
+              - link "Top 50 Engineering Colleges in Hyderabad" [ref=e1454] [cursor=pointer]:
+                - /url: https://www.scribd.com/document/865950884/TOP-50-COLLEGES-BY-SRISHANTH
+              - img [ref=e1457]:
+                - generic [ref=e1459]: PDF
+              - generic [ref=e1462]:
+                - generic [ref=e1463]: 80% (10)
+                - generic [ref=e1470]: Top 50 Engineering Colleges in Hyderabad
+                - generic [ref=e1472]: 2 pages
+          - listitem [ref=e1473]:
+            - generic [ref=e1475]:
+              - link "Cutting and Fabric Management Formats" [ref=e1476] [cursor=pointer]:
+                - /url: https://www.scribd.com/doc/283576226/All-Format
+              - img [ref=e1479]:
+                - generic [ref=e1481]: PDF
+              - generic [ref=e1484]:
+                - generic [ref=e1485]: 85% (47)
+                - generic [ref=e1492]: Cutting and Fabric Management Formats
+                - generic [ref=e1494]: 1 page
+          - listitem [ref=e1495]:
+            - generic [ref=e1497]:
+              - 'link "Scribd: Digital Publishing Architecture" [ref=e1498] [cursor=pointer]':
+                - /url: https://www.scribd.com/document/110241522/Scribd-Architecture-Overview
+              - img [ref=e1501]:
+                - generic [ref=e1503]: PDF
+              - generic [ref=e1506]:
+                - generic [ref=e1507]: 75% (8)
+                - generic [ref=e1514]: "Scribd: Digital Publishing Architecture"
+                - generic [ref=e1516]: 19 pages
+          - listitem [ref=e1517]:
+            - generic [ref=e1519]:
+              - link "RD Sharma Class 11 Maths PDF Guide" [ref=e1520] [cursor=pointer]:
+                - /url: https://www.scribd.com/document/674959344/Rd-Sharma-Maths-Class-11-Volume-1-2023-2024
+              - img [ref=e1523]:
+                - generic [ref=e1525]: PDF
+              - generic [ref=e1528]:
+                - generic [ref=e1529]: 85% (111)
+                - generic [ref=e1536]: RD Sharma Class 11 Maths PDF Guide
+                - generic [ref=e1538]: 728 pages
+          - listitem [ref=e1539]:
+            - generic [ref=e1541]:
+              - link "Apply for Smart KPKB Canteen Card" [ref=e1542] [cursor=pointer]:
+                - /url: https://www.scribd.com/document/963207606/Canteen-Card-Steps-Short
+              - img [ref=e1545]:
+                - generic [ref=e1547]: PDF
+              - generic [ref=e1550]:
+                - generic [ref=e1551]: 82% (17)
+                - generic [ref=e1558]: Apply for Smart KPKB Canteen Card
+                - generic [ref=e1560]: 1 page
+          - listitem [ref=e1561]:
+            - generic [ref=e1563]:
+              - link "Class 12 Maths Formula Sheet" [ref=e1564] [cursor=pointer]:
+                - /url: https://www.scribd.com/document/489262829/class-12-mathematics-all-formulas
+              - img [ref=e1567]:
+                - generic [ref=e1569]: PDF
+              - generic [ref=e1572]:
+                - generic [ref=e1573]: 88% (233)
+                - generic [ref=e1580]: Class 12 Maths Formula Sheet
+                - generic [ref=e1582]: 9 pages
+          - listitem [ref=e1583]:
+            - generic [ref=e1585]:
+              - link "Uveit Foster" [ref=e1586] [cursor=pointer]:
+                - /url: https://www.scribd.com/document/40918080/Uveit-Foster
+              - img [ref=e1589]:
+                - generic [ref=e1591]: PDF
+              - generic [ref=e1594]:
+                - generic [ref=e1595]: 71% (17)
+                - generic [ref=e1602]: Uveit Foster
+                - generic [ref=e1604]: 954 pages
+          - listitem [ref=e1605]:
+            - generic [ref=e1607]:
+              - link "RD Sharma Class 9 Maths PDF Download" [ref=e1608] [cursor=pointer]:
+                - /url: https://www.scribd.com/document/720345123/R-D-Sharma-Class-9th-Book-PDF-unlocked-1-1
+              - img [ref=e1611]:
+                - generic [ref=e1613]: PDF
+              - generic [ref=e1616]:
+                - generic [ref=e1617]: 78% (110)
+                - generic [ref=e1624]: RD Sharma Class 9 Maths PDF Download
+                - generic [ref=e1626]: 464 pages
+          - listitem [ref=e1627]:
+            - generic [ref=e1629]:
+              - 'link "Class 11 Chemistry: Basic Concepts" [ref=e1630] [cursor=pointer]':
+                - /url: https://www.scribd.com/document/668888054/Basic-concepts-of-chemistry-notes-Class-11-JEE
+              - img [ref=e1633]:
+                - generic [ref=e1635]: PDF
+              - generic [ref=e1638]:
+                - generic [ref=e1639]: 88% (144)
+                - generic [ref=e1646]: "Class 11 Chemistry: Basic Concepts"
+                - generic [ref=e1648]: 18 pages
+          - listitem [ref=e1649]:
+            - generic [ref=e1651]:
+              - link "Notable Filipino Scientists and Inventions" [ref=e1652] [cursor=pointer]:
+                - /url: https://www.scribd.com/document/609000860/Filipino-Scientists-and-their-Contributions
+              - img [ref=e1655]:
+                - generic [ref=e1657]: PDF
+              - generic [ref=e1660]:
+                - generic [ref=e1661]: 91% (11)
+                - generic [ref=e1668]: Notable Filipino Scientists and Inventions
+                - generic [ref=e1670]: 3 pages
+          - listitem [ref=e1671]:
+            - generic [ref=e1673]:
+              - link "50 Class 10 Electricity Numericals with Solutions" [ref=e1674] [cursor=pointer]:
+                - /url: https://www.scribd.com/document/829765844/50-Numerical-Questions-on-Electricity-Class-10
+              - img [ref=e1677]:
+                - generic [ref=e1679]: PDF
+              - generic [ref=e1682]:
+                - generic [ref=e1683]: 87% (123)
+                - generic [ref=e1690]: 50 Class 10 Electricity Numericals with Solutions
+                - generic [ref=e1692]: 49 pages
+          - listitem [ref=e1693]:
+            - generic [ref=e1695]:
+              - 'link "Class 11 Physics: Units & Measurements Notes" [ref=e1696] [cursor=pointer]':
+                - /url: https://www.scribd.com/document/356722189/Physics-Notes-Class-11-CHAPTER-2-UNITS-AND-MEASUREMENTS-pdf
+              - img [ref=e1699]:
+                - generic [ref=e1701]: PDF
+              - generic [ref=e1704]:
+                - generic [ref=e1705]: 98% (44)
+                - generic [ref=e1712]: "Class 11 Physics: Units & Measurements Notes"
+                - generic [ref=e1714]: 7 pages
+    - contentinfo [ref=e1715]:
+      - heading "Footer menu" [level=2] [ref=e1716]
+      - generic [ref=e1717]:
+        - link "Back to top" [ref=e1719] [cursor=pointer]:
+          - /url: "#global_header"
+        - generic [ref=e1720]:
+          - generic [ref=e1722]:
+            - heading "About" [level=2] [ref=e1723]
+            - list [ref=e1724]:
+              - listitem [ref=e1725]:
+                - link "About Scribd, Inc." [ref=e1726] [cursor=pointer]:
+                  - /url: https://www.scribdinc.com/about
+              - listitem [ref=e1729]:
+                - link "Slideshare" [ref=e1730] [cursor=pointer]:
+                  - /url: https://www.slideshare.net/
+              - listitem [ref=e1733]:
+                - link "Join our team!" [ref=e1734] [cursor=pointer]:
+                  - /url: https://www.scribdinc.com/careers
+              - listitem [ref=e1737]:
+                - link "Contact us" [ref=e1738] [cursor=pointer]:
+                  - /url: https://www.scribdinc.com/contact
+          - generic [ref=e1741]:
+            - heading "Support" [level=2] [ref=e1742]
+            - list [ref=e1743]:
+              - listitem [ref=e1744]:
+                - link "Help / FAQ" [ref=e1745] [cursor=pointer]:
+                  - /url: http://support.scribd.com/hc/en-us
+              - listitem [ref=e1748]:
+                - link "Accessibility" [ref=e1749] [cursor=pointer]:
+                  - /url: https://support.scribd.com/hc/en-us/articles/210129586-Accessibility-Notice
+              - listitem [ref=e1752]:
+                - link "Purchase help" [ref=e1753] [cursor=pointer]:
+                  - /url: https://support.scribd.com/hc/en-us/sections/202246306
+              - listitem [ref=e1756]:
+                - link "AdChoices" [ref=e1757] [cursor=pointer]:
+                  - /url: https://support.scribd.com/hc/en-us/articles/210129366
+          - generic [ref=e1760]:
+            - heading "Legal" [level=2] [ref=e1761]
+            - list [ref=e1762]:
+              - listitem [ref=e1763]:
+                - link "Terms" [ref=e1764] [cursor=pointer]:
+                  - /url: https://support.scribd.com/hc/en-us/articles/210129326-General-Terms-of-Use
+              - listitem [ref=e1767]:
+                - link "Privacy" [ref=e1768] [cursor=pointer]:
+                  - /url: https://www.scribd.com/privacy
+              - listitem [ref=e1771]:
+                - link "Copyright" [ref=e1772] [cursor=pointer]:
+                  - /url: https://support.scribd.com/hc/en-us/sections/202246086
+              - listitem [ref=e1775]:
+                - button "Your Privacy Choices" [ref=e1776] [cursor=pointer]
+          - generic [ref=e1783]:
+            - heading "Social" [level=2] [ref=e1784]
+            - list [ref=e1785]:
+              - listitem [ref=e1786]:
+                - link "Scribd on Instagram" [ref=e1787] [cursor=pointer]:
+                  - /url: https://www.instagram.com/scribd/
+                  - generic [ref=e1789]:
+                    - generic [ref=e1790]: Instagram
+                    - text: Instagram
+              - listitem [ref=e1794]:
+                - link "Scribd on Facebook" [ref=e1795] [cursor=pointer]:
+                  - /url: https://www.facebook.com/Scribd/
+                  - generic [ref=e1797]:
+                    - generic [ref=e1798]: Facebook
+                    - text: Facebook
+              - listitem [ref=e1802]:
+                - link "Scribd on Pinterest" [ref=e1803] [cursor=pointer]:
+                  - /url: https://www.pinterest.com/scribd/
+                  - generic [ref=e1805]:
+                    - generic [ref=e1806]: Pinterest
+                    - text: Pinterest
+          - generic [ref=e1811]:
+            - heading "Get our free apps" [level=2] [ref=e1812]
+            - list [ref=e1813]:
+              - listitem [ref=e1814]:
+                - link "Scribd - Download on the App Store" [ref=e1815] [cursor=pointer]:
+                  - /url: https://apps.apple.com/us/app/6448807714?mt=8&pt=298534
+              - listitem [ref=e1817]:
+                - link "Scribd - Get it on Google Play" [ref=e1818] [cursor=pointer]:
+                  - /url: https://play.google.com/store/apps/details?id=com.scribd.app.reader0.docs
+        - generic [ref=e1823]:
+          - list [ref=e1825]:
+            - listitem [ref=e1826]:
+              - link "Documents" [ref=e1827] [cursor=pointer]:
+                - /url: /docs
+          - generic [ref=e1831]:
+            - generic [ref=e1832]:
+              - generic [ref=e1833]: "Language:"
+              - button [ref=e1835] [cursor=pointer]
+            - generic [ref=e1841]: Copyright © 2026 Scribd Inc.
+        - generic [ref=e1844]:
+          - text: We take content rights seriously.
+          - link "Learn more" [ref=e1845] [cursor=pointer]:
+            - /url: https://support.scribd.com/hc/en-us/articles/210129026-Frequently-Asked-Questions-about-Copyrights-and-the-DMCA
+          - text: in our FAQs or
+          - link "report infringement here" [ref=e1846] [cursor=pointer]:
+            - /url: https://support.scribd.com/hc/en-us/articles/210129146-REPORT-COPYRIGHT-INFRINGEMENTS-AND-ABUSE-HERE
+          - text: .

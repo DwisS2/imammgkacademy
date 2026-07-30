@@ -239,7 +239,7 @@ const navSections: NavSection[] = [
         description: "Pisahkan bank soal JLPT dari monitoring Kaigo.",
         items: [
           { href: "/admin/jlpt-exams", label: "Paket Ujian JLPT", icon: "package" },
-          { href: "/admin/jlpt", label: "Bank Soal JLPT", icon: "database" },
+          // { href: "/admin/jlpt", label: "Bank Soal JLPT", icon: "database" },
         ],
       },
       {

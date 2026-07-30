@@ -1,0 +1,698 @@
+- generic [ref=f13e5]:
+  - alert
+  - generic [ref=f13e6]:
+    - generic:
+      - alert
+      - generic [ref=f13e8]:
+        - button "Skip to main content" [ref=f13e9] [cursor=pointer]
+        - generic [ref=f13e14]:
+          - generic [ref=f13e15]:
+            - link [ref=f13e16] [cursor=pointer]:
+              - /url: /
+              - img "Scribd" [ref=f13e18]
+            - search [ref=f13e19]:
+              - generic [ref=f13e20]:
+                - generic [ref=f13e21]:
+                  - generic [ref=f13e22]:
+                    - generic [ref=f13e23]: Search
+                    - combobox "Search" [ref=f13e24]
+                  - button "Search" [ref=f13e25] [cursor=pointer]
+                - alert [ref=f13e32]
+          - generic [ref=f13e33]:
+            - button "Change Language, English" [ref=f13e37] [cursor=pointer]:
+              - generic [ref=f13e43]:
+                - generic [ref=f13e44]: en
+                - generic [ref=f13e45]: Change Language, English
+            - link "Upload" [ref=f13e51] [cursor=pointer]:
+              - /url: /upload-document
+            - button "Sign in" [ref=f13e62] [cursor=pointer]
+            - link "Download free for 30 days" [ref=f13e69] [cursor=pointer]:
+              - /url: https://www.scribd.com/oauth/signup?doc_id=782866752
+    - generic [ref=f13e74]:
+      - generic [ref=f13e75]:
+        - generic [ref=f13e77]:
+          - generic [ref=f13e78]:
+            - generic [ref=f13e79]:
+              - generic [ref=f13e84]: 0 ratings
+              - generic [ref=f13e85]: 0% found this document useful (0 votes)
+            - text: ·
+            - generic [ref=f13e86]: 787 views
+            - text: ·
+            - generic [ref=f13e87]: 33 pages
+          - heading [level=1] [ref=f13e88]:
+            - paragraph [ref=f13e89]: JLPT n1 2021 12
+          - button "Document Information" [ref=f13e91] [cursor=pointer]
+          - generic [ref=f13e95]:
+            - generic [ref=f13e96]:
+              - heading "Uploaded by" [level=2] [ref=f13e97]
+              - link "e2221236" [ref=f13e98] [cursor=pointer]:
+                - /url: https://www.scribd.com/user/798251243/e2221236
+            - button [ref=f13e101] [cursor=pointer]:
+              - paragraph [ref=f13e106]: AI-enhanced title
+          - list [ref=f13e109]:
+            - listitem [ref=f13e110]:
+              - button "Download" [ref=f13e111] [cursor=pointer]
+            - listitem [ref=f13e117]:
+              - button "Save jlpt-n1-2021-12 For Later" [ref=f13e118] [cursor=pointer]:
+                - generic [ref=f13e123]:
+                  - text: Save
+                  - generic [ref=f13e124]: Save jlpt-n1-2021-12 For Later
+            - listitem [ref=f13e125]:
+              - button "Share" [ref=f13e127] [cursor=pointer]
+            - listitem [ref=f13e133]:
+              - button "0% found this document useful, Mark this document as useful" [ref=f13e134] [cursor=pointer]:
+                - generic [ref=f13e139]:
+                  - text: 0%
+                  - generic [ref=f13e140]: 0% found this document useful, Mark this document as useful
+            - listitem [ref=f13e141]:
+              - button "0% found this document not useful, Mark this document as not useful" [ref=f13e142] [cursor=pointer]:
+                - generic [ref=f13e147]:
+                  - text: 0%
+                  - generic [ref=f13e148]: 0% found this document not useful, Mark this document as not useful
+            - listitem [ref=f13e149]:
+              - button "Print" [ref=f13e150] [cursor=pointer]
+            - listitem [ref=f13e156]:
+              - button "Embed" [ref=f13e157] [cursor=pointer]
+            - listitem [ref=f13e163]:
+              - button "Report" [ref=f13e164] [cursor=pointer]
+        - generic [ref=f13e172]:
+          - generic [ref=f13e173]:
+            - generic [ref=f13e176]:
+              - button "Download" [ref=f13e177] [cursor=pointer]
+              - button "More options" [ref=f13e183] [cursor=pointer]
+            - button "Save jlpt-n1-2021-12 For Later" [ref=f13e186] [cursor=pointer]
+            - button "Share" [ref=f13e192] [cursor=pointer]
+            - button "More options" [ref=f13e198] [cursor=pointer]
+          - button "Fullscreen" [ref=f13e205] [cursor=pointer]
+        - generic [ref=f13e210]:
+          - generic [ref=f13e211]:
+            - button [ref=f13e213] [cursor=pointer]
+            - separator [ref=f13e220]
+            - generic [ref=f13e221]:
+              - button [disabled] [ref=f13e222] [cursor=pointer]
+              - textbox "Jump to Page" [ref=f13e229]: "1"
+              - generic [ref=f13e230]:
+                - generic [ref=f13e231]: You are on page 1
+                - generic [ref=f13e232]: "33"
+              - button [ref=f13e233] [cursor=pointer]
+            - separator [ref=f13e240]
+            - generic [ref=f13e241]:
+              - button "Zoom out" [disabled] [ref=f13e242]
+              - button "Zoom in" [ref=f13e247] [cursor=pointer]
+          - main [ref=f13e252]:
+            - region "jlpt-n1-2021-12" [ref=f13e254]:
+              - generic [ref=f13e260]:
+                - button "ad" [ref=f13e261] [cursor=pointer]
+                - link "Download to read ad-free" [ref=f13e264] [cursor=pointer]:
+                  - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=782866752
+              - generic [ref=f13e272]:
+                - button "ad" [ref=f13e273] [cursor=pointer]
+                - link "Download to read ad-free" [ref=f13e276] [cursor=pointer]:
+                  - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=782866752
+              - generic [ref=f13e284]:
+                - button "ad" [ref=f13e285] [cursor=pointer]
+                - link "Download to read ad-free" [ref=f13e288] [cursor=pointer]:
+                  - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=782866752
+              - generic [ref=f13e296]:
+                - button "ad" [ref=f13e297] [cursor=pointer]
+                - link "Download to read ad-free" [ref=f13e300] [cursor=pointer]:
+                  - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=782866752
+              - generic [ref=f13e307]:
+                - button "ad" [ref=f13e308] [cursor=pointer]
+                - link "Download to read ad-free" [ref=f13e311] [cursor=pointer]:
+                  - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=782866752
+              - generic [ref=f13e318]:
+                - button "ad" [ref=f13e319] [cursor=pointer]
+                - link "Download to read ad-free" [ref=f13e322] [cursor=pointer]:
+                  - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=782866752
+              - generic [ref=f13e329]:
+                - button "ad" [ref=f13e330] [cursor=pointer]
+                - link "Download to read ad-free" [ref=f13e333] [cursor=pointer]:
+                  - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=782866752
+              - generic [ref=f13e340]:
+                - button "ad" [ref=f13e341] [cursor=pointer]
+                - link "Download to read ad-free" [ref=f13e344] [cursor=pointer]:
+                  - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=782866752
+              - generic [ref=f13e351]:
+                - button "ad" [ref=f13e352] [cursor=pointer]
+                - link "Download to read ad-free" [ref=f13e355] [cursor=pointer]:
+                  - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=782866752
+              - generic [ref=f13e362]:
+                - button "ad" [ref=f13e363] [cursor=pointer]
+                - link "Download to read ad-free" [ref=f13e366] [cursor=pointer]:
+                  - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=782866752
+              - generic [ref=f13e373]:
+                - button "ad" [ref=f13e374] [cursor=pointer]
+                - link "Download to read ad-free" [ref=f13e377] [cursor=pointer]:
+                  - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=782866752
+              - generic [ref=f13e384]:
+                - button "ad" [ref=f13e385] [cursor=pointer]
+                - link "Download to read ad-free" [ref=f13e388] [cursor=pointer]:
+                  - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=782866752
+              - generic [ref=f13e395]:
+                - button "ad" [ref=f13e396] [cursor=pointer]
+                - link "Download to read ad-free" [ref=f13e399] [cursor=pointer]:
+                  - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=782866752
+              - generic [ref=f13e406]:
+                - button "ad" [ref=f13e407] [cursor=pointer]
+                - link "Download to read ad-free" [ref=f13e410] [cursor=pointer]:
+                  - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=782866752
+              - generic [ref=f13e417]:
+                - button "ad" [ref=f13e418] [cursor=pointer]
+                - link "Download to read ad-free" [ref=f13e421] [cursor=pointer]:
+                  - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=782866752
+              - generic [ref=f13e428]:
+                - button "ad" [ref=f13e429] [cursor=pointer]
+                - link "Download to read ad-free" [ref=f13e432] [cursor=pointer]:
+                  - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=782866752
+              - generic [ref=f13e439]:
+                - button "ad" [ref=f13e440] [cursor=pointer]
+                - link "Download to read ad-free" [ref=f13e443] [cursor=pointer]:
+                  - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=782866752
+              - generic [ref=f13e450]:
+                - button "ad" [ref=f13e451] [cursor=pointer]
+                - link "Download to read ad-free" [ref=f13e454] [cursor=pointer]:
+                  - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=782866752
+              - generic [ref=f13e461]:
+                - button "ad" [ref=f13e462] [cursor=pointer]
+                - link "Download to read ad-free" [ref=f13e465] [cursor=pointer]:
+                  - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=782866752
+              - generic [ref=f13e472]:
+                - button "ad" [ref=f13e473] [cursor=pointer]
+                - link "Download to read ad-free" [ref=f13e476] [cursor=pointer]:
+                  - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=782866752
+              - generic [ref=f13e483]:
+                - button "ad" [ref=f13e484] [cursor=pointer]
+                - link "Download to read ad-free" [ref=f13e487] [cursor=pointer]:
+                  - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=782866752
+              - generic [ref=f13e494]:
+                - button "ad" [ref=f13e495] [cursor=pointer]
+                - link "Download to read ad-free" [ref=f13e498] [cursor=pointer]:
+                  - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=782866752
+              - generic [ref=f13e505]:
+                - button "ad" [ref=f13e506] [cursor=pointer]
+                - link "Download to read ad-free" [ref=f13e509] [cursor=pointer]:
+                  - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=782866752
+              - generic [ref=f13e516]:
+                - button "ad" [ref=f13e517] [cursor=pointer]
+                - link "Download to read ad-free" [ref=f13e520] [cursor=pointer]:
+                  - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=782866752
+              - generic [ref=f13e527]:
+                - button "ad" [ref=f13e528] [cursor=pointer]
+                - link "Download to read ad-free" [ref=f13e531] [cursor=pointer]:
+                  - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=782866752
+              - generic [ref=f13e538]:
+                - button "ad" [ref=f13e539] [cursor=pointer]
+                - link "Download to read ad-free" [ref=f13e542] [cursor=pointer]:
+                  - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=782866752
+              - generic [ref=f13e549]:
+                - button "ad" [ref=f13e550] [cursor=pointer]
+                - link "Download to read ad-free" [ref=f13e553] [cursor=pointer]:
+                  - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=782866752
+              - generic [ref=f13e560]:
+                - button "ad" [ref=f13e561] [cursor=pointer]
+                - link "Download to read ad-free" [ref=f13e564] [cursor=pointer]:
+                  - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=782866752
+              - generic [ref=f13e571]:
+                - button "ad" [ref=f13e572] [cursor=pointer]
+                - link "Download to read ad-free" [ref=f13e575] [cursor=pointer]:
+                  - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=782866752
+              - generic [ref=f13e582]:
+                - button "ad" [ref=f13e583] [cursor=pointer]
+                - link "Download to read ad-free" [ref=f13e586] [cursor=pointer]:
+                  - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=782866752
+              - generic [ref=f13e593]:
+                - button "ad" [ref=f13e594] [cursor=pointer]
+                - link "Download to read ad-free" [ref=f13e597] [cursor=pointer]:
+                  - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=782866752
+              - generic [ref=f13e604]:
+                - button "ad" [ref=f13e605] [cursor=pointer]
+                - link "Download to read ad-free" [ref=f13e608] [cursor=pointer]:
+                  - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=782866752
+        - generic [ref=f13e613]:
+          - generic [ref=f13e614]:
+            - heading "Share this document" [level=2] [ref=f13e615]
+            - list [ref=f13e616]:
+              - listitem [ref=f13e617]:
+                - link "Share on Facebook, opens a new window" [ref=f13e618] [cursor=pointer]:
+                  - /url: "#"
+              - listitem [ref=f13e626]:
+                - link "Share on LinkedIn, opens a new window" [ref=f13e627] [cursor=pointer]:
+                  - /url: "#"
+              - listitem [ref=f13e635]:
+                - link "Share with Email, opens mail client" [ref=f13e636] [cursor=pointer]:
+                  - /url: "mailto:?subject=Read jlpt-n1-2021-12 on Scribd&body=I’m reading jlpt-n1-2021-12 on Scribd: https%3A%2F%2Fwww.scribd.com%2Fdocument%2F782866752%2Fjlpt-n1-2021-12"
+              - listitem [ref=f13e644]:
+                - button "Copy link" [ref=f13e645] [cursor=pointer]
+          - link "Millions of documents at your fingertips, ad-free Subscribe with a free trial" [ref=f13e654] [cursor=pointer]:
+            - /url: https://www.scribd.com/oauth/signup?doc_id=782866752
+      - generic [ref=f13e657]:
+        - generic [ref=f13e660]:
+          - heading "You might also like" [level=2] [ref=f13e661]
+          - list [ref=f13e662]:
+            - listitem [ref=f13e663]:
+              - generic [ref=f13e665]:
+                - link "JLPT N5 Sample Questions and Answers" [ref=f13e666] [cursor=pointer]:
+                  - /url: https://www.scribd.com/doc/119860959/JLPT-N5-Question-paper
+                - img [ref=f13e669]:
+                  - generic [ref=f13e671]: PDF
+                - generic [ref=f13e674]:
+                  - generic [ref=f13e675]: 90% (142)
+                  - generic [ref=f13e682]: JLPT N5 Sample Questions and Answers
+                  - generic [ref=f13e684]: 22 pages
+            - listitem [ref=f13e685]:
+              - generic [ref=f13e687]:
+                - link "JLPT N5 Grammar Master Ebok" [ref=f13e688] [cursor=pointer]:
+                  - /url: https://www.scribd.com/document/560045363/JLPT-N5-Grammar-Master-Ebok-by-JLPTsensei-com
+                - img [ref=f13e691]:
+                  - generic [ref=f13e693]: PDF
+                - generic [ref=f13e696]:
+                  - generic [ref=f13e697]: 87% (47)
+                  - generic [ref=f13e704]: JLPT N5 Grammar Master Ebok
+                  - generic [ref=f13e706]: 192 pages
+            - listitem [ref=f13e707]:
+              - generic [ref=f13e709]:
+                - link "JLPT N3 Bunpou Flashcards" [ref=f13e710] [cursor=pointer]:
+                  - /url: https://www.scribd.com/document/534852463/JLPT-N3-bunpou-flashcards
+                - img [ref=f13e713]:
+                  - generic [ref=f13e715]: PDF
+                - generic [ref=f13e718]:
+                  - generic [ref=f13e719]: 94% (17)
+                  - generic [ref=f13e726]: JLPT N3 Bunpou Flashcards
+                  - generic [ref=f13e728]: 183 pages
+            - listitem [ref=f13e729]:
+              - generic [ref=f13e731]:
+                - link "Kanji Dictionary for Foreigners Learning Japanese 2500 N5 to N1 by 志賀里美, 古田島聡美, 島崎英香, 王源" [ref=f13e732] [cursor=pointer]:
+                  - /url: https://www.scribd.com/document/511483570/Kanji-Dictionary-for-Foreigners-Learning-Japanese-2500-N5-to-N1-by-志賀里美-古田島聡美-島崎英香-王源-Z-lib-org
+                - img [ref=f13e735]:
+                  - generic [ref=f13e737]: PDF
+                - generic [ref=f13e740]:
+                  - generic [ref=f13e741]: 90% (21)
+                  - generic [ref=f13e748]: Kanji Dictionary for Foreigners Learning Japanese 2500 N5 to N1 by 志賀里美, 古田島聡美, 島崎英香, 王源
+                  - generic [ref=f13e750]: 630 pages
+            - listitem [ref=f13e751]:
+              - generic [ref=f13e753]:
+                - link "JLPT N2 Grammar Master PDF" [ref=f13e754] [cursor=pointer]:
+                  - /url: https://www.scribd.com/document/549292655/JLPT-N2-Grammar-Master-PDF
+                - img [ref=f13e757]:
+                  - generic [ref=f13e759]: PDF
+                - generic [ref=f13e762]:
+                  - generic [ref=f13e763]: 100% (12)
+                  - generic [ref=f13e770]: JLPT N2 Grammar Master PDF
+                  - generic [ref=f13e772]: 417 pages
+            - listitem [ref=f13e773]:
+              - generic [ref=f13e775]:
+                - link "JLPT N4 Grammar Master Ebook" [ref=f13e776] [cursor=pointer]:
+                  - /url: https://www.scribd.com/document/526456261/JLPT-N4-Grammar-Master-Ebook-by-JLPTsensei-com
+                - img [ref=f13e779]:
+                  - generic [ref=f13e781]: PDF
+                - generic [ref=f13e784]:
+                  - generic [ref=f13e785]: 91% (32)
+                  - generic [ref=f13e792]: JLPT N4 Grammar Master Ebook
+                  - generic [ref=f13e794]: 293 pages
+            - listitem [ref=f13e795]:
+              - generic [ref=f13e797]:
+                - link "Shinkanzen Master N3 Bunpou" [ref=f13e798] [cursor=pointer]:
+                  - /url: https://www.scribd.com/document/346321472/Shinkanzen-Master-N3-Bunpou
+                - img [ref=f13e801]:
+                  - generic [ref=f13e803]: PDF
+                - generic [ref=f13e806]:
+                  - generic [ref=f13e807]: 71% (21)
+                  - generic [ref=f13e814]: Shinkanzen Master N3 Bunpou
+                  - generic [ref=f13e816]: 188 pages
+            - listitem [ref=f13e817]:
+              - generic [ref=f13e819]:
+                - link "JLPT N1 Grammar Master Ebook by JLPTsensei - Com Preview" [ref=f13e820] [cursor=pointer]:
+                  - /url: https://www.scribd.com/document/693517082/JLPT-N1-Grammar-Master-eBook-by-JLPTsensei-com-Preview
+                - img [ref=f13e823]:
+                  - generic [ref=f13e825]: PDF
+                - generic [ref=f13e828]:
+                  - generic [ref=f13e829]: 60% (10)
+                  - generic [ref=f13e836]: JLPT N1 Grammar Master Ebook by JLPTsensei - Com Preview
+                  - generic [ref=f13e838]: 8 pages
+            - listitem [ref=f13e839]:
+              - generic [ref=f13e841]:
+                - link "Nihongo Sou Matome N3 - Dokkai" [ref=f13e842] [cursor=pointer]:
+                  - /url: https://www.scribd.com/doc/261535531/Nihongo-Sou-Matome-N3-Dokkai
+                - img [ref=f13e845]:
+                  - generic [ref=f13e847]: PDF
+                - generic [ref=f13e850]:
+                  - generic [ref=f13e851]: 75% (12)
+                  - generic [ref=f13e858]: Nihongo Sou Matome N3 - Dokkai
+                  - generic [ref=f13e860]: 113 pages
+            - listitem [ref=f13e861]:
+              - generic [ref=f13e863]:
+                - link "N4 Grammar Mastery Guide" [ref=f13e864] [cursor=pointer]:
+                  - /url: https://www.scribd.com/document/810500380/Shinkanzen-Master-JLPT-N4-Grammar
+                - img [ref=f13e867]:
+                  - generic [ref=f13e869]: PDF
+                - generic [ref=f13e872]:
+                  - generic [ref=f13e873]: 100% (11)
+                  - generic [ref=f13e880]: N4 Grammar Mastery Guide
+                  - generic [ref=f13e882]: 188 pages
+            - listitem [ref=f13e883]:
+              - generic [ref=f13e885]:
+                - link "1000 Essential Vocabulary For The JLPT N5" [ref=f13e886] [cursor=pointer]:
+                  - /url: https://www.scribd.com/document/594951914/1000-Essential-Vocabulary-for-the-JLPT-N5
+                - img [ref=f13e889]:
+                  - generic [ref=f13e891]: PDF
+                - generic [ref=f13e894]:
+                  - generic [ref=f13e895]: 100% (11)
+                  - generic [ref=f13e902]: 1000 Essential Vocabulary For The JLPT N5
+                  - generic [ref=f13e904]: 181 pages
+            - listitem [ref=f13e905]:
+              - generic [ref=f13e907]:
+                - link "N4 Grammar and Model Sentences N4 1402 01" [ref=f13e908] [cursor=pointer]:
+                  - /url: https://www.scribd.com/document/571718773/N4-Grammar-and-Model-Sentences-N4-1402-01
+                - img [ref=f13e911]:
+                  - generic [ref=f13e913]: PDF
+                - generic [ref=f13e916]:
+                  - generic [ref=f13e917]: 91% (11)
+                  - generic [ref=f13e924]: N4 Grammar and Model Sentences N4 1402 01
+                  - generic [ref=f13e926]: 140 pages
+            - listitem [ref=f13e927]:
+              - generic [ref=f13e929]:
+                - link "JLPT Moshi To Taisaku N3 Book" [ref=f13e930] [cursor=pointer]:
+                  - /url: https://www.scribd.com/doc/231019374/JLPT-Moshi-to-Taisaku-N3-Book
+                - img [ref=f13e933]:
+                  - generic [ref=f13e935]: PDF
+                - generic [ref=f13e938]:
+                  - generic [ref=f13e939]: 90% (31)
+                  - generic [ref=f13e946]: JLPT Moshi To Taisaku N3 Book
+                  - generic [ref=f13e948]: 200 pages
+            - listitem [ref=f13e949]:
+              - generic [ref=f13e951]:
+                - link "Speed Master N2 Dokkai" [ref=f13e952] [cursor=pointer]:
+                  - /url: https://www.scribd.com/document/363504781/Speed-Master-N2-Dokkai
+                - img [ref=f13e955]:
+                  - generic [ref=f13e957]: PDF
+                - generic [ref=f13e960]:
+                  - generic [ref=f13e961]: 89% (9)
+                  - generic [ref=f13e968]: Speed Master N2 Dokkai
+                  - generic [ref=f13e970]: 147 pages
+            - listitem [ref=f13e971]:
+              - generic [ref=f13e973]:
+                - link "N3 Kanji Mastery Workbook" [ref=f13e974] [cursor=pointer]:
+                  - /url: https://www.scribd.com/document/559148166/N3-Kanji-Supido
+                - img [ref=f13e977]:
+                  - generic [ref=f13e979]: PDF
+                - generic [ref=f13e982]:
+                  - generic [ref=f13e983]: 100% (4)
+                  - generic [ref=f13e990]: N3 Kanji Mastery Workbook
+                  - generic [ref=f13e992]: 173 pages
+            - listitem [ref=f13e993]:
+              - generic [ref=f13e995]:
+                - link "Try N2" [ref=f13e996] [cursor=pointer]:
+                  - /url: https://www.scribd.com/document/658048528/Try-N2
+                - img [ref=f13e999]:
+                  - generic [ref=f13e1001]: PDF
+                - generic [ref=f13e1004]:
+                  - generic [ref=f13e1005]: 67% (6)
+                  - generic [ref=f13e1012]: Try N2
+                  - generic [ref=f13e1014]: 197 pages
+            - listitem [ref=f13e1015]:
+              - generic [ref=f13e1017]:
+                - link "Kanji (Shinkanzen N1)" [ref=f13e1018] [cursor=pointer]:
+                  - /url: https://www.scribd.com/document/686751575/Kanji-Shinkanzen-N1
+                - img [ref=f13e1021]:
+                  - generic [ref=f13e1023]: PDF
+                - generic [ref=f13e1026]:
+                  - generic [ref=f13e1027]: 100% (5)
+                  - generic [ref=f13e1034]: Kanji (Shinkanzen N1)
+                  - generic [ref=f13e1036]: 168 pages
+            - listitem [ref=f13e1037]:
+              - generic [ref=f13e1039]:
+                - link "Japanese Sentence Patterns for N3" [ref=f13e1040] [cursor=pointer]:
+                  - /url: https://www.scribd.com/document/625216225/Japanese-Sentence-Patterns-for-JLPT-N3-Training-Book-Japanese-Sentence-Patterns-Training-Book-Noboru-Akuzawa-z-lib-org
+                - img [ref=f13e1043]:
+                  - generic [ref=f13e1045]: PDF
+                - generic [ref=f13e1048]:
+                  - generic [ref=f13e1049]: 100% (5)
+                  - generic [ref=f13e1056]: Japanese Sentence Patterns for N3
+                  - generic [ref=f13e1058]: 298 pages
+            - listitem [ref=f13e1059]:
+              - generic [ref=f13e1061]:
+                - link "Try N3 Book Sheet" [ref=f13e1062] [cursor=pointer]:
+                  - /url: https://www.scribd.com/document/828025532/Try-N3-book-sheet
+                - img [ref=f13e1065]:
+                  - generic [ref=f13e1067]: PDF
+                - generic [ref=f13e1070]:
+                  - generic [ref=f13e1071]: 100% (3)
+                  - generic [ref=f13e1078]: Try N3 Book Sheet
+                  - generic [ref=f13e1080]: 192 pages
+            - listitem [ref=f13e1081]:
+              - generic [ref=f13e1083]:
+                - link "Japanese Sentence Patterns for JLPT N2" [ref=f13e1084] [cursor=pointer]:
+                  - /url: https://www.scribd.com/document/686295591/Japanese-Sentence-Patterns-for-JLPT-N2-Training-Book-Japanese-Sentence
+                - img [ref=f13e1087]:
+                  - generic [ref=f13e1089]: PDF
+                - generic [ref=f13e1092]:
+                  - generic [ref=f13e1093]: 100% (7)
+                  - generic [ref=f13e1100]: Japanese Sentence Patterns for JLPT N2
+                  - generic [ref=f13e1102]: 612 pages
+            - listitem [ref=f13e1103]:
+              - generic [ref=f13e1105]:
+                - link "N3聴解対策問題集" [ref=f13e1106] [cursor=pointer]:
+                  - /url: https://www.scribd.com/document/872983749/Bt-Cuối-Tuần-学生用-Jlpt聴解n3ポイント-プラクティス-1-102
+                - img [ref=f13e1109]:
+                  - generic [ref=f13e1111]: PDF
+                - generic [ref=f13e1114]:
+                  - generic [ref=f13e1115]: 100% (7)
+                  - generic [ref=f13e1122]: N3聴解対策問題集
+                  - generic [ref=f13e1124]: 102 pages
+            - listitem [ref=f13e1125]:
+              - generic [ref=f13e1127]:
+                - link "Kanji Master N1" [ref=f13e1128] [cursor=pointer]:
+                  - /url: https://www.scribd.com/document/561203163/Kanji-Master-N1
+                - img [ref=f13e1131]:
+                  - generic [ref=f13e1133]: PDF
+                - generic [ref=f13e1136]:
+                  - generic [ref=f13e1137]: 100% (4)
+                  - generic [ref=f13e1144]: Kanji Master N1
+                  - generic [ref=f13e1146]: 238 pages
+            - listitem [ref=f13e1147]:
+              - generic [ref=f13e1149]:
+                - link "N2 Speed Master Kanji" [ref=f13e1150] [cursor=pointer]:
+                  - /url: https://www.scribd.com/document/602453580/N2-Speed-Master-Kanji
+                - img [ref=f13e1153]:
+                  - generic [ref=f13e1155]: PDF
+                - generic [ref=f13e1158]:
+                  - generic [ref=f13e1159]: 100% (10)
+                  - generic [ref=f13e1166]: N2 Speed Master Kanji
+                  - generic [ref=f13e1168]: 203 pages
+            - listitem [ref=f13e1169]:
+              - generic [ref=f13e1171]:
+                - link "N2 Mock Tests" [ref=f13e1172] [cursor=pointer]:
+                  - /url: https://www.scribd.com/document/317100049/N2-Mock-tests
+                - img [ref=f13e1175]:
+                  - generic [ref=f13e1177]: PDF
+                - generic [ref=f13e1180]:
+                  - generic [ref=f13e1181]: 100% (10)
+                  - generic [ref=f13e1188]: N2 Mock Tests
+                  - generic [ref=f13e1190]: 156 pages
+            - listitem [ref=f13e1191]:
+              - generic [ref=f13e1193]:
+                - link "20日で合格 N4" [ref=f13e1194] [cursor=pointer]:
+                  - /url: https://www.scribd.com/document/709036703/20日で合格-N4
+                - img [ref=f13e1197]:
+                  - generic [ref=f13e1199]: PDF
+                - generic [ref=f13e1202]:
+                  - generic [ref=f13e1203]: 100% (2)
+                  - generic [ref=f13e1210]: 20日で合格 N4
+                  - generic [ref=f13e1212]: 224 pages
+            - listitem [ref=f13e1213]:
+              - generic [ref=f13e1215]:
+                - link "Speed Master Goi N2" [ref=f13e1216] [cursor=pointer]:
+                  - /url: https://www.scribd.com/doc/272847614/Speed-Master-Goi-N2
+                - img [ref=f13e1219]:
+                  - generic [ref=f13e1221]: PDF
+                - generic [ref=f13e1224]:
+                  - generic [ref=f13e1225]: 90% (10)
+                  - generic [ref=f13e1232]: Speed Master Goi N2
+                  - generic [ref=f13e1234]: 161 pages
+            - listitem [ref=f13e1235]:
+              - generic [ref=f13e1237]:
+                - link "Kanji N2" [ref=f13e1238] [cursor=pointer]:
+                  - /url: https://www.scribd.com/document/712673757/Kanji-N2
+                - img [ref=f13e1241]:
+                  - generic [ref=f13e1243]: PDF
+                - generic [ref=f13e1246]:
+                  - generic [ref=f13e1247]: 75% (4)
+                  - generic [ref=f13e1254]: Kanji N2
+                  - generic [ref=f13e1256]: 203 pages
+            - listitem [ref=f13e1257]:
+              - generic [ref=f13e1259]:
+                - link "(Dokkai) Speed Master N1" [ref=f13e1260] [cursor=pointer]:
+                  - /url: https://www.scribd.com/document/592297291/Dokkai-Speed-Master-N1
+                - img [ref=f13e1263]:
+                  - generic [ref=f13e1265]: PDF
+                - generic [ref=f13e1268]:
+                  - generic [ref=f13e1269]: 100% (2)
+                  - generic [ref=f13e1276]: (Dokkai) Speed Master N1
+                  - generic [ref=f13e1278]: 114 pages
+            - listitem [ref=f13e1279]:
+              - generic [ref=f13e1281]:
+                - link "Speed Master Goi N3" [ref=f13e1282] [cursor=pointer]:
+                  - /url: https://www.scribd.com/document/426816745/Speed-Master-Goi-N3
+                - img [ref=f13e1285]:
+                  - generic [ref=f13e1287]: PDF
+                - generic [ref=f13e1290]:
+                  - generic [ref=f13e1291]: 80% (10)
+                  - generic [ref=f13e1298]: Speed Master Goi N3
+                  - generic [ref=f13e1300]: 124 pages
+            - listitem [ref=f13e1301]:
+              - generic [ref=f13e1303]:
+                - link "Free JLPT N2 Books PDF Download" [ref=f13e1304] [cursor=pointer]:
+                  - /url: https://www.scribd.com/document/350664709/Jitsuryoku-Appu-JLPT-N2-Yomu
+                - img [ref=f13e1307]:
+                  - generic [ref=f13e1309]: PDF
+                - generic [ref=f13e1312]:
+                  - generic [ref=f13e1313]: 100% (4)
+                  - generic [ref=f13e1320]: Free JLPT N2 Books PDF Download
+                  - generic [ref=f13e1322]: 116 pages
+        - generic [ref=f13e1323]:
+          - generic [ref=f13e1327]:
+            - button "ad" [ref=f13e1328] [cursor=pointer]
+            - link "Download to read ad-free" [ref=f13e1331] [cursor=pointer]:
+              - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=782866752
+          - generic [ref=f13e1337]:
+            - button "ad" [ref=f13e1338] [cursor=pointer]
+            - link "Download to read ad-free" [ref=f13e1341] [cursor=pointer]:
+              - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=782866752
+          - generic [ref=f13e1347]:
+            - button "ad" [ref=f13e1348] [cursor=pointer]
+            - link "Download to read ad-free" [ref=f13e1351] [cursor=pointer]:
+              - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=782866752
+          - generic [ref=f13e1357]:
+            - button "ad" [ref=f13e1358] [cursor=pointer]
+            - link "Download to read ad-free" [ref=f13e1361] [cursor=pointer]:
+              - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=782866752
+          - generic [ref=f13e1367]:
+            - button "ad" [ref=f13e1368] [cursor=pointer]
+            - link "Download to read ad-free" [ref=f13e1371] [cursor=pointer]:
+              - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=782866752
+          - generic [ref=f13e1377]:
+            - button "ad" [ref=f13e1378] [cursor=pointer]
+            - link "Download to read ad-free" [ref=f13e1381] [cursor=pointer]:
+              - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=782866752
+          - generic [ref=f13e1387]:
+            - button "ad" [ref=f13e1388] [cursor=pointer]
+            - link "Download to read ad-free" [ref=f13e1391] [cursor=pointer]:
+              - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=782866752
+          - generic [ref=f13e1397]:
+            - button "ad" [ref=f13e1398] [cursor=pointer]
+            - link "Download to read ad-free" [ref=f13e1401] [cursor=pointer]:
+              - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=782866752
+          - generic [ref=f13e1407]:
+            - button "ad" [ref=f13e1408] [cursor=pointer]
+            - link "Download to read ad-free" [ref=f13e1411] [cursor=pointer]:
+              - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=782866752
+          - generic [ref=f13e1417]:
+            - button "ad" [ref=f13e1418] [cursor=pointer]
+            - link "Download to read ad-free" [ref=f13e1421] [cursor=pointer]:
+              - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=782866752
+          - generic [ref=f13e1427]:
+            - button "ad" [ref=f13e1428] [cursor=pointer]
+            - link "Download to read ad-free" [ref=f13e1431] [cursor=pointer]:
+              - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=782866752
+    - generic [ref=f13e1436]:
+      - button "ad" [ref=f13e1437] [cursor=pointer]
+      - button "Close" [ref=f13e1441] [cursor=pointer]
+    - contentinfo [ref=f13e1449]:
+      - heading "Footer menu" [level=2] [ref=f13e1450]
+      - generic [ref=f13e1451]:
+        - link "Back to top" [ref=f13e1453] [cursor=pointer]:
+          - /url: "#global_header"
+        - generic [ref=f13e1454]:
+          - generic [ref=f13e1456]:
+            - heading "About" [level=2] [ref=f13e1457]
+            - list [ref=f13e1458]:
+              - listitem [ref=f13e1459]:
+                - link "About Scribd, Inc." [ref=f13e1460] [cursor=pointer]:
+                  - /url: https://www.scribdinc.com/about
+              - listitem [ref=f13e1463]:
+                - link "Slideshare" [ref=f13e1464] [cursor=pointer]:
+                  - /url: https://www.slideshare.net/
+              - listitem [ref=f13e1467]:
+                - link "Join our team!" [ref=f13e1468] [cursor=pointer]:
+                  - /url: https://www.scribdinc.com/careers
+              - listitem [ref=f13e1471]:
+                - link "Contact us" [ref=f13e1472] [cursor=pointer]:
+                  - /url: https://www.scribdinc.com/contact
+          - generic [ref=f13e1475]:
+            - heading "Support" [level=2] [ref=f13e1476]
+            - list [ref=f13e1477]:
+              - listitem [ref=f13e1478]:
+                - link "Help / FAQ" [ref=f13e1479] [cursor=pointer]:
+                  - /url: http://support.scribd.com/hc/en-us
+              - listitem [ref=f13e1482]:
+                - link "Accessibility" [ref=f13e1483] [cursor=pointer]:
+                  - /url: https://support.scribd.com/hc/en-us/articles/210129586-Accessibility-Notice
+              - listitem [ref=f13e1486]:
+                - link "Purchase help" [ref=f13e1487] [cursor=pointer]:
+                  - /url: https://support.scribd.com/hc/en-us/sections/202246306
+              - listitem [ref=f13e1490]:
+                - link "AdChoices" [ref=f13e1491] [cursor=pointer]:
+                  - /url: https://support.scribd.com/hc/en-us/articles/210129366
+          - generic [ref=f13e1494]:
+            - heading "Legal" [level=2] [ref=f13e1495]
+            - list [ref=f13e1496]:
+              - listitem [ref=f13e1497]:
+                - link "Terms" [ref=f13e1498] [cursor=pointer]:
+                  - /url: https://support.scribd.com/hc/en-us/articles/210129326-General-Terms-of-Use
+              - listitem [ref=f13e1501]:
+                - link "Privacy" [ref=f13e1502] [cursor=pointer]:
+                  - /url: https://www.scribd.com/privacy
+              - listitem [ref=f13e1505]:
+                - link "Copyright" [ref=f13e1506] [cursor=pointer]:
+                  - /url: https://support.scribd.com/hc/en-us/sections/202246086
+              - listitem [ref=f13e1509]:
+                - button "Your Privacy Choices" [ref=f13e1510] [cursor=pointer]
+          - generic [ref=f13e1517]:
+            - heading "Social" [level=2] [ref=f13e1518]
+            - list [ref=f13e1519]:
+              - listitem [ref=f13e1520]:
+                - link "Scribd on Instagram" [ref=f13e1521] [cursor=pointer]:
+                  - /url: https://www.instagram.com/scribd/
+                  - generic [ref=f13e1523]:
+                    - generic [ref=f13e1524]: Instagram
+                    - text: Instagram
+              - listitem [ref=f13e1528]:
+                - link "Scribd on Facebook" [ref=f13e1529] [cursor=pointer]:
+                  - /url: https://www.facebook.com/Scribd/
+                  - generic [ref=f13e1531]:
+                    - generic [ref=f13e1532]: Facebook
+                    - text: Facebook
+              - listitem [ref=f13e1536]:
+                - link "Scribd on Pinterest" [ref=f13e1537] [cursor=pointer]:
+                  - /url: https://www.pinterest.com/scribd/
+                  - generic [ref=f13e1539]:
+                    - generic [ref=f13e1540]: Pinterest
+                    - text: Pinterest
+          - generic [ref=f13e1545]:
+            - heading "Get our free apps" [level=2] [ref=f13e1546]
+            - list [ref=f13e1547]:
+              - listitem [ref=f13e1548]:
+                - link "Scribd - Download on the App Store" [ref=f13e1549] [cursor=pointer]:
+                  - /url: https://apps.apple.com/us/app/6448807714?mt=8&pt=298534
+              - listitem [ref=f13e1551]:
+                - link "Scribd - Get it on Google Play" [ref=f13e1552] [cursor=pointer]:
+                  - /url: https://play.google.com/store/apps/details?id=com.scribd.app.reader0.docs
+        - generic [ref=f13e1557]:
+          - list [ref=f13e1559]:
+            - listitem [ref=f13e1560]:
+              - link "Documents" [ref=f13e1561] [cursor=pointer]:
+                - /url: /docs
+          - generic [ref=f13e1565]:
+            - generic [ref=f13e1566]:
+              - generic [ref=f13e1567]: "Language:"
+              - button [ref=f13e1569] [cursor=pointer]
+            - generic [ref=f13e1575]: Copyright © 2026 Scribd Inc.
+        - generic [ref=f13e1578]:
+          - text: We take content rights seriously.
+          - link "Learn more" [ref=f13e1579] [cursor=pointer]:
+            - /url: https://support.scribd.com/hc/en-us/articles/210129026-Frequently-Asked-Questions-about-Copyrights-and-the-DMCA
+          - text: in our FAQs or
+          - link "report infringement here" [ref=f13e1580] [cursor=pointer]:
+            - /url: https://support.scribd.com/hc/en-us/articles/210129146-REPORT-COPYRIGHT-INFRINGEMENTS-AND-ABUSE-HERE
+          - text: .

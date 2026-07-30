@@ -1,0 +1,523 @@
+- generic [ref=f40e2]:
+  - banner [ref=f40e4]:
+    - generic [ref=f40e6]:
+      - generic [ref=f40e7]:
+        - button "Guide" [active] [ref=f40e9] [cursor=pointer]
+        - generic [ref=f40e13]:
+          - link "YouTube Home" [ref=f40e14] [cursor=pointer]:
+            - /url: /
+          - generic [ref=f40e20]: ID
+        - button "Skip navigation" [ref=f40e24] [cursor=pointer]
+      - generic [ref=f40e28]:
+        - search [ref=f40e29]:
+          - generic [ref=f40e31]:
+            - generic [ref=f40e32]:
+              - combobox "Search" [expanded] [ref=f40e34]: anh sensei JLPT N2 choukai script
+              - button "Clear search query" [ref=f40e36] [cursor=pointer]
+            - button "Search" [ref=f40e43] [cursor=pointer]
+        - generic [ref=f40e48]:
+          - button "Search with your voice" [ref=f40e50] [cursor=pointer]
+          - tooltip "tooltip"
+      - generic [ref=f40e55]:
+        - button "Settings" [ref=f40e60] [cursor=pointer]
+        - link "Sign in" [ref=f40e64] [cursor=pointer]:
+          - /url: https://accounts.google.com/ServiceLogin?service=youtube&uilel=3&passive=true&continue=https%3A%2F%2Fwww.youtube.com%2Fsignin%3Faction_handle_signin%3Dtrue%26app%3Ddesktop%26hl%3Den%26next%3Dhttps%253A%252F%252Fwww.youtube.com%252Fresults%253Fsearch_query%253Danh%252Bsensei%252BJLPT%252BN2%252Bchoukai%252Bscript%2526sp%253DEgIQAQ%25253D%25253D&hl=en&ec=65620
+  - navigation [ref=f40e68]:
+    - generic [ref=f40e69]:
+      - link "Home" [ref=f40e71] [cursor=pointer]:
+        - /url: /
+      - link "Shorts" [ref=f40e75] [cursor=pointer]:
+        - /url: /shorts/
+      - link "Subscriptions" [ref=f40e79] [cursor=pointer]:
+        - /url: /feed/subscriptions
+      - link "You" [ref=f40e83] [cursor=pointer]:
+        - /url: /feed/you
+  - generic [ref=f40e86]:
+    - main [ref=f40e87]:
+      - generic [ref=f40e88]:
+        - generic [ref=f40e90]:
+          - tablist [ref=f40e95]:
+            - tab "All" [selected] [ref=f40e99] [cursor=pointer]
+            - tab "Shorts" [ref=f40e108] [cursor=pointer]
+            - tab "Unwatched" [ref=f40e117] [cursor=pointer]
+            - tab "Watched" [ref=f40e126] [cursor=pointer]
+            - tab "Videos" [ref=f40e135] [cursor=pointer]
+            - tab "Recently uploaded" [ref=f40e144] [cursor=pointer]
+            - tab "Live" [ref=f40e153] [cursor=pointer]
+          - generic [ref=f40e160]:
+            - button "Search filters" [ref=f40e162] [cursor=pointer]:
+              - generic: Filters
+            - tooltip "tooltip"
+        - generic [ref=f40e171]:
+          - generic [ref=f40e173]:
+            - link [ref=f40e175] [cursor=pointer]:
+              - /url: /watch?v=TAoe3eDJIj0&pp=ygUhYW5oIHNlbnNlaSBKTFBUIE4yIGNob3VrYWkgc2NyaXB0
+              - img [ref=f40e180]:
+                - generic [ref=f40e181]: 36:54
+              - generic: Now playing
+            - generic [ref=f40e182] [cursor=pointer]:
+              - generic [ref=f40e183]:
+                - generic [ref=f40e184]:
+                  - heading [level=3] [ref=f40e185]:
+                    - link "JLPT N2 Listening 12/2024 (Script) 36 minutes" [ref=f40e186]:
+                      - /url: /watch?v=TAoe3eDJIj0&pp=ygUhYW5oIHNlbnNlaSBKTFBUIE4yIGNob3VrYWkgc2NyaXB0
+                      - text: JLPT N2 Listening 12/2024 (Script)
+                  - button "Action menu" [ref=f40e726]
+                - generic [ref=f40e189]:
+                  - generic [ref=f40e190]: 1.5K views
+                  - generic [ref=f40e191]: •1 month ago
+              - generic [ref=f40e192]:
+                - link "Go to channel Ánh sensei" [ref=f40e193]:
+                  - /url: /@Anhsensei
+                - link "Ánh sensei" [ref=f40e199]:
+                  - /url: /@Anhsensei
+              - generic [ref=f40e200]:
+                - text: Video script for the N2 listening test (December 2024) in Anh sensei's online N2 course. After completing the listening test ...
+                - tooltip "tooltip"
+          - generic [ref=f40e202]:
+            - link [ref=f40e204] [cursor=pointer]:
+              - /url: /watch?v=fZHRw1Tr7ts&pp=ygUhYW5oIHNlbnNlaSBKTFBUIE4yIGNob3VrYWkgc2NyaXB0
+              - img [ref=f40e209]:
+                - generic [ref=f40e210]: 39:33
+              - generic: Now playing
+            - generic [ref=f40e211] [cursor=pointer]:
+              - generic [ref=f40e212]:
+                - generic [ref=f40e213]:
+                  - heading [level=3] [ref=f40e214]:
+                    - link "Choukai JLPT N2 12/2025 (Script) - JLPT Listening Comprehension Script N2 12/2025 39 minutes" [ref=f40e215]:
+                      - /url: /watch?v=fZHRw1Tr7ts&pp=ygUhYW5oIHNlbnNlaSBKTFBUIE4yIGNob3VrYWkgc2NyaXB0
+                      - text: Choukai JLPT N2 12/2025 (Script) - JLPT Listening Comprehension Script N2 12/2025
+                  - button "Action menu" [ref=f40e733]
+                - generic [ref=f40e218]:
+                  - generic [ref=f40e219]: 7.7K views
+                  - generic [ref=f40e220]: •6 months ago
+              - generic [ref=f40e221]:
+                - link "Go to channel Ánh sensei" [ref=f40e222]:
+                  - /url: /@Anhsensei
+                - link "Ánh sensei" [ref=f40e228]:
+                  - /url: /@Anhsensei
+              - generic [ref=f40e229]:
+                - text: Video script for the N2 listening test (December 2025) in Anh sensei's online N2 course. After completing the listening test ...
+                - tooltip "tooltip"
+          - generic [ref=f40e231]:
+            - link [ref=f40e233] [cursor=pointer]:
+              - /url: /watch?v=moRODK9d9oI&pp=ygUhYW5oIHNlbnNlaSBKTFBUIE4yIGNob3VrYWkgc2NyaXB0
+              - img [ref=f40e238]:
+                - generic [ref=f40e239]: 36:28
+              - generic: Now playing
+            - generic [ref=f40e240] [cursor=pointer]:
+              - generic [ref=f40e241]:
+                - generic [ref=f40e242]:
+                  - heading [level=3] [ref=f40e243]:
+                    - link "Choukai JLPT N2 7/2025 (Script) - Script JLPT Listening Comprehension N2 7/2025 36 minutes" [ref=f40e244]:
+                      - /url: /watch?v=moRODK9d9oI&pp=ygUhYW5oIHNlbnNlaSBKTFBUIE4yIGNob3VrYWkgc2NyaXB0
+                      - text: Choukai JLPT N2 7/2025 (Script) - Script JLPT Listening Comprehension N2 7/2025
+                  - button "Action menu" [ref=f40e740]
+                - generic [ref=f40e247]:
+                  - generic [ref=f40e248]: 8.1K views
+                  - generic [ref=f40e249]: •8 months ago
+              - generic [ref=f40e250]:
+                - link "Go to channel Ánh sensei" [ref=f40e251]:
+                  - /url: /@Anhsensei
+                - link "Ánh sensei" [ref=f40e257]:
+                  - /url: /@Anhsensei
+              - generic [ref=f40e258]:
+                - text: Answers and scripts for the JLPT N2 Listening test in July 2025. The video is a lesson in the online course of Anh sensei ...
+                - tooltip "tooltip"
+          - generic [ref=f40e260]:
+            - link [ref=f40e262] [cursor=pointer]:
+              - /url: /watch?v=U1oZgHdJCa0&pp=ygUhYW5oIHNlbnNlaSBKTFBUIE4yIGNob3VrYWkgc2NyaXB0
+            - generic [ref=f40e264] [cursor=pointer]:
+              - generic [ref=f40e265]:
+                - generic [ref=f40e266]:
+                  - heading [level=3] [ref=f40e267]:
+                    - link "Choukai JLPT N2 7/2022 (Script) - JLPT Listening N2 test script 7/2022 43 minutes" [ref=f40e268]:
+                      - /url: /watch?v=U1oZgHdJCa0&pp=ygUhYW5oIHNlbnNlaSBKTFBUIE4yIGNob3VrYWkgc2NyaXB0
+                      - text: Choukai JLPT N2 7/2022 (Script) - JLPT Listening N2 test script 7/2022
+                  - button "Action menu" [ref=f40e747]
+                - generic [ref=f40e271]:
+                  - generic [ref=f40e272]: 13K views
+                  - generic [ref=f40e273]: •3 years ago
+              - generic [ref=f40e274]:
+                - link "Go to channel Ánh sensei" [ref=f40e275]:
+                  - /url: /@Anhsensei
+                - link "Ánh sensei" [ref=f40e281]:
+                  - /url: /@Anhsensei
+              - generic [ref=f40e282]:
+                - text: Video of a lesson in the online course Anh sensei. To see all the lessons, you can register for the online course by inboxing ...
+                - tooltip "tooltip"
+          - generic [ref=f40e284]:
+            - link [ref=f40e286] [cursor=pointer]:
+              - /url: /watch?v=GYbm1GjVAlI&pp=ygUhYW5oIHNlbnNlaSBKTFBUIE4yIGNob3VrYWkgc2NyaXB0
+            - generic [ref=f40e288] [cursor=pointer]:
+              - generic [ref=f40e289]:
+                - generic [ref=f40e290]:
+                  - heading [level=3] [ref=f40e291]:
+                    - link "JLPT N2 Listening Practice 12/2016 (Transcript) 37 minutes" [ref=f40e292]:
+                      - /url: /watch?v=GYbm1GjVAlI&pp=ygUhYW5oIHNlbnNlaSBKTFBUIE4yIGNob3VrYWkgc2NyaXB0
+                      - text: JLPT N2 Listening Practice 12/2016 (Transcript)
+                  - button "Action menu" [ref=f40e754]
+                - generic [ref=f40e295]:
+                  - generic [ref=f40e296]: 1.8K views
+                  - generic [ref=f40e297]: •1 year ago
+              - generic [ref=f40e298]:
+                - link "Go to channel Ánh sensei" [ref=f40e299]:
+                  - /url: /@Anhsensei
+                - link "Ánh sensei" [ref=f40e304]:
+                  - /url: /@Anhsensei
+              - generic [ref=f40e305]:
+                - text: Answers and script for the JLPT N2 Listening Comprehension exam, December 2016. This video is a lesson from Anh Sensei's ...
+                - tooltip "tooltip"
+          - generic [ref=f40e307]:
+            - link [ref=f40e309] [cursor=pointer]:
+              - /url: /watch?v=W4EETbBi4ws&pp=ygUhYW5oIHNlbnNlaSBKTFBUIE4yIGNob3VrYWkgc2NyaXB0
+            - generic [ref=f40e311] [cursor=pointer]:
+              - generic [ref=f40e312]:
+                - generic [ref=f40e313]:
+                  - heading [level=3] [ref=f40e314]:
+                    - link "Choukai JLPT N2 7/2011 (Script) - Script JLPT Listening Comprehension N2 7/2011 36 minutes" [ref=f40e315]:
+                      - /url: /watch?v=W4EETbBi4ws&pp=ygUhYW5oIHNlbnNlaSBKTFBUIE4yIGNob3VrYWkgc2NyaXB0
+                      - text: Choukai JLPT N2 7/2011 (Script) - Script JLPT Listening Comprehension N2 7/2011
+                  - button "Action menu" [ref=f40e761]
+                - generic [ref=f40e318]:
+                  - generic [ref=f40e319]: 1.4K views
+                  - generic [ref=f40e320]: •1 year ago
+              - generic [ref=f40e321]:
+                - link "Go to channel Ánh sensei" [ref=f40e322]:
+                  - /url: /@Anhsensei
+                - link "Ánh sensei" [ref=f40e327]:
+                  - /url: /@Anhsensei
+              - generic [ref=f40e328]:
+                - text: Answers and script for the JLPT N2 Listening test in July 2011. The video is a lesson in the online course of Anh sensei. To ...
+                - tooltip "tooltip"
+          - generic [ref=f40e330]:
+            - link [ref=f40e332] [cursor=pointer]:
+              - /url: /watch?v=YDZvclBN8lE&pp=ygUhYW5oIHNlbnNlaSBKTFBUIE4yIGNob3VrYWkgc2NyaXB0
+            - generic [ref=f40e334] [cursor=pointer]:
+              - generic [ref=f40e335]:
+                - generic [ref=f40e336]:
+                  - heading [level=3] [ref=f40e337]:
+                    - link "Choukai JLPT N2 12/2012 (Script) - Script JLPT Listening Comprehension N2 12/2012 33 minutes" [ref=f40e338]:
+                      - /url: /watch?v=YDZvclBN8lE&pp=ygUhYW5oIHNlbnNlaSBKTFBUIE4yIGNob3VrYWkgc2NyaXB0
+                      - text: Choukai JLPT N2 12/2012 (Script) - Script JLPT Listening Comprehension N2 12/2012
+                  - button "Action menu" [ref=f40e768]
+                - generic [ref=f40e341]:
+                  - generic [ref=f40e342]: 1.3K views
+                  - generic [ref=f40e343]: •1 year ago
+              - generic [ref=f40e344]:
+                - link "Go to channel Ánh sensei" [ref=f40e345]:
+                  - /url: /@Anhsensei
+                - link "Ánh sensei" [ref=f40e350]:
+                  - /url: /@Anhsensei
+              - generic [ref=f40e351]:
+                - text: Answers and scripts for the JLPT N2 Listening test in December 2012. The video is a lesson in the online course of Anh sensei ...
+                - tooltip "tooltip"
+          - generic [ref=f40e353]:
+            - link [ref=f40e355] [cursor=pointer]:
+              - /url: /watch?v=sy1zh1TJkko&pp=ygUhYW5oIHNlbnNlaSBKTFBUIE4yIGNob3VrYWkgc2NyaXB00gcJCaMLAYcqIYzv
+            - generic [ref=f40e357] [cursor=pointer]:
+              - generic [ref=f40e358]:
+                - generic [ref=f40e359]:
+                  - heading [level=3] [ref=f40e360]:
+                    - link "Choukai JLPT N2 12/2020 (Question and Answer) - Đề thi và đáp án JLPT Nghe hiểu N2 12/2020 41 minutes" [ref=f40e361]:
+                      - /url: /watch?v=sy1zh1TJkko&pp=ygUhYW5oIHNlbnNlaSBKTFBUIE4yIGNob3VrYWkgc2NyaXB00gcJCaMLAYcqIYzv
+                      - text: Choukai JLPT N2 12/2020 (Question and Answer) - Đề thi và đáp án JLPT Nghe hiểu N2 12/2020
+                  - button "Action menu" [ref=f40e775]
+                - generic [ref=f40e364]:
+                  - generic [ref=f40e365]: 4.3K views
+                  - generic [ref=f40e366]: •4 years ago
+              - generic [ref=f40e367]:
+                - link "Go to channel Ánh sensei" [ref=f40e368]:
+                  - /url: /@Anhsensei
+                - link "Ánh sensei" [ref=f40e373]:
+                  - /url: /@Anhsensei
+              - generic [ref=f40e374]:
+                - generic [ref=f40e375]: Đề thi Nghe hiểu JLPT N2 tháng 12/2020. Có video script để check và luyện nghe lại. Video là một bài phần bài học thuộc khóa ...
+                - tooltip "tooltip"
+          - generic [ref=f40e377]:
+            - link [ref=f40e379] [cursor=pointer]:
+              - /url: /watch?v=M1VdEzJbUfc&pp=ygUhYW5oIHNlbnNlaSBKTFBUIE4yIGNob3VrYWkgc2NyaXB00gcJCaMLAYcqIYzv
+            - generic [ref=f40e381] [cursor=pointer]:
+              - generic [ref=f40e382]:
+                - generic [ref=f40e383]:
+                  - heading [level=3] [ref=f40e384]:
+                    - 'link "[N2 聴解] Tổng Hợp Đề N2 2010-2020 問題１ - Listening N2 With Script & Answer #1 - Luyện Nghe N2 2 hours, 23 minutes" [ref=f40e385]':
+                      - /url: /watch?v=M1VdEzJbUfc&pp=ygUhYW5oIHNlbnNlaSBKTFBUIE4yIGNob3VrYWkgc2NyaXB00gcJCaMLAYcqIYzv
+                      - text: "[N2 聴解] Tổng Hợp Đề N2 2010-2020 問題１ - Listening N2 With Script & Answer #1 - Luyện Nghe N2"
+                  - button "Action menu" [ref=f40e782]
+                - generic [ref=f40e388]:
+                  - generic [ref=f40e389]: 85K views
+                  - generic [ref=f40e390]: •5 years ago
+              - generic [ref=f40e391]:
+                - link "Go to channel MANTEN Tiếng Nhật & Anh" [ref=f40e392]:
+                  - /url: /@mantentiengnhatanh7208
+                - link "MANTEN Tiếng Nhật & Anh" [ref=f40e397]:
+                  - /url: /@mantentiengnhatanh7208
+              - generic [ref=f40e398]:
+                - generic [ref=f40e399]: "[N2 聴解] Tổng Hợp Đề N2 2010-2020 問題１ - Listening N2 With Script & Answer #1 - Luyện Nghe N2 Mình tổng hợp lại đề thi ..."
+                - tooltip "tooltip"
+              - generic [ref=f40e402]:
+                - generic [ref=f40e403]:
+                  - generic [ref=f40e406]: 19 chapters
+                  - button "07/2010 問題 1 | 12/2010 問題 1 | 07/2011 問題 1 | 12/2011 問題 1 | 12/2012 問題 1 | 07/2013 問題 1 | 12/2013 問題 1 | 07/2014 問題 1 | 12/2014 問題 1 | 07/2015 問題 1 | 12/2015 問題 1 | 07/2016 問題 1 | 12/2016 問題 1 | 07/2017 問題 1 | 12/2017 問題 1 | 07/2018 問題 1 | 07/2019 問題 1 | 12/2019 問題 1 | 12/2010 問題 1" [ref=f40e408]
+                - button "More" [ref=f40e413]
+          - generic [ref=f40e418]:
+            - link [ref=f40e420] [cursor=pointer]:
+              - /url: /watch?v=odmqi2JgobE&pp=ygUhYW5oIHNlbnNlaSBKTFBUIE4yIGNob3VrYWkgc2NyaXB0
+            - generic [ref=f40e422] [cursor=pointer]:
+              - generic [ref=f40e423]:
+                - generic [ref=f40e424]:
+                  - heading [level=3] [ref=f40e425]:
+                    - link "Choukai JLPT N2 12/2021 (Question and Answer) - Đề thi và đáp án JLPT Nghe hiểu N2 12/2021 43 minutes" [ref=f40e426]:
+                      - /url: /watch?v=odmqi2JgobE&pp=ygUhYW5oIHNlbnNlaSBKTFBUIE4yIGNob3VrYWkgc2NyaXB0
+                      - text: Choukai JLPT N2 12/2021 (Question and Answer) - Đề thi và đáp án JLPT Nghe hiểu N2 12/2021
+                  - button "Action menu" [ref=f40e789]
+                - generic [ref=f40e429]:
+                  - generic [ref=f40e430]: 11K views
+                  - generic [ref=f40e431]: •2 years ago
+              - generic [ref=f40e432]:
+                - link "Go to channel Ánh sensei" [ref=f40e433]:
+                  - /url: /@Anhsensei
+                - link "Ánh sensei" [ref=f40e438]:
+                  - /url: /@Anhsensei
+              - generic [ref=f40e439]:
+                - generic [ref=f40e440]: Video một bài phần bài học thuộc khóa học online Ánh sensei. Để xem đầy đủ tất cả các bài học, các bạn có thể đăng ký khóa ...
+                - tooltip "tooltip"
+          - generic [ref=f40e442]:
+            - link [ref=f40e444] [cursor=pointer]:
+              - /url: /watch?v=4V04BZqamxc&pp=ygUhYW5oIHNlbnNlaSBKTFBUIE4yIGNob3VrYWkgc2NyaXB0
+              - img [ref=f40e866]:
+                - generic [ref=f40e867]: 2:20:45
+              - generic: Now playing
+            - generic [ref=f40e446] [cursor=pointer]:
+              - generic [ref=f40e447]:
+                - generic [ref=f40e448]:
+                  - heading [level=3] [ref=f40e449]:
+                    - 'link "[N2 聴解] Tổng Hợp Đề N2 2010-2020 問題4 - Choukai N2 With Script & Answer #4 - Luyện Nghe N2 2 hours, 20 minutes" [ref=f40e450]':
+                      - /url: /watch?v=4V04BZqamxc&pp=ygUhYW5oIHNlbnNlaSBKTFBUIE4yIGNob3VrYWkgc2NyaXB0
+                      - text: "[N2 聴解] Tổng Hợp Đề N2 2010-2020 問題4 - Choukai N2 With Script & Answer #4 - Luyện Nghe N2"
+                  - button "Action menu" [ref=f40e796]
+                - generic [ref=f40e453]:
+                  - generic [ref=f40e454]: 56K views
+                  - generic [ref=f40e455]: •5 years ago
+              - generic [ref=f40e456]:
+                - link "Go to channel MANTEN Tiếng Nhật & Anh" [ref=f40e457]:
+                  - /url: /@mantentiengnhatanh7208
+                - link "MANTEN Tiếng Nhật & Anh" [ref=f40e462]:
+                  - /url: /@mantentiengnhatanh7208
+              - generic [ref=f40e463]:
+                - generic [ref=f40e464]: "[N2 聴解] Tổng Hợp Đề N2 2010-2020 問題4 - Choukai N2 With Script & Answer #4 - Luyện Nghe N2 Mình tổng hợp lại đề thi của ..."
+                - tooltip "tooltip"
+              - generic [ref=f40e467]:
+                - generic [ref=f40e468]:
+                  - generic [ref=f40e471]: 19 chapters
+                  - button "N2 - 07/2010 問題 4 | N2 - 07/2011 問題 4 | N2 - 12/2011 問題 4 | N2 - 07/2012 問題 4 | N2 - 12/2012 問題 4 | N2 - 07/2013 問題 4 | N2 - 12/2013 問題 4 | N2 - 07/2014 問題 4 | N2 - 12/2014 問題 4 | N2 - 07/2015 問題 4 | N2 - 12/2015 問題 4 | N2 - 07/2016 問題 4 | N2 - 12/2016 問題 4 | N2 - 07/2017 問題 4 | N2 - 12/2017 問題 4 | N2 - 07/2018 問題 4 | N2 - 12/2018 問題 4 | N2 - 07/2019 問題 4 | N2 - 12/2020 問題 4" [ref=f40e473]
+                - button "More" [ref=f40e478]
+          - generic [ref=f40e483]:
+            - link [ref=f40e485] [cursor=pointer]:
+              - /url: /watch?v=Z8uJpGSfh_k&pp=ygUhYW5oIHNlbnNlaSBKTFBUIE4yIGNob3VrYWkgc2NyaXB0
+              - img [ref=f40e871]:
+                - generic [ref=f40e872]: 33:42
+              - generic: Now playing
+            - generic [ref=f40e487] [cursor=pointer]:
+              - generic [ref=f40e488]:
+                - generic [ref=f40e489]:
+                  - heading [level=3] [ref=f40e490]:
+                    - link "Choukai JLPT N2 7/2013 (Script) - Script JLPT Listening Comprehension N2 7/2013 33 minutes" [ref=f40e491]:
+                      - /url: /watch?v=Z8uJpGSfh_k&pp=ygUhYW5oIHNlbnNlaSBKTFBUIE4yIGNob3VrYWkgc2NyaXB0
+                      - text: Choukai JLPT N2 7/2013 (Script) - Script JLPT Listening Comprehension N2 7/2013
+                  - button "Action menu" [ref=f40e803]
+                - generic [ref=f40e494]:
+                  - generic [ref=f40e495]: 1.4K views
+                  - generic [ref=f40e496]: •1 year ago
+              - generic [ref=f40e497]:
+                - link "Go to channel Ánh sensei" [ref=f40e498]:
+                  - /url: /@Anhsensei
+                - link "Ánh sensei" [ref=f40e503]:
+                  - /url: /@Anhsensei
+              - generic [ref=f40e504]:
+                - text: Answers and script for the JLPT N2 Listening test in July 2013. The video is a lesson in the online course of Anh sensei. To ...
+                - tooltip "tooltip"
+          - generic [ref=f40e506]:
+            - link [ref=f40e508] [cursor=pointer]:
+              - /url: /watch?v=ccZpnkULx6E&pp=ygUhYW5oIHNlbnNlaSBKTFBUIE4yIGNob3VrYWkgc2NyaXB0
+              - img [ref=f40e877]:
+                - generic [ref=f40e878]: 39:01
+              - generic: Now playing
+            - generic [ref=f40e510] [cursor=pointer]:
+              - generic [ref=f40e511]:
+                - generic [ref=f40e512]:
+                  - heading [level=3] [ref=f40e513]:
+                    - link "Choukai JLPT N2 12/2019 (Script) - Script đề thi JLPT Nghe hiểu N2 12/2019 39 minutes" [ref=f40e514]:
+                      - /url: /watch?v=ccZpnkULx6E&pp=ygUhYW5oIHNlbnNlaSBKTFBUIE4yIGNob3VrYWkgc2NyaXB0
+                      - text: Choukai JLPT N2 12/2019 (Script) - Script đề thi JLPT Nghe hiểu N2 12/2019
+                  - button "Action menu" [ref=f40e810]
+                - generic [ref=f40e517]:
+                  - generic [ref=f40e518]: 5.6K views
+                  - generic [ref=f40e519]: •3 years ago
+              - generic [ref=f40e520]:
+                - link "Go to channel Ánh sensei" [ref=f40e521]:
+                  - /url: /@Anhsensei
+                - link "Ánh sensei" [ref=f40e526]:
+                  - /url: /@Anhsensei
+              - generic [ref=f40e527]:
+                - generic [ref=f40e528]: Video một bài phần bài học thuộc khóa học online Ánh sensei. Để xem đầy đủ tất cả các bài học, các bạn có thể đăng ký khóa ...
+                - tooltip "tooltip"
+          - generic [ref=f40e530]:
+            - link [ref=f40e532] [cursor=pointer]:
+              - /url: /watch?v=IazXMnyu5r0&pp=ygUhYW5oIHNlbnNlaSBKTFBUIE4yIGNob3VrYWkgc2NyaXB0
+              - img [ref=f40e883]:
+                - generic [ref=f40e884]: 43:55
+              - generic: Now playing
+            - generic [ref=f40e534] [cursor=pointer]:
+              - generic [ref=f40e535]:
+                - generic [ref=f40e536]:
+                  - heading [level=3] [ref=f40e537]:
+                    - link "JLPT N2 Listening 12/2024 (Questions and Answers) - JLPT N2 Listening Comprehension Test and Answ... 43 minutes" [ref=f40e538]:
+                      - /url: /watch?v=IazXMnyu5r0&pp=ygUhYW5oIHNlbnNlaSBKTFBUIE4yIGNob3VrYWkgc2NyaXB0
+                      - text: JLPT N2 Listening 12/2024 (Questions and Answers) - JLPT N2 Listening Comprehension Test and Answ...
+                  - button "Action menu" [ref=f40e817]
+                - generic [ref=f40e541]:
+                  - generic [ref=f40e542]: 3.1K views
+                  - generic [ref=f40e543]: •1 month ago
+              - generic [ref=f40e544]:
+                - link "Go to channel Ánh sensei" [ref=f40e545]:
+                  - /url: /@Anhsensei
+                - link "Ánh sensei" [ref=f40e550]:
+                  - /url: /@Anhsensei
+              - generic [ref=f40e551]:
+                - text: This is a video of the N2 listening practice test (December 2024) from Anh sensei's online N2 course. After completing the ...
+                - tooltip "tooltip"
+          - generic [ref=f40e553]:
+            - link [ref=f40e555] [cursor=pointer]:
+              - /url: /watch?v=g4V3UN7Opfg&pp=ygUhYW5oIHNlbnNlaSBKTFBUIE4yIGNob3VrYWkgc2NyaXB0
+            - generic [ref=f40e557] [cursor=pointer]:
+              - generic [ref=f40e558]:
+                - generic [ref=f40e559]:
+                  - heading [level=3] [ref=f40e560]:
+                    - link "Choukai JLPT N2 12/2014 (Script) - Script JLPT Listening Comprehension N2 12/2014 37 minutes" [ref=f40e561]:
+                      - /url: /watch?v=g4V3UN7Opfg&pp=ygUhYW5oIHNlbnNlaSBKTFBUIE4yIGNob3VrYWkgc2NyaXB0
+                      - text: Choukai JLPT N2 12/2014 (Script) - Script JLPT Listening Comprehension N2 12/2014
+                  - button "Action menu" [ref=f40e824]
+                - generic [ref=f40e564]:
+                  - generic [ref=f40e565]: 1.9K views
+                  - generic [ref=f40e566]: •1 year ago
+              - generic [ref=f40e567]:
+                - link "Go to channel Ánh sensei" [ref=f40e568]:
+                  - /url: /@Anhsensei
+                - link "Ánh sensei" [ref=f40e573]:
+                  - /url: /@Anhsensei
+              - generic [ref=f40e574]:
+                - text: Answers and script for the JLPT N2 Listening test in December 2014. The video is a lesson in the online course of Anh sensei ...
+                - tooltip "tooltip"
+          - generic [ref=f40e576]:
+            - link [ref=f40e578] [cursor=pointer]:
+              - /url: /watch?v=QFr069x-XFs&pp=ygUhYW5oIHNlbnNlaSBKTFBUIE4yIGNob3VrYWkgc2NyaXB0
+            - generic [ref=f40e580] [cursor=pointer]:
+              - generic [ref=f40e581]:
+                - generic [ref=f40e582]:
+                  - heading [level=3] [ref=f40e583]:
+                    - link "JLPT N2 Listening Section 12/2022 (Script) 45 minutes" [ref=f40e584]:
+                      - /url: /watch?v=QFr069x-XFs&pp=ygUhYW5oIHNlbnNlaSBKTFBUIE4yIGNob3VrYWkgc2NyaXB0
+                      - text: JLPT N2 Listening Section 12/2022 (Script)
+                  - button "Action menu" [ref=f40e831]
+                - generic [ref=f40e587]:
+                  - generic [ref=f40e588]: 25K views
+                  - generic [ref=f40e589]: •3 years ago
+              - generic [ref=f40e590]:
+                - link "Go to channel Ánh sensei" [ref=f40e591]:
+                  - /url: /@Anhsensei
+                - link "Ánh sensei" [ref=f40e596]:
+                  - /url: /@Anhsensei
+              - generic [ref=f40e597]:
+                - text: This video is a lesson from Anh Sensei's online course. To view all the lessons, you can register for the online course by ...
+                - tooltip "tooltip"
+          - generic [ref=f40e599]:
+            - link [ref=f40e601] [cursor=pointer]:
+              - /url: /watch?v=ufFNX7rhics&pp=ygUhYW5oIHNlbnNlaSBKTFBUIE4yIGNob3VrYWkgc2NyaXB0
+            - generic [ref=f40e603] [cursor=pointer]:
+              - generic [ref=f40e604]:
+                - generic [ref=f40e605]:
+                  - heading [level=3] [ref=f40e606]:
+                    - link "Choukai JLPT N2 7/2017 (Script) - Script JLPT Listening Comprehension N2 7/2017 37 minutes" [ref=f40e607]:
+                      - /url: /watch?v=ufFNX7rhics&pp=ygUhYW5oIHNlbnNlaSBKTFBUIE4yIGNob3VrYWkgc2NyaXB0
+                      - text: Choukai JLPT N2 7/2017 (Script) - Script JLPT Listening Comprehension N2 7/2017
+                  - button "Action menu" [ref=f40e838]
+                - generic [ref=f40e610]:
+                  - generic [ref=f40e611]: 2.4K views
+                  - generic [ref=f40e612]: •2 years ago
+              - generic [ref=f40e613]:
+                - link "Go to channel Ánh sensei" [ref=f40e614]:
+                  - /url: /@Anhsensei
+                - link "Ánh sensei" [ref=f40e619]:
+                  - /url: /@Anhsensei
+              - generic [ref=f40e620]:
+                - text: Answers and script for the JLPT N2 Listening test in July 2017. The video is a lesson in the online course of Anh sensei. To ...
+                - tooltip "tooltip"
+          - generic [ref=f40e622]:
+            - link [ref=f40e624] [cursor=pointer]:
+              - /url: /watch?v=taQO6v2c8p0&pp=ygUhYW5oIHNlbnNlaSBKTFBUIE4yIGNob3VrYWkgc2NyaXB0
+            - generic [ref=f40e626] [cursor=pointer]:
+              - generic [ref=f40e627]:
+                - generic [ref=f40e628]:
+                  - heading [level=3] [ref=f40e629]:
+                    - link "Choukai JLPT N2 12/2023 (Script) - JLPT Listening N2 test script 12/2023 37 minutes" [ref=f40e630]:
+                      - /url: /watch?v=taQO6v2c8p0&pp=ygUhYW5oIHNlbnNlaSBKTFBUIE4yIGNob3VrYWkgc2NyaXB0
+                      - text: Choukai JLPT N2 12/2023 (Script) - JLPT Listening N2 test script 12/2023
+                  - button "Action menu" [ref=f40e845]
+                - generic [ref=f40e633]:
+                  - generic [ref=f40e634]: 20K views
+                  - generic [ref=f40e635]: •2 years ago
+              - generic [ref=f40e636]:
+                - link "Go to channel Ánh sensei" [ref=f40e637]:
+                  - /url: /@Anhsensei
+                - link "Ánh sensei" [ref=f40e642]:
+                  - /url: /@Anhsensei
+              - generic [ref=f40e643]:
+                - text: Video of a lesson in the online course Anh sensei. To see all the lessons, you can register for the online course by inboxing ...
+                - tooltip "tooltip"
+          - generic [ref=f40e645]:
+            - link [ref=f40e647] [cursor=pointer]:
+              - /url: /watch?v=eX3gNCq6AUk&pp=ygUhYW5oIHNlbnNlaSBKTFBUIE4yIGNob3VrYWkgc2NyaXB0
+            - generic [ref=f40e649] [cursor=pointer]:
+              - generic [ref=f40e650]:
+                - generic [ref=f40e651]:
+                  - heading [level=3] [ref=f40e652]:
+                    - link "Choukai JLPT N2 12/2017 (Question and Answer) - JLPT Listening N2 12/2017 test questions and answers 49 minutes" [ref=f40e653]:
+                      - /url: /watch?v=eX3gNCq6AUk&pp=ygUhYW5oIHNlbnNlaSBKTFBUIE4yIGNob3VrYWkgc2NyaXB0
+                      - text: Choukai JLPT N2 12/2017 (Question and Answer) - JLPT Listening N2 12/2017 test questions and answers
+                  - button "Action menu" [ref=f40e852]
+                - generic [ref=f40e656]:
+                  - generic [ref=f40e657]: 4.7K views
+                  - generic [ref=f40e658]: •3 years ago
+              - generic [ref=f40e659]:
+                - link "Go to channel Ánh sensei" [ref=f40e660]:
+                  - /url: /@Anhsensei
+                - link "Ánh sensei" [ref=f40e665]:
+                  - /url: /@Anhsensei
+              - generic [ref=f40e666]:
+                - text: Video of a lesson in the online course Anh sensei. To see all the lessons, you can register for the online course by inboxing ...
+                - tooltip "tooltip"
+          - generic [ref=f40e668]:
+            - link [ref=f40e670] [cursor=pointer]:
+              - /url: /watch?v=6mO5ZbhPUig&pp=ygUhYW5oIHNlbnNlaSBKTFBUIE4yIGNob3VrYWkgc2NyaXB0
+            - generic [ref=f40e672] [cursor=pointer]:
+              - generic [ref=f40e673]:
+                - generic [ref=f40e674]:
+                  - heading [level=3] [ref=f40e675]:
+                    - link "Choukai JLPT N2 7/2024 (Question and Answer) - JLPT Listening N2 7/2024 test questions and answers 43 minutes" [ref=f40e676]:
+                      - /url: /watch?v=6mO5ZbhPUig&pp=ygUhYW5oIHNlbnNlaSBKTFBUIE4yIGNob3VrYWkgc2NyaXB0
+                      - text: Choukai JLPT N2 7/2024 (Question and Answer) - JLPT Listening N2 7/2024 test questions and answers
+                  - button "Action menu" [ref=f40e859]
+                - generic [ref=f40e679]:
+                  - generic [ref=f40e680]: 24K views
+                  - generic [ref=f40e681]: •1 year ago
+              - generic [ref=f40e682]:
+                - link "Go to channel Ánh sensei" [ref=f40e683]:
+                  - /url: /@Anhsensei
+                - link "Ánh sensei" [ref=f40e688]:
+                  - /url: /@Anhsensei
+              - generic [ref=f40e689]:
+                - text: The latest JLPT N2 Listening test in July 2024. Answers are at the end of the video. There is also a video script to check and ...
+                - tooltip "tooltip"
+    - text: •

@@ -1,0 +1,108 @@
+- generic [ref=f52e2]:
+  - banner [ref=f52e4]:
+    - generic [ref=f52e6]:
+      - generic [ref=f52e7]:
+        - button "Guide" [active] [ref=f52e9] [cursor=pointer]
+        - generic [ref=f52e11]:
+          - link:
+            - /url: /
+      - search [ref=f52e13]:
+        - generic [ref=f52e15]:
+          - generic [ref=f52e16]:
+            - combobox [expanded] [ref=f52e18]: N2 聴解 2022 script answer
+            - button [ref=f52e20] [cursor=pointer]
+          - button "Search" [ref=f52e25] [cursor=pointer]
+  - navigation [ref=f52e32]
+  - main [ref=f52e34]:
+    - generic [ref=f52e35]:
+      - generic [ref=f52e37]:
+        - generic [ref=f52e40]:
+          - tablist [ref=f52e42]:
+            - tab "All" [selected] [ref=f52e46] [cursor=pointer]
+            - tab "Shorts" [ref=f52e55] [cursor=pointer]
+            - tab "Unwatched" [ref=f52e64] [cursor=pointer]
+            - tab "Watched" [ref=f52e73] [cursor=pointer]
+            - tab "Videos" [ref=f52e82] [cursor=pointer]
+            - tab "Recently uploaded" [ref=f52e91] [cursor=pointer]
+            - tab "Live" [ref=f52e100] [cursor=pointer]
+          - button "Next" [ref=f52e110] [cursor=pointer]
+        - generic [ref=f52e115]:
+          - button "Search filters" [ref=f52e117] [cursor=pointer]:
+            - generic: Filters
+          - tooltip "tooltip"
+      - generic [ref=f52e126]:
+        - generic [ref=f52e128]:
+          - text: "Did you mean:"
+          - link "N2 聽解 2022 script answer" [ref=f52e129] [cursor=pointer]:
+            - /url: /results?search_query=N2+%E8%81%BD%E8%A7%A3+2022+script+answer
+        - generic [ref=f52e132] [cursor=pointer]:
+          - link [ref=f52e133]:
+            - /url: /watch?v=f2iGc1ZtlEA&list=PLUc9XxXTwov0n_VCZGbugSgw8P7mIzSQ4
+            - generic [ref=f52e134]: 27 lessons
+          - generic [ref=f52e148]:
+            - heading "JLPT N2 Japanese Listening Test with answers 2010 - 2022." [level=3] [ref=f52e149]:
+              - link "JLPT N2 Japanese Listening Test with answers 2010 - 2022." [ref=f52e150]:
+                - /url: /watch?v=f2iGc1ZtlEA&list=PLUc9XxXTwov0n_VCZGbugSgw8P7mIzSQ4
+            - generic [ref=f52e152]:
+              - group [ref=f52e153]:
+                - link "MoMo Nihongo" [ref=f52e156]:
+                  - /url: /@momo-nihongo
+                - generic [ref=f52e157]: •
+                - link "Course" [ref=f52e160]:
+                  - /url: /@momo-nihongo
+              - group [ref=f52e161]
+              - group [ref=f52e162]:
+                - link "#1 2010/7JLPT N2 Japanese Listening Test with answers. · 43:31" [ref=f52e164]:
+                  - /url: /watch?v=f2iGc1ZtlEA&list=PLUc9XxXTwov0n_VCZGbugSgw8P7mIzSQ4
+              - group [ref=f52e165]:
+                - link "#2 2010/12 JLPT N2 Japanese Listening Test with answers. · 44:06" [ref=f52e167]:
+                  - /url: /watch?v=CpWteDtgTFU&list=PLUc9XxXTwov0n_VCZGbugSgw8P7mIzSQ4
+              - group [ref=f52e168]
+              - group [ref=f52e169]:
+                - link "View full course" [ref=f52e172]:
+                  - /url: /playlist?list=PLUc9XxXTwov0n_VCZGbugSgw8P7mIzSQ4
+        - generic [ref=f52e174]:
+          - link [ref=f52e176] [cursor=pointer]:
+            - /url: /watch?v=Da72DYQdDR0&pp=ygUcTjIg6IG06KejIDIwMjIgc2NyaXB0IGFuc3dlcg%3D%3D
+          - generic [ref=f52e178] [cursor=pointer]:
+            - generic [ref=f52e179]:
+              - heading [level=3] [ref=f52e181]:
+                - link "JLPT N2 聴解 Listening Practice with Answers [#1] 41 minutes" [ref=f52e182]:
+                  - /url: /watch?v=Da72DYQdDR0&pp=ygUcTjIg6IG06KejIDIwMjIgc2NyaXB0IGFuc3dlcg%3D%3D
+                  - text: JLPT N2 聴解 Listening Practice with Answers [#1]
+              - generic [ref=f52e185]:
+                - generic [ref=f52e186]: 36K views
+                - generic [ref=f52e187]: •10 months ago
+            - generic [ref=f52e188]:
+              - link "Go to channel JLPT ListenUp" [ref=f52e189]:
+                - /url: /@JLPTListenUp
+              - link "JLPT ListenUp" [ref=f52e194]:
+                - /url: /@JLPTListenUp
+            - generic [ref=f52e195]:
+              - generic [ref=f52e196]: Welcome to JLPT ListenUp! 日本語能力試験N2の聴解練習 In this video, JLPT N2 聴解 Listening Practice with Answers [#1] ...
+              - tooltip "tooltip"
+        - generic [ref=f52e198]:
+          - link [ref=f52e200] [cursor=pointer]:
+            - /url: /watch?v=M1VdEzJbUfc&pp=ygUcTjIg6IG06KejIDIwMjIgc2NyaXB0IGFuc3dlcg%3D%3D
+          - generic [ref=f52e202] [cursor=pointer]:
+            - generic [ref=f52e203]:
+              - heading [level=3] [ref=f52e205]:
+                - 'link "[N2 聴解] Tổng Hợp Đề N2 2010-2020 問題１ - Listening N2 With Script & Answer #1 - Luyện Nghe N2 2 hours, 23 minutes" [ref=f52e206]':
+                  - /url: /watch?v=M1VdEzJbUfc&pp=ygUcTjIg6IG06KejIDIwMjIgc2NyaXB0IGFuc3dlcg%3D%3D
+                  - text: "[N2 聴解] Tổng Hợp Đề N2 2010-2020 問題１ - Listening N2 With Script & Answer #1 - Luyện Nghe N2"
+              - generic [ref=f52e209]:
+                - generic [ref=f52e210]: 85K views
+                - generic [ref=f52e211]: •5 years ago
+            - generic [ref=f52e212]:
+              - link "Go to channel MANTEN Tiếng Nhật & Anh" [ref=f52e213]:
+                - /url: /@mantentiengnhatanh7208
+              - link "MANTEN Tiếng Nhật & Anh" [ref=f52e218]:
+                - /url: /@mantentiengnhatanh7208
+            - generic [ref=f52e219]:
+              - generic [ref=f52e220]: "[N2 聴解] Tổng Hợp Đề N2 2010-2020 問題１ - Listening N2 With Script & Answer #1 - Luyện Nghe N2 Mình tổng hợp lại đề thi ..."
+              - tooltip "tooltip"
+            - generic [ref=f52e223]:
+              - generic [ref=f52e224]:
+                - generic [ref=f52e227]: 19 chapters
+                - button "07/2010 問題 1 | 12/2010 問題 1 | 07/2011 問題 1 | 12/2011 問題 1 | 12/2012 問題 1 | 07/2013 問題 1 | 12/2013 問題 1 | 07/2014 問題 1 | 12/2014 問題 1 | 07/2015 問題 1 | 12/2015 問題 1 | 07/2016 問題 1 | 12/2016 問題 1 | 07/2017 問題 1 | 12/2017 問題 1 | 07/2018 問題 1 | 07/2019 問題 1 | 12/2019 問題 1 | 12/2010 問題 1" [ref=f52e229]
+              - button "More" [ref=f52e234]

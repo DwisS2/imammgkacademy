@@ -1,0 +1,277 @@
+- generic [active] [ref=f27e1]:
+  - link "Skip to content" [ref=f27e2] [cursor=pointer]:
+    - /url: "#content"
+  - generic [ref=f27e3]:
+    - generic [ref=f27e4]:
+      - generic [ref=f27e5]: 🍀 Wishing you all the best on the upcoming JLPT — may you all pass! 🌸 頑張ってください！ 🍀
+      - button "Close banner" [ref=f27e8] [cursor=pointer]: ×
+    - banner [ref=f27e9]:
+      - generic [ref=f27e14]:
+        - link [ref=f27e19] [cursor=pointer]:
+          - /url: https://nihonez.com/
+          - img "Nihonez" [ref=f27e20]
+        - 'navigation "Site Navigation: Primary Menu" [ref=f27e26]':
+          - list [ref=f27e28]:
+            - listitem [ref=f27e29]:
+              - link "AI Kaiwa Partner" [ref=f27e30] [cursor=pointer]:
+                - /url: https://nihonez.com/ai-conversation-partner/
+            - listitem [ref=f27e31]:
+              - link "Flashcard" [ref=f27e32] [cursor=pointer]:
+                - /url: https://nihonez.com/flashcard/
+            - listitem [ref=f27e33]:
+              - link [ref=f27e34] [cursor=pointer]:
+                - /url: https://nihonez.com/verb-conjugation/
+                - text: Verb Conjugations
+                - application "Menu Toggle" [ref=f27e35]
+            - listitem [ref=f27e39]:
+              - link [ref=f27e40] [cursor=pointer]:
+                - /url: https://nihonez.com/learn-grammar/
+                - text: Learn Grammar
+                - application "Menu Toggle" [ref=f27e41]
+            - listitem [ref=f27e45]:
+              - link [ref=f27e46] [cursor=pointer]:
+                - /url: https://nihonez.com/jlpt-test/
+                - text: JLPT Tests
+                - application "Menu Toggle" [ref=f27e47]
+            - listitem [ref=f27e51]:
+              - link "Video Learning" [ref=f27e52] [cursor=pointer]:
+                - /url: https://nihonez.com/video-learning/
+            - listitem [ref=f27e53]:
+              - link "Dictation" [ref=f27e54] [cursor=pointer]:
+                - /url: https://nihonez.com/dictation-and-shadowing/
+            - listitem [ref=f27e55]:
+              - link "Tools" [ref=f27e56] [cursor=pointer]:
+                - /url: https://nihonez.com/tools/
+        - 'navigation "Site Navigation: Secondary Menu" [ref=f27e62]':
+          - list [ref=f27e64]:
+            - listitem [ref=f27e65]:
+              - link "Login" [ref=f27e66] [cursor=pointer]:
+                - /url: /login
+    - generic [ref=f27e74]:
+      - banner [ref=f27e75]:
+        - generic [ref=f27e76]:
+          - navigation "Breadcrumb" [ref=f27e77]:
+            - list [ref=f27e78]:
+              - listitem [ref=f27e79]:
+                - link "Home" [ref=f27e80] [cursor=pointer]:
+                  - /url: https://nihonez.com/
+                - text: »
+              - listitem [ref=f27e81]:
+                - link "JLPT Tests" [ref=f27e82] [cursor=pointer]:
+                  - /url: https://nihonez.com/jlpt-test
+                - text: »
+              - listitem [ref=f27e83]:
+                - link "JLPT N2" [ref=f27e84] [cursor=pointer]:
+                  - /url: https://nihonez.com/jlpt-n2-test
+                - text: »
+              - listitem [ref=f27e85]: JLPT N2 Mock Test – December 2020
+          - link "Login to track progress" [ref=f27e86] [cursor=pointer]:
+            - /url: https://nihonez.com/login/?redirect_to=https%3A%2F%2Fnihonez.com%2Fjlpt-test%2Fjlpt-n2-mock-test-december-2020%2F
+        - generic [ref=f27e91]:
+          - generic [ref=f27e92]: JLPT Mock Exam
+          - heading "JLPT N2 Mock Test – December 2020" [level=1] [ref=f27e94]
+          - generic [ref=f27e95]:
+            - generic [ref=f27e96]:
+              - generic [ref=f27e97]: 📅
+              - generic [ref=f27e98]: August 2025
+            - generic [ref=f27e99]:
+              - generic [ref=f27e100]: ⏱️
+              - generic [ref=f27e101]: 155 minutes
+            - generic [ref=f27e102]:
+              - generic [ref=f27e103]: 📝
+              - generic [ref=f27e104]: 104 questions
+            - generic [ref=f27e105]:
+              - generic [ref=f27e106]: 🎯
+              - generic [ref=f27e107]: 180 points total
+      - generic [ref=f27e109]:
+        - generic [ref=f27e110]:
+          - heading "Choose Your Practice Mode" [level=2] [ref=f27e111]
+          - generic [ref=f27e112]:
+            - generic [ref=f27e113]: Exam Mode
+            - generic [ref=f27e116]: Practice Mode
+          - text: • • • •
+          - generic [ref=f27e119]:
+            - generic [ref=f27e120]:
+              - generic [ref=f27e121]: ⏱️
+              - strong [ref=f27e122]: Exam Mode
+              - generic [ref=f27e123]: Strict
+            - list [ref=f27e124]:
+              - listitem [ref=f27e125]: • Full test, section-by-section — strictly timed
+              - listitem [ref=f27e126]: • Cannot pause or skip sections once started
+              - listitem [ref=f27e127]: • Listening audio plays once — no pause, rewind, or seek
+              - listitem [ref=f27e128]: • 5-minute break between sections, just like the real JLPT
+          - generic [ref=f27e129]:
+            - heading "Test Structure" [level=3] [ref=f27e130]
+            - generic [ref=f27e131]:
+              - generic [ref=f27e132] [cursor=pointer]:
+                - generic [ref=f27e133]: 言語知識（文字・語彙・文法）・読解 - Language Knowledge (Vocabulary/Grammar) ・ Reading
+                - generic [ref=f27e135]:
+                  - generic [ref=f27e136]: 72 questions
+                  - generic [ref=f27e137]: 105 min
+                  - generic [ref=f27e138]: ▼
+              - generic [ref=f27e140]:
+                - generic [ref=f27e141] [cursor=pointer]:
+                  - generic [ref=f27e142]: 問題１ - Kanji Reading
+                  - generic [ref=f27e144]: Q1-5 (5)
+                - generic [ref=f27e145] [cursor=pointer]:
+                  - generic [ref=f27e146]: 問題２ - Orthography
+                  - generic [ref=f27e148]: Q6-10 (5)
+                - generic [ref=f27e149] [cursor=pointer]:
+                  - generic [ref=f27e150]: 問題３ - Word Formation
+                  - generic [ref=f27e152]: Q11-13 (3)
+                - generic [ref=f27e153] [cursor=pointer]:
+                  - generic [ref=f27e154]: 問題４ - Contextually-defined Expressions
+                  - generic [ref=f27e156]: Q14-20 (7)
+                - generic [ref=f27e157] [cursor=pointer]:
+                  - generic [ref=f27e158]: 問題５ - Paraphrases
+                  - generic [ref=f27e160]: Q21-25 (5)
+                - generic [ref=f27e161] [cursor=pointer]:
+                  - generic [ref=f27e162]: 問題６ - Usage
+                  - generic [ref=f27e164]: Q26-30 (5)
+                - generic [ref=f27e165] [cursor=pointer]:
+                  - generic [ref=f27e166]: 問題７ - Sentential Grammar 1 (Selecting grammar form)
+                  - generic [ref=f27e168]: Q31-42 (12)
+                - generic [ref=f27e169] [cursor=pointer]:
+                  - generic [ref=f27e170]: 問題８ - Sentential Grammar 2 (Sentence composition)
+                  - generic [ref=f27e172]: Q43-47 (5)
+                - generic [ref=f27e173] [cursor=pointer]:
+                  - generic [ref=f27e174]: 問題９ - Text Grammar
+                  - generic [ref=f27e176]: Q48-51 (4)
+                - generic [ref=f27e177] [cursor=pointer]:
+                  - generic [ref=f27e178]: 問題10 - Comprehension (Short passages)
+                  - generic [ref=f27e180]: Q52-56 (5)
+                - generic [ref=f27e181] [cursor=pointer]:
+                  - generic [ref=f27e182]: 問題11 - Comprehension (Mid-size passages)
+                  - generic [ref=f27e184]: Q57-65 (9)
+                - generic [ref=f27e185] [cursor=pointer]:
+                  - generic [ref=f27e186]: 問題12 - Integrated Comprehension
+                  - generic [ref=f27e188]: Q66-67 (2)
+                - generic [ref=f27e189] [cursor=pointer]:
+                  - generic [ref=f27e190]: 問題13 - Thematic Comprehension
+                  - generic [ref=f27e192]: Q68-70 (3)
+                - generic [ref=f27e193] [cursor=pointer]:
+                  - generic [ref=f27e194]: 問題14 - Information Retrieval
+                  - generic [ref=f27e196]: Q71-72 (2)
+            - generic [ref=f27e197]:
+              - generic [ref=f27e198] [cursor=pointer]:
+                - generic [ref=f27e199]: 聴解 - Listening
+                - generic [ref=f27e201]:
+                  - generic [ref=f27e202]: 32 questions
+                  - generic [ref=f27e203]: 50 min
+                  - generic [ref=f27e204]: ▼
+              - generic [ref=f27e206]:
+                - generic [ref=f27e207] [cursor=pointer]:
+                  - generic [ref=f27e208]: 問題１ - Task-based Comprehension
+                  - generic [ref=f27e210]: Q1-5 (5)
+                - generic [ref=f27e211] [cursor=pointer]:
+                  - generic [ref=f27e212]: 問題２ - Comprehension of Key Points
+                  - generic [ref=f27e214]: Q1-6 (6)
+                - generic [ref=f27e215] [cursor=pointer]:
+                  - generic [ref=f27e216]: 問題３ - Comprehension of General Outline
+                  - generic [ref=f27e218]: Q1-5 (5)
+                - generic [ref=f27e219] [cursor=pointer]:
+                  - generic [ref=f27e220]: 問題４ - Quick Response
+                  - generic [ref=f27e222]: Q1-12 (12)
+                - generic [ref=f27e223] [cursor=pointer]:
+                  - generic [ref=f27e224]: 問題５ - Listening Integrated Comprehension
+                  - generic [ref=f27e226]: Q1-4 (4)
+          - generic [ref=f27e227]:
+            - generic [ref=f27e229]:
+              - heading "Your Test History" [level=2] [ref=f27e230]
+              - paragraph [ref=f27e231]: Track your progress and review results
+            - generic [ref=f27e232]:
+              - generic [ref=f27e233]: 🔐
+              - heading "Login to Save Your Results" [level=3] [ref=f27e234]
+              - paragraph [ref=f27e235]: Create an account or log in to save your test results, track your progress over time, and review your answers.
+              - link "Login / Register" [ref=f27e236] [cursor=pointer]:
+                - /url: https://nihonez.com/login/?redirect_to=https%3A%2F%2Fnihonez.com%2Fjlpt-test%2Fjlpt-n2-mock-test-december-2020%2F
+          - generic [ref=f27e240]: "Tip: After you submit the test, select any Japanese word and click the icon to look it up in the dictionary. You can select any Japanese word anywhere on NihonEZ to search it."
+          - generic [ref=f27e245]:
+            - heading "Before You Start" [level=3] [ref=f27e246]
+            - list [ref=f27e247]:
+              - listitem [ref=f27e248]: • Make sure you have a stable internet connection
+              - listitem [ref=f27e249]: • Find a quiet place where you won't be disturbed
+              - listitem [ref=f27e250]: • Have scratch paper and a pen ready for notes
+              - listitem [ref=f27e251]: • The timer will start as soon as you begin
+              - listitem [ref=f27e252]: • You can not pause the test and resume later
+              - listitem [ref=f27e253]: • In Exam Mode, listening audio cannot be controlled — use Practice Mode to replay or seek audio freely
+          - generic [ref=f27e254]:
+            - generic [ref=f27e255]: My Notes
+            - link "Log in to take notes" [ref=f27e256] [cursor=pointer]:
+              - /url: https://nihonez.com/login/?redirect_to=https%3A%2F%2Fnihonez.com%2Fjlpt-test%2Fjlpt-n2-mock-test-december-2020%2F
+        - complementary [ref=f27e257]:
+          - generic [ref=f27e259]:
+            - generic [ref=f27e260]: 🎁
+            - heading "This test is free" [level=3] [ref=f27e261]
+            - paragraph [ref=f27e262]: Just log in or create a free account to start. Your results and progress will be saved automatically. Sorry for the inconvenience.
+            - link "Login / Register" [ref=f27e263] [cursor=pointer]:
+              - /url: https://nihonez.com/login/?redirect_to=https%3A%2F%2Fnihonez.com%2Fjlpt-test%2Fjlpt-n2-mock-test-december-2020%2F
+    - contentinfo [ref=f27e268]:
+      - generic [ref=f27e269]:
+        - generic [ref=f27e270]:
+          - heading "Nihonez" [level=3] [ref=f27e271]
+          - paragraph [ref=f27e272]: Everything You Need to Learn Japanese — Fast, Fun & EZ
+        - generic [ref=f27e273]:
+          - generic [ref=f27e274]:
+            - heading "Learn" [level=4] [ref=f27e275]
+            - list [ref=f27e276]:
+              - listitem [ref=f27e277]:
+                - link "JLPT Test" [ref=f27e278] [cursor=pointer]:
+                  - /url: "#"
+              - listitem [ref=f27e279]:
+                - link "Video Learning" [ref=f27e280] [cursor=pointer]:
+                  - /url: "#"
+              - listitem [ref=f27e281]:
+                - link "AI Chat Buddy" [ref=f27e282] [cursor=pointer]:
+                  - /url: "#"
+              - listitem [ref=f27e283]:
+                - link "Flashcard" [ref=f27e284] [cursor=pointer]:
+                  - /url: "#"
+          - generic [ref=f27e285]:
+            - heading "Practice" [level=4] [ref=f27e286]
+            - list [ref=f27e287]:
+              - listitem [ref=f27e288]:
+                - link "Verb Conjugations" [ref=f27e289] [cursor=pointer]:
+                  - /url: "#"
+              - listitem [ref=f27e290]:
+                - link "Learn Grammar" [ref=f27e291] [cursor=pointer]:
+                  - /url: "#"
+              - listitem [ref=f27e292]:
+                - link "Dictation" [ref=f27e293] [cursor=pointer]:
+                  - /url: "#"
+              - listitem [ref=f27e294]:
+                - link "Speaking Practice" [ref=f27e295] [cursor=pointer]:
+                  - /url: "#"
+          - generic [ref=f27e296]:
+            - heading "About" [level=4] [ref=f27e297]
+            - list [ref=f27e298]:
+              - listitem [ref=f27e299]:
+                - link "About Us" [ref=f27e300] [cursor=pointer]:
+                  - /url: "#"
+              - listitem [ref=f27e301]:
+                - link "Community" [ref=f27e302] [cursor=pointer]:
+                  - /url: "#"
+              - listitem [ref=f27e303]:
+                - link "Blog" [ref=f27e304] [cursor=pointer]:
+                  - /url: "#"
+              - listitem [ref=f27e305]:
+                - link "Support" [ref=f27e306] [cursor=pointer]:
+                  - /url: "#"
+      - generic [ref=f27e307]:
+        - paragraph [ref=f27e309]:
+          - text: Got a feature request or bug report? Need us to work faster? Your messages help kick our procrastinating team into gear!
+          - link "Message us on Facebook" [ref=f27e310] [cursor=pointer]:
+            - /url: https://www.facebook.com/profile.php?id=61575072718437
+        - link "Facebook" [ref=f27e312] [cursor=pointer]:
+          - /url: https://www.facebook.com/profile.php?id=61575072718437
+          - generic [ref=f27e313]: f
+        - generic [ref=f27e314]:
+          - paragraph [ref=f27e315]: © 2026 NihonEZ. All rights reserved.
+          - generic [ref=f27e316]:
+            - link "Terms" [ref=f27e317] [cursor=pointer]:
+              - /url: "#"
+            - link "Privacy" [ref=f27e318] [cursor=pointer]:
+              - /url: "#"
+            - link "Cookies" [ref=f27e319] [cursor=pointer]:
+              - /url: "#"
+    - generic "Toggle dark mode" [ref=f27e321] [cursor=pointer]: ☀

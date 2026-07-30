@@ -5,9 +5,11 @@ import {
   isHtmlContent,
   normalizeExplanationMarkdown,
   sanitizeExplanationHtml,
+  tiptapJsonToHtml,
   toEditableHtml,
   validateExplanationContent,
 } from "../../lib/jlpt/explanation-format";
+import { parseListeningExplanation } from "../../lib/jlpt/listening-explanation";
 
 test("normalizeExplanationMarkdown: promotes known run-on headings to ## with blank lines", () => {
   const raw = "**Jawaban yang Benar** Jawaban 2: せんしゅう benar. **Pembahasan** Kanji dibaca せんしゅう.";
@@ -169,4 +171,40 @@ test("very long explanation content is preserved without truncation through norm
   assert.ok(normalized.length > 4000);
   const html = explanationMarkdownToHtml(raw);
   assert.ok(html.includes(longBody.trim().slice(0, 50)));
+});
+
+test("parseListeningExplanation: extracts the five canonical listening sections", () => {
+  const html = [
+    "<h2>Jawaban Benar</h2><p><strong>C. \u5f53\u65e5\u306e\u62c5\u5f53\u3092\u6c7a\u3081\u308b</strong></p>",
+    "<h2>Transkrip Audio</h2><p><strong>\u5973\uff1a</strong>\u6e96\u5099\u3057\u307e\u3059\u3002</p>",
+    "<h2>Terjemahan Indonesia</h2><p><strong>Wanita:</strong> Saya akan menyiapkannya.</p>",
+    "<h2>Pembahasan Jawaban</h2><p>Pembicara meminta pembagian tugas.</p>",
+    "<h2>Kosakata/Poin Penting</h2><ul><li>\u62c5\u5f53: tanggung jawab</li></ul>",
+  ].join("");
+  const parsed = parseListeningExplanation(html);
+  assert.deepEqual(parsed?.sections.map((section) => section.kind), ["answer", "transcript", "translation", "rationale", "vocabulary"]);
+  assert.match(parsed?.sections[1].html ?? "", /\u6e96\u5099\u3057\u307e\u3059/);
+});
+
+test("parseListeningExplanation: does not affect non-listening explanations", () => {
+  assert.equal(parseListeningExplanation("<h2>Jawaban yang Benar</h2><p>A</p><h2>Pembahasan</h2><p>Alasan.</p>"), null);
+});
+
+test("parseListeningExplanation: sanitizes dangerous legacy HTML", () => {
+  const parsed = parseListeningExplanation('<h2>Transkrip Audio</h2><p onclick="bad()">\u65e5\u672c\u8a9e</p><script>bad()</script><h2>Terjemahan Indonesia</h2><p>Bahasa Indonesia</p>');
+  assert.ok(parsed);
+  assert.doesNotMatch(parsed.sections.map((section) => section.html).join(""), /onclick|script/i);
+});
+
+test("tiptapJsonToHtml: preserves paragraphs, line breaks, Japanese, and marks", () => {
+  const json = JSON.stringify({
+    type: "doc",
+    content: [
+      { type: "heading", attrs: { level: 2 }, content: [{ type: "text", text: "Transkrip Audio" }] },
+      { type: "paragraph", content: [{ type: "text", text: "\u7537\uff1a\u65e5\u672c\u8a9e", marks: [{ type: "bold" }] }, { type: "hardBreak" }, { type: "text", text: "\u4e8c\u884c\u76ee" }] },
+    ],
+  });
+  const html = tiptapJsonToHtml(json);
+  assert.match(html ?? "", /<h2>Transkrip Audio<\/h2>/);
+  assert.match(html ?? "", /<strong>\u7537\uff1a\u65e5\u672c\u8a9e<\/strong><br \/>\u4e8c\u884c\u76ee/);
 });

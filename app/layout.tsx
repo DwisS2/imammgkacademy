@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Outfit } from "next/font/google";
 import { Suspense } from "react";
 import { Providers } from "@/app/providers";
+import ConditionalLayout from "@/components/conditional-layout";
 import NavigationLoading from "@/components/NavigationLoading";
 import "./globals.css";
 

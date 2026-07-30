@@ -1,0 +1,1819 @@
+- generic [active] [ref=f284e1]:
+  - generic [ref=f284e5]:
+    - alert
+    - generic [ref=f284e6]:
+      - generic:
+        - alert
+        - generic [ref=f284e8]:
+          - button "Skip to main content" [ref=f284e9] [cursor=pointer]
+          - generic [ref=f284e14]:
+            - generic [ref=f284e15]:
+              - link [ref=f284e16] [cursor=pointer]:
+                - /url: /
+                - img "Scribd" [ref=f284e18]
+              - search [ref=f284e19]:
+                - generic [ref=f284e20]:
+                  - generic [ref=f284e21]:
+                    - generic [ref=f284e22]:
+                      - generic [ref=f284e23]: Search
+                      - combobox "Search" [ref=f284e24]
+                    - button "Search" [ref=f284e25] [cursor=pointer]
+                  - alert [ref=f284e32]
+            - generic [ref=f284e33]:
+              - button "Change Language, English" [ref=f284e37] [cursor=pointer]:
+                - generic [ref=f284e43]:
+                  - generic [ref=f284e44]: en
+                  - generic [ref=f284e45]: Change Language, English
+              - link "Upload" [ref=f284e51] [cursor=pointer]:
+                - /url: /upload-document
+              - button "Sign in" [ref=f284e62] [cursor=pointer]
+              - link "Download free for 30 days" [ref=f284e69] [cursor=pointer]:
+                - /url: https://www.scribd.com/oauth/signup?doc_id=643291469
+      - generic [ref=f284e74]:
+        - generic [ref=f284e75]:
+          - generic [ref=f284e77]:
+            - generic [ref=f284e78]:
+              - generic [ref=f284e79]:
+                - generic [ref=f284e84]: 0 ratings
+                - generic [ref=f284e85]: 0% found this document useful (0 votes)
+              - text: ·
+              - generic [ref=f284e86]: 94 views
+              - text: ·
+              - generic [ref=f284e87]: 17 pages
+            - heading [level=1] [ref=f284e88]:
+              - paragraph [ref=f284e89]: Script Nghe N1 T7-2022
+            - generic [ref=f284e90]:
+              - text: N1 year 2022
+              - button "Full description" [ref=f284e91] [cursor=pointer]
+            - generic [ref=f284e96]:
+              - heading "Uploaded by" [level=2] [ref=f284e97]
+              - link "Dherawit Wirojwiriyakul" [ref=f284e98] [cursor=pointer]:
+                - /url: https://www.scribd.com/user/397800405/Dherawit-Wirojwiriyakul
+            - list [ref=f284e101]:
+              - listitem [ref=f284e102]:
+                - button "Download" [ref=f284e103] [cursor=pointer]
+              - listitem [ref=f284e109]:
+                - button "Save Script Nghe N1 T7-2022 For Later" [ref=f284e110] [cursor=pointer]:
+                  - generic [ref=f284e115]:
+                    - text: Save
+                    - generic [ref=f284e116]: Save Script Nghe N1 T7-2022 For Later
+              - listitem [ref=f284e117]:
+                - button "Share" [ref=f284e119] [cursor=pointer]
+              - listitem [ref=f284e125]:
+                - button "0% found this document useful, Mark this document as useful" [ref=f284e126] [cursor=pointer]:
+                  - generic [ref=f284e131]:
+                    - text: 0%
+                    - generic [ref=f284e132]: 0% found this document useful, Mark this document as useful
+              - listitem [ref=f284e133]:
+                - button "0% found this document not useful, Mark this document as not useful" [ref=f284e134] [cursor=pointer]:
+                  - generic [ref=f284e139]:
+                    - text: 0%
+                    - generic [ref=f284e140]: 0% found this document not useful, Mark this document as not useful
+              - listitem [ref=f284e141]:
+                - button "Print" [ref=f284e142] [cursor=pointer]
+              - listitem [ref=f284e148]:
+                - button "Embed" [ref=f284e149] [cursor=pointer]
+              - listitem [ref=f284e155]:
+                - button "Ask AI" [ref=f284e156] [cursor=pointer]
+              - listitem [ref=f284e162]:
+                - button "Report" [ref=f284e163] [cursor=pointer]
+          - generic [ref=f284e209]:
+            - generic [ref=f284e210]:
+              - button [ref=f284e211] [cursor=pointer]
+              - separator [ref=f284e218]
+              - button [ref=f284e220] [cursor=pointer]
+              - separator [ref=f284e227]
+              - generic [ref=f284e228]:
+                - button [ref=f284e229] [cursor=pointer]
+                - textbox "Jump to Page" [ref=f284e236]: "17"
+                - generic [ref=f284e237]:
+                  - generic [ref=f284e238]: You are on page 17
+                  - generic [ref=f284e239]: "17"
+                - button [disabled] [ref=f284e240] [cursor=pointer]
+              - separator [ref=f284e247]
+              - generic [ref=f284e248]:
+                - button "Zoom out" [disabled] [ref=f284e249]
+                - button "Zoom in" [ref=f284e254] [cursor=pointer]
+            - main [ref=f284e259]:
+              - region "Script Nghe N1 T7-2022" [ref=f284e261]:
+                - generic [ref=f284e263]:
+                  - generic:
+                    - generic:
+                      - generic:
+                        - generic [ref=f284e264]: Script Nghe N1 T7-2022
+                        - generic [ref=f284e265]: Yuuki Bùi Tôi yêu Ngo
+                      - generic: ạ
+                      - generic: i ng
+                      - generic: ữ
+                      - generic: Group
+                      - generic: "1"
+                      - generic: "1."
+                      - generic:
+                        - generic [ref=f284e272]: 大学で女の先生と男の学生が話しています。男の学生はこの後、先生に何を送らなければ
+                        - generic [ref=f284e273]: なりませんか？
+                      - generic:
+                        - generic [ref=f284e275]: 先生：佐藤さん、先週頼まれた大学院の受験のための推薦状、来週の金曜日までに渡せば間
+                        - generic [ref=f284e276]: に合いますか？
+                      - generic: 学生：あ、はい。よろしくお願いします。
+                      - generic:
+                        - generic [ref=f284e280]: 先生：学部での研究内容と進学するにあたっての志望動機を送ってくれたけど、推薦状の提
+                        - generic [ref=f284e281]: 出先の詳細も送ってくれませんか？
+                      - generic: 学生：詳細…ですか？
+                      - generic:
+                        - generic [ref=f284e285]: 先生：佐藤さんが研究したい研究のテーマが進学先の大学院で研究できるかどうか確認した
+                        - generic [ref=f284e286]: いから、志望動機とも関連するし…。そういった情報です。
+                      - generic: 学生：分かりました。
+                      - generic:
+                        - generic [ref=f284e290]: 先生：佐藤さんの今後の研究の展望も、これまでの研究内容と合致していて、説得力があり
+                        - generic [ref=f284e291]: ましたね。
+                      - generic: 学生：そうでしょうか？お忙しいところ申し訳ありませんが、よろしくお願いします。
+                      - generic: "2."
+                      - generic:
+                        - generic [ref=f284e296]: 市役所で職員がボランティアの参加者に話しています。参加者はこの後まず、何をします
+                        - generic [ref=f284e297]: か？
+                      - generic:
+                        - generic [ref=f284e299]: 男性：おはようございます。お集まりいただきありがとうございます。生活に困っている方
+                        - generic [ref=f284e300]: への食料支援として、前回を上回る数の食品の寄付が集まりました。本日は皆さんにこれら
+                        - generic [ref=f284e301]: を袋に詰めていただきます。当初の計画では、机に食品を並べて、そこから自由に持って帰
+                        - generic [ref=f284e302]: っていただくことになっていましたが、何種類かの食品を一つにまとめてお渡しすることに
+                        - generic [ref=f284e303]: しました。あらかじめ、食品を缶詰、ご飯など、種類ごとに分けて、段ボール箱（ばこ）に
+                        - generic [ref=f284e304]: 入れてありますので、作業をお願いします。また、準備が整いましたら、配布を開始します
+                - generic [ref=f284e307]:
+                  - generic [ref=f284e308]:
+                    - button "ad" [ref=f284e309] [cursor=pointer]
+                    - link "Download to read ad-free" [ref=f284e312] [cursor=pointer]:
+                      - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=643291469
+                  - iframe [ref=f284e1944]:
+                    - iframe [ref=f345e2]:
+                      - iframe [ref=f347e4]:
+                        - iframe [ref=f348e4]:
+                          - generic [ref=f349e1]:
+                            - generic [ref=f349e4]:
+                              - generic [ref=f349e7]:
+                                - link [ref=f349e8] [cursor=pointer]:
+                                  - /url: https://exch.quantserve.com/r?&a=p-1RYxePXT9bCS2&labels=_qc.clk,_click.adserver.rtb,_click.rand.1338229556&rtbip=103.229.8.253&rtbdata2=EA46Emh0dHBzOi8vc2NyaWJkLmNvbVooUUxRRW9rRzJBYXBiNTFTclFPMGY4RVcyVktkYjRRV25ULTFBTnBlaYABtIaP_gS6ASQyNjU5N2E5Mi1hZjY0LTQ0MDEtYTk4Zi1mMjZjNmZlNmQ3NmLAAdizAcgB4Ouyz_gz2gEkNGQ3YmY3YzQtNDg0Ny0zMjI1LWI3NDYtMDA3YWEwZjNhNGY5sAIIyAIA0ALO4Yb7-J_3zKkB6AI28gIMCDYQrbGrrYbt0NM-8gIOCNTMJBDKiIr5g-e67yH4AgCKAxZvbmV0YWcuNzU2MDFiMDQxODZkMjYwkgMGb25ldGFnmAMAqAMAsgMEyorslroDEgkASo7lMeAX_RE_DW3IOUZjvcIDEglGQLOPxC0bmxFgX04ojG9TtsgDzICAggHYA7SGj_4E4gMPcC0xUll4ZVBYVDliQ1My6gMGCKwCENgE8gMFNDAxMTb4AwCABJg0igQCNzaaBBIJ8ELSDDy2F04RznTkHQFq8aKiBBIJAEqO5THgF_0RPw1tyDlGY72qBBIJAEqO5THgF_0RPw1tyDlGY724BNAF0AQV8gQCSUSABQGKBSoyMGQ2M2YyM2E5MWNkYzk5NzZkMThhMGMzYzFlNDVmNmRkMzY4ZGQ4ZWGQBQGaBRUg1j8jqRzcmXbRigw8HkX23TaN2OqiBSRJWkItMXc2Vk9OZ3Z0aUNQVEtvOWhTcVJCZFVFcVhOT0VnOD2wBQC4BQDABbSGj_4EyAW10KoE0gUGCAQQAhgH6AUFmgYUChIJ8ELSDDy2F04RznTkHQFq8aKgBgC1BhwtZji6BlIKAklEEgJKQhjY_BUiCXRhbWFuc2FyaSoFNDAxMTY6GHB0JTIwbWVsdmFyJTIwbGludGFzbnVzYVoYcHQlMjBtZWx2YXIlMjBsaW50YXNudXNhyQaaMALgTQe6E_EGACAC4E0HuhP4BgOABwCKBxIJRkCzj8QtG5sRYF9OKIxvU7awB7vuswS4B6SYmgXYBwQ&rtb_id=CZowAuBNB7oTEQAgAuBNB7oTGDytHMk5pMv6zigUfYo&redirecturl3=https://servedby.flashtalking.com/click/7/296962;10290894;5598470;210;0/?ft_mliid=9238331&ft_mcid=9087029&gdpr=0&ft_impID=E8B79D8F-9B4A-08BA-050A-8A77418080C6&ft_custom=O1aFzmkF0ZgiBoqYOB-Bnj0Hn844BoSBPwKFzW4C1J9uBtSVPGQg_Q==&g=6777175CC798D6&random=771254.2668189208&ft_width=300&ft_height=600&url=https://www.adobe.com/id_en/acrobat/free-trial-download.html?sdid=X6FJHM6D&mv=display&mv2=display
+                                  - img "Click Here" [ref=f349e9]
+                                - link [ref=f349e11] [cursor=pointer]:
+                                  - /url: https://www.flashtalking.com/consumer-privacy
+                                  - img "AdChoices arrow" [ref=f349e12]
+                              - link [ref=f349e13] [cursor=pointer]:
+                                - /url: https://pixel.quantcount.com/r?a=p-9fYuixa7g_Hm2;rand=1338229556;labels=_click.creative.iab,_qc.iab.clk.p-1RYxePXT9bCS2.0.10914852;redirecturl2=http://www.quantcast.com/adchoices
+                            - iframe
+                            - iframe
+                            - iframe [ref=f349e16]:
+                              
+                            - iframe [ref=f349e17]:
+                              
+                            - iframe [ref=f349e18]:
+                              
+                            - iframe [ref=f349e19]:
+                              
+                            - iframe [ref=f349e20]:
+                              
+                - generic [ref=f284e316]:
+                  - generic:
+                    - generic:
+                      - generic:
+                        - generic [ref=f284e317]: が、数に限りがありますので、事前に食料支援に申し込んだ方にだけ配布します。入り口で
+                        - generic [ref=f284e318]: の申し込みの確認もお願いします。ホクメイジョジョの提供でお送りします。
+                      - generic: 問題：参加者はこの後まず何をしますか？
+                      - generic: 答え：まず食品の袋詰めをする。
+                      - generic: "3."
+                      - generic: 大学で女の学生と男の学生が話しています。女の学生はまず、何をしますか？
+                      - generic: 女の学生：森田さん。うちのゼミの
+                      - generic: "10"
+                      - generic:
+                        - generic [ref=f284e329]: 周年記念の冊子の作成、私も何か手伝いたいんだけ
+                        - generic [ref=f284e330]: ど。
+                      - generic:
+                        - generic [ref=f284e332]: 男の学生：あ、上野さんありがとう。研究室の先輩の皆さんに写真とメッセージをもらっ
+                        - generic [ref=f284e333]: て、冊子に載せるんだ。製本は印刷会社にしてもらうけど。
+                      - generic: 女の学生：うん。何手伝おうか？
+                      - generic:
+                        - generic [ref=f284e337]: 男の学生：昨日提出の締め切りだったんだけど、まだ出してない人がいるから、連絡して催
+                        - generic [ref=f284e338]: 促しなくちゃいけなくて…。これやらないと先に進まないからやってくれる？実は、紙で出
+                        - generic [ref=f284e339]: してきた人と、メールでデータを出してきた人がいるから、誰がどっちで出してきたかをリ
+                        - generic [ref=f284e340]: ストにして、印刷会社に送らないといけないんだ。でも、全員が出してくれないとリストも
+                        - generic [ref=f284e341]: できないし、困ってるんだよね。
+                      - generic: 女の学生：うん。わかった。
+                      - generic:
+                        - generic [ref=f284e345]: 男の学生：このままだと、印刷会社へ送るのが間に合うか心配だから、一度電話して、少し
+                        - generic [ref=f284e346]: 遅くなってもいいか聞いてみようかな？
+                      - generic: 女の学生：そうだね～。電話してみたら？
+                      - generic:
+                        - generic [ref=f284e350]: 男の学生：うん。後は表紙のイラストの確認。イラストが完成したら上野さんも意見を聞か
+                        - generic [ref=f284e351]: せてくれる？
+                      - generic: 女の学生：オッケー！
+                      - generic: 
+                      - generic: 問題：女の学生はまず、何をしますか？
+                      - generic: 答え：写真とメッセージをまだ出していない人に提出の催促をする。
+                      - generic: "4."
+                      - generic: 会社で男の人と課長が話しています。男の人は資料をどのように修正しますか？
+                      - generic:
+                        - generic [ref=f284e365]: 男の人：課長、すみません。新商品のクッキーの社内プレゼンテーションですが、資料を
+                        - generic [ref=f284e366]: 直してみたので一度、見ていただけますか？
+                - generic [ref=f284e371]:
+                  - button "ad" [ref=f284e372] [cursor=pointer]
+                  - link "Download to read ad-free" [ref=f284e375] [cursor=pointer]:
+                    - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=643291469
+                - generic [ref=f284e379]:
+                  - generic:
+                    - generic:
+                      - generic: 課長：はい。え～、前に指摘したパッケージのデザイン、修正しました？
+                      - generic: 男の人：それについては、ここにイラストを載せました。
+                      - generic:
+                        - generic [ref=f284e385]: 課長：ああ、これなら商品のイメージと合いますね。えーっと、社内の試食会のアンケート
+                        - generic [ref=f284e386]: 結果だけど、ここには五段階評価の結果のみが書かれてますが、自由記述欄のコメントを追
+                        - generic [ref=f284e387]: 加するように言いましたよね。
+                      - generic: 男の人：あ、はい。まだ作業中でして…。
+                      - generic:
+                        - generic [ref=f284e391]: 課長：実際に商品開発が始まったら、その部分がかなり重要になってくると思うから、必ず
+                        - generic [ref=f284e392]: 入れてくださいね。
+                      - generic: 男の人：分かりました。
+                      - generic:
+                        - generic [ref=f284e396]: 課長：原材料の説明については、短くまとめられてるし、開発スケジュールについては前回
+                        - generic [ref=f284e397]: から変更になってますが、これは営業部の許可も得てますよね？
+                      - generic: 男の人：はい。
+                      - generic: 課長：では、急いで進めてください。
+                      - generic: 問題：男の人は資料をどのように修正しますか？
+                      - generic: 答え：自由記述欄のコメントを追加する。
+                      - generic: "5."
+                      - generic:
+                        - generic [ref=f284e408]: 観光バスの中でバスガイドがツアー客に話しています。ツアー客はバスを降りた後、まず
+                        - generic [ref=f284e409]: 何をしますか？
+                      - generic:
+                        - generic [ref=f284e411]: バスガイド：皆様、バスは東町武家屋敷（ぶけやしき）に到着いたしました。こちらは江戸
+                        - generic [ref=f284e412]: 時代に武士の住まいとして建てられました。入場の際に記名が必要ですが、団体での見学で
+                        - generic [ref=f284e413]: すので、お名前はこちらで事前にまとめて提出しております。屋敷に上がる前に、庭園で集
+                        - generic [ref=f284e414]: 合写真を撮りますので、入り口で来場者のバッジをお受け取りになった方から順に、庭園の
+                        - generic [ref=f284e415]: 方にお回りください。記名は不要ですが、バッジは忘れずに受け取ってください。撮影後、
+                        - generic [ref=f284e416]: まず中の資料コーナーで東町武家屋敷の特徴や歴史についてのビデオ上映があります。
+                      - generic: 
+                      - generic: 問題：ツアー客はバスを降りた後、まず、何をしますか？
+                      - generic: 答え：来場者のバッジを受け取る。
+                      - generic: "6."
+                      - generic:
+                        - generic [ref=f284e424]: 老人ホームで職員の女の人と男の学生が話しています。男の学生は今日、何をしなければ
+                        - generic [ref=f284e425]: なりませんか？
+                - generic [ref=f284e430]:
+                  - button "ad" [ref=f284e431] [cursor=pointer]
+                  - link "Download to read ad-free" [ref=f284e434] [cursor=pointer]:
+                    - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=643291469
+                - generic [ref=f284e438]:
+                  - generic:
+                    - generic:
+                      - generic: 職員：山田さん、今日、職場体験
+                      - generic: "2"
+                      - generic:
+                        - generic [ref=f284e442]: 日目（ふつかめ）ですね。昨日いろいろやってみて、こ
+                        - generic [ref=f284e443]: この一日の流れは大体つかめましたか？
+                      - generic: 男の学生：はい。
+                      - generic:
+                        - generic [ref=f284e447]: 職員：じゃあ、今日もよろしくお願いします。運動の時間はお年寄りとコミュニケーション
+                        - generic [ref=f284e448]: を良くとって一緒に体操もしてもらえますか？途中で私は昼食を並べる作業に回るけど、山
+                        - generic [ref=f284e449]: 田さんはそのまま続けてくれていいです。
+                      - generic: 男の学生：分かりました。
+                      - generic:
+                        - generic [ref=f284e453]: 職員：昼食の時間に、山田さんは休憩を取ってくださいね。職員の休憩室を使ってくださ
+                        - generic [ref=f284e454]: い。
+                      - generic: 男の学生：はい。
+                      - generic:
+                        - generic [ref=f284e458]: 職員：昨日は入浴後、髪にドライヤーをかける作業をやってもらいましたが、どうでした
+                        - generic [ref=f284e459]: か？
+                      - generic:
+                        - generic [ref=f284e461]: 男の学生：ああ、他の人の髪を乾かすの、初めてだったんで緊張しました。いつもの職員の
+                        - generic [ref=f284e462]: 方とやり方が違ってるから、嫌がられてないかなとか、気になりました。
+                      - generic:
+                        - generic [ref=f284e464]: 職員：そう？今日も皆さんの反応を見ながらやってみて、判断が難しい時があったらすぐ職
+                        - generic [ref=f284e465]: 員に聞いてください。
+                      - generic: 男の学生：分かりました。
+                      - generic: 答え
+                      - generic: ":"
+                      - generic: アウ
+                      - generic: "2"
+                      - generic: "1."
+                      - generic:
+                        - generic [ref=f284e475]: セミナーで司会の女の人と社長が会社の取り組みについて話しています。社長は取り組み
+                        - generic [ref=f284e476]: の意外な効果は何だと言っていますか？意外な効果です。
+                      - generic:
+                        - generic [ref=f284e478]: 司会の女の人：石田さんの会社では座禅の時間を導入されたとお聞きしましたが、詳しくお
+                        - generic [ref=f284e479]: 伺いできますか。
+                      - generic:
+                        - generic [ref=f284e481]: 社長：はい。我が社では５年前から朝に座禅の時間というのを導入しています。ただ、座禅
+                        - generic [ref=f284e482]: と言いましても、自分の席で椅子に座ったまま目を閉じてリラックスして、静かに
+                      - generic: "15"
+                      - generic:
+                        - generic [ref=f284e484]: 分程
+                        - generic [ref=f284e485]: 度過ごすという取り組みです。業務開始前に静寂の時間を設けることで、オンとオフを切り
+                        - generic [ref=f284e486]: 替えることが当初の目的でした。
+                      - generic: 司会の女の人：はい。
+                - generic [ref=f284e493]:
+                  - button "ad" [ref=f284e494] [cursor=pointer]
+                  - link "Download to read ad-free" [ref=f284e497] [cursor=pointer]:
+                    - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=643291469
+                - generic [ref=f284e1945]:
+                  - generic:
+                    - generic:
+                      - generic:
+                        - generic [ref=f284e1946]: 社長：朝の座禅を続けていくうちに、この時間が各自が抱えている課題について整理する時
+                        - generic [ref=f284e1947]: 間となりました。以前に増して、仕事に集中できるようになり、業務の効率化が進み、残業
+                        - generic [ref=f284e1948]: も減るなど、思いがけない影響がありました。この分ですと、社員の健康の促進も望めるの
+                        - generic [ref=f284e1949]: ではないかと思っています。また、お陰様で、この取り組みは社外でも評判となり、より良
+                        - generic [ref=f284e1950]: い人材の確保に繋がると良いなと期待しております。
+                      - generic: 司会の女の人：予想外の効果があったんですね。素晴らしい取り組みですね。
+                      - generic: ホクメイジョジョの提供でお送りします。
+                      - generic: 質問：社長は取り組みの意外な効果は何だと言っていますか？
+                      - generic: 答え：各自が抱える問題を整理でき、集中力が増し、業務の効率化が進んだこと。
+                      - generic: "2."
+                      - generic:
+                        - generic [ref=f284e1961]: ラジオで男の人が話しています。男の人は引っ越しの料金を抑えるためにどうしたと言っ
+                        - generic [ref=f284e1962]: ていますか？
+                      - generic:
+                        - generic [ref=f284e1964]: 男の人：春の引っ越しシーズンですね。僕も先日引越ししたんですが、引越しってお金がか
+                        - generic [ref=f284e1965]: かりますね。安いって評判の業者に頼もうと思ったんですが、ネットの口コミを見たら、
+                        - generic [ref=f284e1966]: 「作業が雑だ」ってあったんで、前に頼んだことがある業者にお願いしました。平日だった
+                        - generic [ref=f284e1967]: らもっと安くなったんですが、今回はどうしても引っ越しの日が週末になっちゃって…。荷
+                        - generic [ref=f284e1968]: 造りを頼めるサービスもあって、頼みたかったんですけど、やめました。他に料金を下げら
+                        - generic [ref=f284e1969]: れる所はなかったので…。あ、僕はなかったんですけど、冷蔵庫とかのいらない家電があっ
+                        - generic [ref=f284e1970]: たら、自分で処分の手続きをした方がいいですよ。代わりに処分してくれる引っ越し業者も
+                        - generic [ref=f284e1971]: ありますが、高くついちゃうらしいです。
+                      - generic: 質問：男の人は引っ越し料金を抑えるためにどうしたと言っていますか？
+                      - generic: 答え：荷造りのサービスをやめた。
+                      - generic: "3."
+                      - generic:
+                        - generic [ref=f284e1978]: テレビでアナウンサーが漫画美術館の館長にインタビューしています。館長はこの美術館
+                        - generic [ref=f284e1979]: を建てた目的は何だと言っていますか？
+                      - generic: アナウンサー：こちら、未来漫画美術館は今年開館
+                      - generic: "15"
+                      - generic:
+                        - generic [ref=f284e1983]: 周年を迎え、漫画のファンの間でも
+                        - generic [ref=f284e1984]: 話題になっています。館長の原さん、
+                      - generic: "15"
+                      - generic: 周年おめでとうございます。
+                      - generic: 館長：ありがとうございます。
+                      - generic: アナウンサー：原さんのお父様で
+                      - generic: "10"
+                      - generic:
+                        - generic [ref=f284e1992]: 年前に亡くなられた漫画家、原マコト先生がお造りに
+                        - generic [ref=f284e1993]: なった美術館ということですが…。
+                - generic [ref=f284e504]:
+                  - button "ad" [ref=f284e505] [cursor=pointer]
+                  - link "Download to read ad-free" [ref=f284e508] [cursor=pointer]:
+                    - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=643291469
+                - generic [ref=f284e1995]:
+                  - generic:
+                    - generic:
+                      - generic:
+                        - generic [ref=f284e1997]: 館長：はい。父が若かった頃は漫画の原稿は出版されてしまえば、紙屑も同然の扱いだった
+                        - generic [ref=f284e1998]: そうです。それが、
+                      - generic: "20"
+                      - generic:
+                        - generic [ref=f284e2000]: 年ぐらい前からは手書きの絵の価値が認められるようになり、人気
+                        - generic [ref=f284e2001]: 作家のものとなれば、高額で取引きされるようになりました。きちんと保管する場所がない
+                        - generic [ref=f284e2002]: と、盗まれたりするなんてこともあるんじゃないか、と父が申しておりました。
+                      - generic:
+                        - generic [ref=f284e2004]: アナウンサー：その状況に原先生は非常に危機感を抱（いだ）かれたということでしょう
+                        - generic [ref=f284e2005]: か？
+                      - generic:
+                        - generic [ref=f284e2007]: 館長：はい。父の考えに賛同する他の漫画家の方からも原稿を寄贈していただき、美術館を
+                        - generic [ref=f284e2008]: 設立し、保管することにしました。また、この事業は日本の漫画文化に貢献するものとし
+                        - generic [ref=f284e2009]: て、政府から助成を受けることになりました。
+                      - generic: アナウンサー：お父さんの意志が立派に引き継がれているわけですね。
+                      - generic: 質問：館長はこの美術館を建てた目的は何だと言っていますか？
+                      - generic: 答え：漫画の原稿を保管すること。
+                      - generic: "4."
+                      - generic:
+                        - generic [ref=f284e2018]: テレビでアナウンサーが機械メーカーの社長にインタビューしています。社長は客に何が
+                        - generic [ref=f284e2019]: 一番喜ばれていると言っていますか？
+                      - generic:
+                        - generic [ref=f284e2021]: アナウンサー：今日は株式会社「富士」の小山社長にお話を伺います。御社で開発された海
+                        - generic [ref=f284e2022]: 水から氷を作る製氷機、注文が殺到しているそうですね。製品について少し詳しくお伺いで
+                        - generic [ref=f284e2023]: きますか？
+                      - generic:
+                        - generic [ref=f284e2025]: 社長：はい。魚の冷蔵用の氷を作る機械なんですが、手ごろな価格で小型の船にも設置でき
+                        - generic [ref=f284e2026]: るサイズが最大の特徴です。魚は捕獲したら、鮮度保持のため、すぐに冷却しなければなり
+                        - generic [ref=f284e2027]: ません。ですから、船には大量の氷が必要となります。ところが、従来の製品は非常に大型
+                        - generic [ref=f284e2028]: のため、陸上で氷を作り、それを船に積むという作業が必要で、これが本当に大変な作業だ
+                        - generic [ref=f284e2029]: ったんです。
+                      - generic:
+                        - generic [ref=f284e2031]: アナウンサー：なるほど～。その作業がなくなったと…。では、今は船で氷が作れるんです
+                        - generic [ref=f284e2032]: ね？
+                      - generic:
+                        - generic [ref=f284e2034]: 社長：ええ。港を出る際に氷を積まなくて済む分、燃料費などのコストが削減できます。つ
+                        - generic [ref=f284e2035]: まり、取れる魚の量は同じでも、高い利益が見込めるわけです。何より、この点が好評を得
+                        - generic [ref=f284e2036]: ています。お客様にはやっぱり重要な点ですよね。
+                - generic [ref=f284e515]:
+                  - button "ad" [ref=f284e516] [cursor=pointer]
+                  - link "Download to read ad-free" [ref=f284e519] [cursor=pointer]:
+                    - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=643291469
+                - generic [ref=f284e2038]:
+                  - generic:
+                    - generic:
+                      - generic: アナウンサー：そうですか。氷も以前とは異なっていると伺いましたが？
+                      - generic:
+                        - generic [ref=f284e2041]: 社長：はい。海水から、粒の小さな氷を作るんですが、この氷で魚を隙間なく包み込むと魚
+                        - generic [ref=f284e2042]: は動きませんし、痛むことも少ないんですよ。
+                      - generic: 問題：社長は客に何が一番喜ばれていると言っていますか？
+                      - generic: 答え：（製氷機のおかげで、）コストが削減でき、高い利益が得られること。
+                      - generic: "5."
+                      - generic:
+                        - generic [ref=f284e2049]: ソフトウェア開発のコンテストで司会者の女の人と高校生が話しています。高校生は優勝
+                        - generic [ref=f284e2050]: できた理由は何だと言っていますか？
+                      - generic:
+                        - generic [ref=f284e2052]: 司会者：高校生によるコンピュータのソフトウェア開発のコンテスト、優勝チーム、西山高
+                        - generic [ref=f284e2053]: 校のリーダー、鈴木さんです。おめでとうございます！
+                      - generic: 高校生：ありがとうございます。
+                      - generic: 司会者：では、開発されたソフトウェアについて、説明してもらえますか？
+                      - generic:
+                        - generic [ref=f284e2059]: 高校生：はい。僕たちは虫が大好きで、僕たちのような虫好きの人が虫の観察をより楽しめ
+                        - generic [ref=f284e2060]: たらいいなぁと思ったのがきっかけでこのソフトを開発しました。虫を見つけた時にインタ
+                        - generic [ref=f284e2061]: ーネット接続された携帯機器などで撮影すると、自動的にデータベースから検索されて、虫
+                        - generic [ref=f284e2062]: の名前が分かります。そして、分かった虫の名前と撮影時の場所が自動で記録されます。
+                      - generic: 司会者：素晴らしいですね！
+                      - generic: 高校生：自分たちが興味があることだったので夢中になってやりました。
+                      - generic: 司会者：そうですか。勝利の決め手は何でしょうか？
+                      - generic:
+                        - generic [ref=f284e2070]: 高校生：うーん。試作品ができた段階で小学生に頼んで実際に使ってもらい、その声を元に
+                        - generic [ref=f284e2071]: 改良を重ねたことが結果に結びついたのかなと思います。価値観が近い友達とチームを組ん
+                        - generic [ref=f284e2072]: でできたのでとても楽しかったです。
+                      - generic: 質問：高校生は優勝できた理由は何だと言っていますか？
+                      - generic: 答え：試作品を小学生に使ってもらい、彼らの声を聴いた上で改良を重ねたこと。
+                      - generic: "6."
+                      - generic:
+                        - generic [ref=f284e2079]: テレビでアナウンサーの男の人と、レストランの社長が話しています。社長がレストラン
+                        - generic [ref=f284e2080]: 経営で一番大切にしていることは何ですか？アナウンサー：大人気のレストラン桜の経営者
+                - generic [ref=f284e526]:
+                  - button "ad" [ref=f284e527] [cursor=pointer]
+                  - link "Download to read ad-free" [ref=f284e530] [cursor=pointer]:
+                    - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=643291469
+                - generic [ref=f284e2081]:
+                  - generic:
+                    - generic:
+                      - generic: の本田さんにお話を伺います。ランチ
+                      - generic: "1"
+                      - generic: 日限定
+                      - generic: "100"
+                      - generic:
+                        - generic [ref=f284e2086]: 食、お昼のみの営業ということです
+                        - generic [ref=f284e2087]: が、どうしてこのような経営方針をとられているのですか？
+                      - generic: 社長：従業員が働く意欲を維持するためです。
+                      - generic: "100"
+                      - generic:
+                        - generic [ref=f284e2091]: 食という上限（じょうげん）が決まって
+                        - generic [ref=f284e2092]: いると、それに達したら終われるので、お客様が多く来店し、忙しくなっても頑張れます
+                        - generic [ref=f284e2093]: が、上限がなく、時間で区切ると、お客様が多ければ多いほど大変に感じます。
+                      - generic:
+                        - generic [ref=f284e2095]: アナウンサー：ああ、なるほど。そうやって売り切れを毎日の目標にすると、残った食品を
+                        - generic [ref=f284e2096]: 捨てるといった食品ロスもほとんど無いのではないですか？
+                      - generic: 社長：食品ロスはほぼ無い、と言えますね。それによってお店の利益も上がります。
+                      - generic: アナウンサー：ただ、夜も営業した方が売り上げは増えるのではないかと思うんですが？
+                      - generic:
+                        - generic [ref=f284e2102]: 社長：確かにその通りです。ただ、ランチだけにしているのは、何より私と従業員のみんな
+                        - generic [ref=f284e2103]: が無理なく働くためで、経営の柱なんです。昼だけ開けているといっても、仕込みも片づけ
+                        - generic [ref=f284e2104]: もあって、労働時間はちょうど
+                      - generic: "9"
+                      - generic: 時から
+                      - generic: "5"
+                      - generic: 時ぐらいなんですよ。
+                      - generic:
+                        - generic [ref=f284e2110]: アナウンサー：昼だけの営業というのは、お客さんにとっては不便なのではないでしょう
+                        - generic [ref=f284e2111]: か？
+                      - generic:
+                        - generic [ref=f284e2113]: 社長：その側面はあるかと思います。ただ、その分、妥協しない商品の提供とサービスを心
+                        - generic [ref=f284e2114]: がけているので、お客様に満足いただけているのではないかと思っています。
+                      - generic: 問題：社長がレストラン経営で一番大切にしていることは何ですか？
+                      - generic: 答え：社長と従業員たちが無理なく働けること。
+                      - generic:
+                        - generic [ref=f284e2120]: ７．大学の授業で先生が話しています。先生は、この授業の一番の目的は何だと言っていま
+                        - generic [ref=f284e2121]: すか？
+                      - generic:
+                        - generic [ref=f284e2123]: 先生：この社会文化概論（がいろん）の授業では、毎回社会と文化に関連する様々なテーマ
+                        - generic [ref=f284e2124]: を扱っていきます。みなさんは社会と文化を分けて考えているかもしれませんが、それらは
+                        - generic [ref=f284e2125]: 繋がりがあることを理解していくことが大切です。授業は講義と討論の組み合わせで行いま
+                        - generic [ref=f284e2126]: す。講義や討論を通して、文化と社会との繋がりを考えた上で、現在、社会で起きているこ
+                        - generic [ref=f284e2127]: とを自分の身近なこととして捉えることがこの授業の目指すところです。そのためにも、そ
+                        - generic [ref=f284e2128]: れぞれのテーマに基づいて建設的な議論も進めていきましょう。
+                      - generic: 問題：先生は、この授業の一番の目的は何だと言っていますか？
+                - generic [ref=f284e536]:
+                  - generic [ref=f284e537]:
+                    - button "ad" [ref=f284e538] [cursor=pointer]
+                    - link "Download to read ad-free" [ref=f284e541] [cursor=pointer]:
+                      - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=643291469
+                  - iframe [ref=f284e2665]:
+                    - iframe [ref=f434e2]:
+                      - iframe [ref=f435e4]:
+                        - iframe [ref=f437e4]:
+                          - generic [ref=f438e1]:
+                            - generic [ref=f438e4]:
+                              - generic [ref=f438e7]:
+                                - link [ref=f438e8] [cursor=pointer]:
+                                  - /url: https://exch.quantserve.com/r?&a=p-1RYxePXT9bCS2&labels=_qc.clk,_click.adserver.rtb,_click.rand.683237405&rtbip=103.229.8.23&rtbdata2=EA46Fmh0dHBzOi8vd3d3LnNjcmliZC5jb21aKFFMUUVva0cyQWFwYjUxU3JRTzBmOEVXMlZLZGI0UVduVC0xQU5wZWmAAeO_mroNugEkMjY1OTdhOTItYWY2NC00NDAxLWE5OGYtZjI2YzZmZTZkNzZiwAGwhgHIAdbn38_4M9oBJGZkMGU0OThiLWRhOTEtMzU1ZS04YWRlLWRlZGIwODJhYTIzZLACCMgCANACzuGG-_if98ypAegCDPICDwj73SQQ7KmzlYLm6O7BAfICBgjInSoQAvICBgjC2iUQA_ICDQgMEPKvz9mfnbHBlQH4AgCKAxZvbmV0YWcuNzU2MDFiMDQxODZkMjYwkgMGb25ldGFnmAMAqAMAsgMEyorslroDEglCSrSB_wqy-hETJv_VhNEKmcIDEgknQPbadcNWBBHutxSYrsaPjcgDhICAggHYA53A5cUC4gMPcC0xUll4ZVBYVDliQ1My6gMGCKwCENgE8gMFNDAxMTb4AwCABJg0igQCNzaaBBIJMk0MAplMRbARkOu-UmsNZLKiBBIJQkq0gf8KsvoREyb_1YTRCpmqBBIJQkq0gf8KsvoREyb_1YTRCpm4BNAF0AQP8gQCSUSABQGKBSoyMGQ2M2YyM2E5MWNkYzk5NzZkMThhMGMzYzFlNDVmNmRkMzY4ZGQ4ZWGQBQGaBRUg1j8jqRzcmXbRigw8HkX23TaN2OqiBSRJWkItMXc2Vk9OZ3Z0aUNQVEtvOWhTcVJCZFVFcVhOT0VnOD2wBQC4BQDABeO_mroNyAW10KoE0gUGCAQQARgE6AUFmgYUChIJMk0MAplMRbARkOu-UmsNZLKgBgC1Btx8WTe6BlIKAklEEgJKQhjY_BUiCXRhbWFuc2FyaSoFNDAxMTY6GHB0JTIwbWVsdmFyJTIwbGludGFzbnVzYVoYcHQlMjBtZWx2YXIlMjBsaW50YXNudXNhyQY_GADWixK6E_EGAQgA1osSuhP4BgOABwCKBxIJJ0D22nXDVgQR7rcUmK7Gj42wB7ruswS4B_CYmgXYBwQ&rtb_id=CT8YANaLEroTEQEIANaLEroTGDyKg33ztDE6nSRDkeA&redirecturl3=https://servedby.flashtalking.com/click/7/296962;10290988;5598470;210;0/?ft_mliid=9238330&ft_mcid=9087029&gdpr=0&ft_impID=761672BD-2CDE-70C3-B7AF-CC889B5765A1&ft_custom=PXNXRW8uX0J2cwYZajpUFW5yShg6cwINP3IDQmsvVUE6JVRE3hcFMw==&g=6777175CC798D6&random=77445.8408433259&ft_width=300&ft_height=600&url=https://www.adobe.com/id_en/acrobat/free-trial-download.html?sdid=X6FJHM6D&mv=display&mv2=display
+                                  - img "Click Here" [ref=f438e9]
+                                - link [ref=f438e11] [cursor=pointer]:
+                                  - /url: https://www.flashtalking.com/consumer-privacy
+                                  - img "AdChoices arrow" [ref=f438e12]
+                              - link [ref=f438e13] [cursor=pointer]:
+                                - /url: https://pixel.quantcount.com/r?a=p-9fYuixa7g_Hm2;rand=683237405;labels=_click.creative.iab,_qc.iab.clk.p-1RYxePXT9bCS2.0.10914928;redirecturl2=http://www.quantcast.com/adchoices
+                            - iframe
+                            - iframe
+                            - iframe [ref=f438e16]:
+                              
+                            - iframe [ref=f438e17]:
+                              
+                            - iframe [ref=f438e18]:
+                              
+                            - iframe [ref=f438e19]:
+                              
+                            - iframe [ref=f438e20]:
+                              
+                - generic [ref=f284e2132]:
+                  - generic:
+                    - generic:
+                      - generic:
+                        - generic [ref=f284e2133]: 答え：文化と社会との繋がりを考えた上で、現在、社会で起きていることを自分の身近なこ
+                        - generic [ref=f284e2134]: ととして捉えること
+                      - generic: "3"
+                      - generic: "1."
+                      - generic: テレビでアナウンサーの男の人が文具メーカーの女の人にインタビューしています。
+                      - generic:
+                        - generic [ref=f284e2140]: アナウンサーの男の人：文具メーカーの競争が激しい中、こちらの会社の文具はユニークで
+                        - generic [ref=f284e2141]: 人気があるそうですね。
+                      - generic:
+                        - generic [ref=f284e2143]: 文具メーカーの女の人：おかげさまで。特にノートやペンの開発に力を入れています。ベテ
+                        - generic [ref=f284e2144]: ラン社員が中心になって商品の企画と開発を行っていた時期が長かったんですが、
+                      - generic: "5"
+                      - generic:
+                        - generic [ref=f284e2146]: 年前か
+                        - generic [ref=f284e2147]: ら入社間もない社員のアイデアも積極的に取り入れようということになりました。そこで開
+                        - generic [ref=f284e2148]: 発チームに新入社員を入れ、新入社員に企画案を出してもらうことにしました。経験が浅い
+                        - generic [ref=f284e2149]: ため、発想するものの中には実現不可能だったり、一見くだらないと思えるものも多いんで
+                        - generic [ref=f284e2150]: すが、その発想に対して、みんなで一緒に意見を出し合うことによって良いものに発展する
+                        - generic [ref=f284e2151]: こともあります。
+                      - generic: 問題：文具メーカーの女の人は何について話していますか？
+                      - generic: １
+                      - generic: 
+                      - generic: 今後開発予定の商品
+                      - generic: ２
+                      - generic: 
+                      - generic: ベテラン社員の企画力の高さ
+                      - generic: ３
+                      - generic: 
+                      - generic: 上に上がるのに必要な条件
+                      - generic: ４
+                      - generic: 
+                      - generic: 新商品を生み出す方法→答え
+                      - generic: "2."
+                      - generic: 会社で部長が話しています。
+                      - generic:
+                        - generic [ref=f284e2174]: 部長：この度、わが社では本の要約サイトが利用できるように法人契約を結ぶことになりま
+                        - generic [ref=f284e2175]: した。これは本の内容を短く要約して提供してくれるサービスです。社員のみなさんはサイ
+                        - generic [ref=f284e2176]: ト内の本の要約が読み放題となるわけです。サービスの対象となる本は、主にビジネスや政
+                        - generic [ref=f284e2177]: 治経済関連のもので、
+                      - generic: "1"
+                      - generic: 冊分の内容が、４千字程度にまとめられています。つまり
+                      - generic: "1"
+                      - generic:
+                        - generic [ref=f284e2181]: 冊につ
+                        - generic [ref=f284e2182]: き、
+                      - generic: "10"
+                      - generic:
+                        - generic [ref=f284e2184]: 分ほどで内容が分かります。営業先でお客様からのご要望を伺う際に、ビジネスに
+                        - generic [ref=f284e2185]: 関する知識や、最新の情報が不足していると、せっかくのビジネスチャンスを逃すばかり
+                        - generic [ref=f284e2186]: か、お客様の信頼まで失いかねません。幅広い意識は武器だとこころえ、活用しましょう。
+                      - generic: 問題：部長は何について話していますか？
+                - generic [ref=f284e548]:
+                  - button "ad" [ref=f284e549] [cursor=pointer]
+                  - link "Download to read ad-free" [ref=f284e552] [cursor=pointer]:
+                    - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=643291469
+                - generic [ref=f284e2190]:
+                  - generic:
+                    - generic:
+                      - generic: １
+                      - generic: 
+                      - generic: 人気がある本の要約サイト
+                      - generic: ２
+                      - generic: 
+                      - generic: 客へ提供する新しいサービス。
+                      - generic: ３
+                      - generic: 
+                      - generic: 効率的に仕事を進める方法
+                      - generic: ４
+                      - generic: 
+                      - generic: 要約サービスの利用の勧め→答え
+                      - generic: "3."
+                      - generic:
+                        - generic [ref=f284e2208]: 大学の就職説明会で、大学の女の職員がある会社の人事担当の人にインタビューしていま
+                        - generic [ref=f284e2209]: す。
+                      - generic:
+                        - generic [ref=f284e2211]: 女の職員：森川産業、人事課の中山さんにお話を伺います。さっそくですが採用試験のグル
+                        - generic [ref=f284e2212]: ープディスカッションについてお話を伺いたいと思います。
+                      - generic:
+                        - generic [ref=f284e2214]: 会社の人事担当：弊社ではチームで仕事を進めることが多く、チームワークが大事になって
+                        - generic [ref=f284e2215]: くるため、二次試験でグループディスカッションを行っています。
+                      - generic: 大学の職員：二次試験では具体的に学生のどのような点を見ているのでしょうか？
+                      - generic:
+                        - generic [ref=f284e2219]: 会社の人事担当：一次試験の書類選考では分かりにくい集団の中でどんな役割を果たす人な
+                        - generic [ref=f284e2220]: のかを見ています。人間性やリーダーシップ、協調性などです。
+                      - generic: 大学の職員：そうですか。
+                      - generic:
+                        - generic [ref=f284e2224]: 会社の人事担当：グループディスカッションでは自分にとって詳しくない分野のテーマに当
+                        - generic [ref=f284e2225]: たることもあるかと思います。でも、私たちは学生の知識や専門性より、集団で結論を出す
+                        - generic [ref=f284e2226]: までの過程を重視しています。
+                      - generic: 大学の職員：では、テーマについて詳しくなくても心配する必要はない、と？
+                      - generic:
+                        - generic [ref=f284e2230]: 会社の人事担当：そうですね。たとえ自分が詳しくない分野でも、グループとして最高の結
+                        - generic [ref=f284e2231]: 果を出すために自分には何ができるのかを考えてほしいと思っています。
+                      - generic:
+                        - generic [ref=f284e2233]: 大学の職員：自分の役割を考えて、チームに貢献する姿勢というのは社会に出てから大切で
+                        - generic [ref=f284e2234]: すからね。今日は貴重なお話、ありがとうございました。
+                      - generic: 問題：人事担当の人は何について話していますか？
+                      - generic: １
+                      - generic: 
+                      - generic: 採用選考の過程で重視していること→答え
+                      - generic: ２
+                      - generic: 
+                      - generic: 入社前に勉強してほしいこと
+                      - generic: ３
+                      - generic: 
+                      - generic: 最近の就職希望者の傾向
+                - generic [ref=f284e559]:
+                  - button "ad" [ref=f284e560] [cursor=pointer]
+                  - link "Download to read ad-free" [ref=f284e563] [cursor=pointer]:
+                    - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=643291469
+                - generic [ref=f284e2250]:
+                  - generic:
+                    - generic:
+                      - generic: ４
+                      - generic: 
+                      - generic: チームでの結果の出し方
+                      - generic: "4."
+                      - generic: 講演会で消費者問題の専門家が話しています。
+                      - generic:
+                        - generic [ref=f284e2258]: 専門家：近年、日本でもインターネット上で不用品などの売買取引をするオークションサイ
+                        - generic [ref=f284e2259]: トなどが普及しています。一般の人も気軽に出品でき、定価よりも安い値段で手に入れられ
+                        - generic [ref=f284e2260]: ることが多いためです。その一方で、人気のある商品を買い占めて、高額で別の人に売ると
+                        - generic [ref=f284e2261]: いう転売を行ったりする場合があります。特に高額転売に関しては、一部の商品以外は現在
+                        - generic [ref=f284e2262]: 取り締まる法律がありません。サイト側の自主規制に委（ゆだ）ねられていますが、十分と
+                        - generic [ref=f284e2263]: は言えません。他にも、出品に関するガイドラインが十分に整備されていないことや、受け
+                        - generic [ref=f284e2264]: 渡し方法の取り決めなど、早急（さっきゅう）な改善が必要です。
+                      - generic: 問題：専門家はオークションサイトの何について話していますか？
+                      - generic: １
+                      - generic: 
+                      - generic: 買い手にとってのメリット
+                      - generic: ２
+                      - generic: 
+                      - generic: 売買における禁止事項
+                      - generic: ３
+                      - generic: 
+                      - generic: 新しくなったガイドライン
+                      - generic: ４
+                      - generic: 
+                      - generic: 運営上の課題→答え
+                      - generic: "5."
+                      - generic: ガラス瓶の製造業のシンポジウムで、ある会社の女の社員が話しています。
+                      - generic: 女の社員：ガラス瓶は近年消費者の需要が低下し、
+                      - generic: "30"
+                      - generic:
+                        - generic [ref=f284e2289]: 年前と比較するとほぼ半減していま
+                        - generic [ref=f284e2290]: す。現在でもシニア世代は食品や化粧品の容器としてガラス瓶の高級感を重視する傾向があ
+                        - generic [ref=f284e2291]: りますが、若い世代はプラスチック素材より高価で扱いにくいガラス瓶を敬遠（けいえん）
+                        - generic [ref=f284e2292]: しがちです。こうしたガラス瓶に触れる機会が少ない世代がシニアになると、需要は更に落
+                        - generic [ref=f284e2293]: ち込むと予想されます。この年代にも魅力を知ってもらえるよう、これからはガラス瓶をイ
+                        - generic [ref=f284e2294]: ンテリアとして用（もちい）いるなど、容器以外の用途で楽しむ方法を提案し、新しい価値
+                        - generic [ref=f284e2295]: を持つ商品作りに挑戦していくべきではないでしょうか？
+                      - generic: 問題：女の社員はガラス瓶についてどんな話をしていますか？
+                      - generic: １
+                      - generic: 
+                      - generic: 今の若者に対する需要の改革→答え
+                      - generic: ２
+                      - generic: 
+                      - generic: 素材自体の利点
+                      - generic: ３
+                      - generic: 
+                      - generic: 容器としての利用価値の高さ
+                      - generic: ４
+                      - generic: 
+                      - generic: 現在のシニア世代のニーズの拡大
+                - generic [ref=f284e570]:
+                  - button "ad" [ref=f284e571] [cursor=pointer]
+                  - link "Download to read ad-free" [ref=f284e574] [cursor=pointer]:
+                    - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=643291469
+                - generic [ref=f284e2315]:
+                  - generic:
+                    - generic:
+                      - generic: "6."
+                      - generic: 大学の授業で先生が話しています。
+                      - generic:
+                        - generic [ref=f284e2320]: 先生：今日は地球温暖化、特に日本の気温上昇と気候の変化について考えます。大気中に含
+                        - generic [ref=f284e2321]: まれる水蒸気量は、気温の上昇とともに増加します。近頃では、温暖化の影響によって、水
+                        - generic [ref=f284e2322]: 蒸気を多く含む湿った大気が発生しやすくなっています。この湿った大気が極端に冷たい所
+                        - generic [ref=f284e2323]: に流れ込むと、大雪が起こりやすくなります。この現象が起こるのは、一部の山岳（さんが
+                        - generic [ref=f284e2324]: く）地域や内陸部（ないりくぶ）に限られているのですが、それによる被害が出ており、
+                        - generic [ref=f284e2325]: 近々政府もその対策に乗り出すとのことです。
+                      - generic: 問題：先生は、何について話していますか。
+                      - generic: "1"
+                      - generic: 
+                      - generic: 温暖化の原因が分かったこと
+                      - generic: "2"
+                      - generic: 
+                      - generic: 温暖化によって雪が降らなくなること
+                      - generic: "3"
+                      - generic: 
+                      - generic: 温暖化で雪の量が増えるメカニズム→答え
+                      - generic: "4"
+                      - generic: 
+                      - generic: 温暖化に対する政府の対策收起
+                      - generic: 問題
+                      - generic:
+                        - generic [ref=f284e2346]: "4"
+                        - generic [ref=f284e2347]: "1."
+                      - generic: 山下さん、東町の工事、スケジュールがかなりずれ込んでるって？
+                      - generic: "1."
+                      - generic: おかげさまで順調に進んでいます。
+                      - generic: "2."
+                      - generic: おっしゃる通り、完成まであと一歩です。
+                      - generic: "3."
+                      - generic: 天候が悪くて遅れが出ています。
+                      - generic: 答え
+                      - generic:
+                        - generic [ref=f284e2360]: :3
+                        - generic [ref=f284e2361]: "2."
+                      - generic: 昨日のドラマ、思いもよらない展開だったね。
+                      - generic: "1."
+                      - generic: 最初からどうなるか分かってたの？
+                      - generic: "2."
+                      - generic: 予想通りだったね。
+                      - generic: "3."
+                      - generic: 本当びっくりしたよね。
+                      - generic: ホクメイジョジョサイコウ
+                      - generic: 答え
+                      - generic: :3
+                - generic [ref=f284e580]:
+                  - generic [ref=f284e581]:
+                    - button "ad" [ref=f284e582] [cursor=pointer]
+                    - link "Download to read ad-free" [ref=f284e585] [cursor=pointer]:
+                      - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=643291469
+                  - iframe [ref=f284e2379]:
+                    - iframe [ref=f392e2]:
+                      - iframe [ref=f395e4]:
+                        - iframe [ref=f401e4]:
+                          - generic [ref=f402e1]:
+                            - generic [ref=f402e4]:
+                              - generic [ref=f402e10]:
+                                - link [ref=f402e11] [cursor=pointer]:
+                                  - /url: https://exch.quantserve.com/r?&a=p-1RYxePXT9bCS2&labels=_qc.clk,_click.adserver.rtb,_click.rand.933598996&rtbip=103.229.8.73&rtbdata2=EA46Fmh0dHBzOi8vd3d3LnNjcmliZC5jb21aKFFMUUVva0cyQWFwYjUxU3JRTzBmOEVXMlZLZGI0UVduVC0xQU5wZWmAAezR6cIMugEkMjY1OTdhOTItYWY2NC00NDAxLWE5OGYtZjI2YzZmZTZkNzZiwAHwqwHIAY-Xs8_4M9oBJGY0NDRiNzA0LWIyNDUtM2E1Zi04YTYxLTU3MDlmNDVlYWZlNbACCMgCANACzuGG-_if98ypAegCNvICDAg2EK2xq62G7dDTPvICDgi4qyIQyoiK-YPnuu8h-AIAigMWb25ldGFnLjc1NjAxYjA0MTg2ZDI2MJIDBm9uZXRhZ5gDAKgDALIDBMqK7Ja6AxIJAEqO5THgF_0RPw1tyDlGY73CAxIJpkDq9JnG5HwRMfdwhVdMyYLIA8yAgIIB2AOUrpa9A-IDD3AtMVJZeGVQWFQ5YkNTMuoDBQjYBRBa8gMFNDAxMTb4AwCABJg0igQCNzaaBBIJ8ELSDDy2F04RznTkHQFq8aKiBBIJAEqO5THgF_0RPw1tyDlGY72qBBIJAEqO5THgF_0RPw1tyDlGY724BNAF0AQV8gQCSUSABQGKBSoyMGQ2M2YyM2E5MWNkYzk5NzZkMThhMGMzYzFlNDVmNmRkMzY4ZGQ4ZWGQBQGaBRUg1j8jqRzcmXbRigw8HkX23TaN2OqiBSRJWkItMXc2Vk9OZ3Z0aUNQVEtvOWhTcVJCZFVFcVhOT0VnOD2wBQC4BQDABezR6cIMyAW10KoE0gUGCAQQARgD6AUFmgYUChIJ8ELSDDy2F04RznTkHQFq8aKgBgC1BhwtZji6BlIKAklEEgJKQhjY_BUiCXRhbWFuc2FyaSoFNDAxMTY6GHB0JTIwbWVsdmFyJTIwbGludGFzbnVzYVoYcHQlMjBtZWx2YXIlMjBsaW50YXNudXNhyQafEACPYwe6E_EGAAAAj2MHuhP4BgOABwCKBxIJpkDq9JnG5HwRMfdwhVdMyYKwB7vuswS4B42UmgXYBwQ&rtb_id=CZ8QAI9jB7oTEQAAAI9jB7oTGDz8lhrns0xwLZSorak&redirecturl3=https://servedby.flashtalking.com/click/7/296962;10290895;5598432;210;0/?ft_mliid=9238331&ft_mcid=9087029&gdpr=0&ft_impID=A12079DF-CA40-DF81-AFC5-845B61181DD5&ft_custom=7jcDXuo0B16lYQVevS4EC71lGlLpNQZHvTQHU-43Ag_pZVJf_enirw==&g=6777175CC798D6&random=352757.87757969566&ft_width=728&ft_height=90&url=https://www.adobe.com/id_en/acrobat/free-trial-download.html?sdid=X6FJHM6D&mv=display&mv2=display
+                                  - img "Click Here" [ref=f402e12]
+                                - link [ref=f402e14] [cursor=pointer]:
+                                  - /url: https://www.flashtalking.com/consumer-privacy
+                                  - img "AdChoices arrow" [ref=f402e15]
+                              - link [ref=f402e6] [cursor=pointer]:
+                                - /url: https://pixel.quantcount.com/r?a=p-9fYuixa7g_Hm2;rand=933598996;labels=_click.creative.iab,_qc.iab.clk.p-1RYxePXT9bCS2.0.10914317;redirecturl2=http://www.quantcast.com/adchoices
+                            - iframe
+                            - iframe
+                - generic [ref=f284e2380]:
+                  - generic:
+                    - generic:
+                      - generic: "3."
+                      - generic:
+                        - generic [ref=f284e2383]: 中川さん、来年度の予算の件、部長と話し合ったところで変更は難しいんじゃないかな
+                        - generic [ref=f284e2384]: ぁ。
+                      - generic: "1."
+                      - generic: ええ、話しても仕方ないかもしれませんね。
+                      - generic: "2."
+                      - generic: あ、やっと話を聞いてもらえたんですね。
+                      - generic: "3."
+                      - generic: 話し合っても難しそうなんですか？
+                      - generic: 答え
+                      - generic:
+                        - generic [ref=f284e2396]: :1
+                        - generic [ref=f284e2397]: "4."
+                      - generic: 本日の健康診断の結果をお伝えしますので、来週の火曜日以降にお越し願えますか？
+                      - generic: "1."
+                      - generic: 火曜日に電話すればいいですね。
+                      - generic: "2."
+                      - generic: では火曜日に参ります。
+                      - generic: "3."
+                      - generic: あ、火曜日に送っていただけるんですか？
+                      - generic: 答え
+                      - generic:
+                        - generic [ref=f284e2410]: :2
+                        - generic [ref=f284e2411]: "5."
+                      - generic: 駅前の病院、夜中だろうと休日だろうと診てくれるらしいよ。
+                      - generic: "1."
+                      - generic: 休日だけでもやってほしいね。
+                      - generic: "2."
+                      - generic: それは助かるね。
+                      - generic: "3."
+                      - generic: 夜中と休日だけ診るって珍しいね。
+                      - generic: 答え
+                      - generic:
+                        - generic [ref=f284e2424]: :2
+                        - generic [ref=f284e2425]: "6."
+                      - generic: 田中君、この大会、田中君の努力あっての優勝だね。
+                      - generic: "1."
+                      - generic: 頑張ったんだけどね。
+                      - generic: "2."
+                      - generic: もっと努力したほうがよかったってこと？
+                      - generic: "3."
+                      - generic: みんなの応援のおかげだよ。
+                      - generic: 答え
+                      - generic: :3
+                - generic [ref=f284e592]:
+                  - button "ad" [ref=f284e593] [cursor=pointer]
+                  - link "Download to read ad-free" [ref=f284e596] [cursor=pointer]:
+                    - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=643291469
+                - generic [ref=f284e2439]:
+                  - generic:
+                    - generic:
+                      - generic: "7."
+                      - generic: 雄太、今日の宿題ほったらかしにしてない？
+                      - generic: "1."
+                      - generic: もうやったってどうしてわかるの？
+                      - generic: "2."
+                      - generic: 何にもやらなくていいんだね？
+                      - generic: "3."
+                      - generic: もうちょっと後でやるよ。
+                      - generic: 答え
+                      - generic:
+                        - generic [ref=f284e2453]: :3
+                        - generic [ref=f284e2454]: "8."
+                      - generic: 課長、今日のプレゼンですが、取引相手にも事前に資料を渡しておくべきでした。
+                      - generic: "1."
+                      - generic: そうですね、今後は用意するようにしてください。
+                      - generic: "2."
+                      - generic: 資料渡しておいて正解でしたね。
+                      - generic: "3."
+                      - generic: 相手も事前に見られて良かったんじゃないですか？
+                      - generic: 答え
+                      - generic:
+                        - generic [ref=f284e2466]: :1
+                        - generic [ref=f284e2467]: "9."
+                      - generic: 授業の課題で最近切羽詰まって
+                      - generic: (
+                      - generic: せっぱつまって
+                      - generic: )
+                      - generic: るんだ。
+                      - generic: "1."
+                      - generic: 無理しないでね。
+                      - generic: "2."
+                      - generic: 諦めちゃったんだ。
+                      - generic: "3."
+                      - generic: 楽そうでいいね！
+                      - generic: 答え
+                      - generic:
+                        - generic [ref=f284e2484]: :1
+                        - generic [ref=f284e2485]: "10."
+                      - generic: あ、佐藤さん、お借りしていたビデオカメラ、明日にでもお返しにあがります。
+                      - generic: "1."
+                      - generic: ああ、いつでも構いませんよ。
+                      - generic: "2."
+                      - generic: わざわざ送っていただかなくても大丈夫ですよ。
+                      - generic: "3."
+                      - generic: こちらから伺うのはちょっと難しいですが。
+                      - generic: 答え
+                      - generic:
+                        - generic [ref=f284e2498]: :1
+                        - generic [ref=f284e2499]: "11."
+                      - generic: 先輩、内田電気との打ち合わせ、先輩がいなければどうなっていたことか。
+                      - generic: "1."
+                      - generic: 結局間に合わなかったね。
+                      - generic: "2."
+                      - generic: ごめん、私の発言で怒らせちゃったね。
+                - generic [ref=f284e603]:
+                  - button "ad" [ref=f284e604] [cursor=pointer]
+                  - link "Download to read ad-free" [ref=f284e607] [cursor=pointer]:
+                    - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=643291469
+                - generic [ref=f284e2508]:
+                  - generic:
+                    - generic:
+                      - generic: "3."
+                      - generic:
+                        - generic [ref=f284e2510]: 役に立ててよかったよ。
+                        - generic [ref=f284e2511]: 答え
+                      - generic:
+                        - generic [ref=f284e2512]: :3
+                        - generic [ref=f284e2513]: "12."
+                      - generic: 新商品の販売イベントの成功は晴れるか否かにかかっていますね。
+                      - generic: "1."
+                      - generic: 天気によって客の集まりが違いますからね。
+                      - generic: "2."
+                      - generic: 天気に関係なく成功するってことですか？
+                      - generic: "3."
+                      - generic:
+                        - generic [ref=f284e2520]: 天気と客の数には関連がないですもんね。
+                        - generic [ref=f284e2521]: 答え
+                      - generic:
+                        - generic [ref=f284e2522]: :1
+                        - generic [ref=f284e2523]: "13."
+                      - generic:
+                        - generic [ref=f284e2524]: 内田さん、内田さんが開発したこのメガネ、デザインもさることながら、軽さも見事で
+                        - generic [ref=f284e2525]: すね。
+                      - generic: "1."
+                      - generic: たしかにデザインは改良の必要がありますね。
+                      - generic: "2."
+                      - generic: デザインの軽さも魅力です。
+                      - generic: "3."
+                      - generic:
+                        - generic [ref=f284e2532]: それなら始めから作り直します。
+                        - generic [ref=f284e2533]: 答え
+                      - generic: :2
+                      - generic: 問題
+                      - generic: "5"
+                      - generic: 
+                      - generic: 答え
+                      - generic:
+                        - generic [ref=f284e2540]: ": 421"
+                        - generic [ref=f284e2541]: "1"
+                      - generic: 会社で部長と社員
+                      - generic: "2"
+                      - generic: 人が話しています。
+                      - generic: A
+                      - generic:
+                        - generic [ref=f284e2547]: ：毎月、部内会議をやってるけど、会議に時間を取られ過ぎているという声があります
+                        - generic [ref=f284e2548]: ね。やはりそう思いますか？
+                      - generic:
+                        - generic [ref=f284e2550]: 男社員：そうですね。会議が長引くことも多いですし、議題をもう少し絞れないんでしょう
+                        - generic [ref=f284e2551]: か？みんなで話さなくていいことも多いんじゃないですか？
+                      - generic: F
+                      - generic:
+                        - generic [ref=f284e2554]: ：でも、減らし過ぎると、この部の課題が共有できなくなって、チームとしての仕事が難
+                        - generic [ref=f284e2555]: しくなると思います。
+                      - generic: A
+                      - generic:
+                        - generic [ref=f284e2558]: ：ええ、情報共有は私も意識しています。議題自体は毎回適切に設定されていると思いま
+                        - generic [ref=f284e2559]: すよ。
+                - generic [ref=f284e614]:
+                  - button "ad" [ref=f284e615] [cursor=pointer]
+                  - link "Download to read ad-free" [ref=f284e618] [cursor=pointer]:
+                    - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=643291469
+                - generic [ref=f284e2561]:
+                  - generic:
+                    - generic:
+                      - generic: M
+                      - generic:
+                        - generic [ref=f284e2563]: ：じゃあ、会議の予定の終了時間になったら、必ず終わることを徹底するというのはどう
+                        - generic [ref=f284e2564]: ですか？
+                      - generic: F
+                      - generic:
+                        - generic [ref=f284e2567]: ：それ、他の部で前にやってましたが、みんな時間を気にして、意見が出にくくなったそ
+                        - generic [ref=f284e2568]: うです。
+                      - generic: A
+                      - generic: ：それだと、意味がないですね。
+                      - generic: F
+                      - generic:
+                        - generic [ref=f284e2574]: ：会議の資料を事前に送っていただいてますが、資料に目を通すだけじゃなくて、意見や
+                        - generic [ref=f284e2575]: 提案があれば、会議の出席者に前もって知らせておくというのはどうですか？どんな意見が
+                        - generic [ref=f284e2576]: あるか共有されていれば、会議で話し合う時間が短縮されると思います。
+                      - generic: A
+                      - generic: ：なるほど。
+                      - generic: M
+                      - generic: ：会議の前に意見を取りまとめないといけなくなりますね。
+                      - generic: F
+                      - generic:
+                        - generic [ref=f284e2585]: ：そこまでしなくても意見があれば出席者全員にメールで送っておいてもらえれば十分だ
+                        - generic [ref=f284e2586]: と思います。じゃあ、次の会議からやってみましょう。
+                      - generic: この部では新たに何をすることにしましたか？
+                      - generic: １会議の議題を絞る
+                      - generic: ２会議の終了時間を守る
+                      - generic: ３事前に出席者に資料を送る
+                      - generic: ４出席者の間で事前に意見を共有する
+                      - generic: "2"
+                      - generic:
+                        - generic [ref=f284e2599]: シンポジウム（討論会）で司会者が話しています。その後、男の人と女の人が話していま
+                        - generic [ref=f284e2600]: す。
+                      - generic: 司会者：え～、第一部では「一生健康でいるために」というテーマで
+                      - generic: "4"
+                      - generic:
+                        - generic [ref=f284e2604]: 人の先生方（せんせ
+                        - generic [ref=f284e2605]: いがた）にお話を伺いました。第二部では、４つの部屋に分かれ、それぞれの先生を囲んで
+                        - generic [ref=f284e2606]: 直接、意見交換をしていただきます。ご興味に合わせて各部屋に移動してください。
+                      - generic: まず
+                      - generic: "1"
+                      - generic:
+                        - generic [ref=f284e2610]: 番の部屋は、予防医学の見地から睡眠や栄養について紹介していただいた川西先生で
+                        - generic [ref=f284e2611]: す。
+                      - generic: "2"
+                      - generic: 番の部屋は、高齢者の心の問題とその対応についてお話しされた杉山先生です。
+                      - generic: "3"
+                      - generic:
+                        - generic [ref=f284e2615]: 番
+                        - generic [ref=f284e2616]: の部屋は、丈夫な身体を作る体操についてお話しくださったスポーツトレーナーの高橋先生
+                        - generic [ref=f284e2617]: です。
+                      - generic: "4"
+                      - generic:
+                        - generic [ref=f284e2619]: 番の部屋は、病気の治療法に関する最新情報についてお話しくださった池田先生で
+                        - generic [ref=f284e2620]: す。では、
+                      - generic: "10"
+                      - generic: 分後に開始します。
+                - generic [ref=f284e625]:
+                  - button "ad" [ref=f284e626] [cursor=pointer]
+                  - link "Download to read ad-free" [ref=f284e629] [cursor=pointer]:
+                    - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=643291469
+                - generic [ref=f284e2624]:
+                  - generic:
+                    - generic:
+                      - generic: M
+                      - generic:
+                        - generic [ref=f284e2626]: ：第一部、勉強になりましたね。私、最近、スポーツジムに通い始めたんですけど、頑張
+                        - generic [ref=f284e2627]: って続けようと思いましたよ。
+                      - generic: F
+                      - generic: ：へ～。じゃあ、第二部はスポーツトレーナーの先生の所に行くんですか？
+                      - generic: M
+                      - generic:
+                        - generic [ref=f284e2633]: ：ん～。実は最近よく母が年をとってできないことが増えてきたって落ち込んでて。だか
+                        - generic [ref=f284e2634]: ら、母を少しでも元気づける方法を聞きたいと思ってるんです。
+                      - generic: F
+                      - generic:
+                        - generic [ref=f284e2637]: ：そうですか。いいアドバイスが聞けるといいですね。私は病気を未然に防ぐ方法につい
+                        - generic [ref=f284e2638]: て話を聞こうと思ってます。最近、頭痛がひどくて病院に行って検査を受けたんです。
+                      - generic: M
+                      - generic: ：えっ？そうなんですか？
+                      - generic: F
+                      - generic:
+                        - generic [ref=f284e2644]: ：結局、特に何も悪い所は見つからなくて…。寝不足が続いて疲れがたまってただけみた
+                        - generic [ref=f284e2645]: いなんですけど。でもあらためて睡眠とか、日々の生活習慣って大事だなと思うようになっ
+                        - generic [ref=f284e2646]: て…。だからその話を聞きに行こうと思ってます。
+                      - generic: 質問
+                      - generic: "1"
+                      - generic: ：男の人はどの部屋へ行きますか？
+                      - generic: 
+                      - generic: 質問２：女の人はどの部屋に行きますか？
+          - generic [ref=f284e634]:
+            - generic [ref=f284e635]:
+              - heading "Share this document" [level=2] [ref=f284e636]
+              - list [ref=f284e637]:
+                - listitem [ref=f284e638]:
+                  - link "Share on Facebook, opens a new window" [ref=f284e639] [cursor=pointer]:
+                    - /url: "#"
+                - listitem [ref=f284e647]:
+                  - link "Share on LinkedIn, opens a new window" [ref=f284e648] [cursor=pointer]:
+                    - /url: "#"
+                - listitem [ref=f284e656]:
+                  - link "Share with Email, opens mail client" [ref=f284e657] [cursor=pointer]:
+                    - /url: "mailto:?subject=Read Script Nghe N1 T7-2022 on Scribd&body=I’m reading Script Nghe N1 T7-2022 on Scribd: https%3A%2F%2Fwww.scribd.com%2Fdocument%2F643291469%2FScript-Nghe-N1-T7-2022"
+                - listitem [ref=f284e665]:
+                  - button "Copy link" [ref=f284e666] [cursor=pointer]
+            - link "Millions of documents at your fingertips, ad-free Subscribe with a free trial" [ref=f284e675] [cursor=pointer]:
+              - /url: https://www.scribd.com/oauth/signup?doc_id=643291469
+        - generic [ref=f284e678]:
+          - generic [ref=f284e681]:
+            - heading "You might also like" [level=2] [ref=f284e682]
+            - list [ref=f284e683]:
+              - listitem [ref=f284e684]:
+                - generic [ref=f284e686]:
+                  - link "119dan Itibaren-119-253" [ref=f284e687] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/788736407/119dan-itibaren-119-253
+                  - img [ref=f284e690]:
+                    - generic [ref=f284e692]: PDF
+                  - generic [ref=f284e695]:
+                    - generic [ref=f284e696]: No ratings yet
+                    - generic [ref=f284e698]: 119dan Itibaren-119-253
+                    - generic [ref=f284e700]: 135 pages
+              - listitem [ref=f284e701]:
+                - generic [ref=f284e703]:
+                  - link "805641251 中級から学ふ 日本語 三訂版" [ref=f284e704] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/1011275338/805641251-中級から学ふ-日本語-三訂版
+                  - img [ref=f284e707]:
+                    - generic [ref=f284e709]: PDF
+                  - generic [ref=f284e712]:
+                    - generic [ref=f284e713]: No ratings yet
+                    - generic [ref=f284e715]: 805641251 中級から学ふ 日本語 三訂版
+                    - generic [ref=f284e717]: 158 pages
+              - listitem [ref=f284e718]:
+                - generic [ref=f284e720]:
+                  - 'link "Ngu N: Yuuki Bùi" [ref=f284e721] [cursor=pointer]':
+                    - /url: https://www.scribd.com/document/790299702/N4-T7-2024
+                  - img [ref=f284e724]:
+                    - generic [ref=f284e726]: PDF
+                  - generic [ref=f284e729]:
+                    - generic [ref=f284e730]: No ratings yet
+                    - generic [ref=f284e732]: "Ngu N: Yuuki Bùi"
+                    - generic [ref=f284e734]: 12 pages
+              - listitem [ref=f284e735]:
+                - generic [ref=f284e737]:
+                  - link "Đề Thi N4 Mã Đề - N4 - 12-2015 (Moji-Goi) (D006) (Đáp Án)" [ref=f284e738] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/522482094/Đe-thi-N4-ma-đe-N4-12-2015-Moji-Goi-D006-Đa-p-A-n
+                  - img [ref=f284e741]:
+                    - generic [ref=f284e743]: PDF
+                  - generic [ref=f284e746]:
+                    - generic [ref=f284e747]: No ratings yet
+                    - generic [ref=f284e749]: Đề Thi N4 Mã Đề - N4 - 12-2015 (Moji-Goi) (D006) (Đáp Án)
+                    - generic [ref=f284e751]: 12 pages
+              - listitem [ref=f284e752]:
+                - generic [ref=f284e754]:
+                  - link "JLPT N3 7/2019" [ref=f284e755] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/793248047/10-N3-7-2019
+                  - img [ref=f284e758]:
+                    - generic [ref=f284e760]: PDF
+                  - generic [ref=f284e763]:
+                    - generic [ref=f284e764]: 0% (1)
+                    - generic [ref=f284e771]: JLPT N3 7/2019
+                    - generic [ref=f284e773]: 16 pages
+              - listitem [ref=f284e774]:
+                - generic [ref=f284e776]:
+                  - link "MockTest N2" [ref=f284e777] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/752619858/MockTest-N2
+                  - img [ref=f284e780]:
+                    - generic [ref=f284e782]: PDF
+                  - generic [ref=f284e785]:
+                    - generic [ref=f284e786]: No ratings yet
+                    - generic [ref=f284e788]: MockTest N2
+                    - generic [ref=f284e790]: 44 pages
+              - listitem [ref=f284e791]:
+                - generic [ref=f284e793]:
+                  - link "18 02能力試験Ｎ２リスト" [ref=f284e794] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/898400631/18-02能力試験Ｎ２リスト
+                  - img [ref=f284e797]:
+                    - generic [ref=f284e799]: PDF
+                  - generic [ref=f284e802]:
+                    - generic [ref=f284e803]: No ratings yet
+                    - generic [ref=f284e805]: 18 02能力試験Ｎ２リスト
+                    - generic [ref=f284e807]: 12 pages
+              - listitem [ref=f284e808]:
+                - generic [ref=f284e810]:
+                  - link "どんなときどう使う 日本語表現文型200 (友松悦子)" [ref=f284e811] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/892543510/どんなときどう使う-日本語表現文型200-友松悦子
+                  - img [ref=f284e814]:
+                    - generic [ref=f284e816]: PDF
+                  - generic [ref=f284e819]:
+                    - generic [ref=f284e820]: No ratings yet
+                    - generic [ref=f284e822]: どんなときどう使う 日本語表現文型200 (友松悦子)
+                    - generic [ref=f284e824]: 237 pages
+              - listitem [ref=f284e825]:
+                - generic [ref=f284e827]:
+                  - link "Speed Master N3-Goi" [ref=f284e828] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/826668737/Speed-Master-N3-Goi
+                  - img [ref=f284e831]:
+                    - generic [ref=f284e833]: PDF
+                  - generic [ref=f284e836]:
+                    - generic [ref=f284e837]: No ratings yet
+                    - generic [ref=f284e839]: Speed Master N3-Goi
+                    - generic [ref=f284e841]: 135 pages
+              - listitem [ref=f284e842]:
+                - generic [ref=f284e844]:
+                  - link "(Tailieutiengnhat.net) Bo de Thi Jlpt n1 2000 2009 日本語能力試験一級 問題集 ２０００年ー２００９年" [ref=f284e845] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/813863942/Tailieutiengnhat-net-Bo-de-Thi-Jlpt-n1-2000-2009-日本語能力試験一級-問題集-２０００年ー２００９年
+                  - img [ref=f284e848]:
+                    - generic [ref=f284e850]: PDF
+                  - generic [ref=f284e853]:
+                    - generic [ref=f284e854]: No ratings yet
+                    - generic [ref=f284e856]: (Tailieutiengnhat.net) Bo de Thi Jlpt n1 2000 2009 日本語能力試験一級 問題集 ２０００年ー２００９年
+                    - generic [ref=f284e858]: 345 pages
+              - listitem [ref=f284e859]:
+                - generic [ref=f284e861]:
+                  - link "N2 Slides" [ref=f284e862] [cursor=pointer]:
+                    - /url: https://www.scribd.com/presentation/608432734/N2-slides
+                  - img [ref=f284e865]:
+                    - generic [ref=f284e867]: PDF
+                  - generic [ref=f284e870]:
+                    - generic [ref=f284e871]: 100% (1)
+                    - generic [ref=f284e878]: N2 Slides
+                    - generic [ref=f284e880]: 56 pages
+              - listitem [ref=f284e881]:
+                - generic [ref=f284e883]:
+                  - link "DN3B 1" [ref=f284e884] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/728243062/DN3B-1
+                  - img [ref=f284e887]:
+                    - generic [ref=f284e889]: PDF
+                  - generic [ref=f284e892]:
+                    - generic [ref=f284e893]: No ratings yet
+                    - generic [ref=f284e895]: DN3B 1
+                    - generic [ref=f284e897]: 4 pages
+              - listitem [ref=f284e898]:
+                - generic [ref=f284e900]:
+                  - link "Đề Thi Năng Lực Tiếng Nhật Jlpt - n3 File in Có Bảng Đáp Án" [ref=f284e901] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/790726638/Đề-Thi-Năng-Lực-Tiếng-Nhật-Jlpt-n3-File-in-Co-Bảng-Đap-An
+                  - img [ref=f284e904]:
+                    - generic [ref=f284e906]: PDF
+                  - generic [ref=f284e909]:
+                    - generic [ref=f284e910]: 0% (1)
+                    - generic [ref=f284e917]: Đề Thi Năng Lực Tiếng Nhật Jlpt - n3 File in Có Bảng Đáp Án
+                    - generic [ref=f284e919]: 394 pages
+              - listitem [ref=f284e920]:
+                - generic [ref=f284e922]:
+                  - link "On Tap Bai 7,8" [ref=f284e923] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/575858935/on-tap-bai-7-8
+                  - img [ref=f284e926]:
+                    - generic [ref=f284e928]: PDF
+                  - generic [ref=f284e931]:
+                    - generic [ref=f284e932]: No ratings yet
+                    - generic [ref=f284e934]: On Tap Bai 7,8
+                    - generic [ref=f284e936]: 3 pages
+              - listitem [ref=f284e937]:
+                - generic [ref=f284e939]:
+                  - link "08 読解リスト" [ref=f284e940] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/686322637/08-読解リスト
+                  - img [ref=f284e943]:
+                    - generic [ref=f284e945]: PDF
+                  - generic [ref=f284e948]:
+                    - generic [ref=f284e949]: No ratings yet
+                    - generic [ref=f284e951]: 08 読解リスト
+                    - generic [ref=f284e953]: 5 pages
+              - listitem [ref=f284e954]:
+                - generic [ref=f284e956]:
+                  - link "【3級】 平成21（2009）年度 第2回日本語能力試験 ３・４級試験問題と正解" [ref=f284e957] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/903181629/3級-平成21-2009-年度-第2回日本語能力試験-３-４級試験問題と正解
+                  - img [ref=f284e960]:
+                    - generic [ref=f284e962]: PDF
+                  - generic [ref=f284e965]:
+                    - generic [ref=f284e966]: No ratings yet
+                    - generic [ref=f284e968]: 【3級】 平成21（2009）年度 第2回日本語能力試験 ３・４級試験問題と正解
+                    - generic [ref=f284e970]: 42 pages
+              - listitem [ref=f284e971]:
+                - generic [ref=f284e973]:
+                  - link "Kaisetsu VN The Best Complete Workbook For JLPT N2 1" [ref=f284e974] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/928319601/Kaisetsu-VN-The-Best-Complete-Workbook-for-JLPT-N2-1
+                  - img [ref=f284e977]:
+                    - generic [ref=f284e979]: PDF
+                  - generic [ref=f284e982]:
+                    - generic [ref=f284e983]: No ratings yet
+                    - generic [ref=f284e985]: Kaisetsu VN The Best Complete Workbook For JLPT N2 1
+                    - generic [ref=f284e987]: 40 pages
+              - listitem [ref=f284e988]:
+                - generic [ref=f284e990]:
+                  - link "Đề Thi Năng Lực Tiếng Nhật Jlpt - n3 Hs" [ref=f284e991] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/790726550/Đề-Thi-Năng-Lực-Tiếng-Nhật-Jlpt-n3-Hs
+                  - img [ref=f284e994]:
+                    - generic [ref=f284e996]: PDF
+                  - generic [ref=f284e999]:
+                    - generic [ref=f284e1000]: No ratings yet
+                    - generic [ref=f284e1002]: Đề Thi Năng Lực Tiếng Nhật Jlpt - n3 Hs
+                    - generic [ref=f284e1004]: 331 pages
+              - listitem [ref=f284e1005]:
+                - generic [ref=f284e1007]:
+                  - link "JLPT N1 Practice Test 2013" [ref=f284e1008] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/820697707/280321994-JLPT-N1-Practice-Test-2013
+                  - img [ref=f284e1011]:
+                    - generic [ref=f284e1013]: PDF
+                  - generic [ref=f284e1016]:
+                    - generic [ref=f284e1017]: No ratings yet
+                    - generic [ref=f284e1019]: JLPT N1 Practice Test 2013
+                    - generic [ref=f284e1021]: 20 pages
+              - listitem [ref=f284e1022]:
+                - generic [ref=f284e1024]:
+                  - link "Đề N3 7-2022" [ref=f284e1025] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/743732849/Đề-N3-7-2022
+                  - img [ref=f284e1028]:
+                    - generic [ref=f284e1030]: PDF
+                  - generic [ref=f284e1033]:
+                    - generic [ref=f284e1034]: No ratings yet
+                    - generic [ref=f284e1036]: Đề N3 7-2022
+                    - generic [ref=f284e1038]: 18 pages
+              - listitem [ref=f284e1039]:
+                - generic [ref=f284e1041]:
+                  - link "Đề thi N3" [ref=f284e1042] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/803893085/Đề-thi-N3
+                  - img [ref=f284e1045]:
+                    - generic [ref=f284e1047]: PDF
+                  - generic [ref=f284e1050]:
+                    - generic [ref=f284e1051]: No ratings yet
+                    - generic [ref=f284e1053]: Đề thi N3
+                    - generic [ref=f284e1055]: 390 pages
+              - listitem [ref=f284e1056]:
+                - generic [ref=f284e1058]:
+                  - link "18 02能力試験Ｎ２リスト-2" [ref=f284e1059] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/748567846/18-02能力試験Ｎ２リスト-2
+                  - img [ref=f284e1062]:
+                    - generic [ref=f284e1064]: PDF
+                  - generic [ref=f284e1067]:
+                    - generic [ref=f284e1068]: No ratings yet
+                    - generic [ref=f284e1070]: 18 02能力試験Ｎ２リスト-2
+                    - generic [ref=f284e1072]: 11 pages
+              - listitem [ref=f284e1073]:
+                - generic [ref=f284e1075]:
+                  - link "文字・語彙練習N3 パワードリル" [ref=f284e1076] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/820541356/文字-語彙練習N3-パワードリル
+                  - img [ref=f284e1079]:
+                    - generic [ref=f284e1081]: PDF
+                  - generic [ref=f284e1084]:
+                    - generic [ref=f284e1085]: No ratings yet
+                    - generic [ref=f284e1087]: 文字・語彙練習N3 パワードリル
+                    - generic [ref=f284e1089]: 70 pages
+              - listitem [ref=f284e1090]:
+                - generic [ref=f284e1092]:
+                  - link "できる日本語 15課" [ref=f284e1093] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/714754789/できる日本語-15課
+                  - img [ref=f284e1096]:
+                    - generic [ref=f284e1098]: PDF
+                  - generic [ref=f284e1101]:
+                    - generic [ref=f284e1102]: 100% (1)
+                    - generic [ref=f284e1109]: できる日本語 15課
+                    - generic [ref=f284e1111]: 127 pages
+              - listitem [ref=f284e1112]:
+                - generic [ref=f284e1114]:
+                  - link "413016204-日本語能力試験-JLPT-N3 11" [ref=f284e1115] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/801389568/413016204-日本語能力試験-JLPT-N3-11
+                  - img [ref=f284e1118]:
+                    - generic [ref=f284e1120]: PDF
+                  - generic [ref=f284e1123]:
+                    - generic [ref=f284e1124]: No ratings yet
+                    - generic [ref=f284e1126]: 413016204-日本語能力試験-JLPT-N3 11
+                    - generic [ref=f284e1128]: 382 pages
+              - listitem [ref=f284e1129]:
+                - generic [ref=f284e1131]:
+                  - link "基本10ルール" [ref=f284e1132] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/724563166/基本10ルール
+                  - img [ref=f284e1135]:
+                    - generic [ref=f284e1137]: PDF
+                  - generic [ref=f284e1140]:
+                    - generic [ref=f284e1141]: No ratings yet
+                    - generic [ref=f284e1143]: 基本10ルール
+                    - generic [ref=f284e1145]: 74 pages
+              - listitem [ref=f284e1146]:
+                - generic [ref=f284e1148]:
+                  - link "『みんな日本語I』15課文型1教案" [ref=f284e1149] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/862491326/みんな日本語I-15課文型1教案
+                  - img [ref=f284e1152]:
+                    - generic [ref=f284e1154]: PDF
+                  - generic [ref=f284e1157]:
+                    - generic [ref=f284e1158]: 100% (1)
+                    - generic [ref=f284e1165]: 『みんな日本語I』15課文型1教案
+                    - generic [ref=f284e1167]: 4 pages
+              - listitem [ref=f284e1168]:
+                - generic [ref=f284e1170]:
+                  - link "ボーナス模試 答え＆聴解スクリプト" [ref=f284e1171] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/964452903/ホ-ーナス模試-答え-聴解スクリフ-ト
+                  - img [ref=f284e1174]:
+                    - generic [ref=f284e1176]: PDF
+                  - generic [ref=f284e1179]:
+                    - generic [ref=f284e1180]: No ratings yet
+                    - generic [ref=f284e1182]: ボーナス模試 答え＆聴解スクリプト
+                    - generic [ref=f284e1184]: 20 pages
+              - listitem [ref=f284e1185]:
+                - generic [ref=f284e1187]:
+                  - link "2024年7月能力考N3真题 答案" [ref=f284e1188] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/915349004/2024年7月能力考N3真题-答案
+                  - img [ref=f284e1191]:
+                    - generic [ref=f284e1193]: PDF
+                  - generic [ref=f284e1196]:
+                    - generic [ref=f284e1197]: No ratings yet
+                    - generic [ref=f284e1199]: 2024年7月能力考N3真题 答案
+                    - generic [ref=f284e1201]: 30 pages
+              - listitem [ref=f284e1202]:
+                - generic [ref=f284e1204]:
+                  - link "N2 Answer" [ref=f284e1205] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/483296681/N2answer
+                  - img [ref=f284e1208]:
+                    - generic [ref=f284e1210]: PDF
+                  - generic [ref=f284e1213]:
+                    - generic [ref=f284e1214]: No ratings yet
+                    - generic [ref=f284e1216]: N2 Answer
+                    - generic [ref=f284e1218]: 2 pages
+              - listitem [ref=f284e1219]:
+                - generic [ref=f284e1221]:
+                  - link "2022年12月N2真题听力原文" [ref=f284e1222] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/783798900/2022年12月N2真题听力原文
+                  - img [ref=f284e1225]:
+                    - generic [ref=f284e1227]: PDF
+                  - generic [ref=f284e1230]:
+                    - generic [ref=f284e1231]: No ratings yet
+                    - generic [ref=f284e1233]: 2022年12月N2真题听力原文
+                    - generic [ref=f284e1235]: 13 pages
+              - listitem [ref=f284e1236]:
+                - generic [ref=f284e1238]:
+                  - link "JLPT N4 2024 July Answer" [ref=f284e1239] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/877908892/JLPT-N4-2024-July-Answer
+                  - img [ref=f284e1242]:
+                    - generic [ref=f284e1244]: PDF
+                  - generic [ref=f284e1247]:
+                    - generic [ref=f284e1248]: No ratings yet
+                    - generic [ref=f284e1250]: JLPT N4 2024 July Answer
+                    - generic [ref=f284e1252]: 4 pages
+              - listitem [ref=f284e1253]:
+                - generic [ref=f284e1255]:
+                  - link "JLPT N2 Exam For 07.2025" [ref=f284e1256] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/912678029/Jlpt-N2-exam-for-07-2025
+                  - img [ref=f284e1259]:
+                    - generic [ref=f284e1261]: PDF
+                  - generic [ref=f284e1264]:
+                    - generic [ref=f284e1265]: No ratings yet
+                    - generic [ref=f284e1267]: JLPT N2 Exam For 07.2025
+                    - generic [ref=f284e1269]: 12 pages
+              - listitem [ref=f284e1270]:
+                - generic [ref=f284e1272]:
+                  - link "N3 Đề 4" [ref=f284e1273] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/839758370/N3-Đe-4
+                  - img [ref=f284e1276]:
+                    - generic [ref=f284e1278]: PDF
+                  - generic [ref=f284e1281]:
+                    - generic [ref=f284e1282]: No ratings yet
+                    - generic [ref=f284e1284]: N3 Đề 4
+                    - generic [ref=f284e1286]: 13 pages
+              - listitem [ref=f284e1287]:
+                - generic [ref=f284e1289]:
+                  - link "N2 Taisaku Tuvung Tonghop 07122022" [ref=f284e1290] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/795188840/N2-Taisaku-Tuvung-Tonghop-07122022
+                  - img [ref=f284e1293]:
+                    - generic [ref=f284e1295]: PDF
+                  - generic [ref=f284e1298]:
+                    - generic [ref=f284e1299]: No ratings yet
+                    - generic [ref=f284e1301]: N2 Taisaku Tuvung Tonghop 07122022
+                    - generic [ref=f284e1303]: 22 pages
+              - listitem [ref=f284e1304]:
+                - generic [ref=f284e1306]:
+                  - link "中級から学ぶ" [ref=f284e1307] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/201222974/中級から学ぶ
+                  - img [ref=f284e1310]:
+                    - generic [ref=f284e1312]: PDF
+                  - generic [ref=f284e1315]:
+                    - generic [ref=f284e1316]: 100% (3)
+                    - generic [ref=f284e1323]: 中級から学ぶ
+                    - generic [ref=f284e1325]: 18 pages
+              - listitem [ref=f284e1326]:
+                - generic [ref=f284e1328]:
+                  - link "３課 ならう ③まとめましょう A・B" [ref=f284e1329] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/537717013/３課-ならう-まとめましょう-A-B
+                  - img [ref=f284e1332]:
+                    - generic [ref=f284e1334]: PDF
+                  - generic [ref=f284e1337]:
+                    - generic [ref=f284e1338]: No ratings yet
+                    - generic [ref=f284e1340]: ３課 ならう ③まとめましょう A・B
+                    - generic [ref=f284e1342]: 2 pages
+              - listitem [ref=f284e1343]:
+                - generic [ref=f284e1345]:
+                  - link "TRY!N3復習シート（解答）" [ref=f284e1346] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/640798765/TRY-N3復習シート-解答
+                  - img [ref=f284e1349]:
+                    - generic [ref=f284e1351]: PDF
+                  - generic [ref=f284e1354]:
+                    - generic [ref=f284e1355]: No ratings yet
+                    - generic [ref=f284e1357]: TRY!N3復習シート（解答）
+                    - generic [ref=f284e1359]: 6 pages
+              - listitem [ref=f284e1360]:
+                - generic [ref=f284e1362]:
+                  - link "聞いて慣れよう 日本語の敬語" [ref=f284e1363] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/934719478/聞いて慣れよう-日本語の敬語
+                  - img [ref=f284e1366]:
+                    - generic [ref=f284e1368]: PDF
+                  - generic [ref=f284e1371]:
+                    - generic [ref=f284e1372]: No ratings yet
+                    - generic [ref=f284e1374]: 聞いて慣れよう 日本語の敬語
+                    - generic [ref=f284e1376]: 1 page
+              - listitem [ref=f284e1377]:
+                - generic [ref=f284e1379]:
+                  - link "100 Câu Điền Sao N3, N2 Đã Từng Xuất Hiện Trong JLPT Và Đáp Án" [ref=f284e1380] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/618766760/100-CA-U-ĐIE-N-SAO-N3-N2-ĐA-TU-NG-XUA-T-HIE-N-TRONG-JLPT-VA-ĐA-P-A-N
+                  - img [ref=f284e1383]:
+                    - generic [ref=f284e1385]: PDF
+                  - generic [ref=f284e1388]:
+                    - generic [ref=f284e1389]: No ratings yet
+                    - generic [ref=f284e1391]: 100 Câu Điền Sao N3, N2 Đã Từng Xuất Hiện Trong JLPT Và Đáp Án
+                    - generic [ref=f284e1393]: 12 pages
+              - listitem [ref=f284e1394]:
+                - generic [ref=f284e1396]:
+                  - link "N4 Script" [ref=f284e1397] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/491252516/N4script
+                  - img [ref=f284e1400]:
+                    - generic [ref=f284e1402]: PDF
+                  - generic [ref=f284e1405]:
+                    - generic [ref=f284e1406]: No ratings yet
+                    - generic [ref=f284e1408]: N4 Script
+                    - generic [ref=f284e1410]: 12 pages
+              - listitem [ref=f284e1411]:
+                - generic [ref=f284e1413]:
+                  - link "Full - 26 de - 日本語能力試験n3" [ref=f284e1414] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/794116343/Full-26-de-日本語能力試験n3-1
+                  - img [ref=f284e1417]:
+                    - generic [ref=f284e1419]: PDF
+                  - generic [ref=f284e1422]:
+                    - generic [ref=f284e1423]: No ratings yet
+                    - generic [ref=f284e1425]: Full - 26 de - 日本語能力試験n3
+                    - generic [ref=f284e1427]: 382 pages
+              - listitem [ref=f284e1428]:
+                - generic [ref=f284e1430]:
+                  - link "Gabarito Dekiru Nihongo 1" [ref=f284e1431] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/877237246/Gabarito-Dekiru-Nihongo-1
+                  - img [ref=f284e1434]:
+                    - generic [ref=f284e1436]: PDF
+                  - generic [ref=f284e1439]:
+                    - generic [ref=f284e1440]: No ratings yet
+                    - generic [ref=f284e1442]: Gabarito Dekiru Nihongo 1
+                    - generic [ref=f284e1444]: 10 pages
+              - listitem [ref=f284e1445]:
+                - generic [ref=f284e1447]:
+                  - link "Ebook046 Mau n2 Shinkanzen Master Ngu Phap 20210827103151" [ref=f284e1448] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/850767610/Ebook046-Mau-n2-Shinkanzen-Master-Ngu-Phap-20210827103151
+                  - img [ref=f284e1451]:
+                    - generic [ref=f284e1453]: PDF
+                  - generic [ref=f284e1456]:
+                    - generic [ref=f284e1457]: No ratings yet
+                    - generic [ref=f284e1459]: Ebook046 Mau n2 Shinkanzen Master Ngu Phap 20210827103151
+                    - generic [ref=f284e1461]: 25 pages
+              - listitem [ref=f284e1462]:
+                - generic [ref=f284e1464]:
+                  - link "N2 Nat-Test 2" [ref=f284e1465] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/785333734/109bdaaf-f3bd-43ab-9627-dbbf3b040231
+                  - img [ref=f284e1468]:
+                    - generic [ref=f284e1470]: PDF
+                  - generic [ref=f284e1473]:
+                    - generic [ref=f284e1474]: No ratings yet
+                    - generic [ref=f284e1476]: N2 Nat-Test 2
+                    - generic [ref=f284e1478]: 11 pages
+              - listitem [ref=f284e1479]:
+                - generic [ref=f284e1481]:
+                  - link "P36【文法】新完全マスターN3 (だそうだ)" [ref=f284e1482] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/470222412/P36-文法-新完全マスターN3-だそうだ
+                  - img [ref=f284e1485]:
+                    - generic [ref=f284e1487]: PDF
+                  - generic [ref=f284e1490]:
+                    - generic [ref=f284e1491]: No ratings yet
+                    - generic [ref=f284e1493]: P36【文法】新完全マスターN3 (だそうだ)
+                    - generic [ref=f284e1495]: 2 pages
+              - listitem [ref=f284e1496]:
+                - generic [ref=f284e1498]:
+                  - link "N2 Junbi Goi Kaizen Ebook 01 10" [ref=f284e1499] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/567083949/N2-Junbi-Goi-Kaizen-eBook-01-10
+                  - img [ref=f284e1502]:
+                    - generic [ref=f284e1504]: PDF
+                  - generic [ref=f284e1507]:
+                    - generic [ref=f284e1508]: No ratings yet
+                    - generic [ref=f284e1510]: N2 Junbi Goi Kaizen Ebook 01 10
+                    - generic [ref=f284e1512]: 3 pages
+              - listitem [ref=f284e1513]:
+                - generic [ref=f284e1515]:
+                  - link "Script Nghe N2 T7-2022 Yuuki Bui 220711" [ref=f284e1516] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/752619305/Script-Nghe-N2-T7-2022-Yuuki-Bui-220711
+                  - img [ref=f284e1519]:
+                    - generic [ref=f284e1521]: PDF
+                  - generic [ref=f284e1524]:
+                    - generic [ref=f284e1525]: No ratings yet
+                    - generic [ref=f284e1527]: Script Nghe N2 T7-2022 Yuuki Bui 220711
+                    - generic [ref=f284e1529]: 12 pages
+              - listitem [ref=f284e1530]:
+                - generic [ref=f284e1532]:
+                  - link "２既 会話に挑戦! 12日にち変更の許可を求める" [ref=f284e1533] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/840221930/２既-会話に挑戦-12日にち変更の許可を求める
+                  - img [ref=f284e1536]:
+                    - generic [ref=f284e1538]: PDF
+                  - generic [ref=f284e1541]:
+                    - generic [ref=f284e1542]: No ratings yet
+                    - generic [ref=f284e1544]: ２既 会話に挑戦! 12日にち変更の許可を求める
+                    - generic [ref=f284e1546]: 7 pages
+              - listitem [ref=f284e1547]:
+                - generic [ref=f284e1549]:
+                  - link "Best - Vocab - Fill-In-The-Blank Questions - N3" [ref=f284e1550] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/733016488/Best-Vocab-fill-in-the-blank-questions-N3
+                  - img [ref=f284e1553]:
+                    - generic [ref=f284e1555]: PDF
+                  - generic [ref=f284e1558]:
+                    - generic [ref=f284e1559]: No ratings yet
+                    - generic [ref=f284e1561]: Best - Vocab - Fill-In-The-Blank Questions - N3
+                    - generic [ref=f284e1563]: 69 pages
+              - listitem [ref=f284e1564]:
+                - generic [ref=f284e1566]:
+                  - link "JLPT本一覧" [ref=f284e1567] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/410778987/JLPT本一覧
+                  - img [ref=f284e1570]:
+                    - generic [ref=f284e1572]: PDF
+                  - generic [ref=f284e1575]:
+                    - generic [ref=f284e1576]: No ratings yet
+                    - generic [ref=f284e1578]: JLPT本一覧
+                    - generic [ref=f284e1580]: 2 pages
+              - listitem [ref=f284e1581]:
+                - generic [ref=f284e1583]:
+                  - link "bibliotecaJFMD2019 2020NovedadesEducativas" [ref=f284e1584] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/813963594/bibliotecaJFMD2019-2020NovedadesEducativas
+                  - img [ref=f284e1587]:
+                    - generic [ref=f284e1589]: PDF
+                  - generic [ref=f284e1592]:
+                    - generic [ref=f284e1593]: No ratings yet
+                    - generic [ref=f284e1595]: bibliotecaJFMD2019 2020NovedadesEducativas
+                    - generic [ref=f284e1597]: 5 pages
+              - listitem [ref=f284e1598]:
+                - generic [ref=f284e1600]:
+                  - link "N4 Tochigi V3 13 4 2024" [ref=f284e1601] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/827510807/N4-Tochigi-V3-13-4-2024
+                  - img [ref=f284e1604]:
+                    - generic [ref=f284e1606]: PDF
+                  - generic [ref=f284e1609]:
+                    - generic [ref=f284e1610]: No ratings yet
+                    - generic [ref=f284e1612]: N4 Tochigi V3 13 4 2024
+                    - generic [ref=f284e1614]: 4 pages
+              - listitem [ref=f284e1615]:
+                - generic [ref=f284e1617]:
+                  - link "初級L10（文法）" [ref=f284e1618] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/799217741/初級L10-文法
+                  - img [ref=f284e1621]:
+                    - generic [ref=f284e1623]: PDF
+                  - generic [ref=f284e1626]:
+                    - generic [ref=f284e1627]: 100% (1)
+                    - generic [ref=f284e1634]: 初級L10（文法）
+                    - generic [ref=f284e1636]: 2 pages
+              - listitem [ref=f284e1637]:
+                - generic [ref=f284e1639]:
+                  - link "ニューアプローチ完成編語彙・文法テスト5・6課" [ref=f284e1640] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/730819185/ニューアプローチ完成編語彙-文法テスト5-6課
+                  - img [ref=f284e1643]:
+                    - generic [ref=f284e1645]: PDF
+                  - generic [ref=f284e1648]:
+                    - generic [ref=f284e1649]: 100% (1)
+                    - generic [ref=f284e1656]: ニューアプローチ完成編語彙・文法テスト5・6課
+                    - generic [ref=f284e1658]: 2 pages
+              - listitem [ref=f284e1659]:
+                - generic [ref=f284e1661]:
+                  - link "NIHONGO EXPRESS １" [ref=f284e1662] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/807090220/NIHONGO-EXPRESS-１
+                  - img [ref=f284e1665]:
+                    - generic [ref=f284e1667]: PDF
+                  - generic [ref=f284e1670]:
+                    - generic [ref=f284e1671]: 0% (1)
+                    - generic [ref=f284e1678]: NIHONGO EXPRESS １
+                    - generic [ref=f284e1680]: 6 pages
+              - listitem [ref=f284e1681]:
+                - generic [ref=f284e1683]:
+                  - link "Vocabulary 5 n4" [ref=f284e1684] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/722392775/Vocabulary-5-n4
+                  - img [ref=f284e1687]:
+                    - generic [ref=f284e1689]: PDF
+                  - generic [ref=f284e1692]:
+                    - generic [ref=f284e1693]: No ratings yet
+                    - generic [ref=f284e1695]: Vocabulary 5 n4
+                    - generic [ref=f284e1697]: 9 pages
+              - listitem [ref=f284e1698]:
+                - generic [ref=f284e1700]:
+                  - link "N4 Script" [ref=f284e1701] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/840902516/N4script
+                  - img [ref=f284e1704]:
+                    - generic [ref=f284e1706]: PDF
+                  - generic [ref=f284e1709]:
+                    - generic [ref=f284e1710]: No ratings yet
+                    - generic [ref=f284e1712]: N4 Script
+                    - generic [ref=f284e1714]: 10 pages
+              - listitem [ref=f284e1715]:
+                - generic [ref=f284e1717]:
+                  - link "Dokkai ３ 復習ドリル" [ref=f284e1718] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/517182950/Dokkai-３-復習ドリル
+                  - img [ref=f284e1721]:
+                    - generic [ref=f284e1723]: PDF
+                  - generic [ref=f284e1726]:
+                    - generic [ref=f284e1727]: No ratings yet
+                    - generic [ref=f284e1729]: Dokkai ３ 復習ドリル
+                    - generic [ref=f284e1731]: 4 pages
+              - listitem [ref=f284e1732]:
+                - generic [ref=f284e1734]:
+                  - link "Script Nghe Đề N2 T12-2023 YuukiBui" [ref=f284e1735] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/1034923433/Script-Nghe-Đề-N2-T12-2023-YuukiBui
+                  - img [ref=f284e1738]:
+                    - generic [ref=f284e1740]: PDF
+                  - generic [ref=f284e1743]:
+                    - generic [ref=f284e1744]: No ratings yet
+                    - generic [ref=f284e1746]: Script Nghe Đề N2 T12-2023 YuukiBui
+                    - generic [ref=f284e1748]: 9 pages
+          - generic [ref=f284e1749]:
+            - generic [ref=f284e1752]:
+              - generic [ref=f284e1753]:
+                - button "ad" [ref=f284e1754] [cursor=pointer]
+                - link "Download to read ad-free" [ref=f284e1757] [cursor=pointer]:
+                  - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=643291469
+              - iframe [ref=f284e2657]:
+                - iframe [ref=f361e2]:
+                  - iframe [ref=f362e4]:
+                    - iframe [ref=f369e4]:
+                      - generic [ref=f371e1]:
+                        - generic [ref=f371e4]:
+                          - generic [ref=f371e7]:
+                            - link [ref=f371e8] [cursor=pointer]:
+                              - /url: https://exch.quantserve.com/r?&a=p-1RYxePXT9bCS2&labels=_qc.clk,_click.adserver.rtb,_click.rand.748640754&rtbip=103.229.8.51&rtbdata2=EA46Fmh0dHBzOi8vd3d3LnNjcmliZC5jb21aKFFMUUVva0cyQWFwYjUxU3JRTzBmOEVXMlZLZGI0UVduVC0xQU5wZWmAAfKz_eQCugEkMjY1OTdhOTItYWY2NC00NDAxLWE5OGYtZjI2YzZmZTZkNzZiwAHYswHIAcuCs8_4M9oBJDFlMjQxOTJmLTE0M2UtM2E0OS05Y2IzLWIzOGZhZTVlOTQ1M7ACCMgCANACzuGG-_if98ypAegCNvICDAg2EK2xq62G7dDTPvICDgjFpyYQyoiK-YPnuu8h-AIAigMWb25ldGFnLjc1NjAxYjA0MTg2ZDI2MJIDBm9uZXRhZ5gDAKgDALIDBMqK7Ja6AxIJAEqO5THgF_0RPw1tyDlGY73CAxIJRkCzj8QtG5sRYF9OKIxvU7bIA8yAgIIB2APys_3kAuIDD3AtMVJZeGVQWFQ5YkNTMuoDBgisAhDYBPIDBTQwMTE2-AMAgASYNIoEAjc2mgQSCfBC0gw8thdOEc505B0BavGiogQSCQBKjuUx4Bf9ET8Nbcg5RmO9qgQSCQBKjuUx4Bf9ET8Nbcg5RmO9uATQBdAEFfIEAklEgAUBigUqMjBkNjNmMjNhOTFjZGM5OTc2ZDE4YTBjM2MxZTQ1ZjZkZDM2OGRkOGVhkAUBmgUVINY_I6kc3Jl20YoMPB5F9t02jdjqogUkSVpCLTF3NlZPTmd2dGlDUFRLbzloU3FSQmRVRXFYTk9FZzg9sAUAuAUAwAXys_3kAsgFtdCqBNIFBggEEAIYBOgFBZoGFAoSCfBC0gw8thdOEc505B0BavGioAYAtQYcLWY4ugZSCgJJRBICSkIY2PwVIgl0YW1hbnNhcmkqBTQwMTE2OhhwdCUyMG1lbHZhciUyMGxpbnRhc251c2FaGHB0JTIwbWVsdmFyJTIwbGludGFzbnVzYckGGRgCS1kHuhPxBgEQAktZB7oT-AYBgAcAigcSCUZAs4_ELRubEWBfTiiMb1O2sAe77rMEuAekmJoF2AcE&rtb_id=CRkYAktZB7oTEQEQAktZB7oTGDwt0Iy9k8rW8ZRYVPM&redirecturl3=https://servedby.flashtalking.com/click/7/296962;10290894;5598470;210;0/?ft_mliid=9238331&ft_mcid=9087029&gdpr=0&ft_impID=AEA46876-5911-86BA-705D-711853438646&ft_custom=SD90_EhjdK5Ua3L7HHd1qU1ja_EaOHXlG2l-rhg_c61AbnP7y_crNQ==&g=6777175CC798D6&random=771254.2668189208&ft_width=300&ft_height=600&url=https://www.adobe.com/id_en/acrobat/free-trial-download.html?sdid=X6FJHM6D&mv=display&mv2=display
+                              - img "Click Here" [ref=f371e9]
+                            - link [ref=f371e11] [cursor=pointer]:
+                              - /url: https://www.flashtalking.com/consumer-privacy
+                              - img "AdChoices arrow" [ref=f371e12]
+                          - link [ref=f371e13] [cursor=pointer]:
+                            - /url: https://pixel.quantcount.com/r?a=p-9fYuixa7g_Hm2;rand=748640754;labels=_click.creative.iab,_qc.iab.clk.p-1RYxePXT9bCS2.0.10914852;redirecturl2=http://www.quantcast.com/adchoices
+                        - iframe
+                        - iframe
+            - generic [ref=f284e1762]:
+              - generic [ref=f284e1763]:
+                - button "ad" [ref=f284e1764] [cursor=pointer]
+                - link "Download to read ad-free" [ref=f284e1767] [cursor=pointer]:
+                  - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=643291469
+              - iframe [ref=f284e2660]:
+                - iframe [ref=f391e2]:
+                  - iframe [ref=f394e4]:
+                    - iframe [ref=f398e4]:
+                      - generic [ref=f399e1]:
+                        - generic [ref=f399e4]:
+                          - generic [ref=f399e7]:
+                            - link [ref=f399e8] [cursor=pointer]:
+                              - /url: https://exch.quantserve.com/r?&a=p-1RYxePXT9bCS2&labels=_qc.clk,_click.adserver.rtb,_click.rand.1313415773&rtbip=103.229.8.51&rtbdata2=EA46Fmh0dHBzOi8vd3d3LnNjcmliZC5jb21aKFFMUUVva0cyQWFwYjUxU3JRTzBmOEVXMlZLZGI0UVduVC0xQU5wZWmAAaO7240LugEkMjY1OTdhOTItYWY2NC00NDAxLWE5OGYtZjI2YzZmZTZkNzZiwAHYswHIAZCXs8_4M9oBJDE4NThjNTlhLTEwZGItM2YxYy1hNmZkLTVhNTY4MmNiMjVkMbACCMgCANACzuGG-_if98ypAegCNvICDAg2EK2xq62G7dDTPvICDgj8jSYQyoiK-YPnuu8h-AIAigMWb25ldGFnLjc1NjAxYjA0MTg2ZDI2MJIDBm9uZXRhZ5gDAKgDALIDBMqK7Ja6AxIJAEqO5THgF_0RPw1tyDlGY73CAxIJRkCzj8QtG5sRYF9OKIxvU7bIA8yAgIIB2APdxKTyBOIDD3AtMVJZeGVQWFQ5YkNTMuoDBgisAhDYBPIDBTQwMTE2-AMAgASYNIoEAjc2mgQSCfBC0gw8thdOEc505B0BavGiogQSCQBKjuUx4Bf9ET8Nbcg5RmO9qgQSCQBKjuUx4Bf9ET8Nbcg5RmO9uATQBdAEFfIEAklEgAUBigUqMjBkNjNmMjNhOTFjZGM5OTc2ZDE4YTBjM2MxZTQ1ZjZkZDM2OGRkOGVhkAUBmgUVINY_I6kc3Jl20YoMPB5F9t02jdjqogUkSVpCLTF3NlZPTmd2dGlDUFRLbzloU3FSQmRVRXFYTk9FZzg9sAUAuAUAwAWju9uNC8gFtdCqBNIFBggEEAIYBOgFBZoGFAoSCfBC0gw8thdOEc505B0BavGioAYAtQYcLWY4ugZSCgJJRBICSkIY2PwVIgl0YW1hbnNhcmkqBTQwMTE2OhhwdCUyMG1lbHZhciUyMGxpbnRhc251c2FaGHB0JTIwbWVsdmFyJTIwbGludGFzbnVzYckGeBgCkGMHuhPxBgQgApBjB7oT-AYBgAcAigcSCUZAs4_ELRubEWBfTiiMb1O2sAe77rMEuAekmJoF2AcE&rtb_id=CXgYApBjB7oTEQQgApBjB7oTGDyi84sbad4gSxdb0q4&redirecturl3=https://servedby.flashtalking.com/click/7/296962;10290894;5598431;210;0/?ft_mliid=9238331&ft_mcid=9087029&gdpr=0&ft_impID=6A0E6941-0ADF-19D1-1706-96F80DEB88A0&ft_custom=90mJeqVEhSPrQIwmpFyPJPcSkSPwF9hv8xCJdP5D3yD0RNhzx3EK7w==&g=6777175CC798D6&random=2279.9452054768863&ft_width=300&ft_height=600&url=https://www.adobe.com/id_en/acrobat/free-trial-download.html?sdid=X6FJHM6D&mv=display&mv2=display
+                              - img "Click Here" [ref=f399e9]
+                            - link [ref=f399e11] [cursor=pointer]:
+                              - /url: https://www.flashtalking.com/consumer-privacy
+                              - img "AdChoices arrow" [ref=f399e12]
+                          - link [ref=f399e13] [cursor=pointer]:
+                            - /url: https://pixel.quantcount.com/r?a=p-9fYuixa7g_Hm2;rand=1313415773;labels=_click.creative.iab,_qc.iab.clk.p-1RYxePXT9bCS2.0.10914852;redirecturl2=http://www.quantcast.com/adchoices
+                        - iframe
+                        - iframe
+            - generic [ref=f284e1773]:
+              - button "ad" [ref=f284e1774] [cursor=pointer]
+              - link "Download to read ad-free" [ref=f284e1777] [cursor=pointer]:
+                - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=643291469
+            - generic [ref=f284e1783]:
+              - button "ad" [ref=f284e1784] [cursor=pointer]
+              - link "Download to read ad-free" [ref=f284e1787] [cursor=pointer]:
+                - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=643291469
+      - generic [ref=f284e1792]:
+        - button "ad" [ref=f284e1793] [cursor=pointer]
+        - button "Close" [ref=f284e1797] [cursor=pointer]
+      - contentinfo [ref=f284e1805]:
+        - heading "Footer menu" [level=2] [ref=f284e1806]
+        - generic [ref=f284e1807]:
+          - link "Back to top" [ref=f284e1809] [cursor=pointer]:
+            - /url: "#global_header"
+          - generic [ref=f284e1810]:
+            - generic [ref=f284e1812]:
+              - heading "About" [level=2] [ref=f284e1813]
+              - list [ref=f284e1814]:
+                - listitem [ref=f284e1815]:
+                  - link "About Scribd, Inc." [ref=f284e1816] [cursor=pointer]:
+                    - /url: https://www.scribdinc.com/about
+                - listitem [ref=f284e1819]:
+                  - link "Slideshare" [ref=f284e1820] [cursor=pointer]:
+                    - /url: https://www.slideshare.net/
+                - listitem [ref=f284e1823]:
+                  - link "Join our team!" [ref=f284e1824] [cursor=pointer]:
+                    - /url: https://www.scribdinc.com/careers
+                - listitem [ref=f284e1827]:
+                  - link "Contact us" [ref=f284e1828] [cursor=pointer]:
+                    - /url: https://www.scribdinc.com/contact
+            - generic [ref=f284e1831]:
+              - heading "Support" [level=2] [ref=f284e1832]
+              - list [ref=f284e1833]:
+                - listitem [ref=f284e1834]:
+                  - link "Help / FAQ" [ref=f284e1835] [cursor=pointer]:
+                    - /url: http://support.scribd.com/hc/en-us
+                - listitem [ref=f284e1838]:
+                  - link "Accessibility" [ref=f284e1839] [cursor=pointer]:
+                    - /url: https://support.scribd.com/hc/en-us/articles/210129586-Accessibility-Notice
+                - listitem [ref=f284e1842]:
+                  - link "Purchase help" [ref=f284e1843] [cursor=pointer]:
+                    - /url: https://support.scribd.com/hc/en-us/sections/202246306
+                - listitem [ref=f284e1846]:
+                  - link "AdChoices" [ref=f284e1847] [cursor=pointer]:
+                    - /url: https://support.scribd.com/hc/en-us/articles/210129366
+            - generic [ref=f284e1850]:
+              - heading "Legal" [level=2] [ref=f284e1851]
+              - list [ref=f284e1852]:
+                - listitem [ref=f284e1853]:
+                  - link "Terms" [ref=f284e1854] [cursor=pointer]:
+                    - /url: https://support.scribd.com/hc/en-us/articles/210129326-General-Terms-of-Use
+                - listitem [ref=f284e1857]:
+                  - link "Privacy" [ref=f284e1858] [cursor=pointer]:
+                    - /url: https://www.scribd.com/privacy
+                - listitem [ref=f284e1861]:
+                  - link "Copyright" [ref=f284e1862] [cursor=pointer]:
+                    - /url: https://support.scribd.com/hc/en-us/sections/202246086
+                - listitem [ref=f284e1865]:
+                  - button "Your Privacy Choices" [ref=f284e1866] [cursor=pointer]
+            - generic [ref=f284e1873]:
+              - heading "Social" [level=2] [ref=f284e1874]
+              - list [ref=f284e1875]:
+                - listitem [ref=f284e1876]:
+                  - link "Scribd on Instagram" [ref=f284e1877] [cursor=pointer]:
+                    - /url: https://www.instagram.com/scribd/
+                    - generic [ref=f284e1879]:
+                      - generic [ref=f284e1880]: Instagram
+                      - text: Instagram
+                - listitem [ref=f284e1884]:
+                  - link "Scribd on Facebook" [ref=f284e1885] [cursor=pointer]:
+                    - /url: https://www.facebook.com/Scribd/
+                    - generic [ref=f284e1887]:
+                      - generic [ref=f284e1888]: Facebook
+                      - text: Facebook
+                - listitem [ref=f284e1892]:
+                  - link "Scribd on Pinterest" [ref=f284e1893] [cursor=pointer]:
+                    - /url: https://www.pinterest.com/scribd/
+                    - generic [ref=f284e1895]:
+                      - generic [ref=f284e1896]: Pinterest
+                      - text: Pinterest
+            - generic [ref=f284e1901]:
+              - heading "Get our free apps" [level=2] [ref=f284e1902]
+              - list [ref=f284e1903]:
+                - listitem [ref=f284e1904]:
+                  - link "Scribd - Download on the App Store" [ref=f284e1905] [cursor=pointer]:
+                    - /url: https://apps.apple.com/us/app/6448807714?mt=8&pt=298534
+                    - img "Scribd - Download on the App Store" [ref=f284e1940]
+                - listitem [ref=f284e1907]:
+                  - link "Scribd - Get it on Google Play" [ref=f284e1908] [cursor=pointer]:
+                    - /url: https://play.google.com/store/apps/details?id=com.scribd.app.reader0.docs
+                    - img "Scribd - Get it on Google Play" [ref=f284e1941]
+          - generic [ref=f284e1913]:
+            - list [ref=f284e1915]:
+              - listitem [ref=f284e1916]:
+                - link "Documents" [ref=f284e1917] [cursor=pointer]:
+                  - /url: /docs
+            - generic [ref=f284e1921]:
+              - generic [ref=f284e1922]:
+                - generic [ref=f284e1923]: "Language:"
+                - button [ref=f284e1925] [cursor=pointer]
+              - generic [ref=f284e1931]: Copyright © 2026 Scribd Inc.
+          - generic [ref=f284e1934]:
+            - text: We take content rights seriously.
+            - link "Learn more" [ref=f284e1935] [cursor=pointer]:
+              - /url: https://support.scribd.com/hc/en-us/articles/210129026-Frequently-Asked-Questions-about-Copyrights-and-the-DMCA
+            - text: in our FAQs or
+            - link "report infringement here" [ref=f284e1936] [cursor=pointer]:
+              - /url: https://support.scribd.com/hc/en-us/articles/210129146-REPORT-COPYRIGHT-INFRINGEMENTS-AND-ABUSE-HERE
+            - text: .
+  - iframe [ref=f284e1939]:
+    

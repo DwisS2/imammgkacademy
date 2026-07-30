@@ -1,0 +1,592 @@
+- generic [ref=f28e74]:
+  - banner [ref=f28e76]:
+    - generic [ref=f28e78]:
+      - generic [ref=f28e79]:
+        - button "Guide" [ref=f28e81] [cursor=pointer]
+        - generic [ref=f28e85]:
+          - link "YouTube Home" [ref=f28e86] [cursor=pointer]:
+            - /url: /
+          - generic [ref=f28e92]: ID
+        - button "Skip navigation" [ref=f28e96] [cursor=pointer]
+      - generic [ref=f28e100]:
+        - search [ref=f28e101]:
+          - generic [ref=f28e103]:
+            - combobox "Search" [expanded] [ref=f28e106]
+            - button "Search" [ref=f28e107] [cursor=pointer]
+        - generic [ref=f28e112]:
+          - button "Search with your voice" [ref=f28e114] [cursor=pointer]
+          - tooltip "tooltip"
+      - generic [ref=f28e375]:
+        - button "Settings" [ref=f28e380] [cursor=pointer]
+        - link "Sign in" [ref=f28e386] [cursor=pointer]:
+          - /url: https://accounts.google.com/ServiceLogin?service=youtube&uilel=3&passive=true&continue=https%3A%2F%2Fwww.youtube.com%2Fsignin%3Faction_handle_signin%3Dtrue%26app%3Ddesktop%26hl%3Den%26next%3Dhttps%253A%252F%252Fwww.youtube.com%252Fwatch%253Fv%253DHErbAb4cNlQ&hl=en&ec=65620
+  - main [ref=f28e120]:
+    - generic [ref=f28e121]:
+      - generic [ref=f28e123]:
+        - complementary [ref=f28e130]:
+          - generic "YouTube Video Player" [active] [ref=f28e5]:
+            - button [ref=f28e12] [cursor=pointer]:
+              - img "Channel watermark" [ref=f28e13]
+            - generic [ref=f28e14]:
+              - generic [ref=f28e15] [cursor=pointer]:
+                - slider "Seek slider" [ref=f28e16]
+                - generic:
+                  - generic:
+                    - generic:
+                      - slider "Click or scroll the panel for the precise seeking."
+              - generic [ref=f28e26]:
+                - generic [ref=f28e27]:
+                  - button "Pause (k)" [ref=f28e28] [cursor=pointer]
+                  - generic [ref=f28e29]:
+                    - button "Mute (m)" [ref=f28e31] [cursor=pointer]
+                    - slider "Volume"
+                  - button "0 Minutes 2 Seconds of 38 Minutes 27 Seconds" [ref=f28e390] [cursor=pointer]: 0:02 / 38:27
+                - generic [ref=f28e36]:
+                  - generic [ref=f28e37]:
+                    - button "Autoplay is on" [ref=f28e137] [cursor=pointer]
+                    - button "Subtitles/closed captions unavailable" [ref=f28e38] [cursor=pointer]
+                    - button "Settings" [ref=f28e40] [cursor=pointer]
+                  - generic [ref=f28e41]:
+                    - button "Theater mode (t)" [ref=f28e42] [cursor=pointer]
+                    - button "Full screen (f)" [ref=f28e43] [cursor=pointer]
+        - generic [ref=f28e140]:
+          - generic [ref=f28e141]:
+            - generic [ref=f28e143]:
+              - heading "Choukai JLPT N2 12/2020 (Script) - Script đề thi JLPT Nghe hiểu N2 12/2020" [level=1] [ref=f28e146]
+              - generic [ref=f28e147]:
+                - generic [ref=f28e148]:
+                  - generic [ref=f28e149]:
+                    - link [ref=f28e150] [cursor=pointer]:
+                      - /url: /@Anhsensei
+                      - img "Ánh sensei" [ref=f28e391]
+                    - generic [ref=f28e152]:
+                      - generic "Ánh sensei" [ref=f28e156]:
+                        - link "Ánh sensei" [ref=f28e157] [cursor=pointer]:
+                          - /url: /@Anhsensei
+                      - generic "54.6 thousand subscribers" [ref=f28e158]: 54.6K subscribers
+                    - button "Join this channel" [ref=f28e165] [cursor=pointer]:
+                      - generic: Join
+                  - button "Subscribe to Ánh sensei." [ref=f28e174] [cursor=pointer]:
+                    - generic: Subscribe
+                - generic [ref=f28e181]:
+                  - generic [ref=f28e182]:
+                    - generic [ref=f28e186]:
+                      - button "like this video along with 70 other people" [ref=f28e190] [cursor=pointer]:
+                        - generic: "70"
+                      - button "Dislike this video" [ref=f28e197] [cursor=pointer]
+                    - button "Share" [ref=f28e203] [cursor=pointer]
+                  - button "More actions" [ref=f28e222] [cursor=pointer]
+              - generic [ref=f28e228]:
+                - generic [ref=f28e231]:
+                  - text: 8,517 views May 27, 2023
+                  - link "Nghe hiểu N2 (Đề JLPT chính thức các năm)" [ref=f28e232] [cursor=pointer]:
+                    - /url: /playlist?list=PLn20vZTaC_oFBUaJ5wplrQvIbU0XsObYL
+                - generic [ref=f28e233]:
+                  - generic [ref=f28e755]:
+                    - text: Video một bài phần bài học thuộc khóa học online Ánh sensei. Để xem đầy đủ tất cả các bài học, các bạn có thể đăng ký khóa học online bằng cách inbox cho page Ánh sensei để được tư vấn.
+                    - 'link "Facebook Channel Link: Anhsensei" [ref=f28e758] [cursor=pointer]':
+                      - /url: https://www.youtube.com/redirect?event=video_description&redir_token=QUM4Zm9rVFNYbzRDR3d0bnkzOE1EMzBaTFZJWXxBR3JiS2FtY1pIMzBmQkZLbVRPQlRBZnpyWV94NEQycTlYVS10UnZwZFlqNXZVdTdqSDBJZHY3Z211Ykc3TUotM0tTNWhIYTZKZGs4X1pDUnl3VFBZaDNVaHVibUpieTc2SldL&q=https%3A%2F%2Fwww.facebook.com%2FAnhsensei%2F&v=HErbAb4cNlQ
+                      - text: / anhsensei
+                    - text: "Hoặc nhắn tin cho facebook của Ánh sensei:"
+                    - 'link "Facebook Channel Link: Anhgenki" [ref=f28e762] [cursor=pointer]':
+                      - /url: https://www.youtube.com/redirect?event=video_description&redir_token=QUM4Zm9rUjU1V2ZsZ1QyTEFhaHhReHhZdGRSUHxBR3JiS2FuVmR5MGpQRVF0cW5zQXUyUlRSQV80ejFWY3RfOXlsOVRxMWREa3pSc3EwdzRGMjlFY1NUTkw5VFU1dUZLYkNTaEQzbTJvUXpmdk5TMDJFSmVkdUtCcHVxUkZSZzZm&q=https%3A%2F%2Fwww.facebook.com%2FAnhgenki%2F&v=HErbAb4cNlQ
+                      - text: / anhgenki
+                    - text: "Thông tin giáo viên:"
+                    - list [ref=f28e764]:
+                      - listitem [ref=f28e765]: Hoàn toàn tự học tiếng Nhật từ con số 0, đã đỗ N1.
+                      - listitem [ref=f28e766]: Hoàn toàn tự học tiếng Trung từ con số 0, đã đỗ HSK6.
+                      - listitem [ref=f28e767]: Tác giả sách Kanji look and learn tập 2 (560 Kanji N3-N2).
+                      - listitem [ref=f28e768]: 10 năm kinh nghiệm giảng dạy tiếng Nhật các trình độ N1, N2, N3, N4, N5.
+                  - generic [ref=f28e769]:
+                    - generic [ref=f28e771]:
+                      - generic [ref=f28e772]:
+                        - generic [ref=f28e773]: Explore this course
+                        - generic [ref=f28e776]:
+                          - link "Nghe hiểu N2 (Đề JLPT chính thức các năm)" [ref=f28e777] [cursor=pointer]:
+                            - /url: /playlist?list=PLn20vZTaC_oFBUaJ5wplrQvIbU0XsObYL
+                            - generic [ref=f28e779]:
+                              - img "Nghe hiểu N2 (Đề JLPT chính thức các năm)" [ref=f28e781]
+                              - generic: 66 lessons
+                          - generic [ref=f28e785]:
+                            - generic [ref=f28e786]: Nghe hiểu N2 (Đề JLPT chính thức các năm)
+                            - generic [ref=f28e787]: Ánh sensei
+                      - generic [ref=f28e788]:
+                        - heading "Course progress" [level=3] [ref=f28e789]
+                        - paragraph [ref=f28e791]:
+                          - generic [ref=f28e792]: 0 of 66 lessons complete
+                      - generic [ref=f28e794]:
+                        - generic [ref=f28e795]: Transcript
+                        - paragraph [ref=f28e798]: Follow along using the transcript.
+                        - button "Show transcript" [ref=f28e803] [cursor=pointer]
+                      - generic [ref=f28e807]:
+                        - link "Ánh sensei 54.6K subscribers" [ref=f28e808] [cursor=pointer]:
+                          - /url: /@Anhsensei
+                          - generic [ref=f28e809]:
+                            - heading "Ánh sensei" [level=3] [ref=f28e810]
+                            - generic [ref=f28e811]: 54.6K subscribers
+                        - generic [ref=f28e814]:
+                          - link "Videos" [ref=f28e817] [cursor=pointer]:
+                            - /url: /channel/UCPw64z0RnZmb_DGiPQ-fbRg/videos
+                          - link "About" [ref=f28e823] [cursor=pointer]:
+                            - /url: /channel/UCPw64z0RnZmb_DGiPQ-fbRg/about
+                          - link "Fanpage Ánh sensei" [ref=f28e829] [cursor=pointer]:
+                            - /url: https://www.youtube.com/redirect?event=Watch_SD_EP&redir_token=QUM4Zm9rUTF4dlVLOHVtYmIyeG8yMGIwOHc0NXxBR3JiS2FsdjBuNUE4UUVUN284cHhhMWRoSXFJN19FemV1dXc3akJmU3oxMGFaRnZLb0c2ZGMtVXNxQmNGUmsyVEIxQlJpeTEwTVByd2tfUVRFNDFCbnRmVnF2YmZwbzJUS0xp&q=https%3A%2F%2Fwww.facebook.com%2FAnhsensei
+                          - link "Tiktok anhpolyglot" [ref=f28e835] [cursor=pointer]:
+                            - /url: https://www.youtube.com/redirect?event=Watch_SD_EP&redir_token=QUM4Zm9rVDM0b01TQkIyeXY5WnMzQlNaM2V0dHxBR3JiS2FucjZyZG5wdk1ia1k5X3czOUxFbGJER05XellpZGN4RkpfUEE4R1owV2tmLVVXRl9LOGFfb2ZhWUNCbEJtTmJHZHR5TzB0WTBlTVR6aUtXMEVBMklYWVNQLVBKeG1M&q=https%3A%2F%2Fwww.tiktok.com%2F%40anhpolyglot
+                          - link "Nhà sáng lập Bùi Văn Ánh" [ref=f28e841] [cursor=pointer]:
+                            - /url: https://www.youtube.com/redirect?event=Watch_SD_EP&redir_token=QUM4Zm9rU3E2TE5aV3Y5aHZPUEVsRTJTQ1kyU3xBR3JiS2FsYnhCM1d4ODg0UVZ2QUlSYVE1WXQ3LW1wZzlmSXhsd2hvQTQ0SV94aWNCRHlJaF9kZmdDd1B4QjNqTnJpaU43YnBsLVlLbWhVUWJTQXNWS0RXLWpmNlRzUHhZSXo0&q=https%3A%2F%2Fwww.facebook.com%2FAnhgenki
+                    - generic [ref=f28e847]:
+                      - heading "License" [level=4] [ref=f28e848]
+                      - link "Creative Commons Attribution license (reuse allowed)" [ref=f28e851] [cursor=pointer]:
+                        - /url: https://www.youtube.com/t/creative_commons
+                  - button "Show less" [ref=f28e852] [cursor=pointer]
+            - text: •
+          - generic [ref=f28e855]:
+            - generic [ref=f28e857]:
+              - generic [ref=f28e858]:
+                - heading "4 Comments" [level=2] [ref=f28e860]
+                - generic [ref=f28e864]:
+                  - tooltip "tooltip"
+                  - group [ref=f28e866]:
+                    - button "Sort comments" [ref=f28e868] [cursor=pointer]:
+                      - generic [ref=f28e872]: Sort by
+              - textbox [ref=f28e877]
+            - generic [ref=f28e878]:
+              - generic [ref=f28e883]:
+                - button "@sunxuan788" [ref=f28e885] [cursor=pointer]
+                - generic [ref=f28e887]:
+                  - generic [ref=f28e889]:
+                    - heading [level=3] [ref=f28e890]:
+                      - link "@sunxuan788" [ref=f28e891] [cursor=pointer]:
+                        - /url: /@sunxuan788
+                    - link "3 years ago" [ref=f28e893] [cursor=pointer]:
+                      - /url: /watch?v=HErbAb4cNlQ&lc=UgwqxTdfA3xrzuOE6Np4AaABAg
+                  - generic [ref=f28e894]: Cám ơn sensei ạ
+                  - generic [ref=f28e900]:
+                    - generic [ref=f28e901]:
+                      - button "Like this comment along with 0 other people" [ref=f28e903] [cursor=pointer]
+                      - tooltip "tooltip"
+                    - generic [ref=f28e907]:
+                      - button "Dislike this comment" [ref=f28e909] [cursor=pointer]
+                      - tooltip "tooltip"
+                    - generic [ref=f28e914]:
+                      - generic [ref=f28e915]:
+                        - button "Heart" [disabled]
+                      - tooltip "tooltip"
+                    - button "Reply" [ref=f28e918] [cursor=pointer]
+              - generic [ref=f28e926]:
+                - button "@trungnguyenthe5676" [ref=f28e928] [cursor=pointer]
+                - generic [ref=f28e930]:
+                  - generic [ref=f28e932]:
+                    - heading [level=3] [ref=f28e933]:
+                      - link "@trungnguyenthe5676" [ref=f28e934] [cursor=pointer]:
+                        - /url: /@trungnguyenthe5676
+                    - link "2 years ago" [ref=f28e936] [cursor=pointer]:
+                      - /url: /watch?v=HErbAb4cNlQ&lc=UgyEfh4CB1LAKSRad9h4AaABAg
+                  - generic [ref=f28e937]: de thi chinh thuc phai hk ss oi..
+                  - generic [ref=f28e941]:
+                    - generic [ref=f28e942]:
+                      - button "Like this comment along with 0 other people" [ref=f28e944] [cursor=pointer]
+                      - tooltip "tooltip"
+                    - generic [ref=f28e948]:
+                      - button "Dislike this comment" [ref=f28e950] [cursor=pointer]
+                      - tooltip "tooltip"
+                    - button "Reply" [ref=f28e956] [cursor=pointer]
+              - generic [ref=f28e1117]:
+                - generic [ref=f28e1121]:
+                  - button "@CaoVan-x9g" [ref=f28e1123] [cursor=pointer]
+                  - generic [ref=f28e1127]:
+                    - generic [ref=f28e1129]:
+                      - heading [level=3] [ref=f28e1130]:
+                        - link "@CaoVan-x9g" [ref=f28e1131] [cursor=pointer]:
+                          - /url: /@CaoVan-x9g
+                      - link "1 year ago" [ref=f28e1133] [cursor=pointer]:
+                        - /url: /watch?v=HErbAb4cNlQ&lc=Ugx0ws8d8QQd-kg-0CB4AaABAg
+                    - generic [ref=f28e1134]: Có phải chính thức ko sao nghe dễ thế nhỉ
+                    - generic [ref=f28e1141]:
+                      - generic [ref=f28e1142]:
+                        - button "Like this comment along with 2 other people" [ref=f28e1144] [cursor=pointer]
+                        - tooltip "tooltip"
+                      - generic [ref=f28e1148]: "2"
+                      - generic [ref=f28e1149]:
+                        - button "Dislike this comment" [ref=f28e1151] [cursor=pointer]
+                        - tooltip "tooltip"
+                      - generic [ref=f28e1156]:
+                        - generic [ref=f28e1157]:
+                          - button "Heart" [disabled]
+                        - tooltip "tooltip"
+                      - button "Reply" [ref=f28e1160] [cursor=pointer]
+                - generic [ref=f28e1172]:
+                  - generic [ref=f28e1175]: ·
+                  - button "1 reply" [ref=f28e1178] [cursor=pointer]
+              - generic [ref=f28e1183]: Top is selected, so you'll see featured comments
+      - generic [ref=f28e245]:
+        - generic [ref=f28e247] [cursor=pointer]:
+          - link [ref=f28e248]:
+            - /url: /watch?v=y-mkJIFy-Gw
+            - generic [ref=f28e249]: 45:30
+          - generic [ref=f28e257]:
+            - generic [ref=f28e258]:
+              - heading "Choukai JLPT N2 12/2019 (Question and Answer) - Đề thi và đáp án JLPT Nghe hiểu N2 12/2019" [level=3] [ref=f28e259]:
+                - link "Choukai JLPT N2 12/2019 (Question and Answer) - Đề thi và đáp án JLPT Nghe hiểu N2 12/2019 45 minutes" [ref=f28e260]:
+                  - /url: /watch?v=y-mkJIFy-Gw
+                  - text: Choukai JLPT N2 12/2019 (Question and Answer) - Đề thi và đáp án JLPT Nghe hiểu N2 12/2019
+              - generic [ref=f28e262]:
+                - group [ref=f28e263]:
+                  - generic [ref=f28e264]: Ánh sensei
+                - group [ref=f28e265]:
+                  - generic [ref=f28e266]: 3.6K views
+                  - generic [ref=f28e267]: •
+                  - generic "4 years ago" [ref=f28e268]
+            - button "More actions" [ref=f28e271]
+        - generic [ref=f28e276] [cursor=pointer]:
+          - link [ref=f28e277]:
+            - /url: /watch?v=cykFphGv8QY
+            - generic [ref=f28e278]: 43:57
+          - generic [ref=f28e286]:
+            - generic [ref=f28e287]:
+              - heading "JLPT N2 12/2022 Choukai with Answers 🎧 Đề Nghe N2 Luyện Tập có đáp án 💯 JLPT N2 Listening Practice" [level=3] [ref=f28e288]:
+                - link "JLPT N2 12/2022 Choukai with Answers 🎧 Đề Nghe N2 Luyện Tập có đáp án 💯 JLPT N2 Listening Practice 43 minutes" [ref=f28e289]:
+                  - /url: /watch?v=cykFphGv8QY
+                  - text: JLPT N2 12/2022 Choukai with Answers 🎧 Đề Nghe N2 Luyện Tập có đáp án 💯 JLPT N2 Listening Practice
+              - generic [ref=f28e291]:
+                - group [ref=f28e292]:
+                  - generic [ref=f28e293]: 日本語 Luyện Nghe Tiếng Nhật JLPT 🇯🇵
+                - group [ref=f28e294]:
+                  - generic [ref=f28e295]: 94 views
+                  - generic [ref=f28e296]: •
+                  - generic "8 days ago" [ref=f28e297]
+            - button "More actions" [ref=f28e300]
+        - generic [ref=f28e305] [cursor=pointer]:
+          - link [ref=f28e306]:
+            - /url: /watch?v=6Z6a9o-pz7A&pp=ugUHEgVlbi1VUw%3D%3D
+            - generic [ref=f28e307]: 6:40
+          - generic [ref=f28e315]:
+            - generic [ref=f28e316]:
+              - heading "Listening Comprehension N2_Question 4_Problem 11" [level=3] [ref=f28e317]:
+                - link "Listening Comprehension N2_Question 4_Problem 11 6 minutes, 40 seconds" [ref=f28e318]:
+                  - /url: /watch?v=6Z6a9o-pz7A&pp=ugUHEgVlbi1VUw%3D%3D
+                  - text: Listening Comprehension N2_Question 4_Problem 11
+              - generic [ref=f28e320]:
+                - group [ref=f28e321]:
+                  - generic [ref=f28e322]: TeamJP
+                - group [ref=f28e323]:
+                  - generic [ref=f28e324]: 1 view
+                  - generic [ref=f28e325]: •
+                  - generic "4 days ago" [ref=f28e326]
+                - group [ref=f28e327]:
+                  - generic [ref=f28e328]: New
+                  - generic [ref=f28e332]: Auto-dubbed
+            - button "More actions" [ref=f28e339]
+        - generic [ref=f28e344] [cursor=pointer]:
+          - link [ref=f28e345]:
+            - /url: /watch?v=Sd9_QtG9fX8
+            - generic [ref=f28e346]: 1:54:36
+          - generic [ref=f28e354]:
+            - generic [ref=f28e355]:
+              - heading "CHỮA CHI TIẾT ĐỀ THI THỬ NGHE HIỂU N2 CUỐI CÙNG" [level=3] [ref=f28e356]:
+                - link "CHỮA CHI TIẾT ĐỀ THI THỬ NGHE HIỂU N2 CUỐI CÙNG 1 hour, 54 minutes" [ref=f28e357]:
+                  - /url: /watch?v=Sd9_QtG9fX8
+                  - text: CHỮA CHI TIẾT ĐỀ THI THỬ NGHE HIỂU N2 CUỐI CÙNG
+              - generic [ref=f28e359]:
+                - group [ref=f28e360]:
+                  - generic [ref=f28e361]: Nhật ngữ Riki
+                - group [ref=f28e365]:
+                  - generic [ref=f28e366]: 2.1K views
+                  - generic [ref=f28e367]: •
+                  - generic "Streamed 2 years ago" [ref=f28e368]
+            - button "More actions" [ref=f28e371]
+        - generic [ref=f28e393] [cursor=pointer]:
+          - link [ref=f28e394]:
+            - /url: /watch?v=odmqi2JgobE
+            - generic [ref=f28e395]: 43:57
+          - generic [ref=f28e403]:
+            - generic [ref=f28e404]:
+              - heading "Choukai JLPT N2 12/2021 (Question and Answer) - Đề thi và đáp án JLPT Nghe hiểu N2 12/2021" [level=3] [ref=f28e405]:
+                - link "Choukai JLPT N2 12/2021 (Question and Answer) - Đề thi và đáp án JLPT Nghe hiểu N2 12/2021 43 minutes" [ref=f28e406]:
+                  - /url: /watch?v=odmqi2JgobE
+                  - text: Choukai JLPT N2 12/2021 (Question and Answer) - Đề thi và đáp án JLPT Nghe hiểu N2 12/2021
+              - generic [ref=f28e408]:
+                - group [ref=f28e409]:
+                  - generic [ref=f28e410]: Ánh sensei
+                - group [ref=f28e411]:
+                  - generic [ref=f28e412]: 11K views
+                  - generic [ref=f28e413]: •
+                  - generic "2 years ago" [ref=f28e414]
+            - button "More actions" [ref=f28e417]
+        - generic [ref=f28e422] [cursor=pointer]:
+          - link [ref=f28e423]:
+            - /url: /watch?v=zv3Tjaixg3w
+            - generic [ref=f28e424]: 8:34
+          - generic [ref=f28e432]:
+            - generic [ref=f28e433]:
+              - heading "Can You Understand Real Japanese? A Fateful Homecoming Dialogue | Part 1 (N4-N3)" [level=3] [ref=f28e434]:
+                - link "Can You Understand Real Japanese? A Fateful Homecoming Dialogue | Part 1 (N4-N3) 8 minutes, 34 seconds" [ref=f28e435]:
+                  - /url: /watch?v=zv3Tjaixg3w
+                  - text: Can You Understand Real Japanese? A Fateful Homecoming Dialogue | Part 1 (N4-N3)
+              - generic [ref=f28e437]:
+                - group [ref=f28e438]:
+                  - generic [ref=f28e439]: 30s Japanese Conversation Every Day
+                - group [ref=f28e440]:
+                  - generic [ref=f28e441]: 14K views
+                  - generic [ref=f28e442]: •
+                  - generic "1 month ago" [ref=f28e443]
+            - button "More actions" [ref=f28e446]
+        - generic [ref=f28e451] [cursor=pointer]:
+          - link [ref=f28e452]:
+            - /url: /watch?v=csPiwA2eC2U
+            - generic [ref=f28e453]: 36:41
+          - generic [ref=f28e461]:
+            - generic [ref=f28e462]:
+              - heading "Choukai JLPT N2 7/2024 (Script) - Script JLPT Nghe hiểu N2 7/2024" [level=3] [ref=f28e463]:
+                - link "Choukai JLPT N2 7/2024 (Script) - Script JLPT Nghe hiểu N2 7/2024 36 minutes" [ref=f28e464]:
+                  - /url: /watch?v=csPiwA2eC2U
+                  - text: Choukai JLPT N2 7/2024 (Script) - Script JLPT Nghe hiểu N2 7/2024
+              - generic [ref=f28e466]:
+                - group [ref=f28e467]:
+                  - generic [ref=f28e468]: Ánh sensei
+                - group [ref=f28e469]:
+                  - generic [ref=f28e470]: 16K views
+                  - generic [ref=f28e471]: •
+                  - generic "1 year ago" [ref=f28e472]
+            - button "More actions" [ref=f28e475]
+        - generic [ref=f28e480] [cursor=pointer]:
+          - link [ref=f28e481]:
+            - /url: /watch?v=UhxFt3JkdVw&pp=0gcJCaMLAYcqIYzv
+            - generic [ref=f28e482]: 1:06:13
+          - generic [ref=f28e490]:
+            - generic [ref=f28e491]:
+              - heading "#1 Chữa đề thi thật N2 (12-2020) Dokkai (Đọc hiểu) phần 1" [level=3] [ref=f28e492]:
+                - link "#1 Chữa đề thi thật N2 (12-2020) Dokkai (Đọc hiểu) phần 1 1 hour, 6 minutes" [ref=f28e493]:
+                  - /url: /watch?v=UhxFt3JkdVw&pp=0gcJCaMLAYcqIYzv
+                  - text: "#1 Chữa đề thi thật N2 (12-2020) Dokkai (Đọc hiểu) phần 1"
+              - generic [ref=f28e495]:
+                - group [ref=f28e496]:
+                  - generic [ref=f28e497]: Nhật Huyền Sensei
+                - group [ref=f28e498]:
+                  - generic [ref=f28e499]: 24K views
+                  - generic [ref=f28e500]: •
+                  - generic "5 years ago" [ref=f28e501]
+            - button "More actions" [ref=f28e504]
+        - generic [ref=f28e509] [cursor=pointer]:
+          - link [ref=f28e510]:
+            - /url: /watch?v=29-yWVU0aUk
+            - generic [ref=f28e511]: 1:54:13
+          - generic [ref=f28e519]:
+            - generic [ref=f28e520]:
+              - heading "Top Hits Spotify Indonesia 2026 | Top Spotify Indonesia 2026 | Lagu Hits Spotify 2026 | Lagu Terbaru" [level=3] [ref=f28e521]:
+                - link "Top Hits Spotify Indonesia 2026 | Top Spotify Indonesia 2026 | Lagu Hits Spotify 2026 | Lagu Terbaru 1 hour, 54 minutes" [ref=f28e522]:
+                  - /url: /watch?v=29-yWVU0aUk
+                  - text: Top Hits Spotify Indonesia 2026 | Top Spotify Indonesia 2026 | Lagu Hits Spotify 2026 | Lagu Terbaru
+              - generic [ref=f28e524]:
+                - group [ref=f28e525]:
+                  - generic [ref=f28e526]: Sudut Relaksasi
+                - group [ref=f28e527]:
+                  - generic [ref=f28e528]: 28K views
+                  - generic [ref=f28e529]: •
+                  - generic "Streamed 19 hours ago" [ref=f28e530]
+                - group [ref=f28e531]:
+                  - generic [ref=f28e532]: New
+            - button "More actions" [ref=f28e538]
+        - generic [ref=f28e543] [cursor=pointer]:
+          - link [ref=f28e544]:
+            - /url: /watch?v=i9bJchG_cBE
+            - generic [ref=f28e545]: 39:24
+          - generic [ref=f28e553]:
+            - generic [ref=f28e554]:
+              - heading "雑談！オーストラリアへの移住、夫との出会い、今の気持ち etc Japanese Listening Practice N3・N2レベル【中級】Ep.707" [level=3] [ref=f28e555]:
+                - link "雑談！オーストラリアへの移住、夫との出会い、今の気持ち etc Japanese Listening Practice N3・N2レベル【中級】Ep.707 39 minutes" [ref=f28e556]:
+                  - /url: /watch?v=i9bJchG_cBE
+                  - text: 雑談！オーストラリアへの移住、夫との出会い、今の気持ち etc Japanese Listening Practice N3・N2レベル【中級】Ep.707
+              - generic [ref=f28e558]:
+                - group [ref=f28e559]:
+                  - generic [ref=f28e560]: Bite Size Japanese
+                - group [ref=f28e561]:
+                  - generic [ref=f28e562]: 27K views
+                  - generic [ref=f28e563]: •
+                  - generic "10 days ago" [ref=f28e564]
+            - button "More actions" [ref=f28e567]
+        - generic [ref=f28e572] [cursor=pointer]:
+          - link [ref=f28e573]:
+            - /url: /watch?v=2q97E0u6x-s
+            - generic [ref=f28e574]: 39:55
+          - generic [ref=f28e582]:
+            - generic [ref=f28e583]:
+              - heading "TIPS TO DO CHINESE QUICKLY AND CORRECTLY IN READING JLPT N3, N2, N1 - HINXU TANOSHII" [level=3] [ref=f28e584]:
+                - link "TIPS TO DO CHINESE QUICKLY AND CORRECTLY IN READING JLPT N3, N2, N1 - HINXU TANOSHII 39 minutes" [ref=f28e585]:
+                  - /url: /watch?v=2q97E0u6x-s
+                  - text: TIPS TO DO CHINESE QUICKLY AND CORRECTLY IN READING JLPT N3, N2, N1 - HINXU TANOSHII
+              - generic [ref=f28e587]:
+                - group [ref=f28e588]:
+                  - generic [ref=f28e589]: Hinxu Tanoshii
+                - group [ref=f28e590]:
+                  - generic [ref=f28e591]: 19K views
+                  - generic [ref=f28e592]: •
+                  - generic "2 years ago" [ref=f28e593]
+            - button "More actions" [ref=f28e596]
+        - generic [ref=f28e601] [cursor=pointer]:
+          - link [ref=f28e602]:
+            - /url: /watch?v=eHpJHzOjcIA
+            - generic [ref=f28e603]: 41:34
+          - generic [ref=f28e611]:
+            - generic [ref=f28e612]:
+              - heading "JLPT N2 7/2023 Choukai with Answers 🎧 Đề Nghe N2 Luyện Tập có đáp án 💯 JLPT N2 Listening Practice" [level=3] [ref=f28e613]:
+                - link "JLPT N2 7/2023 Choukai with Answers 🎧 Đề Nghe N2 Luyện Tập có đáp án 💯 JLPT N2 Listening Practice 41 minutes" [ref=f28e614]:
+                  - /url: /watch?v=eHpJHzOjcIA
+                  - text: JLPT N2 7/2023 Choukai with Answers 🎧 Đề Nghe N2 Luyện Tập có đáp án 💯 JLPT N2 Listening Practice
+              - generic [ref=f28e616]:
+                - group [ref=f28e617]:
+                  - generic [ref=f28e618]: 日本語 Luyện Nghe Tiếng Nhật JLPT 🇯🇵
+                - group [ref=f28e619]:
+                  - generic [ref=f28e620]: 24 views
+                  - generic [ref=f28e621]: •
+                  - generic "9 days ago" [ref=f28e622]
+            - button "More actions" [ref=f28e625]
+        - generic [ref=f28e630] [cursor=pointer]:
+          - link [ref=f28e631]:
+            - /url: /watch?v=hNCZ3j1bjzA
+            - generic [ref=f28e632]: 18:09
+          - generic [ref=f28e640]:
+            - generic [ref=f28e641]:
+              - heading "Giải đề N2 12/2020 Ngữ Pháp - Học Ngữ Pháp N2" [level=3] [ref=f28e642]:
+                - link "Giải đề N2 12/2020 Ngữ Pháp - Học Ngữ Pháp N2 18 minutes" [ref=f28e643]:
+                  - /url: /watch?v=hNCZ3j1bjzA
+                  - text: Giải đề N2 12/2020 Ngữ Pháp - Học Ngữ Pháp N2
+              - generic [ref=f28e645]:
+                - group [ref=f28e646]:
+                  - generic [ref=f28e647]: Anh channel
+                - group [ref=f28e648]:
+                  - generic [ref=f28e649]: 5.7K views
+                  - generic [ref=f28e650]: •
+                  - generic "5 years ago" [ref=f28e651]
+            - button "More actions" [ref=f28e654]
+        - generic [ref=f28e659] [cursor=pointer]:
+          - link [ref=f28e660]:
+            - /url: /watch?v=wm2-H46TcOQ
+            - generic [ref=f28e661]: 24:16
+          - generic [ref=f28e669]:
+            - generic [ref=f28e670]:
+              - heading "持続可能な日本語学習 / The Secret to Learning Japanese for Years" [level=3] [ref=f28e671]:
+                - link "持続可能な日本語学習 / The Secret to Learning Japanese for Years 24 minutes" [ref=f28e672]:
+                  - /url: /watch?v=wm2-H46TcOQ
+                  - text: 持続可能な日本語学習 / The Secret to Learning Japanese for Years
+              - generic [ref=f28e674]:
+                - group [ref=f28e675]:
+                  - generic [ref=f28e676]: YUYUの日本語Podcast
+                - group [ref=f28e680]:
+                  - generic [ref=f28e681]: 19K views
+                  - generic [ref=f28e682]: •
+                  - generic "4 days ago" [ref=f28e683]
+                - group [ref=f28e684]:
+                  - generic [ref=f28e685]: New
+            - button "More actions" [ref=f28e691]
+        - generic [ref=f28e696] [cursor=pointer]:
+          - link [ref=f28e697]:
+            - /url: /watch?v=UaQYqsV_oBU
+            - generic [ref=f28e698]: 46:13
+          - generic [ref=f28e706]:
+            - generic [ref=f28e707]:
+              - heading "日本語能力試験 N1 聴解 2025年7月 本試験レベル | JLPT N1 Listening Test (Q&A) LUYỆN THI CHOKAI N1 7-2025" [level=3] [ref=f28e708]:
+                - link "日本語能力試験 N1 聴解 2025年7月 本試験レベル | JLPT N1 Listening Test (Q&A) LUYỆN THI CHOKAI N1 7-2025 46 minutes" [ref=f28e709]:
+                  - /url: /watch?v=UaQYqsV_oBU
+                  - text: 日本語能力試験 N1 聴解 2025年7月 本試験レベル | JLPT N1 Listening Test (Q&A) LUYỆN THI CHOKAI N1 7-2025
+              - generic [ref=f28e711]:
+                - group [ref=f28e712]:
+                  - generic [ref=f28e713]: NANAKA CHA 日本語 (七楓チャー)
+                - group [ref=f28e714]:
+                  - generic [ref=f28e715]: 663 views
+                  - generic [ref=f28e716]: •
+                  - generic "2 months ago" [ref=f28e717]
+            - button "More actions" [ref=f28e720]
+        - generic [ref=f28e725] [cursor=pointer]:
+          - link [ref=f28e726]:
+            - /url: /watch?v=Dq2a7fyglRA
+            - generic [ref=f28e727]: 43:35
+          - generic [ref=f28e735]:
+            - generic [ref=f28e736]:
+              - heading "Choukai JLPT N2 12/2017 (Script) - Script đề thi JLPT Nghe hiểu N2 12/2017" [level=3] [ref=f28e737]:
+                - link "Choukai JLPT N2 12/2017 (Script) - Script đề thi JLPT Nghe hiểu N2 12/2017 43 minutes" [ref=f28e738]:
+                  - /url: /watch?v=Dq2a7fyglRA
+                  - text: Choukai JLPT N2 12/2017 (Script) - Script đề thi JLPT Nghe hiểu N2 12/2017
+              - generic [ref=f28e740]:
+                - group [ref=f28e741]:
+                  - generic [ref=f28e742]: Ánh sensei
+                - group [ref=f28e743]:
+                  - generic [ref=f28e744]: 3K views
+                  - generic [ref=f28e745]: •
+                  - generic "3 years ago" [ref=f28e746]
+            - button "More actions" [ref=f28e749]
+        - generic [ref=f28e967] [cursor=pointer]:
+          - link [ref=f28e968]:
+            - /url: /watch?v=QYDaQJcCmpQ
+            - generic [ref=f28e969]: 27:08
+          - generic [ref=f28e977]:
+            - generic [ref=f28e978]:
+              - heading "人生を楽しく生きる方法 Japanese Listening Practice N3・N2レベル【中級】Ep.692" [level=3] [ref=f28e979]:
+                - link "人生を楽しく生きる方法 Japanese Listening Practice N3・N2レベル【中級】Ep.692 27 minutes" [ref=f28e980]:
+                  - /url: /watch?v=QYDaQJcCmpQ
+                  - text: 人生を楽しく生きる方法 Japanese Listening Practice N3・N2レベル【中級】Ep.692
+              - generic [ref=f28e982]:
+                - group [ref=f28e983]:
+                  - generic [ref=f28e984]: Bite Size Japanese
+                - group [ref=f28e985]:
+                  - generic [ref=f28e986]: 46K views
+                  - generic [ref=f28e987]: •
+                  - generic "2 months ago" [ref=f28e988]
+            - button "More actions" [ref=f28e991]
+        - generic [ref=f28e996] [cursor=pointer]:
+          - link [ref=f28e997]:
+            - /url: /watch?v=J_AAQ_VVtHY
+            - generic [ref=f28e998]: 25:01
+          - generic [ref=f28e1006]:
+            - generic [ref=f28e1007]:
+              - heading "[N5 - N4] 25-minute simple Japanese listening | 10 Things About University Life" [level=3] [ref=f28e1008]:
+                - link "[N5 - N4] 25-minute simple Japanese listening | 10 Things About University Life 25 minutes" [ref=f28e1009]:
+                  - /url: /watch?v=J_AAQ_VVtHY
+                  - text: "[N5 - N4] 25-minute simple Japanese listening | 10 Things About University Life"
+              - generic [ref=f28e1011]:
+                - group [ref=f28e1012]:
+                  - generic [ref=f28e1013]: Learn Easy Japanese with Kaneko
+                - group [ref=f28e1019]:
+                  - generic [ref=f28e1020]: 5.9K views
+                  - generic [ref=f28e1021]: •
+                  - generic "6 days ago" [ref=f28e1022]
+                - group [ref=f28e1023]:
+                  - generic [ref=f28e1024]: New
+            - button "More actions" [ref=f28e1030]
+        - generic [ref=f28e1035] [cursor=pointer]:
+          - link [ref=f28e1036]:
+            - /url: /watch?v=GxS_MiwyQYU
+            - generic [ref=f28e1037]: 51:23
+          - generic [ref=f28e1045]:
+            - generic [ref=f28e1046]:
+              - heading "Livestream N2 - Chữa đề thi chính thức JLPT N2 - Kỳ thi JLPT Tháng 12/2024 - Kosei Nihongo" [level=3] [ref=f28e1047]:
+                - link "Livestream N2 - Chữa đề thi chính thức JLPT N2 - Kỳ thi JLPT Tháng 12/2024 - Kosei Nihongo 51 minutes" [ref=f28e1048]:
+                  - /url: /watch?v=GxS_MiwyQYU
+                  - text: Livestream N2 - Chữa đề thi chính thức JLPT N2 - Kỳ thi JLPT Tháng 12/2024 - Kosei Nihongo
+              - generic [ref=f28e1050]:
+                - group [ref=f28e1051]:
+                  - generic [ref=f28e1052]: Trung tâm tiếng Nhật Kosei
+                - group [ref=f28e1053]:
+                  - generic [ref=f28e1054]: 2.3K views
+                  - generic [ref=f28e1055]: •
+                  - generic "1 year ago" [ref=f28e1056]
+            - button "More actions" [ref=f28e1059]
+        - generic [ref=f28e1064] [cursor=pointer]:
+          - link [ref=f28e1065]:
+            - /url: /watch?v=I67TxJYfHFQ
+            - generic [ref=f28e1066]: 34:00
+          - generic [ref=f28e1074]:
+            - generic [ref=f28e1075]:
+              - heading "Japanese Listening Practice | Man and Woman Everyday Dialogue" [level=3] [ref=f28e1076]:
+                - link "Japanese Listening Practice | Man and Woman Everyday Dialogue 34 minutes" [ref=f28e1077]:
+                  - /url: /watch?v=I67TxJYfHFQ
+                  - text: Japanese Listening Practice | Man and Woman Everyday Dialogue
+              - generic [ref=f28e1079]:
+                - group [ref=f28e1080]:
+                  - generic [ref=f28e1081]: Everyday Japanese Academy
+                - group [ref=f28e1082]:
+                  - generic [ref=f28e1083]: 130K views
+                  - generic [ref=f28e1084]: •
+                  - generic "2 months ago" [ref=f28e1085]
+            - button "More actions" [ref=f28e1088]

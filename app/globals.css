@@ -89,6 +89,100 @@ body {
   text-decoration-thickness: 1.5px;
 }
 
+.jlpt-listening-explanation {
+  display: grid;
+  gap: 1rem;
+}
+
+.jlpt-listening-answer {
+  border-left: 4px solid #059669;
+  background: #ecfdf5;
+  padding: 1rem 1.125rem;
+}
+
+.jlpt-listening-label {
+  margin-bottom: 0.35rem;
+  color: #047857;
+  font-size: 0.75rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.jlpt-listening-accordion {
+  border-top: 1px solid #fed7aa;
+  border-bottom: 1px solid #fed7aa;
+}
+
+.jlpt-listening-accordion summary {
+  cursor: pointer;
+  padding: 1rem 0;
+  color: #0f172a;
+  font-size: 0.95rem;
+  font-weight: 900;
+}
+
+.jlpt-listening-accordion summary:focus-visible {
+  outline: 3px solid #fdba74;
+  outline-offset: 3px;
+}
+
+.jlpt-listening-accordion[open] summary {
+  border-bottom: 1px solid #ffedd5;
+}
+
+.jlpt-listening-accordion .jlpt-listening-body {
+  padding: 1rem 0 1.25rem;
+}
+
+.jlpt-listening-section {
+  padding-top: 0.25rem;
+}
+
+.jlpt-listening-section h3 {
+  margin-bottom: 0.65rem;
+  color: #0f172a;
+  font-size: 0.95rem;
+  font-weight: 900;
+}
+
+.jlpt-listening-body {
+  color: #334155;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.75;
+}
+
+.jlpt-listening-body p + p,
+.jlpt-listening-body p + ol,
+.jlpt-listening-body p + ul,
+.jlpt-listening-body ol + p,
+.jlpt-listening-body ul + p {
+  margin-top: 0.7rem;
+}
+
+.jlpt-listening-body ol,
+.jlpt-listening-body ul {
+  margin-left: 1.35rem;
+  padding-left: 0.35rem;
+}
+
+.jlpt-listening-body ol {
+  list-style: decimal;
+}
+
+.jlpt-listening-body ul {
+  list-style: disc;
+}
+
+.jlpt-listening-body li + li {
+  margin-top: 0.35rem;
+}
+
+.jlpt-listening-body strong {
+  color: #0f172a;
+  font-weight: 900;
+}
+
 .jlpt-explanation-editor .tiptap {
   min-height: 360px;
   max-height: 640px;

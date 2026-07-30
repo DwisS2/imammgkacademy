@@ -1,0 +1,128 @@
+- generic [active] [ref=f35e1]:
+  - generic:
+    - generic:
+      - link "Lewati ke konten utama" [ref=f35e2] [cursor=pointer]
+      - link "Bantuan aksesibilitas" [ref=f35e3] [cursor=pointer]:
+        - /url: https://support.google.com/websearch/answer/181196?hl=id
+  - generic [ref=f35e8]:
+    - search [ref=f35e9]:
+      - generic [ref=f35e11]:
+        - link "Ke Beranda Google" [ref=f35e13] [cursor=pointer]:
+          - /url: https://www.google.com/webhp?hl=id&sa=X&ved=0ahUKEwi3qoOl0-WVAxVL2TgGHU8eHeQQPAgI
+        - generic [ref=f35e21]:
+          - generic [ref=f35e22]:
+            - combobox "Cari" [ref=f35e25]: JLPT N1 2021年7月 聴解 スクリプト 問題1 問題2 問題5 答え site:unagibun.com OR site:jlptsensei.com OR site:learnjapaneseonline.info JLPT N1 2021年7月 聴解 スクリプト 問題1 問題2 問題5 答え site:unagibun.com OR site:jlptsensei.com OR site:learnjapaneseonline.info
+            - generic [ref=f35e26]:
+              - button "Hapus" [ref=f35e28] [cursor=pointer]
+              - generic [ref=f35e33]:
+                - button "Telusuri dengan suara" [ref=f35e34] [cursor=pointer]
+                - button "Telusuri pakai gambar" [ref=f35e37] [cursor=pointer]
+          - button "Telusuri" [ref=f35e40] [cursor=pointer]
+    - generic [ref=f35e45]:
+      - button "Setelan" [ref=f35e47] [cursor=pointer]
+      - button "Bagikan" [ref=f35e53] [cursor=pointer]
+      - generic [ref=f35e59]:
+        - button "Aplikasi Google" [ref=f35e61] [cursor=pointer]
+        - link "Login" [ref=f35e66] [cursor=pointer]:
+          - /url: https://accounts.google.com/ServiceLogin?hl=id&passive=true&continue=https://www.google.com/search%3Fq%3DJLPT%2BN1%2B2021%25E5%25B9%25B47%25E6%259C%2588%2B%25E8%2581%25B4%25E8%25A7%25A3%2B%25E3%2582%25B9%25E3%2582%25AF%25E3%2583%25AA%25E3%2583%2597%25E3%2583%2588%2B%25E5%2595%258F%25E9%25A1%258C1%2B%25E5%2595%258F%25E9%25A1%258C2%2B%25E5%2595%258F%25E9%25A1%258C5%2B%25E7%25AD%2594%25E3%2581%2588%2Bsite:unagibun.com%2BOR%2Bsite:jlptsensei.com%2BOR%2Bsite:learnjapaneseonline.info&ec=futura_srp_og_si_72236_p
+  - generic [ref=f35e68]:
+    - navigation [ref=f35e74]:
+      - generic [ref=f35e80]:
+        - list [ref=f35e81]:
+          - listitem [ref=f35e82]:
+            - link "Mode AI" [ref=f35e85] [cursor=pointer]:
+              - /url: /search?q=JLPT+N1+2021%E5%B9%B47%E6%9C%88+%E8%81%B4%E8%A7%A3+%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88+%E5%95%8F%E9%A1%8C1+%E5%95%8F%E9%A1%8C2+%E5%95%8F%E9%A1%8C5+%E7%AD%94%E3%81%88+site:unagibun.com+OR+site:jlptsensei.com+OR+site:learnjapaneseonline.info&sca_esv=6f76ab6f29c5f099&udm=50&fbs=ABfTbFWDRjGKyfP4Nj_WreIDE1eLeWjNropR9-R-F55h3uGsZyYBNbXoG6KLwvGA7zTBKC93j-4e654YDRvzNOX-YiSF25sJTTAJClC6IDDuPFsgM9NnadqGzSXoQz2e7T4-J73BSlb0Iv9a3SOT9ByD3raxXot-GKjUozMS9TdUTYbDpBHvZ5uLyQfgRW5DPfPVEmQ1FrOIUaO_ObTsa41VX_Bv3sr23g&aep=1&ntc=1&cs=0&sa=X&ved=2ahUKEwi3qoOl0-WVAxVL2TgGHU8eHeQQ2J8OegQIEBAD
+          - listitem [ref=f35e89]:
+            - link "Semua" [disabled] [ref=f35e90]
+          - listitem [ref=f35e93]:
+            - link "Video" [ref=f35e94] [cursor=pointer]:
+              - /url: /search?sca_esv=6f76ab6f29c5f099&udm=7&fbs=ABfTbFWDRjGKyfP4Nj_WreIDE1eLeWjNropR9-R-F55h3uGsZyYBNbXoG6KLwvGA7zTBKC93j-4e654YDRvzNOX-YiSF25sJTTAJClC6IDDuPFsgM9NnadqGzSXoQz2e7T4-J73BSlb0Iv9a3SOT9ByD3raxXot-GKjUozMS9TdUTYbDpBHvZ5uLyQfgRW5DPfPVEmQ1FrOIUaO_ObTsa41VX_Bv3sr23g&q=JLPT+N1+2021%E5%B9%B47%E6%9C%88+%E8%81%B4%E8%A7%A3+%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88+%E5%95%8F%E9%A1%8C1+%E5%95%8F%E9%A1%8C2+%E5%95%8F%E9%A1%8C5+%E7%AD%94%E3%81%88+site:unagibun.com+OR+site:jlptsensei.com+OR+site:learnjapaneseonline.info&sa=X&ved=2ahUKEwi3qoOl0-WVAxVL2TgGHU8eHeQQtKgLegQIFRAB
+          - listitem [ref=f35e97]:
+            - link "Gambar" [ref=f35e98] [cursor=pointer]:
+              - /url: /search?sca_esv=6f76ab6f29c5f099&udm=2&fbs=ABfTbFWDRjGKyfP4Nj_WreIDE1eLeWjNropR9-R-F55h3uGsZyYBNbXoG6KLwvGA7zTBKC93j-4e654YDRvzNOX-YiSF25sJTTAJClC6IDDuPFsgM9NnadqGzSXoQz2e7T4-J73BSlb0Iv9a3SOT9ByD3raxXot-GKjUozMS9TdUTYbDpBHvZ5uLyQfgRW5DPfPVEmQ1FrOIUaO_ObTsa41VX_Bv3sr23g&q=JLPT+N1+2021%E5%B9%B47%E6%9C%88+%E8%81%B4%E8%A7%A3+%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88+%E5%95%8F%E9%A1%8C1+%E5%95%8F%E9%A1%8C2+%E5%95%8F%E9%A1%8C5+%E7%AD%94%E3%81%88+site:unagibun.com+OR+site:jlptsensei.com+OR+site:learnjapaneseonline.info&sa=X&ved=2ahUKEwi3qoOl0-WVAxVL2TgGHU8eHeQQtKgLegQIFhAB
+          - listitem [ref=f35e101]:
+            - link "Shopping" [ref=f35e102] [cursor=pointer]:
+              - /url: /search?sca_esv=6f76ab6f29c5f099&udm=28&fbs=ABfTbFWDRjGKyfP4Nj_WreIDE1eLeWjNropR9-R-F55h3uGsZyYBNbXoG6KLwvGA7zTBKC93j-4e654YDRvzNOX-YiSF25sJTTAJClC6IDDuPFsgM9NnadqGzSXoQz2e7T4-J73BSlb0Iv9a3SOT9ByD3raxXot-GKjUozMS9TdUTYbDpBHvZ5uLyQfgRW5DPfPVEmQ1FrOIUaO_ObTsa41VX_Bv3sr23g&q=JLPT+N1+2021%E5%B9%B47%E6%9C%88+%E8%81%B4%E8%A7%A3+%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88+%E5%95%8F%E9%A1%8C1+%E5%95%8F%E9%A1%8C2+%E5%95%8F%E9%A1%8C5+%E7%AD%94%E3%81%88+site:unagibun.com+OR+site:jlptsensei.com+OR+site:learnjapaneseonline.info&ved=1t:220175&ictx=111
+          - listitem [ref=f35e105]:
+            - link "Berita" [ref=f35e106] [cursor=pointer]:
+              - /url: /search?sca_esv=6f76ab6f29c5f099&q=JLPT+N1+2021%E5%B9%B47%E6%9C%88+%E8%81%B4%E8%A7%A3+%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88+%E5%95%8F%E9%A1%8C1+%E5%95%8F%E9%A1%8C2+%E5%95%8F%E9%A1%8C5+%E7%AD%94%E3%81%88+site:unagibun.com+OR+site:jlptsensei.com+OR+site:learnjapaneseonline.info&tbm=nws&source=lnms&fbs=ABfTbFWDRjGKyfP4Nj_WreIDE1eLeWjNropR9-R-F55h3uGsZyYBNbXoG6KLwvGA7zTBKC93j-4e654YDRvzNOX-YiSF25sJTTAJClC6IDDuPFsgM9NnadqGzSXoQz2e7T4-J73BSlb0Iv9a3SOT9ByD3raxXot-GKjUozMS9TdUTYbDpBHvZ5uLyQfgRW5DPfPVEmQ1FrOIUaO_ObTsa41VX_Bv3sr23g&sa=X&ved=2ahUKEwi3qoOl0-WVAxVL2TgGHU8eHeQQ0pQJegQIFBAB
+          - listitem [ref=f35e109]:
+            - link "Web" [ref=f35e110] [cursor=pointer]:
+              - /url: /search?sca_esv=6f76ab6f29c5f099&udm=web&fbs=ABfTbFWDRjGKyfP4Nj_WreIDE1eLeWjNropR9-R-F55h3uGsZyYBNbXoG6KLwvGA7zTBKC93j-4e654YDRvzNOX-YiSF25sJTTAJClC6IDDuPFsgM9NnadqGzSXoQz2e7T4-J73BSlb0Iv9a3SOT9ByD3raxXot-GKjUozMS9TdUTYbDpBHvZ5uLyQfgRW5DPfPVEmQ1FrOIUaO_ObTsa41VX_Bv3sr23g&q=JLPT+N1+2021%E5%B9%B47%E6%9C%88+%E8%81%B4%E8%A7%A3+%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88+%E5%95%8F%E9%A1%8C1+%E5%95%8F%E9%A1%8C2+%E5%95%8F%E9%A1%8C5+%E7%AD%94%E3%81%88+site:unagibun.com+OR+site:jlptsensei.com+OR+site:learnjapaneseonline.info&sa=X&ved=2ahUKEwi3qoOl0-WVAxVL2TgGHU8eHeQQs6gLegQIExAB
+          - listitem [ref=f35e113]:
+            - button [ref=f35e114] [cursor=pointer]:
+              - generic "Filter lainnya" [ref=f35e115]: Lainnya
+        - button "Alat" [ref=f35e122] [cursor=pointer]
+    - heading "Hasil Telusur" [level=1] [ref=f35e129]
+    - generic [ref=f35e135]:
+      - generic [ref=f35e136]: Looking for results in English?
+      - link [ref=f35e137] [cursor=pointer]:
+        - /url: "#"
+      - link "Change to English" [ref=f35e141] [cursor=pointer]:
+        - /url: /setprefs?sig=0_a3zjoUCJ0tFQ7QIcS5UgQcJxMhA%3D&source=en_ignored_notification&prev=https://www.google.com/search?q%3DJLPT%2BN1%2B2021%25E5%25B9%25B47%25E6%259C%2588%2B%25E8%2581%25B4%25E8%25A7%25A3%2B%25E3%2582%25B9%25E3%2582%25AF%25E3%2583%25AA%25E3%2583%2597%25E3%2583%2588%2B%25E5%2595%258F%25E9%25A1%258C1%2B%25E5%2595%258F%25E9%25A1%258C2%2B%25E5%2595%258F%25E9%25A1%258C5%2B%25E7%25AD%2594%25E3%2581%2588%2Bsite:unagibun.com%2BOR%2Bsite:jlptsensei.com%2BOR%2Bsite:learnjapaneseonline.info&hl=en&sa=X&ved=2ahUKEwi3qoOl0-WVAxVL2TgGHU8eHeQQhoQCKAF6BAgMEAQ
+      - link "Tetap dalam bahasa Bahasa Indonesia" [ref=f35e142] [cursor=pointer]:
+        - /url: "#"
+      - link "Setelan bahasa" [ref=f35e144] [cursor=pointer]:
+        - /url: /preferences?lang=1&hl=id&sa=X&ved=2ahUKEwi3qoOl0-WVAxVL2TgGHU8eHeQQiIQCKAN6BAgMEAY#languages
+    - main [ref=f35e146]:
+      - generic [ref=f35e154]:
+        - heading "Gambar" [level=2] [ref=f35e158]
+        - generic [ref=f35e162]:
+          - generic [ref=f35e166] [cursor=pointer]:
+            - link "JLPT N1 Practice Test 日本語能力試験 Free Download - JLPT Sensei JLPT Sensei" [ref=f35e167]:
+              - /url: https://jlptsensei.com/downloads/jlpt-n1-practice-test/
+            - button [ref=f35e169]:
+              - img "JLPT N1 Practice Test 日本語能力試験 Free Download - JLPT Sensei" [ref=f35e171]
+            - generic [ref=f35e173]:
+              - generic [ref=f35e174]: JLPT N1 Practice Test 日本語能力試験 Free Download - JLPT Sensei
+              - generic [ref=f35e176]:
+                - generic [ref=f35e177]: JLPT Sensei
+                - button "Tentang hasil ini" [ref=f35e186]
+          - generic [ref=f35e194] [cursor=pointer]:
+            - link "JLPT N1 Practice Test 日本語能力試験 Free Download - JLPT Sensei JLPT Sensei" [ref=f35e195]:
+              - /url: https://jlptsensei.com/downloads/jlpt-n1-practice-test/
+            - button [ref=f35e197]:
+              - img "JLPT N1 Practice Test 日本語能力試験 Free Download - JLPT Sensei" [ref=f35e199]
+            - generic [ref=f35e201]:
+              - generic [ref=f35e202]: JLPT N1 Practice Test 日本語能力試験 Free Download - JLPT Sensei
+              - generic [ref=f35e204]:
+                - generic [ref=f35e205]: JLPT Sensei
+                - button "Tentang hasil ini" [ref=f35e214]
+          - generic [ref=f35e222] [cursor=pointer]:
+            - link "JLPT N1 Practice Test 日本語能力試験 Free Download - JLPT Sensei JLPT Sensei" [ref=f35e223]:
+              - /url: https://jlptsensei.com/downloads/jlpt-n1-practice-test/
+            - button [ref=f35e225]:
+              - img "JLPT N1 Practice Test 日本語能力試験 Free Download - JLPT Sensei" [ref=f35e227]
+            - generic [ref=f35e229]:
+              - generic [ref=f35e230]: JLPT N1 Practice Test 日本語能力試験 Free Download - JLPT Sensei
+              - generic [ref=f35e232]:
+                - generic [ref=f35e233]: JLPT Sensei
+                - button "Tentang hasil ini" [ref=f35e242]
+        - button "Tampilkan gambar lainnya" [ref=f35e248] [cursor=pointer]:
+          - separator [ref=f35e249]
+      - generic:
+        - generic:
+          - navigation
+      - navigation
+    - contentinfo [ref=f35e255]:
+      - heading "Link Footer" [level=1] [ref=f35e256]
+      - generic [ref=f35e260]:
+        - generic [ref=f35e262]:
+          - text: Indonesia
+          - generic [ref=f35e264]:
+            - button "Kec. Bandung Wetan, Kota Bandung, Jawa Barat - Dari alamat IP Anda" [ref=f35e266] [cursor=pointer]:
+              - generic [ref=f35e267]: Kec. Bandung Wetan, Kota Bandung, Jawa Barat
+              - generic [ref=f35e269]:
+                - text: "-"
+                - generic [ref=f35e270]: Dari alamat IP Anda
+            - text: "-"
+            - button "Perbarui lokasi" [ref=f35e272] [cursor=pointer]
+        - generic [ref=f35e275]:
+          - link "Bantuan" [ref=f35e276] [cursor=pointer]:
+            - /url: https://support.google.com/websearch/?p=ws_results_help&hl=id&fg=1
+          - link "Kirim masukan" [ref=f35e277] [cursor=pointer]:
+            - /url: "#"
+          - link "Privasi" [ref=f35e278] [cursor=pointer]:
+            - /url: https://policies.google.com/privacy?hl=id&fg=1
+          - link "Persyaratan" [ref=f35e279] [cursor=pointer]:
+            - /url: https://policies.google.com/terms?hl=id&fg=1

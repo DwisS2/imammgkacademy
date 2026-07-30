@@ -1,0 +1,450 @@
+[    2838ms] [LOG] script - session:  setting new session depth:  1 @ https://s3.us-east-2.amazonaws.com/telemetry.bydata/scribd/bydataAnalytics.js?asc235125:2
+[    4731ms] [WARNING] [GSI_LOGGER]: Your client application uses one of the Google One Tap prompt UI status methods that may stop functioning when FedCM becomes mandatory. Refer to the migration guide to update your code accordingly and opt-in to FedCM to test your changes. Learn more: https://developers.google.com/identity/gsi/web/guides/fedcm-migration?s=dc#display_moment and https://developers.google.com/identity/gsi/web/guides/fedcm-migration?s=dc#skipped_moment @ https://www.datadoghq-browser-agent.com/us1/v5/datadog-logs.js:0
+[    4838ms] AbortError: BodyStreamBuffer was aborted
+    at https://s-f.scribdassets.com/webpack/doc_page/4260.b08bc2.js:1:1837019
+    at https://s-f.scribdassets.com/webpack/doc_page/4260.b08bc2.js:1:2106833
+    at https://s-f.scribdassets.com/webpack/doc_page/4260.b08bc2.js:1:2108129
+    at Array.<anonymous> (https://s-f.scribdassets.com/webpack/doc_page/4260.b08bc2.js:1:2106063)
+    at https://s-f.scribdassets.com/webpack/doc_page/4260.b08bc2.js:1:2107296
+    at next (https://s-f.scribdassets.com/webpack/doc_page/4260.b08bc2.js:1:2109132)
+    at Object.next (https://s-f.scribdassets.com/webpack/doc_page/4260.b08bc2.js:1:2109284)
+    at f (https://s-f.scribdassets.com/webpack/doc_page/4260.b08bc2.js:1:1838770)
+    at https://s-f.scribdassets.com/webpack/doc_page/4260.b08bc2.js:1:1839459
+    at https://s-f.scribdassets.com/webpack/doc_page/4260.b08bc2.js:1:2106833
+[    4919ms] [ERROR] Not signed in with the identity provider. @ https://www.scribd.com/document/643291469/Script-Nghe-N1-T7-2022:0
+[    5013ms] [WARNING] [GPT] PubAdsService.enableSingleRequest is deprecated, use googletag.setConfig({singleRequest: ...}) instead.
+https://goo.gle/gpt-message#170 @ https://www.datadoghq-browser-agent.com/us1/v5/datadog-logs.js:0
+[    5062ms] [ERROR] Access to fetch at 'https://fast.nexx360.io/booster' from origin 'https://www.scribd.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ https://www.scribd.com/document/643291469/Script-Nghe-N1-T7-2022:0
+[    5062ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://fast.nexx360.io/booster:0
+[    5063ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/hb:0
+[    5087ms] Uncaught Error: Unauthorized
+    at <anonymous> (https://c.amazon-adsystem.com/aax2/apstag.js:1:6076)
+    at <anonymous> (https://c.amazon-adsystem.com/aax2/apstag.js:5:1)
+[    5172ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/prebid/error:0
+[    5507ms] [ERROR] Access to fetch at 'https://sentry.io/api/282187/envelope/?sentry_version=7&sentry_key=21588782029b459685064c03453673ff&sentry_client=sentry.javascript.browser%2F10.25.0' from origin 'https://www.scribd.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ https://www.scribd.com/document/643291469/Script-Nghe-N1-T7-2022:0
+[    5507ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://sentry.io/api/282187/envelope/?sentry_version=7&sentry_key=21588782029b459685064c03453673ff&sentry_client=sentry.javascript.browser%2F10.25.0:0
+[    5966ms] [WARNING] [GPT] Slot.setTargeting is deprecated, use Slot.setConfig({targeting: ...}) instead.
+https://goo.gle/gpt-message#171 @ https://www.datadoghq-browser-agent.com/us1/v5/datadog-logs.js:0
+[    9522ms] [ERROR] Failed to load resource: the server responded with a status of 403 () @ https://c1.adform.net/serving/cookie/match?party=1301&gdpr=0&gdpr_consent=CQnwFAAQnwFAAEXzhAENCmFgAAAAAEPgABAYAAAVAgLAAVAA4ACAAEgANAAigBMADQAIQARwArQBzgD9AIAAQcAjoC3QF5gPFAgmBI0CoAAA.ILbwMgAFAANAAgABUADkAHwAgABIAC0AGgAOgAegBFACYAFAALYAXwAwgBogDYANsAgwCEAEcAJQAToArQBzgDxAH6AQAAg4BHQCmgG8AQmAjEBOgC3QFwgLoAXmAxkBqQDxQHmAQTAjMBI0ClYFQAKmAW3A:0
+[    9716ms] [ERROR] Failed to load resource: the server responded with a status of 400 () @ https://match.prod.bidr.io/cookie-sync/see:0
+[    9874ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://www.temu.com/api/adx/cm/pixel-opera?adx_uid=af87fc3351424d23&gdpr=0&gdpr_consent=&us_privacy=&redir=https%3A%2F%2Ft.oa.opera.com%2Fsync%3Fvendor%3D60369%26pubid%3Dpub11876326796352%26gdpr%3D0%26consent%3D%26us_privacy%3D%26custom_data%3D:0
+[    9884ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://www.temu.com/api/adx/cm/pixel-opera?adx_uid=af87fc3351424d23&gdpr=0&gdpr_consent=&us_privacy=&redir=https%3A%2F%2Ft.oa.opera.com%2Fsync%3Fvendor%3D60369%26pubid%3Dpub9858090441216%26gdpr%3D0%26consent%3D%26us_privacy%3D%26custom_data%3D:0
+[    9984ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://www.temu.com/api/adx/cm/pixel-opera?adx_uid=af87fc3351424d23&gdpr=0&gdpr_consent=&us_privacy=&redir=https%3A%2F%2Ft.oa.opera.com%2Fsync%3Fvendor%3D60369%26pubid%3Dpub10101531197440%26gdpr%3D0%26consent%3D%26us_privacy%3D%26custom_data%3D:0
+[    9984ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://www.temu.com/api/adx/cm/pixel-opera?adx_uid=af87fc3351424d23&gdpr=&gdpr_consent=&us_privacy=&redir=https%3A%2F%2Ft.oa.opera.com%2Fsync%3Fvendor%3D60369%26pubid%3Dpub9283744565120%26gdpr%3D%26consent%3D%26us_privacy%3D%26custom_data%3D:0
+[    9984ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://www.temu.com/api/adx/cm/pixel-opera?adx_uid=af87fc3351424d23&gdpr=&gdpr_consent=&us_privacy=&redir=https%3A%2F%2Ft.oa.opera.com%2Fsync%3Fvendor%3D60369%26pubid%3Dpub9283744565120%26gdpr%3D%26consent%3D%26us_privacy%3D%26custom_data%3D:0
+[   10409ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://www.temu.com/api/adx/cm/pixel-opera?adx_uid=af87fc3351424d23&gdpr=0&gdpr_consent=&us_privacy=&redir=https%3A%2F%2Ft.oa.opera.com%2Fsync%3Fvendor%3D60369%26pubid%3Dpub6871903319744%26gdpr%3D0%26consent%3D%26us_privacy%3D%26custom_data%3D:0
+[   10423ms] [ERROR] Failed to load resource: the server responded with a status of 400 () @ https://match.prod.bidr.io/cookie-sync/verve?gdpr=0&gdpr_consent=:0
+[   10476ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://ps.eyeota.net/match?bid=d9gd6cu&uid=ID5-3-529bd774-b2f0-4075-87b9-fc98131d2382:0
+[   10477ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ https://b1sync.zemanta.com/usersync/ogury/?gdpr=0&gdpr_consent=&cb=https%3A%2F%2Fms-cookie-sync.presage.io%2Fuser-sync%3Foutbrain_id%3D__ZUID__:0
+[   10527ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://www.temu.com/api/adx/cm/pixel-opera?adx_uid=af87fc3351424d23&gdpr=&gdpr_consent=&us_privacy=&redir=https%3A%2F%2Ft.oa.opera.com%2Fsync%3Fvendor%3D60369%26pubid%3Dpub10682794419520%26gdpr%3D%26consent%3D%26us_privacy%3D%26custom_data%3D:0
+[   10553ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://www.temu.com/api/adx/cm/pixel-opera?adx_uid=af87fc3351424d23&gdpr=0&gdpr_consent=&us_privacy=&redir=https%3A%2F%2Ft.oa.opera.com%2Fsync%3Fvendor%3D60369%26pubid%3Dpub8314431288000%26gdpr%3D0%26consent%3D%26us_privacy%3D%26custom_data%3D:0
+[   10588ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://ps.eyeota.net/match?gdpr=0&gdpr_consent=&bid=1mpr7m0&r=https%3A%2F%2Fid5-sync.com%2Fc%2F286%2F123%2F8%2F2.gif%3Fpuid%3D%7BUUID%7D%26gdpr%3D0%26gdpr_consent%3D:0
+[   10648ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://www.temu.com/api/adx/cm/pixel-opera?adx_uid=af87fc3351424d23&gdpr=&gdpr_consent=&us_privacy=&redir=https%3A%2F%2Ft.oa.opera.com%2Fsync%3Fvendor%3D60369%26pubid%3Dpub10256699365696%26gdpr%3D%26consent%3D%26us_privacy%3D%26custom_data%3D:0
+[   10659ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://dsum.casalemedia.com/rum?cm_dsp_id=65&external_user_id=AQAKk6KRWx0algIzukIoAQEBAQEBAQCeiOp9bgEBAJ6I6n1u&expiration=1784811739&is_secure=true:0
+[   10937ms] [ERROR] Failed to load resource: net::ERR_CERT_DATE_INVALID @ https://measureadv.com/user?gdpr=0&gdpr_consent=&usp_consent=&p=4:0
+[   10409ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://www.temu.com/api/adx/cm/pixel-opera?adx_uid=af87fc3351424d23&gdpr=0&gdpr_consent=&us_privacy=&redir=https%3A%2F%2Ft.oa.opera.com%2Fsync%3Fvendor%3D60369%26pubid%3Dpub6871903319744%26gdpr%3D0%26consent%3D%26us_privacy%3D%26custom_data%3D:0
+[   10423ms] [ERROR] Failed to load resource: the server responded with a status of 400 () @ https://match.prod.bidr.io/cookie-sync/verve?gdpr=0&gdpr_consent=:0
+[   10476ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://ps.eyeota.net/match?bid=d9gd6cu&uid=ID5-3-529bd774-b2f0-4075-87b9-fc98131d2382:0
+[   10553ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://www.temu.com/api/adx/cm/pixel-opera?adx_uid=af87fc3351424d23&gdpr=0&gdpr_consent=&us_privacy=&redir=https%3A%2F%2Ft.oa.opera.com%2Fsync%3Fvendor%3D60369%26pubid%3Dpub8314431288000%26gdpr%3D0%26consent%3D%26us_privacy%3D%26custom_data%3D:0
+[   10937ms] [ERROR] Failed to load resource: net::ERR_CERT_DATE_INVALID @ https://measureadv.com/user?gdpr=0&gdpr_consent=&usp_consent=&p=4:0
+[   11034ms] [ERROR] Failed to load resource: the server responded with a status of 424 (Failed Dependency) @ https://t.adx.opera.com/pub/sync?pubid=pub10101531197440&gdpr=1&gdpr_consent=:0
+[   11114ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://www.temu.com/api/adx/cm/pixel-opera?adx_uid=af87fc3351424d23&gdpr=0&gdpr_consent=&us_privacy=&redir=https%3A%2F%2Ft.oa.opera.com%2Fsync%3Fvendor%3D60369%26pubid%3Dpub13186530141056%26gdpr%3D0%26consent%3D%26us_privacy%3D%26custom_data%3Dhaxael9nS2wyT1FYY3F4SXdXYyUyQk1GNThpUzFaNXB2RURjQVE1dU03VHI0aSUyRkFQOCUzRA:0
+[   12832ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://www.temu.com/api/adx/cm/pixel?google_gid=CAESEP7I38G5izvMJyFqD2KZzDw&google_cver=1&google_push=AXcoOmS86R8urvzzfOWu8ki01847_l16R8WQqR94fVLfjKCngHu6ZL0yt0XZEc0P7a5pnWT6p9_A87eaLlJjV-Y-gnDtFYSzgrFexgd7JGL3-vrrA7ZY5wY2Ui7CBfq3rl-siaFoeED90pLnyzNvqBoN5DrB:0
+[   16136ms] [ERROR] [GSI_LOGGER]: FedCM get() rejects with NetworkError: Error retrieving a token. @ https://s-f.scribdassets.com/webpack/doc_page/4260.b08bc2.js:0
+[   90668ms] [ERROR] Access to fetch at 'https://fast.nexx360.io/booster' from origin 'https://www.scribd.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ https://www.scribd.com/document/643291469/Script-Nghe-N1-T7-2022:0
+[   90668ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://fast.nexx360.io/booster:0
+[   90694ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/hb:0
+[   90731ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/prebid/error:0
+[   91072ms] [LOG] [BYDATA] br  {bidder: seedtag, isLate: false, timeFromStart: 457, timeout: 2000, position: 30} @ https://browser.sentry-cdn.com/10.25.0/bundle.min.js:1
+[   93166ms] [ERROR] Access to fetch at 'https://fast.nexx360.io/booster' from origin 'https://www.scribd.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ https://www.scribd.com/document/643291469/Script-Nghe-N1-T7-2022:0
+[   93166ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://fast.nexx360.io/booster:0
+[   93169ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/hb:0
+[   93214ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/prebid/error:0
+[   93676ms] [ERROR] Access to fetch at 'https://fast.nexx360.io/booster' from origin 'https://www.scribd.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ https://www.scribd.com/document/643291469/Script-Nghe-N1-T7-2022:0
+[   93677ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://fast.nexx360.io/booster:0
+[   93721ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/hb:0
+[   93758ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/prebid/error:0
+[   94032ms] [LOG] [BYDATA] br  {bidder: seedtag, isLate: false, timeFromStart: 421, timeout: 2000, position: 45} @ https://browser.sentry-cdn.com/10.25.0/bundle.min.js:1
+[   94296ms] [LOG] **** inside bid won @ https://browser.sentry-cdn.com/10.25.0/bundle.min.js:1
+[   94741ms] [ERROR] Access to fetch at 'https://fast.nexx360.io/booster' from origin 'https://www.scribd.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ https://www.scribd.com/document/643291469/Script-Nghe-N1-T7-2022:0
+[   94741ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://fast.nexx360.io/booster:0
+[   94854ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/hb:0
+[   94908ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/prebid/error:0
+[    9984ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://www.temu.com/api/adx/cm/pixel-opera?adx_uid=af87fc3351424d23&gdpr=0&gdpr_consent=&us_privacy=&redir=https%3A%2F%2Ft.oa.opera.com%2Fsync%3Fvendor%3D60369%26pubid%3Dpub10101531197440%26gdpr%3D0%26consent%3D%26us_privacy%3D%26custom_data%3D:0
+[   11034ms] [ERROR] Failed to load resource: the server responded with a status of 424 (Failed Dependency) @ https://t.adx.opera.com/pub/sync?pubid=pub10101531197440&gdpr=1&gdpr_consent=:0
+[    9984ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://www.temu.com/api/adx/cm/pixel-opera?adx_uid=af87fc3351424d23&gdpr=0&gdpr_consent=&us_privacy=&redir=https%3A%2F%2Ft.oa.opera.com%2Fsync%3Fvendor%3D60369%26pubid%3Dpub10101531197440%26gdpr%3D0%26consent%3D%26us_privacy%3D%26custom_data%3D:0
+[   11034ms] [ERROR] Failed to load resource: the server responded with a status of 424 (Failed Dependency) @ https://t.adx.opera.com/pub/sync?pubid=pub10101531197440&gdpr=1&gdpr_consent=:0
+[   95685ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://www.temu.com/api/adx/cm/pixel-opera?adx_uid=af87fc3351424d23&gdpr=0&gdpr_consent=&us_privacy=&redir=https%3A%2F%2Ft.oa.opera.com%2Fsync%3Fvendor%3D60369%26pubid%3Dpub10101531197440%26gdpr%3D0%26consent%3D%26us_privacy%3D%26custom_data%3D:0
+[   96324ms] [ERROR] Access to fetch at 'https://fast.nexx360.io/booster' from origin 'https://www.scribd.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ https://www.scribd.com/document/643291469/Script-Nghe-N1-T7-2022:0
+[   96324ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://fast.nexx360.io/booster:0
+[   96402ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/hb:0
+[   96480ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/prebid/error:0
+[   96635ms] [LOG] [BYDATA] br  {bidder: seedtag, isLate: false, timeFromStart: 422, timeout: 2000, position: 68} @ https://browser.sentry-cdn.com/10.25.0/bundle.min.js:1
+[   96636ms] [LOG] [BYDATA] br  {bidder: seedtag, isLate: false, timeFromStart: 423, timeout: 2000, position: 68} @ https://browser.sentry-cdn.com/10.25.0/bundle.min.js:1
+[   96715ms] [DIR] SyntaxError @ https://js.ad-score.com/score.min.js?pid=1000942&tt=g:1
+[   96733ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/hb:0
+[   96764ms] [ERROR] Access to fetch at 'https://fast.nexx360.io/booster' from origin 'https://www.scribd.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ https://www.scribd.com/document/643291469/Script-Nghe-N1-T7-2022:0
+[   96764ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://fast.nexx360.io/booster:0
+[   96777ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/prebid/error:0
+[   96835ms] [TIMEEND] a: 0.006103515625 ms @ https://static.adsafeprotected.com/sca.17.6.4.js:31
+[   96933ms] Failed to read a named property 'document' from 'Window': Blocked a frame with origin "https://onetag-sys.com" from accessing a frame with origin "https://www.scribd.com". Protocols, domains, and ports must match.
+[   96933ms] Failed to read a named property 'document' from 'Window': Blocked a frame with origin "https://onetag-sys.com" from accessing a frame with origin "https://www.scribd.com". Protocols, domains, and ports must match.
+[   96986ms] [LOG] **** inside bid won @ https://browser.sentry-cdn.com/10.25.0/bundle.min.js:1
+[   97156ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ https://js.ad-score.com/score.min.js?pid=1000942&tt=g:1
+[   97201ms] [ERROR] Failed to load resource: net::ERR_CERT_DATE_INVALID @ https://measureadv.com/userBack?uid=26597a92-af64-4401-a98f-f26c6fe6d76b&p=4&gdpr=&gdpr_consent=&usp_consent=:0
+[    9984ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://www.temu.com/api/adx/cm/pixel-opera?adx_uid=af87fc3351424d23&gdpr=0&gdpr_consent=&us_privacy=&redir=https%3A%2F%2Ft.oa.opera.com%2Fsync%3Fvendor%3D60369%26pubid%3Dpub10101531197440%26gdpr%3D0%26consent%3D%26us_privacy%3D%26custom_data%3D:0
+[   11034ms] [ERROR] Failed to load resource: the server responded with a status of 424 (Failed Dependency) @ https://t.adx.opera.com/pub/sync?pubid=pub10101531197440&gdpr=1&gdpr_consent=:0
+[   95685ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://www.temu.com/api/adx/cm/pixel-opera?adx_uid=af87fc3351424d23&gdpr=0&gdpr_consent=&us_privacy=&redir=https%3A%2F%2Ft.oa.opera.com%2Fsync%3Fvendor%3D60369%26pubid%3Dpub10101531197440%26gdpr%3D0%26consent%3D%26us_privacy%3D%26custom_data%3D:0
+[   97156ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ https://js.ad-score.com/score.min.js?pid=1000942&tt=g:1
+[   97201ms] [ERROR] Failed to load resource: net::ERR_CERT_DATE_INVALID @ https://measureadv.com/userBack?uid=26597a92-af64-4401-a98f-f26c6fe6d76b&p=4&gdpr=&gdpr_consent=&usp_consent=:0
+[   97336ms] [ERROR] Attestation check for Shared Storage on https://www.googleadservices.com failed. @ https://www.googleadservices.com/pagead/managed/js/activeview/current/reach_worklet.html:0
+[    9984ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://www.temu.com/api/adx/cm/pixel-opera?adx_uid=af87fc3351424d23&gdpr=0&gdpr_consent=&us_privacy=&redir=https%3A%2F%2Ft.oa.opera.com%2Fsync%3Fvendor%3D60369%26pubid%3Dpub10101531197440%26gdpr%3D0%26consent%3D%26us_privacy%3D%26custom_data%3D:0
+[   11034ms] [ERROR] Failed to load resource: the server responded with a status of 424 (Failed Dependency) @ https://t.adx.opera.com/pub/sync?pubid=pub10101531197440&gdpr=1&gdpr_consent=:0
+[   95685ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://www.temu.com/api/adx/cm/pixel-opera?adx_uid=af87fc3351424d23&gdpr=0&gdpr_consent=&us_privacy=&redir=https%3A%2F%2Ft.oa.opera.com%2Fsync%3Fvendor%3D60369%26pubid%3Dpub10101531197440%26gdpr%3D0%26consent%3D%26us_privacy%3D%26custom_data%3D:0
+[   97156ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ https://js.ad-score.com/score.min.js?pid=1000942&tt=g:1
+[   97201ms] [ERROR] Failed to load resource: net::ERR_CERT_DATE_INVALID @ https://measureadv.com/userBack?uid=26597a92-af64-4401-a98f-f26c6fe6d76b&p=4&gdpr=&gdpr_consent=&usp_consent=:0
+[   97411ms] [ERROR] Access to fetch at 'https://fast.nexx360.io/booster' from origin 'https://www.scribd.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ https://www.scribd.com/document/643291469/Script-Nghe-N1-T7-2022:0
+[   97411ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://fast.nexx360.io/booster:0
+[   97427ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/hb:0
+[   97460ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/prebid/error:0
+[   97670ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://www.temu.com/api/adx/cm/pixel-opera?adx_uid=af87fc3351424d23&gdpr=0&gdpr_consent=&us_privacy=&redir=https%3A%2F%2Ft.oa.opera.com%2Fsync%3Fvendor%3D60369%26pubid%3Dpub10101531197440%26gdpr%3D0%26consent%3D%26us_privacy%3D%26custom_data%3D:0
+[   97711ms] [DIR] SyntaxError @ https://js.ad-score.com/score.min.js?pid=1000942&tt=g:1
+[   97866ms] [ERROR] Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID @ https://sync-axelmark-dsp.focas.jp/sync/bsw?bidswitch_ssp_id=eplanning:0
+[   97873ms] [TIMEEND] a: 0.001953125 ms @ https://static.adsafeprotected.com/sca.17.6.4.js:31
+[   97885ms] [ERROR] Access to fetch at 'https://fast.nexx360.io/booster' from origin 'https://www.scribd.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ https://www.scribd.com/document/643291469/Script-Nghe-N1-T7-2022:0
+[   97885ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://fast.nexx360.io/booster:0
+[   97897ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/hb:0
+[   97929ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/prebid/error:0
+[   98020ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ https://js.ad-score.com/score.min.js?pid=1000942&tt=g:1
+[   98550ms] Failed to read a named property 'document' from 'Window': Blocked a frame with origin "https://onetag-sys.com" from accessing a frame with origin "https://www.scribd.com". Protocols, domains, and ports must match.
+[   98550ms] Failed to read a named property 'document' from 'Window': Blocked a frame with origin "https://onetag-sys.com" from accessing a frame with origin "https://www.scribd.com". Protocols, domains, and ports must match.
+[   99833ms] [LOG] **** inside bid won @ https://browser.sentry-cdn.com/10.25.0/bundle.min.js:1
+[   99913ms] [LOG] **** inside bid won @ https://browser.sentry-cdn.com/10.25.0/bundle.min.js:1
+[   97336ms] [ERROR] Attestation check for Shared Storage on https://www.googleadservices.com failed. @ https://www.googleadservices.com/pagead/managed/js/activeview/current/reach_worklet.html:0
+[   97336ms] [ERROR] Attestation check for Shared Storage on https://www.googleadservices.com failed. @ https://www.googleadservices.com/pagead/managed/js/activeview/current/reach_worklet.html:0
+[  100398ms] [ERROR] Attestation check for Shared Storage on https://www.googleadservices.com failed. @ https://www.googleadservices.com/pagead/managed/js/activeview/current/reach_worklet.html:0
+[  100464ms] [ERROR] Attestation check for Shared Storage on https://www.googleadservices.com failed. @ https://www.googleadservices.com/pagead/managed/js/activeview/current/reach_worklet.html:0
+[    9984ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://www.temu.com/api/adx/cm/pixel-opera?adx_uid=af87fc3351424d23&gdpr=0&gdpr_consent=&us_privacy=&redir=https%3A%2F%2Ft.oa.opera.com%2Fsync%3Fvendor%3D60369%26pubid%3Dpub10101531197440%26gdpr%3D0%26consent%3D%26us_privacy%3D%26custom_data%3D:0
+[   11034ms] [ERROR] Failed to load resource: the server responded with a status of 424 (Failed Dependency) @ https://t.adx.opera.com/pub/sync?pubid=pub10101531197440&gdpr=1&gdpr_consent=:0
+[   95685ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://www.temu.com/api/adx/cm/pixel-opera?adx_uid=af87fc3351424d23&gdpr=0&gdpr_consent=&us_privacy=&redir=https%3A%2F%2Ft.oa.opera.com%2Fsync%3Fvendor%3D60369%26pubid%3Dpub10101531197440%26gdpr%3D0%26consent%3D%26us_privacy%3D%26custom_data%3D:0
+[   97156ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ https://js.ad-score.com/score.min.js?pid=1000942&tt=g:1
+[   97201ms] [ERROR] Failed to load resource: net::ERR_CERT_DATE_INVALID @ https://measureadv.com/userBack?uid=26597a92-af64-4401-a98f-f26c6fe6d76b&p=4&gdpr=&gdpr_consent=&usp_consent=:0
+[   97670ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://www.temu.com/api/adx/cm/pixel-opera?adx_uid=af87fc3351424d23&gdpr=0&gdpr_consent=&us_privacy=&redir=https%3A%2F%2Ft.oa.opera.com%2Fsync%3Fvendor%3D60369%26pubid%3Dpub10101531197440%26gdpr%3D0%26consent%3D%26us_privacy%3D%26custom_data%3D:0
+[   97866ms] [ERROR] Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID @ https://sync-axelmark-dsp.focas.jp/sync/bsw?bidswitch_ssp_id=eplanning:0
+[   98020ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ https://js.ad-score.com/score.min.js?pid=1000942&tt=g:1
+[    9984ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://www.temu.com/api/adx/cm/pixel-opera?adx_uid=af87fc3351424d23&gdpr=0&gdpr_consent=&us_privacy=&redir=https%3A%2F%2Ft.oa.opera.com%2Fsync%3Fvendor%3D60369%26pubid%3Dpub10101531197440%26gdpr%3D0%26consent%3D%26us_privacy%3D%26custom_data%3D:0
+[   11034ms] [ERROR] Failed to load resource: the server responded with a status of 424 (Failed Dependency) @ https://t.adx.opera.com/pub/sync?pubid=pub10101531197440&gdpr=1&gdpr_consent=:0
+[   95685ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://www.temu.com/api/adx/cm/pixel-opera?adx_uid=af87fc3351424d23&gdpr=0&gdpr_consent=&us_privacy=&redir=https%3A%2F%2Ft.oa.opera.com%2Fsync%3Fvendor%3D60369%26pubid%3Dpub10101531197440%26gdpr%3D0%26consent%3D%26us_privacy%3D%26custom_data%3D:0
+[   97156ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ https://js.ad-score.com/score.min.js?pid=1000942&tt=g:1
+[   97201ms] [ERROR] Failed to load resource: net::ERR_CERT_DATE_INVALID @ https://measureadv.com/userBack?uid=26597a92-af64-4401-a98f-f26c6fe6d76b&p=4&gdpr=&gdpr_consent=&usp_consent=:0
+[   97670ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://www.temu.com/api/adx/cm/pixel-opera?adx_uid=af87fc3351424d23&gdpr=0&gdpr_consent=&us_privacy=&redir=https%3A%2F%2Ft.oa.opera.com%2Fsync%3Fvendor%3D60369%26pubid%3Dpub10101531197440%26gdpr%3D0%26consent%3D%26us_privacy%3D%26custom_data%3D:0
+[   97866ms] [ERROR] Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID @ https://sync-axelmark-dsp.focas.jp/sync/bsw?bidswitch_ssp_id=eplanning:0
+[   98020ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ https://js.ad-score.com/score.min.js?pid=1000942&tt=g:1
+[    9984ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://www.temu.com/api/adx/cm/pixel-opera?adx_uid=af87fc3351424d23&gdpr=0&gdpr_consent=&us_privacy=&redir=https%3A%2F%2Ft.oa.opera.com%2Fsync%3Fvendor%3D60369%26pubid%3Dpub10101531197440%26gdpr%3D0%26consent%3D%26us_privacy%3D%26custom_data%3D:0
+[   11034ms] [ERROR] Failed to load resource: the server responded with a status of 424 (Failed Dependency) @ https://t.adx.opera.com/pub/sync?pubid=pub10101531197440&gdpr=1&gdpr_consent=:0
+[   95685ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://www.temu.com/api/adx/cm/pixel-opera?adx_uid=af87fc3351424d23&gdpr=0&gdpr_consent=&us_privacy=&redir=https%3A%2F%2Ft.oa.opera.com%2Fsync%3Fvendor%3D60369%26pubid%3Dpub10101531197440%26gdpr%3D0%26consent%3D%26us_privacy%3D%26custom_data%3D:0
+[   97156ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ https://js.ad-score.com/score.min.js?pid=1000942&tt=g:1
+[   97201ms] [ERROR] Failed to load resource: net::ERR_CERT_DATE_INVALID @ https://measureadv.com/userBack?uid=26597a92-af64-4401-a98f-f26c6fe6d76b&p=4&gdpr=&gdpr_consent=&usp_consent=:0
+[   97670ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://www.temu.com/api/adx/cm/pixel-opera?adx_uid=af87fc3351424d23&gdpr=0&gdpr_consent=&us_privacy=&redir=https%3A%2F%2Ft.oa.opera.com%2Fsync%3Fvendor%3D60369%26pubid%3Dpub10101531197440%26gdpr%3D0%26consent%3D%26us_privacy%3D%26custom_data%3D:0
+[   97866ms] [ERROR] Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID @ https://sync-axelmark-dsp.focas.jp/sync/bsw?bidswitch_ssp_id=eplanning:0
+[   98020ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ https://js.ad-score.com/score.min.js?pid=1000942&tt=g:1
+[    9984ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://www.temu.com/api/adx/cm/pixel-opera?adx_uid=af87fc3351424d23&gdpr=0&gdpr_consent=&us_privacy=&redir=https%3A%2F%2Ft.oa.opera.com%2Fsync%3Fvendor%3D60369%26pubid%3Dpub10101531197440%26gdpr%3D0%26consent%3D%26us_privacy%3D%26custom_data%3D:0
+[   11034ms] [ERROR] Failed to load resource: the server responded with a status of 424 (Failed Dependency) @ https://t.adx.opera.com/pub/sync?pubid=pub10101531197440&gdpr=1&gdpr_consent=:0
+[   95685ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://www.temu.com/api/adx/cm/pixel-opera?adx_uid=af87fc3351424d23&gdpr=0&gdpr_consent=&us_privacy=&redir=https%3A%2F%2Ft.oa.opera.com%2Fsync%3Fvendor%3D60369%26pubid%3Dpub10101531197440%26gdpr%3D0%26consent%3D%26us_privacy%3D%26custom_data%3D:0
+[   97156ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ https://js.ad-score.com/score.min.js?pid=1000942&tt=g:1
+[   97201ms] [ERROR] Failed to load resource: net::ERR_CERT_DATE_INVALID @ https://measureadv.com/userBack?uid=26597a92-af64-4401-a98f-f26c6fe6d76b&p=4&gdpr=&gdpr_consent=&usp_consent=:0
+[   97670ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://www.temu.com/api/adx/cm/pixel-opera?adx_uid=af87fc3351424d23&gdpr=0&gdpr_consent=&us_privacy=&redir=https%3A%2F%2Ft.oa.opera.com%2Fsync%3Fvendor%3D60369%26pubid%3Dpub10101531197440%26gdpr%3D0%26consent%3D%26us_privacy%3D%26custom_data%3D:0
+[   97866ms] [ERROR] Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID @ https://sync-axelmark-dsp.focas.jp/sync/bsw?bidswitch_ssp_id=eplanning:0
+[   98020ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ https://js.ad-score.com/score.min.js?pid=1000942&tt=g:1
+[  101242ms] [DIR] SyntaxError @ https://js.ad-score.com/score.min.js?pid=1000942&tt=g:1
+[  101319ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://www.temu.com/api/adx/cm/pixel-opera?adx_uid=af87fc3351424d23&gdpr=0&gdpr_consent=&us_privacy=&redir=https%3A%2F%2Ft.oa.opera.com%2Fsync%3Fvendor%3D60369%26pubid%3Dpub10101531197440%26gdpr%3D0%26consent%3D%26us_privacy%3D%26custom_data%3D:0
+[  101334ms] [TIMEEND] a: 0.001953125 ms @ https://static.adsafeprotected.com/sca.17.6.4.js:31
+[  101495ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://www.temu.com/api/adx/cm/pixel-opera?adx_uid=af87fc3351424d23&gdpr=0&gdpr_consent=&us_privacy=&redir=https%3A%2F%2Ft.oa.opera.com%2Fsync%3Fvendor%3D60369%26pubid%3Dpub10101531197440%26gdpr%3D0%26consent%3D%26us_privacy%3D%26custom_data%3D:0
+[  101505ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://x.bidswitch.net/sync?dsp_id=369&ssp=eplanning&user_id=7c5fd35758104b91a001dce2b36d87a1&bsw_param=26597a92-af64-4401-a98f-f26c6fe6d76b&expires=30:0
+[  101510ms] [TIMEEND] a: 0.002197265625 ms @ https://static.adsafeprotected.com/sca.17.6.4.js:31
+[  101603ms] [DIR] SyntaxError @ https://js.ad-score.com/score.min.js?pid=1000942&tt=g:1
+[  101912ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ https://js.ad-score.com/score.min.js?pid=1000942&tt=g:1
+[  101980ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ https://js.ad-score.com/score.min.js?pid=1000942&tt=g:1
+[  102078ms] Failed to read a named property 'document' from 'Window': Blocked a frame with origin "https://onetag-sys.com" from accessing a frame with origin "https://www.scribd.com". Protocols, domains, and ports must match.
+[  102079ms] Failed to read a named property 'document' from 'Window': Blocked a frame with origin "https://onetag-sys.com" from accessing a frame with origin "https://www.scribd.com". Protocols, domains, and ports must match.
+[  102199ms] Failed to read a named property 'document' from 'Window': Blocked a frame with origin "https://onetag-sys.com" from accessing a frame with origin "https://www.scribd.com". Protocols, domains, and ports must match.
+[  102199ms] Failed to read a named property 'document' from 'Window': Blocked a frame with origin "https://onetag-sys.com" from accessing a frame with origin "https://www.scribd.com". Protocols, domains, and ports must match.
+[  823406ms] [ERROR] Access to fetch at 'https://fast.nexx360.io/booster' from origin 'https://www.scribd.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ https://www.scribd.com/document/643291469/Script-Nghe-N1-T7-2022:0
+[  823406ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://fast.nexx360.io/booster:0
+[  825484ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/hb:0
+[  825675ms] [ERROR] Access to fetch at 'https://fast.nexx360.io/booster' from origin 'https://www.scribd.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ https://www.scribd.com/document/643291469/Script-Nghe-N1-T7-2022:0
+[  825675ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://fast.nexx360.io/booster:0
+[  825848ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/prebid/error:0
+[  825944ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/hb:0
+[  826033ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/prebid/error:0
+[  827507ms] [ERROR] Access to fetch at 'https://fast.nexx360.io/booster' from origin 'https://www.scribd.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ https://www.scribd.com/document/643291469/Script-Nghe-N1-T7-2022:0
+[  827508ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://fast.nexx360.io/booster:0
+[  827604ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/hb:0
+[  827646ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/prebid/error:0
+[  827884ms] [LOG] [BYDATA] br  {bidder: seedtag, isLate: false, timeFromStart: 427, timeout: 2000, position: 21} @ https://browser.sentry-cdn.com/10.25.0/bundle.min.js:1
+[  828805ms] [ERROR] Access to fetch at 'https://fast.nexx360.io/booster' from origin 'https://www.scribd.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ https://www.scribd.com/document/643291469/Script-Nghe-N1-T7-2022:0
+[  828805ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://fast.nexx360.io/booster:0
+[  828853ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/hb:0
+[  828893ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/prebid/error:0
+[  830027ms] [ERROR] Access to fetch at 'https://fast.nexx360.io/booster' from origin 'https://www.scribd.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ https://www.scribd.com/document/643291469/Script-Nghe-N1-T7-2022:0
+[  830027ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://fast.nexx360.io/booster:0
+[  830090ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/hb:0
+[  830123ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/prebid/error:0
+[  830330ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/hb:0
+[  830376ms] [ERROR] Access to fetch at 'https://fast.nexx360.io/booster' from origin 'https://www.scribd.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ https://www.scribd.com/document/643291469/Script-Nghe-N1-T7-2022:0
+[  830376ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://fast.nexx360.io/booster:0
+[  830513ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/prebid/error:0
+[  830942ms] [LOG] **** inside bid won @ https://browser.sentry-cdn.com/10.25.0/bundle.min.js:1
+[   97336ms] [ERROR] Attestation check for Shared Storage on https://www.googleadservices.com failed. @ https://www.googleadservices.com/pagead/managed/js/activeview/current/reach_worklet.html:0
+[  100398ms] [ERROR] Attestation check for Shared Storage on https://www.googleadservices.com failed. @ https://www.googleadservices.com/pagead/managed/js/activeview/current/reach_worklet.html:0
+[  100464ms] [ERROR] Attestation check for Shared Storage on https://www.googleadservices.com failed. @ https://www.googleadservices.com/pagead/managed/js/activeview/current/reach_worklet.html:0
+[  831079ms] [ERROR] Attestation check for Shared Storage on https://www.googleadservices.com failed. @ https://www.googleadservices.com/pagead/managed/js/activeview/current/reach_worklet.html:0
+[    9984ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://www.temu.com/api/adx/cm/pixel-opera?adx_uid=af87fc3351424d23&gdpr=0&gdpr_consent=&us_privacy=&redir=https%3A%2F%2Ft.oa.opera.com%2Fsync%3Fvendor%3D60369%26pubid%3Dpub10101531197440%26gdpr%3D0%26consent%3D%26us_privacy%3D%26custom_data%3D:0
+[   11034ms] [ERROR] Failed to load resource: the server responded with a status of 424 (Failed Dependency) @ https://t.adx.opera.com/pub/sync?pubid=pub10101531197440&gdpr=1&gdpr_consent=:0
+[   95685ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://www.temu.com/api/adx/cm/pixel-opera?adx_uid=af87fc3351424d23&gdpr=0&gdpr_consent=&us_privacy=&redir=https%3A%2F%2Ft.oa.opera.com%2Fsync%3Fvendor%3D60369%26pubid%3Dpub10101531197440%26gdpr%3D0%26consent%3D%26us_privacy%3D%26custom_data%3D:0
+[   97156ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ https://js.ad-score.com/score.min.js?pid=1000942&tt=g:1
+[   97201ms] [ERROR] Failed to load resource: net::ERR_CERT_DATE_INVALID @ https://measureadv.com/userBack?uid=26597a92-af64-4401-a98f-f26c6fe6d76b&p=4&gdpr=&gdpr_consent=&usp_consent=:0
+[   97670ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://www.temu.com/api/adx/cm/pixel-opera?adx_uid=af87fc3351424d23&gdpr=0&gdpr_consent=&us_privacy=&redir=https%3A%2F%2Ft.oa.opera.com%2Fsync%3Fvendor%3D60369%26pubid%3Dpub10101531197440%26gdpr%3D0%26consent%3D%26us_privacy%3D%26custom_data%3D:0
+[   97866ms] [ERROR] Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID @ https://sync-axelmark-dsp.focas.jp/sync/bsw?bidswitch_ssp_id=eplanning:0
+[   98020ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ https://js.ad-score.com/score.min.js?pid=1000942&tt=g:1
+[  101319ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://www.temu.com/api/adx/cm/pixel-opera?adx_uid=af87fc3351424d23&gdpr=0&gdpr_consent=&us_privacy=&redir=https%3A%2F%2Ft.oa.opera.com%2Fsync%3Fvendor%3D60369%26pubid%3Dpub10101531197440%26gdpr%3D0%26consent%3D%26us_privacy%3D%26custom_data%3D:0
+[  101495ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://www.temu.com/api/adx/cm/pixel-opera?adx_uid=af87fc3351424d23&gdpr=0&gdpr_consent=&us_privacy=&redir=https%3A%2F%2Ft.oa.opera.com%2Fsync%3Fvendor%3D60369%26pubid%3Dpub10101531197440%26gdpr%3D0%26consent%3D%26us_privacy%3D%26custom_data%3D:0
+[  101505ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://x.bidswitch.net/sync?dsp_id=369&ssp=eplanning&user_id=7c5fd35758104b91a001dce2b36d87a1&bsw_param=26597a92-af64-4401-a98f-f26c6fe6d76b&expires=30:0
+[  101912ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ https://js.ad-score.com/score.min.js?pid=1000942&tt=g:1
+[  101980ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ https://js.ad-score.com/score.min.js?pid=1000942&tt=g:1
+[    9984ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://www.temu.com/api/adx/cm/pixel-opera?adx_uid=af87fc3351424d23&gdpr=0&gdpr_consent=&us_privacy=&redir=https%3A%2F%2Ft.oa.opera.com%2Fsync%3Fvendor%3D60369%26pubid%3Dpub10101531197440%26gdpr%3D0%26consent%3D%26us_privacy%3D%26custom_data%3D:0
+[   11034ms] [ERROR] Failed to load resource: the server responded with a status of 424 (Failed Dependency) @ https://t.adx.opera.com/pub/sync?pubid=pub10101531197440&gdpr=1&gdpr_consent=:0
+[   95685ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://www.temu.com/api/adx/cm/pixel-opera?adx_uid=af87fc3351424d23&gdpr=0&gdpr_consent=&us_privacy=&redir=https%3A%2F%2Ft.oa.opera.com%2Fsync%3Fvendor%3D60369%26pubid%3Dpub10101531197440%26gdpr%3D0%26consent%3D%26us_privacy%3D%26custom_data%3D:0
+[   97156ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ https://js.ad-score.com/score.min.js?pid=1000942&tt=g:1
+[   97201ms] [ERROR] Failed to load resource: net::ERR_CERT_DATE_INVALID @ https://measureadv.com/userBack?uid=26597a92-af64-4401-a98f-f26c6fe6d76b&p=4&gdpr=&gdpr_consent=&usp_consent=:0
+[   97670ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://www.temu.com/api/adx/cm/pixel-opera?adx_uid=af87fc3351424d23&gdpr=0&gdpr_consent=&us_privacy=&redir=https%3A%2F%2Ft.oa.opera.com%2Fsync%3Fvendor%3D60369%26pubid%3Dpub10101531197440%26gdpr%3D0%26consent%3D%26us_privacy%3D%26custom_data%3D:0
+[   97866ms] [ERROR] Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID @ https://sync-axelmark-dsp.focas.jp/sync/bsw?bidswitch_ssp_id=eplanning:0
+[   98020ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ https://js.ad-score.com/score.min.js?pid=1000942&tt=g:1
+[  101319ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://www.temu.com/api/adx/cm/pixel-opera?adx_uid=af87fc3351424d23&gdpr=0&gdpr_consent=&us_privacy=&redir=https%3A%2F%2Ft.oa.opera.com%2Fsync%3Fvendor%3D60369%26pubid%3Dpub10101531197440%26gdpr%3D0%26consent%3D%26us_privacy%3D%26custom_data%3D:0
+[  101495ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://www.temu.com/api/adx/cm/pixel-opera?adx_uid=af87fc3351424d23&gdpr=0&gdpr_consent=&us_privacy=&redir=https%3A%2F%2Ft.oa.opera.com%2Fsync%3Fvendor%3D60369%26pubid%3Dpub10101531197440%26gdpr%3D0%26consent%3D%26us_privacy%3D%26custom_data%3D:0
+[  101505ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://x.bidswitch.net/sync?dsp_id=369&ssp=eplanning&user_id=7c5fd35758104b91a001dce2b36d87a1&bsw_param=26597a92-af64-4401-a98f-f26c6fe6d76b&expires=30:0
+[  101912ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ https://js.ad-score.com/score.min.js?pid=1000942&tt=g:1
+[  101980ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ https://js.ad-score.com/score.min.js?pid=1000942&tt=g:1
+[  831945ms] [DIR] SyntaxError @ https://js.ad-score.com/score.min.js?pid=1000942&tt=g:1
+[  832067ms] [TIMEEND] a: 0.006103515625 ms @ https://static.adsafeprotected.com/sca.17.6.4.js:31
+[  832321ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ https://js.ad-score.com/score.min.js?pid=1000942&tt=g:1
+[  832354ms] [ERROR] Access to fetch at 'https://fast.nexx360.io/booster' from origin 'https://www.scribd.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ https://www.scribd.com/document/643291469/Script-Nghe-N1-T7-2022:0
+[  832354ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://fast.nexx360.io/booster:0
+[  832516ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/hb:0
+[  832670ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/prebid/error:0
+[  832750ms] Failed to read a named property 'document' from 'Window': Blocked a frame with origin "https://onetag-sys.com" from accessing a frame with origin "https://www.scribd.com". Protocols, domains, and ports must match.
+[  832750ms] Failed to read a named property 'document' from 'Window': Blocked a frame with origin "https://onetag-sys.com" from accessing a frame with origin "https://www.scribd.com". Protocols, domains, and ports must match.
+[  832951ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://www.temu.com/api/adx/cm/pixel-opera?adx_uid=af87fc3351424d23&gdpr=0&gdpr_consent=&us_privacy=&redir=https%3A%2F%2Ft.oa.opera.com%2Fsync%3Fvendor%3D60369%26pubid%3Dpub10101531197440%26gdpr%3D0%26consent%3D%26us_privacy%3D%26custom_data%3D:0
+[  833285ms] [ERROR] Access to fetch at 'https://fast.nexx360.io/booster' from origin 'https://www.scribd.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ https://www.scribd.com/document/643291469/Script-Nghe-N1-T7-2022:0
+[  833285ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://fast.nexx360.io/booster:0
+[  833293ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/hb:0
+[  833332ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/prebid/error:0
+[  833954ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://dsum.casalemedia.com/rum?cm_dsp_id=51&external_user_id=26597a92-af64-4401-a98f-f26c6fe6d76b&gdpr=&gdpr_consent=&us_privacy=:0
+[  934947ms] [WARNING] [GSI_LOGGER]: Your client application uses one of the Google One Tap prompt UI status methods that may stop functioning when FedCM becomes mandatory. Refer to the migration guide to update your code accordingly and opt-in to FedCM to test your changes. Learn more: https://developers.google.com/identity/gsi/web/guides/fedcm-migration?s=dc#display_moment and https://developers.google.com/identity/gsi/web/guides/fedcm-migration?s=dc#skipped_moment @ https://www.datadoghq-browser-agent.com/us1/v5/datadog-logs.js:0
+[  935160ms] AbortError: BodyStreamBuffer was aborted
+    at https://s-f.scribdassets.com/webpack/doc_page/4260.b08bc2.js:1:1837019
+    at https://s-f.scribdassets.com/webpack/doc_page/4260.b08bc2.js:1:2106833
+    at https://s-f.scribdassets.com/webpack/doc_page/4260.b08bc2.js:1:2108129
+    at Array.<anonymous> (https://s-f.scribdassets.com/webpack/doc_page/4260.b08bc2.js:1:2106063)
+    at https://s-f.scribdassets.com/webpack/doc_page/4260.b08bc2.js:1:2107296
+    at next (https://s-f.scribdassets.com/webpack/doc_page/4260.b08bc2.js:1:2109132)
+    at Object.next (https://s-f.scribdassets.com/webpack/doc_page/4260.b08bc2.js:1:2109284)
+    at f (https://s-f.scribdassets.com/webpack/doc_page/4260.b08bc2.js:1:1838770)
+    at https://s-f.scribdassets.com/webpack/doc_page/4260.b08bc2.js:1:1839459
+    at https://s-f.scribdassets.com/webpack/doc_page/4260.b08bc2.js:1:2106833
+[  935166ms] [ERROR] Not signed in with the identity provider. @ https://www.scribd.com/document/1057147716/N1-T12-2022-Final-Version-Yuuki-Bu-i-MARK:0
+[  935648ms] [ERROR] Access to fetch at 'https://sentry.io/api/282187/envelope/?sentry_version=7&sentry_key=21588782029b459685064c03453673ff&sentry_client=sentry.javascript.browser%2F10.25.0' from origin 'https://www.scribd.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ https://www.scribd.com/document/1057147716/N1-T12-2022-Final-Version-Yuuki-Bu-i-MARK:0
+[  935648ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://sentry.io/api/282187/envelope/?sentry_version=7&sentry_key=21588782029b459685064c03453673ff&sentry_client=sentry.javascript.browser%2F10.25.0:0
+[  942879ms] [ERROR] [GSI_LOGGER]: FedCM get() rejects with NetworkError: Error retrieving a token. @ https://s-f.scribdassets.com/webpack/doc_page/4260.b08bc2.js:0
+[ 1189509ms] [LOG] script - session:  setting new session depth:  2 @ https://s3.us-east-2.amazonaws.com/telemetry.bydata/scribd/bydataAnalytics.js?asc235125:2
+[ 1190209ms] AbortError: BodyStreamBuffer was aborted
+    at https://s-f.scribdassets.com/webpack/doc_page/4260.b08bc2.js:1:1837019
+    at https://s-f.scribdassets.com/webpack/doc_page/4260.b08bc2.js:1:2106833
+    at https://s-f.scribdassets.com/webpack/doc_page/4260.b08bc2.js:1:2108129
+    at Array.<anonymous> (https://s-f.scribdassets.com/webpack/doc_page/4260.b08bc2.js:1:2106063)
+    at https://s-f.scribdassets.com/webpack/doc_page/4260.b08bc2.js:1:2107296
+    at next (https://s-f.scribdassets.com/webpack/doc_page/4260.b08bc2.js:1:2109132)
+    at Object.next (https://s-f.scribdassets.com/webpack/doc_page/4260.b08bc2.js:1:2109284)
+    at f (https://s-f.scribdassets.com/webpack/doc_page/4260.b08bc2.js:1:1838770)
+    at https://s-f.scribdassets.com/webpack/doc_page/4260.b08bc2.js:1:1839459
+    at https://s-f.scribdassets.com/webpack/doc_page/4260.b08bc2.js:1:2106833
+[ 1190222ms] Uncaught Error: Unauthorized
+    at <anonymous> (https://c.amazon-adsystem.com/aax2/apstag.js:1:6076)
+    at <anonymous> (https://c.amazon-adsystem.com/aax2/apstag.js:5:1)
+[ 1190474ms] [WARNING] [GSI_LOGGER]: Your client application uses one of the Google One Tap prompt UI status methods that may stop functioning when FedCM becomes mandatory. Refer to the migration guide to update your code accordingly and opt-in to FedCM to test your changes. Learn more: https://developers.google.com/identity/gsi/web/guides/fedcm-migration?s=dc#display_moment and https://developers.google.com/identity/gsi/web/guides/fedcm-migration?s=dc#skipped_moment @ https://www.datadoghq-browser-agent.com/us1/v5/datadog-logs.js:0
+[ 1190514ms] [ERROR] Not signed in with the identity provider. @ https://www.scribd.com/document/777636591/2022%E5%B9%B412%E6%9C%88N1%E7%9C%9F%E9%A2%98:0
+[ 1191250ms] [WARNING] [GPT] PubAdsService.enableSingleRequest is deprecated, use googletag.setConfig({singleRequest: ...}) instead.
+https://goo.gle/gpt-message#170 @ https://www.datadoghq-browser-agent.com/us1/v5/datadog-logs.js:0
+[ 1191264ms] [WARNING] [GPT] Slot.setTargeting is deprecated, use Slot.setConfig({targeting: ...}) instead.
+https://goo.gle/gpt-message#171 @ https://www.datadoghq-browser-agent.com/us1/v5/datadog-logs.js:0
+[ 1192114ms] [ERROR] Attestation check for Shared Storage on https://www.googleadservices.com failed. @ https://www.googleadservices.com/pagead/managed/js/activeview/current/reach_worklet.html:0
+[ 1198976ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://www.temu.com/api/adx/cm/pixel?google_gid=CAESEP7I38G5izvMJyFqD2KZzDw&google_cver=1&google_push=AXcoOmTSc_OjieUpopwGCTlUorV9egqg-RL-2ayqan6PdGY7ntn4Je_3tg3BOpbmqErqM4bf6pqqdFomTPg26RBSL41DT7mfXg99qoM1oMumJMUYI18JMOVOLQLUDd7IMZ15iDQRpTAMlM_xi5CKh2lH2Xqd7w:0
+[ 1212066ms] [ERROR] [GSI_LOGGER]: FedCM get() rejects with NetworkError: Error retrieving a token. @ https://s-f.scribdassets.com/webpack/doc_page/4260.b08bc2.js:0
+[ 1227338ms] [ERROR] Access to fetch at 'https://fast.nexx360.io/booster' from origin 'https://www.scribd.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ https://www.scribd.com/document/777636591/2022%E5%B9%B412%E6%9C%88N1%E7%9C%9F%E9%A2%98:0
+[ 1227338ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://fast.nexx360.io/booster:0
+[ 1227387ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/hb:0
+[ 1227464ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/prebid/error:0
+[ 1229848ms] [ERROR] Access to fetch at 'https://fast.nexx360.io/booster' from origin 'https://www.scribd.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ https://www.scribd.com/document/777636591/2022%E5%B9%B412%E6%9C%88N1%E7%9C%9F%E9%A2%98:0
+[ 1229848ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://fast.nexx360.io/booster:0
+[ 1229862ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/hb:0
+[ 1229896ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/prebid/error:0
+[ 1230316ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/hb:0
+[ 1230318ms] [ERROR] Access to fetch at 'https://fast.nexx360.io/booster' from origin 'https://www.scribd.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ https://www.scribd.com/document/777636591/2022%E5%B9%B412%E6%9C%88N1%E7%9C%9F%E9%A2%98:0
+[ 1230318ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://fast.nexx360.io/booster:0
+[ 1230349ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/prebid/error:0
+[ 1230728ms] [ERROR] Access to fetch at 'https://fast.nexx360.io/booster' from origin 'https://www.scribd.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ https://www.scribd.com/document/777636591/2022%E5%B9%B412%E6%9C%88N1%E7%9C%9F%E9%A2%98:0
+[ 1230729ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://fast.nexx360.io/booster:0
+[ 1230729ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/hb:0
+[ 1230764ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/prebid/error:0
+[ 1230910ms] [ERROR] Access to fetch at 'https://fast.nexx360.io/booster' from origin 'https://www.scribd.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ https://www.scribd.com/document/777636591/2022%E5%B9%B412%E6%9C%88N1%E7%9C%9F%E9%A2%98:0
+[ 1230910ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://fast.nexx360.io/booster:0
+[ 1230913ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/hb:0
+[ 1230957ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/prebid/error:0
+[ 1231546ms] [ERROR] Access to fetch at 'https://fast.nexx360.io/booster' from origin 'https://www.scribd.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ https://www.scribd.com/document/777636591/2022%E5%B9%B412%E6%9C%88N1%E7%9C%9F%E9%A2%98:0
+[ 1231546ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://fast.nexx360.io/booster:0
+[ 1231567ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/hb:0
+[ 1231601ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/prebid/error:0
+[ 1232699ms] [ERROR] Failed to load resource: the server responded with a status of 400 () @ https://eb2.3lift.com/xuid?idenv=:0
+[ 1232946ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://www.temu.com/api/adx/cm/pixel-opera?adx_uid=af87fc3351424d23&gdpr=0&gdpr_consent=&us_privacy=&redir=https%3A%2F%2Ft.oa.opera.com%2Fsync%3Fvendor%3D60369%26pubid%3Dpub10101531197440%26gdpr%3D0%26consent%3D%26us_privacy%3D%26custom_data%3D:0
+[ 1232966ms] [ERROR] Access to fetch at 'https://fast.nexx360.io/booster' from origin 'https://www.scribd.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ https://www.scribd.com/document/777636591/2022%E5%B9%B412%E6%9C%88N1%E7%9C%9F%E9%A2%98:0
+[ 1232966ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://fast.nexx360.io/booster:0
+[ 1232980ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/hb:0
+[ 1233015ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/prebid/error:0
+[ 1233048ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://www.temu.com/api/adx/cm/pixel-opera?adx_uid=af87fc3351424d23&gdpr=&gdpr_consent=&us_privacy=&redir=https%3A%2F%2Ft.oa.opera.com%2Fsync%3Fvendor%3D60369%26pubid%3Dpub10682794419520%26gdpr%3D%26consent%3D%26us_privacy%3D%26custom_data%3D:0
+[ 1233262ms] [LOG] [BYDATA] br  {bidder: richaudience, isLate: false, timeFromStart: 376, timeout: 2000, position: 36} @ https://browser.sentry-cdn.com/10.25.0/bundle.min.js:1
+[ 1233382ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ https://b1sync.zemanta.com/usersync/ogury/?gdpr=0&gdpr_consent=&cb=https%3A%2F%2Fms-cookie-sync.presage.io%2Fuser-sync%3Foutbrain_id%3D__ZUID__:0
+[ 1233557ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/hb:0
+[ 1233656ms] [ERROR] Access to fetch at 'https://fast.nexx360.io/booster' from origin 'https://www.scribd.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ https://www.scribd.com/document/777636591/2022%E5%B9%B412%E6%9C%88N1%E7%9C%9F%E9%A2%98:0
+[ 1233657ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://fast.nexx360.io/booster:0
+[ 1233657ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/prebid/error:0
+[ 1233770ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://ps.eyeota.net/match?gdpr=0&gdpr_consent=CQnwFAAQnwFAAEXzhAENCmFgAAAAAEPgABAYAAAVAgLAAVAA4ACAAEgANAAigBMADQAIQARwArQBzgD9AIAAQcAjoC3QF5gPFAgmBI0CoAAA.ILbwMgAFAANAAgABUADkAHwAgABIAC0AGgAOgAegBFACYAFAALYAXwAwgBogDYANsAgwCEAEcAJQAToArQBzgDxAH6AQAAg4BHQCmgG8AQmAjEBOgC3QFwgLoAXmAxkBqQDxQHmAQTAjMBI0ClYFQAKmAW3A&bid=1mpr7m0&r=https%3A%2F%2Fid5-sync.com%2Fc%2F441%2F123%2F7%2F3.gif%3Fpuid%3D%7BUUID%7D%26gdpr%3D0%26gdpr_consent%3DCQnwFAAQnwFAAEXzhAENCmFgAAAAAEPgABAYAAAVAgLAAVAA4ACAAEgANAAigBMADQAIQARwArQBzgD9AIAAQcAjoC3QF5gPFAgmBI0CoAAA.ILbwMgAFAANAAgABUADkAHwAgABIAC0AGgAOgAegBFACYAFAALYAXwAwgBogDYANsAgwCEAEcAJQAToArQBzgDxAH6AQAAg4BHQCmgG8AQmAjEBOgC3QFwgLoAXmAxkBqQDxQHmAQTAjMBI0ClYFQAKmAW3A:0
+[ 1233873ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://www.temu.com/api/adx/cm/pixel-opera?adx_uid=af87fc3351424d23&gdpr=0&gdpr_consent=&us_privacy=&redir=https%3A%2F%2Ft.oa.opera.com%2Fsync%3Fvendor%3D60369%26pubid%3Dpub9858090441216%26gdpr%3D0%26consent%3D%26us_privacy%3D%26custom_data%3D:0
+[ 1233952ms] [ERROR] Access to fetch at 'https://fast.nexx360.io/booster' from origin 'https://www.scribd.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ https://www.scribd.com/document/777636591/2022%E5%B9%B412%E6%9C%88N1%E7%9C%9F%E9%A2%98:0
+[ 1233952ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://fast.nexx360.io/booster:0
+[ 1233953ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/hb:0
+[ 1233987ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/prebid/error:0
+[ 1234187ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://www.temu.com/api/adx/cm/pixel-opera?adx_uid=af87fc3351424d23&gdpr=0&gdpr_consent=&us_privacy=&redir=https%3A%2F%2Ft.oa.opera.com%2Fsync%3Fvendor%3D60369%26pubid%3Dpub13186530141056%26gdpr%3D0%26consent%3D%26us_privacy%3D%26custom_data%3DKKl_k19zODY1TlR4aWVxUXlPYlFrTmszNzhENGMlMkJ6Tm9PNHg5NUprU3dGeFlXVnMlM0Q:0
+[ 1234437ms] [ERROR] Access to fetch at 'https://fast.nexx360.io/booster' from origin 'https://www.scribd.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ https://www.scribd.com/document/777636591/2022%E5%B9%B412%E6%9C%88N1%E7%9C%9F%E9%A2%98:0
+[ 1234437ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://fast.nexx360.io/booster:0
+[ 1234458ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/hb:0
+[ 1234509ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/prebid/error:0
+[ 1234972ms] [ERROR] Access to fetch at 'https://fast.nexx360.io/booster' from origin 'https://www.scribd.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ https://www.scribd.com/document/777636591/2022%E5%B9%B412%E6%9C%88N1%E7%9C%9F%E9%A2%98:0
+[ 1234972ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://fast.nexx360.io/booster:0
+[ 1235009ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/hb:0
+[ 1235053ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/prebid/error:0
+[ 1235148ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://www.temu.com/api/adx/cm/pixel-opera?adx_uid=af87fc3351424d23&gdpr=0&gdpr_consent=&us_privacy=&redir=https%3A%2F%2Ft.oa.opera.com%2Fsync%3Fvendor%3D60369%26pubid%3Dpub6871903319744%26gdpr%3D0%26consent%3D%26us_privacy%3D%26custom_data%3D:0
+[ 1235183ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://ps.eyeota.net/match?bid=d9gd6cu&uid=ID5-3-529bd774-b2f0-4075-87b9-fc98131d2382:0
+[ 1235291ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://www.temu.com/api/adx/cm/pixel-opera?adx_uid=af87fc3351424d23&gdpr=0&gdpr_consent=&us_privacy=&redir=https%3A%2F%2Ft.oa.opera.com%2Fsync%3Fvendor%3D60369%26pubid%3Dpub8314431288000%26gdpr%3D0%26consent%3D%26us_privacy%3D%26custom_data%3D:0
+[ 1235695ms] [ERROR] Failed to load resource: net::ERR_CERT_DATE_INVALID @ https://measureadv.com/user?gdpr=0&gdpr_consent=&usp_consent=&p=4:0
+[ 1235148ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://www.temu.com/api/adx/cm/pixel-opera?adx_uid=af87fc3351424d23&gdpr=0&gdpr_consent=&us_privacy=&redir=https%3A%2F%2Ft.oa.opera.com%2Fsync%3Fvendor%3D60369%26pubid%3Dpub6871903319744%26gdpr%3D0%26consent%3D%26us_privacy%3D%26custom_data%3D:0
+[ 1235183ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://ps.eyeota.net/match?bid=d9gd6cu&uid=ID5-3-529bd774-b2f0-4075-87b9-fc98131d2382:0
+[ 1235291ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://www.temu.com/api/adx/cm/pixel-opera?adx_uid=af87fc3351424d23&gdpr=0&gdpr_consent=&us_privacy=&redir=https%3A%2F%2Ft.oa.opera.com%2Fsync%3Fvendor%3D60369%26pubid%3Dpub8314431288000%26gdpr%3D0%26consent%3D%26us_privacy%3D%26custom_data%3D:0
+[ 1235695ms] [ERROR] Failed to load resource: net::ERR_CERT_DATE_INVALID @ https://measureadv.com/user?gdpr=0&gdpr_consent=&usp_consent=&p=4:0
+[ 1236030ms] [ERROR] Access to fetch at 'https://fast.nexx360.io/booster' from origin 'https://www.scribd.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ https://www.scribd.com/document/777636591/2022%E5%B9%B412%E6%9C%88N1%E7%9C%9F%E9%A2%98:0
+[ 1236030ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://fast.nexx360.io/booster:0
+[ 1236046ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/hb:0
+[ 1236084ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/prebid/error:0
+[ 1236273ms] [LOG] **** inside bid won @ https://browser.sentry-cdn.com/10.25.0/bundle.min.js:1
+[ 1192114ms] [ERROR] Attestation check for Shared Storage on https://www.googleadservices.com failed. @ https://www.googleadservices.com/pagead/managed/js/activeview/current/reach_worklet.html:0
+[ 1236442ms] [ERROR] Attestation check for Shared Storage on https://www.googleadservices.com failed. @ https://www.googleadservices.com/pagead/managed/js/activeview/current/reach_worklet.html:0
+[ 1237118ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/hb:0
+[ 1237121ms] [ERROR] Access to fetch at 'https://fast.nexx360.io/booster' from origin 'https://www.scribd.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ https://www.scribd.com/document/777636591/2022%E5%B9%B412%E6%9C%88N1%E7%9C%9F%E9%A2%98:0
+[ 1237121ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://fast.nexx360.io/booster:0
+[ 1237155ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/prebid/error:0
+[ 1237653ms] [ERROR] Access to fetch at 'https://fast.nexx360.io/booster' from origin 'https://www.scribd.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ https://www.scribd.com/document/777636591/2022%E5%B9%B412%E6%9C%88N1%E7%9C%9F%E9%A2%98:0
+[ 1237654ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://fast.nexx360.io/booster:0
+[ 1237668ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/hb:0
+[ 1237703ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/prebid/error:0
+[ 1237921ms] [TIMEEND] a: 0.0078125 ms @ https://static.adsafeprotected.com/sca.17.6.4.js:31
+[ 1238063ms] [ERROR] Failed to load resource: net::ERR_TOO_MANY_REDIRECTS @ https://match.adsby.bidtheatre.com/stickymatch?redirected=true&gdpr=0&gdpr_consent=:0
+[ 1238318ms] [DIR] SyntaxError @ https://js.ad-score.com/score.min.js?pid=1000942&tt=g:1
+[ 1238714ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ https://js.ad-score.com/score.min.js?pid=1000942&tt=g:1
+[ 1238725ms] [ERROR] Access to fetch at 'https://fast.nexx360.io/booster' from origin 'https://www.scribd.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ https://www.scribd.com/document/777636591/2022%E5%B9%B412%E6%9C%88N1%E7%9C%9F%E9%A2%98:0
+[ 1238726ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://fast.nexx360.io/booster:0
+[ 1238743ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/hb:0
+[ 1238787ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/prebid/error:0
+[ 1239487ms] [ERROR] Access to fetch at 'https://fast.nexx360.io/booster' from origin 'https://www.scribd.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ https://www.scribd.com/document/777636591/2022%E5%B9%B412%E6%9C%88N1%E7%9C%9F%E9%A2%98:0
+[ 1239488ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://fast.nexx360.io/booster:0
+[ 1239517ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/hb:0
+[ 1239559ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/prebid/error:0
+[ 1239926ms] [ERROR] Access to fetch at 'https://fast.nexx360.io/booster' from origin 'https://www.scribd.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ https://www.scribd.com/document/777636591/2022%E5%B9%B412%E6%9C%88N1%E7%9C%9F%E9%A2%98:0
+[ 1239926ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://fast.nexx360.io/booster:0
+[ 1239929ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/hb:0
+[ 1239976ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/prebid/error:0
+[ 1240013ms] [LOG] [BYDATA] br  {bidder: richaudience, isLate: false, timeFromStart: 582, timeout: 2000, position: 10} @ https://browser.sentry-cdn.com/10.25.0/bundle.min.js:1
+[ 1240508ms] [ERROR] Access to fetch at 'https://fast.nexx360.io/booster' from origin 'https://www.scribd.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ https://www.scribd.com/document/777636591/2022%E5%B9%B412%E6%9C%88N1%E7%9C%9F%E9%A2%98:0
+[ 1240508ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://fast.nexx360.io/booster:0
+[ 1240530ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/hb:0
+[ 1240580ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/prebid/error:0
+[ 1240947ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_RESET @ https://tracker-shr.ortb.net/sync?id=1&uid=ID5-3-529bd774-b2f0-4075-87b9-fc98131d2382:0
+[ 1241218ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://ps.eyeota.net/match?gdpr=0&gdpr_consent=&bid=1mpr7m0&r=https%3A%2F%2Fid5-sync.com%2Fc%2F286%2F123%2F7%2F3.gif%3Fpuid%3D%7BUUID%7D%26gdpr%3D0%26gdpr_consent%3D:0
+[ 1242805ms] [LOG] **** inside bid won @ https://browser.sentry-cdn.com/10.25.0/bundle.min.js:1
+[ 1192114ms] [ERROR] Attestation check for Shared Storage on https://www.googleadservices.com failed. @ https://www.googleadservices.com/pagead/managed/js/activeview/current/reach_worklet.html:0
+[ 1236442ms] [ERROR] Attestation check for Shared Storage on https://www.googleadservices.com failed. @ https://www.googleadservices.com/pagead/managed/js/activeview/current/reach_worklet.html:0
+[ 1242967ms] [ERROR] Attestation check for Shared Storage on https://www.googleadservices.com failed. @ https://www.googleadservices.com/pagead/managed/js/activeview/current/reach_worklet.html:0
+[ 1243691ms] [DIR] SyntaxError @ https://js.ad-score.com/score.min.js?pid=1000942&tt=g:1
+[ 1243939ms] [TIMEEND] a: 0.003173828125 ms @ https://static.adsafeprotected.com/sca.17.6.4.js:31
+[ 1244101ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ https://js.ad-score.com/score.min.js?pid=1000942&tt=g:1
+[ 1245716ms] [WARNING] The resource https://www.scribd.com/options/exposed_to_client.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ https://www.scribd.com/document/777636591/2022%E5%B9%B412%E6%9C%88N1%E7%9C%9F%E9%A2%98:0
+[ 1249151ms] [WARNING] The resource https://www.scribd.com/options/exposed_to_client.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ https://www.scribd.com/document/777636591/2022%E5%B9%B412%E6%9C%88N1%E7%9C%9F%E9%A2%98:0
+[ 1253851ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_TIMED_OUT @ https://rbp.mxptint.net/sn.ashx?gdpr=0&us_privacy=1---:0
+[ 1256857ms] [WARNING] The resource https://www.scribd.com/options/exposed_to_client.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ https://www.scribd.com/document/777636591/2022%E5%B9%B412%E6%9C%88N1%E7%9C%9F%E9%A2%98:0
+[ 1276118ms] [WARNING] The resource https://www.scribd.com/options/exposed_to_client.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ https://www.scribd.com/document/777636591/2022%E5%B9%B412%E6%9C%88N1%E7%9C%9F%E9%A2%98:0
+[ 1288531ms] SecurityError: Failed to set the 'domain' property on 'Document': '' is an empty domain.
+    at http://aixinjp.com/skin/js/met_temdemo.js:287:1
+[ 1288918ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://aixinjp.com/include/hits.php?type=news&id=6&metinfover=v2:0
+[ 1289228ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://aixinjp.com/include/interface/uidata.php?lang=cn:0
+[ 1289478ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://aixinjp.com/a/lianxifangshi/zhentidaan/2022/1205/tpl/www/images/js/jquery.placeholder.js?_=1784726619575:0
+[ 1290858ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://www.aixinjp.com.img.800cdn.com/images/btfixedind_open.png:0
+[ 1290858ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://www.aixinjp.com.img.800cdn.com/images/btfixedind_cartoon.png:0
+[ 1336668ms] SecurityError: Failed to set the 'domain' property on 'Document': '' is an empty domain.
+    at http://aixinjp.com/skin/js/met_temdemo.js:287:1
+[ 1337015ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://aixinjp.com/include/hits.php?type=news&id=6&metinfover=v2:0
+[ 1337072ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://aixinjp.com/a/lianxifangshi/zhentidaan/2022/1205/tpl/www/images/js/jquery.placeholder.js?_=1784726667666:0
+[ 1337327ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://aixinjp.com/include/interface/uidata.php?lang=cn:0
+[ 1338898ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://www.aixinjp.com.img.800cdn.com/images/btfixedind_open.png:0
+[ 1338899ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://www.aixinjp.com.img.800cdn.com/images/btfixedind_cartoon.png:0
+[ 2031246ms] [LOG] script - session:  setting new session depth:  1 @ https://s3.us-east-2.amazonaws.com/telemetry.bydata/scribd/bydataAnalytics.js?asc235125:2
+[ 2031856ms] [ERROR] Failed to load resource: the server responded with a status of 403 () @ https://www.scribd.com/document/777636591/token:0
+[ 2032459ms] [WARNING] [GSI_LOGGER]: Your client application uses one of the Google One Tap prompt UI status methods that may stop functioning when FedCM becomes mandatory. Refer to the migration guide to update your code accordingly and opt-in to FedCM to test your changes. Learn more: https://developers.google.com/identity/gsi/web/guides/fedcm-migration?s=dc#display_moment and https://developers.google.com/identity/gsi/web/guides/fedcm-migration?s=dc#skipped_moment @ https://www.datadoghq-browser-agent.com/us1/v5/datadog-logs.js:0
+[ 2032470ms] AbortError: BodyStreamBuffer was aborted
+    at https://s-f.scribdassets.com/webpack/doc_page/4260.b08bc2.js:1:1837019
+    at https://s-f.scribdassets.com/webpack/doc_page/4260.b08bc2.js:1:2106833
+    at https://s-f.scribdassets.com/webpack/doc_page/4260.b08bc2.js:1:2108129
+    at Array.<anonymous> (https://s-f.scribdassets.com/webpack/doc_page/4260.b08bc2.js:1:2106063)
+    at https://s-f.scribdassets.com/webpack/doc_page/4260.b08bc2.js:1:2107296
+    at next (https://s-f.scribdassets.com/webpack/doc_page/4260.b08bc2.js:1:2109132)
+    at Object.next (https://s-f.scribdassets.com/webpack/doc_page/4260.b08bc2.js:1:2109284)
+    at f (https://s-f.scribdassets.com/webpack/doc_page/4260.b08bc2.js:1:1838770)
+    at https://s-f.scribdassets.com/webpack/doc_page/4260.b08bc2.js:1:1839459
+    at https://s-f.scribdassets.com/webpack/doc_page/4260.b08bc2.js:1:2106833
+[ 2032485ms] Uncaught Error: Unauthorized
+    at <anonymous> (https://c.amazon-adsystem.com/aax2/apstag.js:1:6076)
+    at <anonymous> (https://c.amazon-adsystem.com/aax2/apstag.js:5:1)
+[ 2032497ms] [ERROR] Not signed in with the identity provider. @ https://www.scribd.com/document/777636591/2022%E5%B9%B412%E6%9C%88N1%E7%9C%9F%E9%A2%98:0
+[ 2032715ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/hb:0
+[ 2032765ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://rt.marphezis.com/prebid/error:0
+[ 2032766ms] [ERROR] Access to fetch at 'https://fast.nexx360.io/booster' from origin 'https://www.scribd.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ https://www.scribd.com/document/777636591/2022%E5%B9%B412%E6%9C%88N1%E7%9C%9F%E9%A2%98:0
+[ 2032766ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://fast.nexx360.io/booster:0
+[ 2033084ms] [WARNING] [GPT] PubAdsService.enableSingleRequest is deprecated, use googletag.setConfig({singleRequest: ...}) instead.
+https://goo.gle/gpt-message#170 @ https://www.datadoghq-browser-agent.com/us1/v5/datadog-logs.js:0
+[ 2033452ms] [ERROR] Failed to load resource: the server responded with a status of 429 () @ https://sentry.io/api/282187/envelope/?sentry_version=7&sentry_key=21588782029b459685064c03453673ff&sentry_client=sentry.javascript.browser%2F10.25.0:0
+[ 2034424ms] [WARNING] [GPT] Slot.setTargeting is deprecated, use Slot.setConfig({targeting: ...}) instead.
+https://goo.gle/gpt-message#171 @ https://www.datadoghq-browser-agent.com/us1/v5/datadog-logs.js:0
+[ 2047346ms] [WARNING] A speculation rule set was inserted into the document but will be ignored. This might happen, for example, if it was previously inserted into another document, or if it was created using the innerHTML setter. @ https://www.google.com/search?q=2023%E5%B9%B47%E6%9C%88N1%E8%81%B4%E8%A7%A3%20%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88%20%E5%8E%9F%E6%96%87%20%E5%95%8F%E9%A1%8C1:37
+[ 2083830ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://aixinjp.com/list_61_27:0
+[ 2097272ms] [WARNING] A speculation rule set was inserted into the document but will be ignored. This might happen, for example, if it was previously inserted into another document, or if it was created using the innerHTML setter. @ https://www.google.com/search?q=aixinjp.com+2023%E5%B9%B47%E6%9C%88+N1+%E8%81%B4%E8%A7%A3:35
+[ 2100703ms] SecurityError: Failed to set the 'domain' property on 'Document': '' is an empty domain.
+    at http://aixinjp.com/skin/js/met_temdemo.js:287:1
+[ 2101202ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://aixinjp.com/include/hits.php?type=news&id=6&metinfover=v2:0
+[ 2101207ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://aixinjp.com/include/interface/uidata.php?lang=cn:0
+[ 2101263ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://aixinjp.com/a/lianxifangshi/zhentidaan/2023/0704/tpl/www/images/js/jquery.placeholder.js?_=1784727431790:0
+[ 2103095ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://www.aixinjp.com.img.800cdn.com/images/btfixedind_open.png:0
+[ 2103095ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://www.aixinjp.com.img.800cdn.com/images/btfixedind_cartoon.png:0
+[ 2115240ms] SecurityError: Failed to set the 'domain' property on 'Document': '' is an empty domain.
+    at http://aixinjp.com/skin/js/met_temdemo.js:287:1
+[ 2115609ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://aixinjp.com/include/hits.php?type=news&id=6&metinfover=v2:0
+[ 2115610ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://aixinjp.com/include/interface/uidata.php?lang=cn:0
+[ 2115642ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://aixinjp.com/a/lianxifangshi/zhentidaan/2023/0704/tpl/www/images/js/jquery.placeholder.js?_=1784727446234:0
+[ 2117472ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://www.aixinjp.com.img.800cdn.com/images/btfixedind_open.png:0
+[ 2117473ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://www.aixinjp.com.img.800cdn.com/images/btfixedind_cartoon.png:0

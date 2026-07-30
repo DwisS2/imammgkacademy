@@ -1,0 +1,31 @@
+[     258ms] [LOG] JQMIGRATE: Migrate is installed, version 3.4.1 @ https://www.tiengnhatdongian.com/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1:1
+[     818ms] [LOG] THREE.WebGLRenderer 81 @ https://www.tiengnhatdongian.com/wp-content/themes/tiengnhatdongian/assets/js/libs/three.min.js?ver=1.7.3.5:149
+[     896ms] [LOG] THREE.CSS3DRenderer 81 @ https://www.tiengnhatdongian.com/wp-content/themes/tiengnhatdongian/assets/js/libs/mockup.min.js?ver=1.7.3.5:3
+[     945ms] Uncaught TagError: adsbygoogle.push() error: Only one 'enable_page_level_ads' allowed per page.
+    at Lp (https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js:185:144)
+    at es (https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js:221:447)
+    at gs (https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js:222:184)
+    at rs (https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js:234:193)
+    at hs (https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js:231:197)
+    at g.client (https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js:223:44)
+    at g (https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js:81:677)
+    at Dk (https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js:82:677)
+    at cs (https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js:223:32)
+    at bs (https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js:220:131)
+    at <anonymous> (https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js:246:219)
+    at g (https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js:81:677)
+    at Dk (https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js:82:677)
+    at <anonymous> (https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js:243:458)
+    at <anonymous> (https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js:246:278)
+    at <anonymous> (https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js:248:3)
+[    1107ms] [LOG] [VisibilityKit] Core initialized {sessionId: 1af7b022-e38f-454d-a343-63a1ecf1253d, visitorId: 4463f5a9-cbe7-48f1-889a-0e044b850682, referrerKey: direct, isNewSession: false} @ https://cdn.visibilitykit.ai/vk-core.min.js?v=5:0
+[    1126ms] [WARNING] reCAPTCHA couldn't find user-provided function: onRecaptchaLoadCallback @ https://www.gstatic.com/recaptcha/releases/A7KpaEASfhDcK0nXxgQEyyYv/recaptcha__en.js:762
+[    1145ms] Error: Invalid site key or not loaded in api.js: 6LdjdmcpAAAAAFsXVrLZnmxddlfUzBXrWFcFEr1W
+    at Array.<anonymous> (https://www.gstatic.com/recaptcha/releases/A7KpaEASfhDcK0nXxgQEyyYv/recaptcha__en.js:187:12)
+    at https://www.gstatic.com/recaptcha/releases/A7KpaEASfhDcK0nXxgQEyyYv/recaptcha__en.js:159:347
+    at o (https://www.tiengnhatdongian.com/wp-content/plugins/contact-form-7/modules/recaptcha/index.js?ver=6.1.6:1:256)
+    at https://www.tiengnhatdongian.com/wp-content/plugins/contact-form-7/modules/recaptcha/index.js?ver=6.1.6:1:496
+[    3401ms] [ERROR] Failed to load resource: the server responded with a status of 403 (Forbidden) @ https://www.tiengnhatdongian.com/wp-content/uploads/2023/04/De-N1-T7-2022.pdf:0
+[    3399ms] t
+[    3981ms] [ERROR] Attestation check for Shared Storage on https://www.googleadservices.com failed. @ https://www.googleadservices.com/pagead/managed/js/activeview/current/reach_worklet.html:0
+[    4247ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://www.temu.com/api/adx/cm/pixel?google_gid=CAESEP7I38G5izvMJyFqD2KZzDw&google_cver=1&google_push=AXcoOmRW9kT6wE9k5RNR_6xPPf-q1GddZ_OTk9OWkdriG0hqg_V26la6E8--ADGM7FViG_f4a0FAepbcc2s5oQ8x30eewZPD7wUIfNkG:0

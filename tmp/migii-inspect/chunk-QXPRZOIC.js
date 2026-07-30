@@ -1,2 +1,0 @@
-import{F as n,aa as a,f as o,u as i}from"./chunk-JLEAHI6F.js";var p=(()=>{class e{constructor(){this.eventBus=new o}broadcast(r,t){this.eventBus.next({key:r,data:t})}on(r){return this.eventBus.asObservable().pipe(n(t=>t.key===r),i(t=>t.data))}static{this.\u0275fac=function(t){return new(t||e)}}static{this.\u0275prov=a({token:e,factory:e.\u0275fac,providedIn:"root"})}}return e})();export{p as a};
-/**i18n:58fe6e999db305ac7fba62bcdde8041863052bc2792ee2dceaa386536c867823*/

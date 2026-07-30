@@ -1,0 +1,1238 @@
+- generic [ref=e1]:
+  - dialog "Cookie Consent Banner" [ref=e2]:
+    - button "Close this dialog" [active] [ref=e3] [cursor=pointer]:
+      - img "Close this dialog" [ref=e4]
+    - generic [ref=e5]:
+      - text: "This website utilizes technologies such as cookies to enable essential site functionality, as well as for performance cookies, personalization, and targeted advertising. To learn more, view the following link:"
+      - link "Privacy Policy" [ref=e6] [cursor=pointer]:
+        - /url: https://support.scribd.com/hc/articles/210129366-Privacy-policy
+  - generic [ref=e10]:
+    - alert
+    - generic [ref=e11]:
+      - generic:
+        - alert
+        - generic [ref=e13]:
+          - button "Skip to main content" [ref=e14] [cursor=pointer]
+          - generic [ref=e19]:
+            - generic [ref=e20]:
+              - link [ref=e21] [cursor=pointer]:
+                - /url: /
+                - img "Scribd" [ref=e23]
+              - search [ref=e24]:
+                - generic [ref=e25]:
+                  - generic [ref=e26]:
+                    - generic [ref=e27]:
+                      - generic [ref=e28]: Search
+                      - combobox "Search" [ref=e29]
+                    - button "Search" [ref=e30] [cursor=pointer]
+                  - alert [ref=e37]
+            - generic [ref=e38]:
+              - button "Change Language, English" [ref=e42] [cursor=pointer]:
+                - generic [ref=e48]:
+                  - generic [ref=e49]: en
+                  - generic [ref=e50]: Change Language, English
+              - link "Upload" [ref=e56] [cursor=pointer]:
+                - /url: /upload-document
+              - button "Sign in" [ref=e67] [cursor=pointer]
+              - link "Download free for 30 days" [ref=e74] [cursor=pointer]:
+                - /url: https://www.scribd.com/oauth/signup?doc_id=725742518
+      - generic [ref=e79]:
+        - generic [ref=e80]:
+          - generic [ref=e82]:
+            - generic [ref=e83]:
+              - generic [ref=e84]:
+                - generic [ref=e89]: 0 ratings
+                - generic [ref=e90]: 0% found this document useful (0 votes)
+              - text: ·
+              - generic [ref=e91]: 149 views
+              - text: ·
+              - generic [ref=e92]: 20 pages
+            - heading [level=1] [ref=e93]:
+              - paragraph [ref=e94]: Script Listening - JLPT N1 T7-2021
+            - button "Document Information" [ref=e96] [cursor=pointer]
+            - generic [ref=e100]:
+              - generic [ref=e101]:
+                - heading "Uploaded by" [level=2] [ref=e102]
+                - link "johncrack0505" [ref=e103] [cursor=pointer]:
+                  - /url: https://www.scribd.com/user/725033812/johncrack0505
+              - button [ref=e106] [cursor=pointer]:
+                - paragraph [ref=e111]: AI-enhanced title
+            - list [ref=e114]:
+              - listitem [ref=e115]:
+                - button "Download" [ref=e116] [cursor=pointer]
+              - listitem [ref=e122]:
+                - button "Save Script Listening_JLPT N1 T7-2021 For Later" [ref=e123] [cursor=pointer]:
+                  - generic [ref=e128]:
+                    - text: Save
+                    - generic [ref=e129]: Save Script Listening_JLPT N1 T7-2021 For Later
+              - listitem [ref=e130]:
+                - button "Share" [ref=e132] [cursor=pointer]
+              - listitem [ref=e138]:
+                - button "0% found this document useful, Mark this document as useful" [ref=e139] [cursor=pointer]:
+                  - generic [ref=e144]:
+                    - text: 0%
+                    - generic [ref=e145]: 0% found this document useful, Mark this document as useful
+              - listitem [ref=e146]:
+                - button "0% found this document not useful, Mark this document as not useful" [ref=e147] [cursor=pointer]:
+                  - generic [ref=e152]:
+                    - text: 0%
+                    - generic [ref=e153]: 0% found this document not useful, Mark this document as not useful
+              - listitem [ref=e154]:
+                - button "Print" [ref=e155] [cursor=pointer]
+              - listitem [ref=e161]:
+                - button "Embed" [ref=e162] [cursor=pointer]
+              - listitem [ref=e168]:
+                - button "Ask AI" [ref=e169] [cursor=pointer]
+              - listitem [ref=e175]:
+                - button "Report" [ref=e176] [cursor=pointer]
+          - generic [ref=e184]:
+            - generic [ref=e185]:
+              - generic [ref=e188]:
+                - button "Download" [ref=e189] [cursor=pointer]
+                - button "More options" [ref=e195] [cursor=pointer]
+              - button "Save Script Listening_JLPT N1 T7-2021 For Later" [ref=e198] [cursor=pointer]
+              - button "Share" [ref=e204] [cursor=pointer]
+              - button "More options" [ref=e210] [cursor=pointer]
+            - button "Fullscreen" [ref=e217] [cursor=pointer]
+          - generic [ref=e222]:
+            - generic [ref=e223]:
+              - button [ref=e224] [cursor=pointer]
+              - separator [ref=e231]
+              - button [ref=e233] [cursor=pointer]
+              - separator [ref=e240]
+              - generic [ref=e241]:
+                - button [disabled] [ref=e242] [cursor=pointer]
+                - textbox "Jump to Page" [ref=e249]: "1"
+                - generic [ref=e250]:
+                  - generic [ref=e251]: You are on page 1
+                  - generic [ref=e252]: "20"
+                - button [ref=e253] [cursor=pointer]
+              - separator [ref=e260]
+              - generic [ref=e261]:
+                - button "Zoom out" [disabled] [ref=e262]
+                - button "Zoom in" [ref=e267] [cursor=pointer]
+            - main [ref=e272]:
+              - region "Script Listening_JLPT N1 T7-2021" [ref=e274]:
+                - generic [ref=e276]:
+                  - generic:
+                    - generic:
+                      - generic: Script Nghe đề
+                      - generic: N1 T7/2021
+                      - generic: 
+                      - generic:
+                        - generic [ref=e281]: 
+                        - generic [ref=e282]: 
+                      - generic: 問題１
+                      - generic: 
+                      - generic: １番
+                      - generic: 
+                      - generic:
+                        - generic [ref=e287]: 男の人が電話で演劇のチケットを予約しました。男の人はチケットをどのように受け取ります
+                        - generic [ref=e288]: か。
+                      - generic: 
+                      - generic:
+                        - generic [ref=e290]: 女：はい、確かにご予約承りました。では、チケットのお受け取り方法についてご説明いたし
+                        - generic [ref=e291]: ます。
+                      - generic: 
+                      - generic: 男：はい。
+                      - generic: 
+                      - generic:
+                        - generic [ref=e295]: 女：公演日まで８日以上ある場合は、ご郵送させていただいておりますが、既に６日前となっ
+                        - generic [ref=e296]: ておりますので当日、劇場にお越しいただいた際に窓口横に設置されている券売機でお受け取
+                        - generic [ref=e297]: りください。その際、予約番号が必要になります。お客様の予約番号は１３４ですのでお控え
+                        - generic [ref=e298]: ください。
+                      - generic: 
+                      - generic: 男：あの、当日は込みますよね。前日までに取りに行ってもいいんですか。
+                      - generic: 
+                      - generic:
+                        - generic [ref=e302]: 女：申し訳ございません。予約されたチケットの発行は、その日でないとできないことになっ
+                        - generic [ref=e303]: ているんです。
+                      - generic: 
+                      - generic: 男：そうなんですか。
+                      - generic:
+                        - generic [ref=e306]: 
+                        - generic [ref=e307]: 
+                      - generic: 男の人はチケットをどのように受け取りますか。
+                      - generic:
+                        - generic [ref=e309]: 
+                        - generic [ref=e310]: 
+                      - generic: ２番
+                      - generic: 
+                - generic [ref=e316]:
+                  - button "ad" [ref=e317] [cursor=pointer]
+                  - link "Download to read ad-free" [ref=e320] [cursor=pointer]:
+                    - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=725742518
+                - generic [ref=e324]:
+                  - generic:
+                    - generic:
+                      - generic: 図書館で女の人と図書館の人が話しています。女の人はこの後、まず何をしますか。
+                      - generic: 
+                      - generic:
+                        - generic [ref=e327]: 女：すみません。利用者カードなくしちゃったみたいで、今日再発行してもらえるでしょう
+                        - generic [ref=e328]: か。
+                      - generic: 
+                      - generic:
+                        - generic [ref=e330]: 男：紛失ですね。まず、仮のカードを発行して１ヶ月間はそちらをお使いいただく決まりとな
+                        - generic [ref=e331]: っております。ご住所とお名前が確認できるもの、何かお持ちですか。
+                      - generic: 
+                      - generic: 女：今は持ってませんが、家近いのですぐ取りに帰れます。健康保険証でもいいですか。
+                      - generic: 
+                      - generic:
+                        - generic [ref=e335]: 男：はい。えっと、紛失届も書いてもらわないといけないんですが、先に必要なものをお持ち
+                        - generic [ref=e336]: いただくのがいいですね。
+                      - generic: 
+                      - generic:
+                        - generic [ref=e338]: 女：わかりました。あの、仮のカードって何か制限があるんですか。予約してた本が届いてい
+                        - generic [ref=e339]: るはずなので、どうしても今日受け取りたいんですが・・・。
+                      - generic: 
+                      - generic:
+                        - generic [ref=e341]: 男：インターネットの予約サービスなどに制限がありますが、貸し出しの制限はありません。
+                        - generic [ref=e342]: ご予約の本も本日貸し出しできます。
+                      - generic: 
+                      - generic: 女：そうですか。でも仮ってことは正式なカードじゃないんですよね。
+                      - generic: 
+                      - generic:
+                        - generic [ref=e346]: 男：ええ。仮のカードを使っている間、紛失されたカードをもう一度よく探していただけます
+                        - generic [ref=e347]: か。１ヶ月経っても見つからなければ、またこちらの図書館カウンターに来てください。再発
+                        - generic [ref=e348]: 行の申込書に記入していただきます。
+                      - generic: 
+                      - generic: 女：わかりました。
+                      - generic:
+                        - generic [ref=e351]: 
+                        - generic [ref=e352]: 
+                      - generic: 女の人はこの後、まず何をしますか。
+                      - generic:
+                        - generic [ref=e354]: 
+                        - generic [ref=e355]: 
+                      - generic: ３番
+                      - generic: 
+                      - generic:
+                        - generic [ref=e358]: 大学で環境美化サークルの女の学生と男の学生が話しています。男の学生はこれから何をしな
+                        - generic [ref=e359]: ければなりませんか。
+                      - generic: 
+                      - generic: 男：先輩。相変わらず大学の中、ごみが落ちてますよね。
+                      - generic: 
+                - generic [ref=e366]:
+                  - button "ad" [ref=e367] [cursor=pointer]
+                  - link "Download to read ad-free" [ref=e370] [cursor=pointer]:
+                    - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=725742518
+                - generic [ref=e374]:
+                  - generic:
+                    - generic:
+                      - generic:
+                        - generic [ref=e375]: 女：うん。ポイ捨て禁止のポスター、大学のいろんな場所に張ったのにあまり効果上がってな
+                        - generic [ref=e376]: いね。
+                      - generic: 
+                      - generic: 男：すごく目立つって友達は言ってましたけど、もっと張りましょうか。
+                      - generic: 
+                      - generic:
+                        - generic [ref=e380]: 女：ポスターを増やしたところで学内のごみはゼロにならないでしょう。ねぇ、みんなの前で
+                        - generic [ref=e381]: 呼びかけてみてよ。
+                      - generic: 
+                      - generic: 男：「みなさーん、ごみは必ずごみ箱に！」って僕がマイク持って言うんですか。
+                      - generic: 
+                      - generic:
+                        - generic [ref=e385]: 女：うーん、他のメンバーからは授業の空き時間にごみ拾いの活動をしたらどうかって案が出
+                        - generic [ref=e386]: てたけど・・・。
+                      - generic: 
+                      - generic: 男：そうですか。やってみますか。
+                      - generic: 
+                      - generic: 女：でもメンバーだけでやってもね・・・大学全体の意識を高めないとだめだよね。
+                      - generic: 
+                      - generic: 男：確かに。「あいつら偉いな」なんて、他人事って感じで見られても困りますよね。
+                      - generic: 
+                      - generic: 女：ごみを拾うんじゃなくて、拾うごみがない状態を目指すべきじゃない？
+                      - generic: 
+                      - generic: 男：それでポスターを作ったんですもんね。
+                      - generic: 
+                      - generic: 女：じゃさ、やっぱりマイクじゃない？
+                      - generic: 
+                      - generic: 男：いいですけど、他のメンバーにも声かけてくださいよ。
+                      - generic: 
+                      - generic:
+                        - generic [ref=e402]: 女：もちろん。でも１度１人でやってみて。それからサークルのメンバーに提案するってのは
+                        - generic [ref=e403]: どう？
+                      - generic: 
+                      - generic: 男：わかりました。
+                      - generic:
+                        - generic [ref=e406]: 
+                        - generic [ref=e407]: 
+                      - generic: 男の学生はこれから何をしなければなりませんか。
+                      - generic:
+                        - generic [ref=e409]: 
+                        - generic [ref=e410]: 
+                      - generic: ４番
+                      - generic: 
+                      - generic:
+                        - generic [ref=e413]: 会社で上司の女の人と部下の男の人が話しています。男の人は今日から何をしなければなりま
+                        - generic [ref=e414]: せんか。
+                      - generic: 
+                - generic [ref=e419]:
+                  - button "ad" [ref=e420] [cursor=pointer]
+                  - link "Download to read ad-free" [ref=e423] [cursor=pointer]:
+                    - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=725742518
+                - generic [ref=e427]:
+                  - generic:
+                    - generic:
+                      - generic:
+                        - generic [ref=e428]: 女：伊藤さん。ちょっといいですか。森川さんから電話があって、森川さん骨折して昨日入院
+                        - generic [ref=e429]: したそうなんです。
+                      - generic: 
+                      - generic: 男：え？そうなんですか。
+                      - generic: 
+                      - generic:
+                        - generic [ref=e433]: 女：早ければ１週間ぐらいで退院できるらしいんですけど、それで森川さんの仕事を一部やっ
+                        - generic [ref=e434]: てもらいたいんですが・・・
+                      - generic: 
+                      - generic: 男：はい。急ぎなのは給与計算でしょうか。
+                      - generic: 
+                      - generic:
+                        - generic [ref=e438]: 女：今月分の給与計算は済んでるそうなんですが、日々発生する業務は、早速今日から分担す
+                        - generic [ref=e439]: る必要があって、
+                      - generic: "1"
+                      - generic: 日の売り上げをその日のうちに出すのと取引先への代金の支払いと。
+                      - generic: 
+                      - generic: 男：はい。
+                      - generic: 
+                      - generic: 女：どっちか１つお願いしたいんですが、そうですね、支払いの方を私がやります。
+                      - generic: 
+                      - generic: 男：わかりました。あの、森川さんがやってたお客様への請求書の作成もできますが・・・
+                      - generic: 
+                      - generic:
+                        - generic [ref=e449]: 女：ありがとう。それは他の人に頼みましたから。じゃ、忙しい時期に申し訳ないけど、よろ
+                        - generic [ref=e450]: しくお願いします。
+                      - generic:
+                        - generic [ref=e451]: 
+                        - generic [ref=e452]: 
+                      - generic: 男の人は今日から何をしなければなりませんか。
+                      - generic:
+                        - generic [ref=e454]: 
+                        - generic [ref=e455]: 
+                      - generic: ５番
+                      - generic: 
+                      - generic:
+                        - generic [ref=e458]: 女の人がアルバイト先の店長と話しています。女の人は新しいバイトの人にまず何を教えなけ
+                        - generic [ref=e459]: ればなりませんか。
+                      - generic: 
+                      - generic: （ノックの音）
+                      - generic: 
+                      - generic: 女：失礼します。店長、お呼びでしょうか。
+                      - generic: 
+                      - generic:
+                        - generic [ref=e465]: 男：うん。実は、ちょっとお願いがあってね。来週から新しくバイトの人が来ることになって
+                        - generic [ref=e466]: いるんだけど、その人の指導をお願いできないかな。
+                      - generic: 
+                      - generic: 女：はい、わかりました。具体的にはどんなことを教えたらいいでしょうか。
+                      - generic: 
+                - generic [ref=e473]:
+                  - button "ad" [ref=e474] [cursor=pointer]
+                  - link "Download to read ad-free" [ref=e477] [cursor=pointer]:
+                    - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=725742518
+                - generic [ref=e484]:
+                  - button "ad" [ref=e485] [cursor=pointer]
+                  - link "Download to read ad-free" [ref=e488] [cursor=pointer]:
+                    - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=725742518
+                - generic [ref=e495]:
+                  - button "ad" [ref=e496] [cursor=pointer]
+                  - link "Download to read ad-free" [ref=e499] [cursor=pointer]:
+                    - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=725742518
+                - generic [ref=e506]:
+                  - button "ad" [ref=e507] [cursor=pointer]
+                  - link "Download to read ad-free" [ref=e510] [cursor=pointer]:
+                    - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=725742518
+                - generic [ref=e517]:
+                  - button "ad" [ref=e518] [cursor=pointer]
+                  - link "Download to read ad-free" [ref=e521] [cursor=pointer]:
+                    - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=725742518
+                - generic [ref=e528]:
+                  - button "ad" [ref=e529] [cursor=pointer]
+                  - link "Download to read ad-free" [ref=e532] [cursor=pointer]:
+                    - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=725742518
+                - generic [ref=e539]:
+                  - button "ad" [ref=e540] [cursor=pointer]
+                  - link "Download to read ad-free" [ref=e543] [cursor=pointer]:
+                    - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=725742518
+                - generic [ref=e550]:
+                  - button "ad" [ref=e551] [cursor=pointer]
+                  - link "Download to read ad-free" [ref=e554] [cursor=pointer]:
+                    - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=725742518
+                - generic [ref=e561]:
+                  - button "ad" [ref=e562] [cursor=pointer]
+                  - link "Download to read ad-free" [ref=e565] [cursor=pointer]:
+                    - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=725742518
+                - generic [ref=e572]:
+                  - button "ad" [ref=e573] [cursor=pointer]
+                  - link "Download to read ad-free" [ref=e576] [cursor=pointer]:
+                    - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=725742518
+                - generic [ref=e583]:
+                  - button "ad" [ref=e584] [cursor=pointer]
+                  - link "Download to read ad-free" [ref=e587] [cursor=pointer]:
+                    - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=725742518
+                - generic [ref=e594]:
+                  - button "ad" [ref=e595] [cursor=pointer]
+                  - link "Download to read ad-free" [ref=e598] [cursor=pointer]:
+                    - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=725742518
+                - generic [ref=e605]:
+                  - button "ad" [ref=e606] [cursor=pointer]
+                  - link "Download to read ad-free" [ref=e609] [cursor=pointer]:
+                    - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=725742518
+                - generic [ref=e616]:
+                  - button "ad" [ref=e617] [cursor=pointer]
+                  - link "Download to read ad-free" [ref=e620] [cursor=pointer]:
+                    - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=725742518
+                - generic [ref=e627]:
+                  - button "ad" [ref=e628] [cursor=pointer]
+                  - link "Download to read ad-free" [ref=e631] [cursor=pointer]:
+                    - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=725742518
+                - generic [ref=e638]:
+                  - button "ad" [ref=e639] [cursor=pointer]
+                  - link "Download to read ad-free" [ref=e642] [cursor=pointer]:
+                    - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=725742518
+          - generic [ref=e647]:
+            - generic [ref=e648]:
+              - heading "Share this document" [level=2] [ref=e649]
+              - list [ref=e650]:
+                - listitem [ref=e651]:
+                  - link "Share on Facebook, opens a new window" [ref=e652] [cursor=pointer]:
+                    - /url: "#"
+                - listitem [ref=e660]:
+                  - link "Share on LinkedIn, opens a new window" [ref=e661] [cursor=pointer]:
+                    - /url: "#"
+                - listitem [ref=e669]:
+                  - link "Share with Email, opens mail client" [ref=e670] [cursor=pointer]:
+                    - /url: "mailto:?subject=Read Script  Listening_JLPT  N1 T7-2021 on Scribd&body=I’m reading Script  Listening_JLPT  N1 T7-2021 on Scribd: https%3A%2F%2Fwww.scribd.com%2Fdocument%2F725742518%2FScript-Listening-JLPT-N1-T7-2021"
+                - listitem [ref=e678]:
+                  - button "Copy link" [ref=e679] [cursor=pointer]
+            - link "Millions of documents at your fingertips, ad-free Subscribe with a free trial" [ref=e688] [cursor=pointer]:
+              - /url: https://www.scribd.com/oauth/signup?doc_id=725742518
+        - generic [ref=e691]:
+          - generic [ref=e694]:
+            - heading "You might also like" [level=2] [ref=e695]
+            - list [ref=e696]:
+              - listitem [ref=e697]:
+                - generic [ref=e699]:
+                  - link "(Studyjapanese - Net) MARUGOTO A1 GOICHOU" [ref=e700] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/719040304/studyjapanese-net-MARUGOTO-A1-GOICHOU
+                  - img [ref=e703]:
+                    - generic [ref=e705]: PDF
+                  - generic [ref=e708]:
+                    - generic [ref=e709]: 100% (1)
+                    - generic [ref=e716]: (Studyjapanese - Net) MARUGOTO A1 GOICHOU
+                    - generic [ref=e718]: 82 pages
+              - listitem [ref=e719]:
+                - generic [ref=e721]:
+                  - link "まんがでよくわかる! 日本語 N2 文法" [ref=e722] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/1022164744/まんがでよくわかる-日本語-N2-文法
+                  - img [ref=e725]:
+                    - generic [ref=e727]: PDF
+                  - generic [ref=e730]:
+                    - generic [ref=e731]: No ratings yet
+                    - generic [ref=e733]: まんがでよくわかる! 日本語 N2 文法
+                    - generic [ref=e735]: 231 pages
+              - listitem [ref=e736]:
+                - generic [ref=e738]:
+                  - link "15 - N2-12 2024" [ref=e739] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/874124360/15-N2-12-2024
+                  - img [ref=e742]:
+                    - generic [ref=e744]: PDF
+                  - generic [ref=e747]:
+                    - generic [ref=e748]: 100% (1)
+                    - generic [ref=e755]: 15 - N2-12 2024
+                    - generic [ref=e757]: 35 pages
+              - listitem [ref=e758]:
+                - generic [ref=e760]:
+                  - link "(VDJ) Từ Vựng N4 Sẽ Xuất Hiện Ở JLPT 2025" [ref=e761] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/899854251/VDJ-TU-VU-NG-N4-SE-XUA-T-HIE-N-O-JLPT-2025
+                  - img [ref=e764]:
+                    - generic [ref=e766]: PDF
+                  - generic [ref=e769]:
+                    - generic [ref=e770]: No ratings yet
+                    - generic [ref=e772]: (VDJ) Từ Vựng N4 Sẽ Xuất Hiện Ở JLPT 2025
+                    - generic [ref=e774]: 28 pages
+              - listitem [ref=e775]:
+                - generic [ref=e777]:
+                  - link "Script Nghe N1 T7-2021" [ref=e778] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/1048998014/Script-Nghe-N1-T7-2021
+                  - img [ref=e781]:
+                    - generic [ref=e783]: PDF
+                  - generic [ref=e786]:
+                    - generic [ref=e787]: No ratings yet
+                    - generic [ref=e789]: Script Nghe N1 T7-2021
+                    - generic [ref=e791]: 20 pages
+              - listitem [ref=e792]:
+                - generic [ref=e794]:
+                  - link "JLPT Level N1 Grammar" [ref=e795] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/137339567/JLPT-Level-N1-Grammar
+                  - img [ref=e798]:
+                    - generic [ref=e800]: PDF
+                  - generic [ref=e803]:
+                    - generic [ref=e804]: No ratings yet
+                    - generic [ref=e806]: JLPT Level N1 Grammar
+                    - generic [ref=e808]: 6 pages
+              - listitem [ref=e809]:
+                - generic [ref=e811]:
+                  - link "JLPT - N2 Script" [ref=e812] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/501384402/JLPT-N2-Script
+                  - img [ref=e815]:
+                    - generic [ref=e817]: PDF
+                  - generic [ref=e820]:
+                    - generic [ref=e821]: No ratings yet
+                    - generic [ref=e823]: JLPT - N2 Script
+                    - generic [ref=e825]: 16 pages
+              - listitem [ref=e826]:
+                - generic [ref=e828]:
+                  - link "日本語能力試験対策 これ一冊 N3 1 11 224 124 125" [ref=e829] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/906204368/日本語能力試験対策-これ一冊-N3-1-11-224-124-125
+                  - img [ref=e832]:
+                    - generic [ref=e834]: PDF
+                  - generic [ref=e837]:
+                    - generic [ref=e838]: No ratings yet
+                    - generic [ref=e840]: 日本語能力試験対策 これ一冊 N3 1 11 224 124 125
+                    - generic [ref=e842]: 2 pages
+              - listitem [ref=e843]:
+                - generic [ref=e845]:
+                  - link "Script Nghe N1 T7-2021" [ref=e846] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/659315961/Script-Nghe-N1-T7-2021
+                  - img [ref=e849]:
+                    - generic [ref=e851]: PDF
+                  - generic [ref=e854]:
+                    - generic [ref=e855]: No ratings yet
+                    - generic [ref=e857]: Script Nghe N1 T7-2021
+                    - generic [ref=e859]: 20 pages
+              - listitem [ref=e860]:
+                - generic [ref=e862]:
+                  - link "新版中日交流标准日本语同步测试卷初级（上下册）" [ref=e863] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/846136737/新版中日交流标准日本语同步测试卷初级-上下册
+                  - img [ref=e866]:
+                    - generic [ref=e868]: PDF
+                  - generic [ref=e871]:
+                    - generic [ref=e872]: No ratings yet
+                    - generic [ref=e874]: 新版中日交流标准日本语同步测试卷初级（上下册）
+                    - generic [ref=e876]: 332 pages
+              - listitem [ref=e877]:
+                - generic [ref=e879]:
+                  - link "JLPT・N1・12/2010" [ref=e880] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/892311560/1-N1-12-2010
+                  - img [ref=e883]:
+                    - generic [ref=e885]: PDF
+                  - generic [ref=e888]:
+                    - generic [ref=e889]: 100% (1)
+                    - generic [ref=e896]: JLPT・N1・12/2010
+                    - generic [ref=e898]: 26 pages
+              - listitem [ref=e899]:
+                - generic [ref=e901]:
+                  - link "N1答案 听力原文" [ref=e902] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/792997653/N1答案-听力原文
+                  - img [ref=e905]:
+                    - generic [ref=e907]: PDF
+                  - generic [ref=e910]:
+                    - generic [ref=e911]: No ratings yet
+                    - generic [ref=e913]: N1答案 听力原文
+                    - generic [ref=e915]: 13 pages
+              - listitem [ref=e916]:
+                - generic [ref=e918]:
+                  - link "Answer+Script JLPT N2 2018 December" [ref=e919] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/805305124/Answer-Script-JLPT-N2-2018-December
+                  - img [ref=e922]:
+                    - generic [ref=e924]: PDF
+                  - generic [ref=e927]:
+                    - generic [ref=e928]: No ratings yet
+                    - generic [ref=e930]: Answer+Script JLPT N2 2018 December
+                    - generic [ref=e932]: 18 pages
+              - listitem [ref=e933]:
+                - generic [ref=e935]:
+                  - link "Script Nghe N1 T12-2018" [ref=e936] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/720016014/Script-Nghe-N1-T12-2018
+                  - img [ref=e939]:
+                    - generic [ref=e941]: PDF
+                  - generic [ref=e944]:
+                    - generic [ref=e945]: No ratings yet
+                    - generic [ref=e947]: Script Nghe N1 T12-2018
+                    - generic [ref=e949]: 19 pages
+              - listitem [ref=e950]:
+                - generic [ref=e952]:
+                  - link "2.67 JPN3301 Japanese for Business1第一回" [ref=e953] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/830132504/2-67-JPN3301-Japanese-for-Business1第一回
+                  - img [ref=e956]:
+                    - generic [ref=e958]: PDF
+                  - generic [ref=e961]:
+                    - generic [ref=e962]: No ratings yet
+                    - generic [ref=e964]: 2.67 JPN3301 Japanese for Business1第一回
+                    - generic [ref=e966]: 8 pages
+              - listitem [ref=e967]:
+                - generic [ref=e969]:
+                  - link "JLPT N1 T7.2024" [ref=e970] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/927438976/JLPT-N1-T7-2024
+                  - img [ref=e973]:
+                    - generic [ref=e975]: PDF
+                  - generic [ref=e978]:
+                    - generic [ref=e979]: No ratings yet
+                    - generic [ref=e981]: JLPT N1 T7.2024
+                    - generic [ref=e983]: 25 pages
+              - listitem [ref=e984]:
+                - generic [ref=e986]:
+                  - link "2012年7月日本語能力試験Ｎ2試験問題" [ref=e987] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/749712002/2012年7月日本語能力試験Ｎ2試験問題
+                  - img [ref=e990]:
+                    - generic [ref=e992]: PDF
+                  - generic [ref=e995]:
+                    - generic [ref=e996]: No ratings yet
+                    - generic [ref=e998]: 2012年7月日本語能力試験Ｎ2試験問題
+                    - generic [ref=e1000]: 19 pages
+              - listitem [ref=e1001]:
+                - generic [ref=e1003]:
+                  - link "大家的日语 中级-词汇练习册" [ref=e1004] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/877209306/大家的日语-中级-词汇练习册
+                  - img [ref=e1007]:
+                    - generic [ref=e1009]: PDF
+                  - generic [ref=e1012]:
+                    - generic [ref=e1013]: 100% (1)
+                    - generic [ref=e1020]: 大家的日语 中级-词汇练习册
+                    - generic [ref=e1022]: 109 pages
+              - listitem [ref=e1023]:
+                - generic [ref=e1025]:
+                  - link "n1 2024 - 07 - Script Choukai - WM" [ref=e1026] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/933254644/n1-2024-07-Script-Choukai-Wm
+                  - img [ref=e1029]:
+                    - generic [ref=e1031]: PDF
+                  - generic [ref=e1034]:
+                    - generic [ref=e1035]: No ratings yet
+                    - generic [ref=e1037]: n1 2024 - 07 - Script Choukai - WM
+                    - generic [ref=e1039]: 12 pages
+              - listitem [ref=e1040]:
+                - generic [ref=e1042]:
+                  - link "Script Nghe N1 T7-2021" [ref=e1043] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/965850402/Script-Nghe-N1-T7-2021
+                  - img [ref=e1046]:
+                    - generic [ref=e1048]: PDF
+                  - generic [ref=e1051]:
+                    - generic [ref=e1052]: No ratings yet
+                    - generic [ref=e1054]: Script Nghe N1 T7-2021
+                    - generic [ref=e1056]: 20 pages
+              - listitem [ref=e1057]:
+                - generic [ref=e1059]:
+                  - link "JLPT N1 2019-12" [ref=e1060] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/811747601/JLPT-N1-2019-12
+                  - img [ref=e1063]:
+                    - generic [ref=e1065]: PDF
+                  - generic [ref=e1068]:
+                    - generic [ref=e1069]: No ratings yet
+                    - generic [ref=e1071]: JLPT N1 2019-12
+                    - generic [ref=e1073]: 18 pages
+              - listitem [ref=e1074]:
+                - generic [ref=e1076]:
+                  - link "JLPT N4 2024 July - Script" [ref=e1077] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/834738564/JLPT-N4-2024-July-Script
+                  - img [ref=e1080]:
+                    - generic [ref=e1082]: PDF
+                  - generic [ref=e1085]:
+                    - generic [ref=e1086]: No ratings yet
+                    - generic [ref=e1088]: JLPT N4 2024 July - Script
+                    - generic [ref=e1090]: 7 pages
+              - listitem [ref=e1091]:
+                - generic [ref=e1093]:
+                  - link "JLPT N1 Practice Test 2013" [ref=e1094] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/820697707/280321994-JLPT-N1-Practice-Test-2013
+                  - img [ref=e1097]:
+                    - generic [ref=e1099]: PDF
+                  - generic [ref=e1102]:
+                    - generic [ref=e1103]: No ratings yet
+                    - generic [ref=e1105]: JLPT N1 Practice Test 2013
+                    - generic [ref=e1107]: 20 pages
+              - listitem [ref=e1108]:
+                - generic [ref=e1110]:
+                  - 'link "オンライン日本語 N2 コース Online Japanese N2 Course: Ⅰ.レッスン 目 標 Goals of this lesson" [ref=e1111] [cursor=pointer]':
+                    - /url: https://www.scribd.com/document/628285420/N2-7
+                  - img [ref=e1114]:
+                    - generic [ref=e1116]: PDF
+                  - generic [ref=e1119]:
+                    - generic [ref=e1120]: No ratings yet
+                    - generic [ref=e1122]: "オンライン日本語 N2 コース Online Japanese N2 Course: Ⅰ.レッスン 目 標 Goals of this lesson"
+                    - generic [ref=e1124]: 30 pages
+              - listitem [ref=e1125]:
+                - generic [ref=e1127]:
+                  - link "1997 1pjufysta PDF" [ref=e1128] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/466687103/1997-1pjufysta-pdf
+                  - img [ref=e1131]:
+                    - generic [ref=e1133]: PDF
+                  - generic [ref=e1136]:
+                    - generic [ref=e1137]: No ratings yet
+                    - generic [ref=e1139]: 1997 1pjufysta PDF
+                    - generic [ref=e1141]: 25 pages
+              - listitem [ref=e1142]:
+                - generic [ref=e1144]:
+                  - link "N2LD 7 2023" [ref=e1145] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/815347924/N2LD-7-2023
+                  - img [ref=e1148]:
+                    - generic [ref=e1150]: PDF
+                  - generic [ref=e1153]:
+                    - generic [ref=e1154]: No ratings yet
+                    - generic [ref=e1156]: N2LD 7 2023
+                    - generic [ref=e1158]: 37 pages
+              - listitem [ref=e1159]:
+                - generic [ref=e1161]:
+                  - link "Đáp Án+script N1 12-2020" [ref=e1162] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/949466516/Đap-an-Script-N1-12-2020
+                  - img [ref=e1165]:
+                    - generic [ref=e1167]: PDF
+                  - generic [ref=e1170]:
+                    - generic [ref=e1171]: No ratings yet
+                    - generic [ref=e1173]: Đáp Án+script N1 12-2020
+                    - generic [ref=e1175]: 12 pages
+              - listitem [ref=e1176]:
+                - generic [ref=e1178]:
+                  - link "Full - 26 de - 日本語能力試験n3" [ref=e1179] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/794116343/Full-26-de-日本語能力試験n3-1
+                  - img [ref=e1182]:
+                    - generic [ref=e1184]: PDF
+                  - generic [ref=e1187]:
+                    - generic [ref=e1188]: No ratings yet
+                    - generic [ref=e1190]: Full - 26 de - 日本語能力試験n3
+                    - generic [ref=e1192]: 382 pages
+              - listitem [ref=e1193]:
+                - generic [ref=e1195]:
+                  - link "N2LD 7 2022" [ref=e1196] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/815347909/N2LD-7-2022
+                  - img [ref=e1199]:
+                    - generic [ref=e1201]: PDF
+                  - generic [ref=e1204]:
+                    - generic [ref=e1205]: No ratings yet
+                    - generic [ref=e1207]: N2LD 7 2022
+                    - generic [ref=e1209]: 35 pages
+              - listitem [ref=e1210]:
+                - generic [ref=e1212]:
+                  - link "JLPT n1 July 2023" [ref=e1213] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/997025124/Jlpt-n1-July-2023
+                  - img [ref=e1216]:
+                    - generic [ref=e1218]: PDF
+                  - generic [ref=e1221]:
+                    - generic [ref=e1222]: No ratings yet
+                    - generic [ref=e1224]: JLPT n1 July 2023
+                    - generic [ref=e1226]: 21 pages
+              - listitem [ref=e1227]:
+                - generic [ref=e1229]:
+                  - link "The Foodservice Industry Skills Proficiency Test" [ref=e1230] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/747523723/The-Foodservice-Industry-Skills-Proficiency-Test
+                  - img [ref=e1233]:
+                    - generic [ref=e1235]: PDF
+                  - generic [ref=e1238]:
+                    - generic [ref=e1239]: 100% (1)
+                    - generic [ref=e1246]: The Foodservice Industry Skills Proficiency Test
+                    - generic [ref=e1248]: 10 pages
+              - listitem [ref=e1249]:
+                - generic [ref=e1251]:
+                  - link "Barrons Japanese Idioms" [ref=e1252] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/810876690/Barrons-Japanese-Idioms-1
+                  - img [ref=e1255]:
+                    - generic [ref=e1257]: PDF
+                  - generic [ref=e1260]:
+                    - generic [ref=e1261]: No ratings yet
+                    - generic [ref=e1263]: Barrons Japanese Idioms
+                    - generic [ref=e1265]: 401 pages
+              - listitem [ref=e1266]:
+                - generic [ref=e1268]:
+                  - link "N2 7-2019" [ref=e1269] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/881310911/N2-7-2019
+                  - img [ref=e1272]:
+                    - generic [ref=e1274]: PDF
+                  - generic [ref=e1277]:
+                    - generic [ref=e1278]: No ratings yet
+                    - generic [ref=e1280]: N2 7-2019
+                    - generic [ref=e1282]: 28 pages
+              - listitem [ref=e1283]:
+                - generic [ref=e1285]:
+                  - link "夏目漱石 こころ" [ref=e1286] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/810517656/夏目漱石-こころ
+                  - img [ref=e1289]:
+                    - generic [ref=e1291]: PDF
+                  - generic [ref=e1294]:
+                    - generic [ref=e1295]: No ratings yet
+                    - generic [ref=e1297]: 夏目漱石 こころ
+                    - generic [ref=e1299]: 195 pages
+              - listitem [ref=e1300]:
+                - generic [ref=e1302]:
+                  - link "JLPT・N2・12/2018" [ref=e1303] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/947378973/9-N2-12-2018
+                  - img [ref=e1306]:
+                    - generic [ref=e1308]: PDF
+                  - generic [ref=e1311]:
+                    - generic [ref=e1312]: No ratings yet
+                    - generic [ref=e1314]: JLPT・N2・12/2018
+                    - generic [ref=e1316]: 21 pages
+              - listitem [ref=e1317]:
+                - generic [ref=e1319]:
+                  - link "Script Nghe Đề N1 T12-2024 Yuuki Bùi" [ref=e1320] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/1035615742/Script-Nghe-Đề-N1-T12-2024-Yuuki-Bui
+                  - img [ref=e1323]:
+                    - generic [ref=e1325]: PDF
+                  - generic [ref=e1328]:
+                    - generic [ref=e1329]: No ratings yet
+                    - generic [ref=e1331]: Script Nghe Đề N1 T12-2024 Yuuki Bùi
+                    - generic [ref=e1333]: 10 pages
+              - listitem [ref=e1334]:
+                - generic [ref=e1336]:
+                  - link "Script Nghe Đề N1 T12-2024 Yuuki Bùi" [ref=e1337] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/885618922/Script-Nghe-Đề-N1-T12-2024-Yuuki-Bui
+                  - img [ref=e1340]:
+                    - generic [ref=e1342]: PDF
+                  - generic [ref=e1345]:
+                    - generic [ref=e1346]: No ratings yet
+                    - generic [ref=e1348]: Script Nghe Đề N1 T12-2024 Yuuki Bùi
+                    - generic [ref=e1350]: 10 pages
+              - listitem [ref=e1351]:
+                - generic [ref=e1353]:
+                  - link "EJU 平成27年 (2015) 第1回 - 記述" [ref=e1354] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/584797403/EJU-平成27年-2015-第1回-記述
+                  - img [ref=e1357]:
+                    - generic [ref=e1359]: PDF
+                  - generic [ref=e1362]:
+                    - generic [ref=e1363]: No ratings yet
+                    - generic [ref=e1365]: EJU 平成27年 (2015) 第1回 - 記述
+                    - generic [ref=e1367]: 4 pages
+              - listitem [ref=e1368]:
+                - generic [ref=e1370]:
+                  - link "JLPT N1 2024 December - Script" [ref=e1371] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/1000635838/JLPT-N1-2024-December-Script
+                  - img [ref=e1374]:
+                    - generic [ref=e1376]: PDF
+                  - generic [ref=e1379]:
+                    - generic [ref=e1380]: No ratings yet
+                    - generic [ref=e1382]: JLPT N1 2024 December - Script
+                    - generic [ref=e1384]: 10 pages
+              - listitem [ref=e1385]:
+                - generic [ref=e1387]:
+                  - link "JP Kyozai2018 List A" [ref=e1388] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/412652487/JP-Kyozai2018-List-A
+                  - img [ref=e1391]:
+                    - generic [ref=e1393]: PDF
+                  - generic [ref=e1396]:
+                    - generic [ref=e1397]: No ratings yet
+                    - generic [ref=e1399]: JP Kyozai2018 List A
+                    - generic [ref=e1401]: 15 pages
+              - listitem [ref=e1402]:
+                - generic [ref=e1404]:
+                  - link "聴解練習1・2級（２）" [ref=e1405] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/6738922/聴解練習1-2級-２
+                  - img [ref=e1408]:
+                    - generic [ref=e1410]: PDF
+                  - generic [ref=e1413]:
+                    - generic [ref=e1414]: 100% (1)
+                    - generic [ref=e1421]: 聴解練習1・2級（２）
+                    - generic [ref=e1423]: 18 pages
+              - listitem [ref=e1424]:
+                - generic [ref=e1426]:
+                  - link "Powered by jlpt project 日本語能力試 日本語能力試 日本語能力試 日本語能力試験 験 験 験 authority reserved" [ref=e1427] [cursor=pointer]:
+                    - /url: https://www.scribd.com/doc/23637089/2003
+                  - img [ref=e1430]:
+                    - generic [ref=e1432]: PDF
+                  - generic [ref=e1435]:
+                    - generic [ref=e1436]: No ratings yet
+                    - generic [ref=e1438]: Powered by jlpt project 日本語能力試 日本語能力試 日本語能力試 日本語能力試験 験 験 験 authority reserved
+                    - generic [ref=e1440]: 34 pages
+              - listitem [ref=e1441]:
+                - generic [ref=e1443]:
+                  - link "2012年12月日本語能力試験N２試験問題" [ref=e1444] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/749713251/2012年12月日本語能力試験N２試験問題
+                  - img [ref=e1447]:
+                    - generic [ref=e1449]: PDF
+                  - generic [ref=e1452]:
+                    - generic [ref=e1453]: No ratings yet
+                    - generic [ref=e1455]: 2012年12月日本語能力試験N２試験問題
+                    - generic [ref=e1457]: 18 pages
+              - listitem [ref=e1458]:
+                - generic [ref=e1460]:
+                  - link "第9課 練習問題" [ref=e1461] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/880172753/第9課-練習問題
+                  - img [ref=e1464]:
+                    - generic [ref=e1466]: PDF
+                  - generic [ref=e1469]:
+                    - generic [ref=e1470]: No ratings yet
+                    - generic [ref=e1472]: 第9課 練習問題
+                    - generic [ref=e1474]: 2 pages
+              - listitem [ref=e1475]:
+                - generic [ref=e1477]:
+                  - link "Script Nghe N2 T7-2022 Yuuki Bui 220711" [ref=e1478] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/752619305/Script-Nghe-N2-T7-2022-Yuuki-Bui-220711
+                  - img [ref=e1481]:
+                    - generic [ref=e1483]: PDF
+                  - generic [ref=e1486]:
+                    - generic [ref=e1487]: No ratings yet
+                    - generic [ref=e1489]: Script Nghe N2 T7-2022 Yuuki Bui 220711
+                    - generic [ref=e1491]: 12 pages
+              - listitem [ref=e1492]:
+                - generic [ref=e1494]:
+                  - link "1998 1" [ref=e1495] [cursor=pointer]:
+                    - /url: https://www.scribd.com/doc/159765284/1998-1
+                  - img [ref=e1498]:
+                    - generic [ref=e1500]: PDF
+                  - generic [ref=e1503]:
+                    - generic [ref=e1504]: 100% (1)
+                    - generic [ref=e1511]: 1998 1
+                    - generic [ref=e1513]: 28 pages
+              - listitem [ref=e1514]:
+                - generic [ref=e1516]:
+                  - link "JCT2（準上級）（A）語彙・文法・読解" [ref=e1517] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/861178778/JCT2-準上級-A-語彙-文法-読解
+                  - img [ref=e1520]:
+                    - generic [ref=e1522]: PDF
+                  - generic [ref=e1525]:
+                    - generic [ref=e1526]: No ratings yet
+                    - generic [ref=e1528]: JCT2（準上級）（A）語彙・文法・読解
+                    - generic [ref=e1530]: 23 pages
+              - listitem [ref=e1531]:
+                - generic [ref=e1533]:
+                  - link "(2 Trang) ShinKanzen Master - N1 読解 1" [ref=e1534] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/885613874/2-Trang-ShinKanzen-Master-N1-読解-1
+                  - img [ref=e1537]:
+                    - generic [ref=e1539]: PDF
+                  - generic [ref=e1542]:
+                    - generic [ref=e1543]: No ratings yet
+                    - generic [ref=e1545]: (2 Trang) ShinKanzen Master - N1 読解 1
+                    - generic [ref=e1547]: 24 pages
+              - listitem [ref=e1548]:
+                - generic [ref=e1550]:
+                  - link "Bài Tập Đọc Hiểu JLPT N3" [ref=e1551] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/704674142/BA-I-TA-P-ĐO-C-HIE-U-JLPT-N3
+                  - img [ref=e1554]:
+                    - generic [ref=e1556]: PDF
+                  - generic [ref=e1559]:
+                    - generic [ref=e1560]: No ratings yet
+                    - generic [ref=e1562]: Bài Tập Đọc Hiểu JLPT N3
+                    - generic [ref=e1564]: 33 pages
+              - listitem [ref=e1565]:
+                - generic [ref=e1567]:
+                  - link "Powered by jlpt project 日本語能力試 日本語能力試 日本語能力試 日本語能力試験 験 験 験 authority reserved" [ref=e1568] [cursor=pointer]:
+                    - /url: https://www.scribd.com/doc/23637086/2002
+                  - img [ref=e1571]:
+                    - generic [ref=e1573]: PDF
+                  - generic [ref=e1576]:
+                    - generic [ref=e1577]: No ratings yet
+                    - generic [ref=e1579]: Powered by jlpt project 日本語能力試 日本語能力試 日本語能力試 日本語能力試験 験 験 験 authority reserved
+                    - generic [ref=e1581]: 34 pages
+              - listitem [ref=e1582]:
+                - generic [ref=e1584]:
+                  - link "課題―日本語クイズ Lvl.1" [ref=e1585] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/520138728/課題-日本語クイス-Lvl-1
+                  - img [ref=e1588]:
+                    - generic [ref=e1590]: PDF
+                  - generic [ref=e1593]:
+                    - generic [ref=e1594]: No ratings yet
+                    - generic [ref=e1596]: 課題―日本語クイズ Lvl.1
+                    - generic [ref=e1598]: 20 pages
+              - listitem [ref=e1599]:
+                - generic [ref=e1601]:
+                  - link "IT語彙（学習者へ配布用）" [ref=e1602] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/714999769/IT語彙-学習者へ配布用-1
+                  - img [ref=e1605]:
+                    - generic [ref=e1607]: PDF
+                  - generic [ref=e1610]:
+                    - generic [ref=e1611]: No ratings yet
+                    - generic [ref=e1613]: IT語彙（学習者へ配布用）
+                    - generic [ref=e1615]: 5 pages
+              - listitem [ref=e1616]:
+                - generic [ref=e1618]:
+                  - link "N2 - Bai Test Ngay 12" [ref=e1619] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/582894469/N2-Bai-test-ngay-12
+                  - img [ref=e1622]:
+                    - generic [ref=e1624]: PDF
+                  - generic [ref=e1627]:
+                    - generic [ref=e1628]: No ratings yet
+                    - generic [ref=e1630]: N2 - Bai Test Ngay 12
+                    - generic [ref=e1632]: 4 pages
+              - listitem [ref=e1633]:
+                - generic [ref=e1635]:
+                  - link "N1 Answer" [ref=e1636] [cursor=pointer]:
+                    - /url: https://www.scribd.com/doc/194349352/N1answer
+                  - img [ref=e1639]:
+                    - generic [ref=e1641]: PDF
+                  - generic [ref=e1644]:
+                    - generic [ref=e1645]: No ratings yet
+                    - generic [ref=e1647]: N1 Answer
+                    - generic [ref=e1649]: 2 pages
+              - listitem [ref=e1650]:
+                - generic [ref=e1652]:
+                  - link "2013年7月日语能力考试1级真题及答案" [ref=e1653] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/606569008/2013年7月日语能力考试1级真题及答案
+                  - img [ref=e1656]:
+                    - generic [ref=e1658]: PDF
+                  - generic [ref=e1661]:
+                    - generic [ref=e1662]: No ratings yet
+                    - generic [ref=e1664]: 2013年7月日语能力考试1级真题及答案
+                    - generic [ref=e1666]: 20 pages
+              - listitem [ref=e1667]:
+                - generic [ref=e1669]:
+                  - link "Powered by jlpt.info 日本語能力試 日本語能力試 日本語能力試 日本語能力試験 験 験 験 authority reserved" [ref=e1670] [cursor=pointer]:
+                    - /url: https://www.scribd.com/doc/23637094/2005
+                  - img [ref=e1673]:
+                    - generic [ref=e1675]: PDF
+                  - generic [ref=e1678]:
+                    - generic [ref=e1679]: No ratings yet
+                    - generic [ref=e1681]: Powered by jlpt.info 日本語能力試 日本語能力試 日本語能力試 日本語能力試験 験 験 験 authority reserved
+                    - generic [ref=e1683]: 32 pages
+              - listitem [ref=e1684]:
+                - generic [ref=e1686]:
+                  - link "Đọc Hiểu N3 Full" [ref=e1687] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/649318867/Đọc-Hiểu-N3-Full
+                  - img [ref=e1690]:
+                    - generic [ref=e1692]: PDF
+                  - generic [ref=e1695]:
+                    - generic [ref=e1696]: No ratings yet
+                    - generic [ref=e1698]: Đọc Hiểu N3 Full
+                    - generic [ref=e1700]: 27 pages
+              - listitem [ref=e1701]:
+                - generic [ref=e1703]:
+                  - link "JLPT n4 2023 July" [ref=e1704] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/803945498/Jlpt-n4-2023-July
+                  - img [ref=e1707]:
+                    - generic [ref=e1709]: PDF
+                  - generic [ref=e1712]:
+                    - generic [ref=e1713]: No ratings yet
+                    - generic [ref=e1715]: JLPT n4 2023 July
+                    - generic [ref=e1717]: 23 pages
+              - listitem [ref=e1718]:
+                - generic [ref=e1720]:
+                  - 'link "Đề Thi N5: Ngữ Pháp-Đọc Hiểu" [ref=e1721] [cursor=pointer]':
+                    - /url: https://www.scribd.com/document/638962963/Untitled
+                  - img [ref=e1724]:
+                    - generic [ref=e1726]: PDF
+                  - generic [ref=e1729]:
+                    - generic [ref=e1730]: No ratings yet
+                    - generic [ref=e1732]: "Đề Thi N5: Ngữ Pháp-Đọc Hiểu"
+                    - generic [ref=e1734]: 11 pages
+              - listitem [ref=e1735]:
+                - generic [ref=e1737]:
+                  - link "JLPT n4 4 PDF Free" [ref=e1738] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/736426987/pdfcoffee-com-jlpt-n4-4-pdf-free
+                  - img [ref=e1741]:
+                    - generic [ref=e1743]: PDF
+                  - generic [ref=e1746]:
+                    - generic [ref=e1747]: No ratings yet
+                    - generic [ref=e1749]: JLPT n4 4 PDF Free
+                    - generic [ref=e1751]: 10 pages
+              - listitem [ref=e1752]:
+                - generic [ref=e1754]:
+                  - link "Sach List" [ref=e1755] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/344015689/sach-list
+                  - img [ref=e1758]:
+                    - generic [ref=e1760]: PDF
+                  - generic [ref=e1763]:
+                    - generic [ref=e1764]: No ratings yet
+                    - generic [ref=e1766]: Sach List
+                    - generic [ref=e1768]: 2 pages
+              - listitem [ref=e1769]:
+                - generic [ref=e1771]:
+                  - link "N3させてもらう" [ref=e1772] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/802177739/N3させてもらう
+                  - img [ref=e1775]:
+                    - generic [ref=e1777]: PDF
+                  - generic [ref=e1780]:
+                    - generic [ref=e1781]: No ratings yet
+                    - generic [ref=e1783]: N3させてもらう
+                    - generic [ref=e1785]: 3 pages
+              - listitem [ref=e1786]:
+                - generic [ref=e1788]:
+                  - link "吾輩は猫である" [ref=e1789] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/684755533/吾輩は猫である
+                  - img [ref=e1792]:
+                    - generic [ref=e1794]: PDF
+                  - generic [ref=e1797]:
+                    - generic [ref=e1798]: No ratings yet
+                    - generic [ref=e1800]: 吾輩は猫である
+                    - generic [ref=e1802]: 365 pages
+              - listitem [ref=e1803]:
+                - generic [ref=e1805]:
+                  - link "【〜時】なければいけません｜" [ref=e1806] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/704453759/時-なければいけません
+                  - img [ref=e1809]:
+                    - generic [ref=e1811]: PDF
+                  - generic [ref=e1814]:
+                    - generic [ref=e1815]: No ratings yet
+                    - generic [ref=e1817]: 【〜時】なければいけません｜
+                    - generic [ref=e1819]: 14 pages
+              - listitem [ref=e1820]:
+                - generic [ref=e1822]:
+                  - link "第8課 練習問題" [ref=e1823] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/880172752/第8課-練習問題
+                  - img [ref=e1826]:
+                    - generic [ref=e1828]: PDF
+                  - generic [ref=e1831]:
+                    - generic [ref=e1832]: No ratings yet
+                    - generic [ref=e1834]: 第8課 練習問題
+                    - generic [ref=e1836]: 2 pages
+              - listitem [ref=e1837]:
+                - generic [ref=e1839]:
+                  - link "JFT Model Questions 8 With Answer" [ref=e1840] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/790266962/JFT-Model-Questions-8-With-answer
+                  - img [ref=e1843]:
+                    - generic [ref=e1845]: PDF
+                  - generic [ref=e1848]:
+                    - generic [ref=e1849]: No ratings yet
+                    - generic [ref=e1851]: JFT Model Questions 8 With Answer
+                    - generic [ref=e1853]: 4 pages
+              - listitem [ref=e1854]:
+                - generic [ref=e1856]:
+                  - link "資金形成過程説明書‐ミャンマー語版" [ref=e1857] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/683700004/資金形成過程説明書-ミャンマー語版
+                  - img [ref=e1860]:
+                    - generic [ref=e1862]: PDF
+                  - generic [ref=e1865]:
+                    - generic [ref=e1866]: No ratings yet
+                    - generic [ref=e1868]: 資金形成過程説明書‐ミャンマー語版
+                    - generic [ref=e1870]: 2 pages
+              - listitem [ref=e1871]:
+                - generic [ref=e1873]:
+                  - link "JLPT N5 Grammar Chatgpt" [ref=e1874] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/859062719/JLPT-N5-Grammar-Chatgpt
+                  - img [ref=e1877]:
+                    - generic [ref=e1879]: PDF
+                  - generic [ref=e1882]:
+                    - generic [ref=e1883]: No ratings yet
+                    - generic [ref=e1885]: JLPT N5 Grammar Chatgpt
+                    - generic [ref=e1887]: 16 pages
+              - listitem [ref=e1888]:
+                - generic [ref=e1890]:
+                  - link "JLPT N5 N4 Vocabulary 500-2" [ref=e1891] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/1016586185/JLPT-N5-N4-Vocabulary-500-2
+                  - img [ref=e1894]:
+                    - generic [ref=e1896]: PDF
+                  - generic [ref=e1899]:
+                    - generic [ref=e1900]: No ratings yet
+                    - generic [ref=e1902]: JLPT N5 N4 Vocabulary 500-2
+                    - generic [ref=e1904]: 38 pages
+              - listitem [ref=e1905]:
+                - generic [ref=e1907]:
+                  - link "Soal Rikai Tesuto 11 18)" [ref=e1908] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/850814064/Soal-Rikai-Tesuto-11-18
+                  - img [ref=e1911]:
+                    - generic [ref=e1913]: PDF
+                  - generic [ref=e1916]:
+                    - generic [ref=e1917]: No ratings yet
+                    - generic [ref=e1919]: Soal Rikai Tesuto 11 18)
+                    - generic [ref=e1921]: 5 pages
+              - listitem [ref=e1922]:
+                - generic [ref=e1924]:
+                  - link "南里征典－鎌倉誘惑夫人" [ref=e1925] [cursor=pointer]:
+                    - /url: https://www.scribd.com/document/827136490/南里征典-鎌倉誘惑夫人
+                  - img [ref=e1928]:
+                    - generic [ref=e1930]: PDF
+                  - generic [ref=e1933]:
+                    - generic [ref=e1934]: No ratings yet
+                    - generic [ref=e1936]: 南里征典－鎌倉誘惑夫人
+                    - generic [ref=e1938]: 60 pages
+          - generic [ref=e1939]:
+            - generic [ref=e1943]:
+              - button "ad" [ref=e1944] [cursor=pointer]
+              - link "Download to read ad-free" [ref=e1947] [cursor=pointer]:
+                - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=725742518
+            - generic [ref=e1953]:
+              - button "ad" [ref=e1954] [cursor=pointer]
+              - link "Download to read ad-free" [ref=e1957] [cursor=pointer]:
+                - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=725742518
+            - generic [ref=e1963]:
+              - button "ad" [ref=e1964] [cursor=pointer]
+              - link "Download to read ad-free" [ref=e1967] [cursor=pointer]:
+                - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=725742518
+            - generic [ref=e1973]:
+              - button "ad" [ref=e1974] [cursor=pointer]
+              - link "Download to read ad-free" [ref=e1977] [cursor=pointer]:
+                - /url: https://www.scribd.com/oauth/signup?behavior_tag=download&doc_id=725742518
+      - contentinfo [ref=e1980]:
+        - heading "Footer menu" [level=2] [ref=e1981]
+        - generic [ref=e1982]:
+          - link "Back to top" [ref=e1984] [cursor=pointer]:
+            - /url: "#global_header"
+          - generic [ref=e1985]:
+            - generic [ref=e1987]:
+              - heading "About" [level=2] [ref=e1988]
+              - list [ref=e1989]:
+                - listitem [ref=e1990]:
+                  - link "About Scribd, Inc." [ref=e1991] [cursor=pointer]:
+                    - /url: https://www.scribdinc.com/about
+                - listitem [ref=e1994]:
+                  - link "Slideshare" [ref=e1995] [cursor=pointer]:
+                    - /url: https://www.slideshare.net/
+                - listitem [ref=e1998]:
+                  - link "Join our team!" [ref=e1999] [cursor=pointer]:
+                    - /url: https://www.scribdinc.com/careers
+                - listitem [ref=e2002]:
+                  - link "Contact us" [ref=e2003] [cursor=pointer]:
+                    - /url: https://www.scribdinc.com/contact
+            - generic [ref=e2006]:
+              - heading "Support" [level=2] [ref=e2007]
+              - list [ref=e2008]:
+                - listitem [ref=e2009]:
+                  - link "Help / FAQ" [ref=e2010] [cursor=pointer]:
+                    - /url: http://support.scribd.com/hc/en-us
+                - listitem [ref=e2013]:
+                  - link "Accessibility" [ref=e2014] [cursor=pointer]:
+                    - /url: https://support.scribd.com/hc/en-us/articles/210129586-Accessibility-Notice
+                - listitem [ref=e2017]:
+                  - link "Purchase help" [ref=e2018] [cursor=pointer]:
+                    - /url: https://support.scribd.com/hc/en-us/sections/202246306
+                - listitem [ref=e2021]:
+                  - link "AdChoices" [ref=e2022] [cursor=pointer]:
+                    - /url: https://support.scribd.com/hc/en-us/articles/210129366
+            - generic [ref=e2025]:
+              - heading "Legal" [level=2] [ref=e2026]
+              - list [ref=e2027]:
+                - listitem [ref=e2028]:
+                  - link "Terms" [ref=e2029] [cursor=pointer]:
+                    - /url: https://support.scribd.com/hc/en-us/articles/210129326-General-Terms-of-Use
+                - listitem [ref=e2032]:
+                  - link "Privacy" [ref=e2033] [cursor=pointer]:
+                    - /url: https://www.scribd.com/privacy
+                - listitem [ref=e2036]:
+                  - link "Copyright" [ref=e2037] [cursor=pointer]:
+                    - /url: https://support.scribd.com/hc/en-us/sections/202246086
+                - listitem [ref=e2040]:
+                  - button "Your Privacy Choices" [ref=e2041] [cursor=pointer]
+            - generic [ref=e2048]:
+              - heading "Social" [level=2] [ref=e2049]
+              - list [ref=e2050]:
+                - listitem [ref=e2051]:
+                  - link "Scribd on Instagram" [ref=e2052] [cursor=pointer]:
+                    - /url: https://www.instagram.com/scribd/
+                    - generic [ref=e2054]:
+                      - generic [ref=e2055]: Instagram
+                      - text: Instagram
+                - listitem [ref=e2059]:
+                  - link "Scribd on Facebook" [ref=e2060] [cursor=pointer]:
+                    - /url: https://www.facebook.com/Scribd/
+                    - generic [ref=e2062]:
+                      - generic [ref=e2063]: Facebook
+                      - text: Facebook
+                - listitem [ref=e2067]:
+                  - link "Scribd on Pinterest" [ref=e2068] [cursor=pointer]:
+                    - /url: https://www.pinterest.com/scribd/
+                    - generic [ref=e2070]:
+                      - generic [ref=e2071]: Pinterest
+                      - text: Pinterest
+            - generic [ref=e2076]:
+              - heading "Get our free apps" [level=2] [ref=e2077]
+              - list [ref=e2078]:
+                - listitem [ref=e2079]:
+                  - link "Scribd - Download on the App Store" [ref=e2080] [cursor=pointer]:
+                    - /url: https://apps.apple.com/us/app/6448807714?mt=8&pt=298534
+                - listitem [ref=e2082]:
+                  - link "Scribd - Get it on Google Play" [ref=e2083] [cursor=pointer]:
+                    - /url: https://play.google.com/store/apps/details?id=com.scribd.app.reader0.docs
+          - generic [ref=e2088]:
+            - list [ref=e2090]:
+              - listitem [ref=e2091]:
+                - link "Documents" [ref=e2092] [cursor=pointer]:
+                  - /url: /docs
+            - generic [ref=e2096]:
+              - generic [ref=e2097]:
+                - generic [ref=e2098]: "Language:"
+                - button [ref=e2100] [cursor=pointer]
+              - generic [ref=e2106]: Copyright © 2026 Scribd Inc.
+          - generic [ref=e2109]:
+            - text: We take content rights seriously.
+            - link "Learn more" [ref=e2110] [cursor=pointer]:
+              - /url: https://support.scribd.com/hc/en-us/articles/210129026-Frequently-Asked-Questions-about-Copyrights-and-the-DMCA
+            - text: in our FAQs or
+            - link "report infringement here" [ref=e2111] [cursor=pointer]:
+              - /url: https://support.scribd.com/hc/en-us/articles/210129146-REPORT-COPYRIGHT-INFRINGEMENTS-AND-ABUSE-HERE
+            - text: .
+  - iframe [ref=e2114]:
+    

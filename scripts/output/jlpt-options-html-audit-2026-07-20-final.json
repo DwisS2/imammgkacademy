@@ -1,0 +1,1865 @@
+{
+  "generated_at": "2026-07-20T16:48:17.958Z",
+  "scope": "All source questions where section_name is Listening, using runtime-effective overrides",
+  "read_only": true,
+  "contract": {
+    "labels": "Array indexes map to A, B, C, ...; options and options_html must have equal normalized text at each index.",
+    "normalization": "htmlparser2 entity decoding, DOM text extraction, whitespace collapse, trim",
+    "source_of_truth": "Runtime-effective options/options_html/correct_answer after question overrides",
+    "classification_priority": [
+      "CORRECT_ANSWER_MISSING",
+      "MISSING_OPTIONS_HTML",
+      "INVALID_HTML",
+      "UNPARSABLE",
+      "ORDER_MISMATCH",
+      "TEXT_MISMATCH",
+      "MATCH"
+    ]
+  },
+  "total": 1247,
+  "counts": {
+    "MATCH": 1219,
+    "ORDER_MISMATCH": 0,
+    "TEXT_MISMATCH": 0,
+    "MISSING_OPTIONS_HTML": 28,
+    "INVALID_HTML": 0,
+    "UNPARSABLE": 0,
+    "CORRECT_ANSWER_MISSING": 0
+  },
+  "levels": [
+    {
+      "level": "N1",
+      "total": 186,
+      "counts": {
+        "MATCH": 186,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "level": "N2",
+      "total": 348,
+      "counts": {
+        "MATCH": 348,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "level": "N3",
+      "total": 272,
+      "counts": {
+        "MATCH": 272,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "level": "N4",
+      "total": 284,
+      "counts": {
+        "MATCH": 256,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 28,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "level": "N5",
+      "total": 157,
+      "counts": {
+        "MATCH": 157,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    }
+  ],
+  "packages": [
+    {
+      "test_name": "JLPT N1 Mock Test - December 2024 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n1-mock-test-december-2024/",
+      "level": "N1",
+      "total": 14,
+      "counts": {
+        "MATCH": 14,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N1 Mock Test – December 2019 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n1-mock-test-december-2019/",
+      "level": "N1",
+      "total": 4,
+      "counts": {
+        "MATCH": 4,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N1 Mock Test – December 2020 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n1-mock-test-december-2020/",
+      "level": "N1",
+      "total": 16,
+      "counts": {
+        "MATCH": 16,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N1 Mock Test – December 2021 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n1-mock-test-december-2021/",
+      "level": "N1",
+      "total": 16,
+      "counts": {
+        "MATCH": 16,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N1 Mock Test – December 2022 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n1-mock-test-december-2022/",
+      "level": "N1",
+      "total": 14,
+      "counts": {
+        "MATCH": 14,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N1 Mock Test – December 2023 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n1-mock-test-december-2023/",
+      "level": "N1",
+      "total": 14,
+      "counts": {
+        "MATCH": 14,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N1 Mock Test – December 2025 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n1-mock-test-december-2025-real-exam/",
+      "level": "N1",
+      "total": 30,
+      "counts": {
+        "MATCH": 30,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N1 Mock Test – July 2021 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n1-mock-test-july-2021/",
+      "level": "N1",
+      "total": 16,
+      "counts": {
+        "MATCH": 16,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N1 Mock Test – July 2022 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n1-mock-test-july-2022/",
+      "level": "N1",
+      "total": 16,
+      "counts": {
+        "MATCH": 16,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N1 Mock Test – July 2023 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n1-mock-test-july-2023/",
+      "level": "N1",
+      "total": 14,
+      "counts": {
+        "MATCH": 14,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N1 Mock Test – July 2024 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n1-mock-test-july-2024/",
+      "level": "N1",
+      "total": 13,
+      "counts": {
+        "MATCH": 13,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N1 Mock Test – July 2025 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n1-mock-test-july-2025/",
+      "level": "N1",
+      "total": 2,
+      "counts": {
+        "MATCH": 2,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT Practice Workbook Vol. 2 (2018) – N1 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-practice-workbook-vol-2-published-2018-n1/",
+      "level": "N1",
+      "total": 17,
+      "counts": {
+        "MATCH": 17,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N2 Mock Test – December 2016 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n2-mock-test-december-2016/",
+      "level": "N2",
+      "total": 32,
+      "counts": {
+        "MATCH": 32,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N2 Mock Test – December 2017 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n2-mock-test-december-2017/",
+      "level": "N2",
+      "total": 4,
+      "counts": {
+        "MATCH": 4,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N2 Mock Test – December 2018 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n2-mock-test-december-2018/",
+      "level": "N2",
+      "total": 12,
+      "counts": {
+        "MATCH": 12,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N2 Mock Test – December 2019 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n2-mock-test-december-2019/",
+      "level": "N2",
+      "total": 14,
+      "counts": {
+        "MATCH": 14,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N2 Mock Test – December 2020 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n2-mock-test-december-2020/",
+      "level": "N2",
+      "total": 30,
+      "counts": {
+        "MATCH": 30,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N2 Mock Test – December 2021 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n2-mock-test-december-2021/",
+      "level": "N2",
+      "total": 8,
+      "counts": {
+        "MATCH": 8,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N2 Mock Test – December 2022 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n2-mock-test-december-2022/",
+      "level": "N2",
+      "total": 14,
+      "counts": {
+        "MATCH": 14,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N2 Mock Test – December 2023 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n2-mock-test-december-2023/",
+      "level": "N2",
+      "total": 14,
+      "counts": {
+        "MATCH": 14,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N2 Mock Test – December 2024 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n2-mock-test-december-2024/",
+      "level": "N2",
+      "total": 14,
+      "counts": {
+        "MATCH": 14,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N2 Mock Test – December 2025 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n2-mock-test-december-2025/",
+      "level": "N2",
+      "total": 30,
+      "counts": {
+        "MATCH": 30,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N2 Mock Test – July 2016 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n2-mock-test-july-2016/",
+      "level": "N2",
+      "total": 32,
+      "counts": {
+        "MATCH": 32,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N2 Mock Test – July 2017 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n2-mock-test-july-2017/",
+      "level": "N2",
+      "total": 15,
+      "counts": {
+        "MATCH": 15,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N2 Mock Test – July 2018 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n2-mock-test-july-2018/",
+      "level": "N2",
+      "total": 14,
+      "counts": {
+        "MATCH": 14,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N2 Mock Test – July 2019 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n2-mock-test-july-2019/",
+      "level": "N2",
+      "total": 14,
+      "counts": {
+        "MATCH": 14,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N2 Mock Test – July 2021 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n2-mock-test-july-2021/",
+      "level": "N2",
+      "total": 14,
+      "counts": {
+        "MATCH": 14,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N2 Mock Test – July 2022 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n2-mock-test-july-2022/",
+      "level": "N2",
+      "total": 14,
+      "counts": {
+        "MATCH": 14,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N2 Mock Test – July 2023 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n2-mock-test-july-2023/",
+      "level": "N2",
+      "total": 14,
+      "counts": {
+        "MATCH": 14,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N2 Mock Test – July 2024 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n2-mock-test-july-2024/",
+      "level": "N2",
+      "total": 14,
+      "counts": {
+        "MATCH": 14,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N2 Mock Test – July 2025 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n2-mock-test-july-2025/",
+      "level": "N2",
+      "total": 30,
+      "counts": {
+        "MATCH": 30,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT Practice Workbook Vol. 2 (2018) – N2 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-practice-workbook-vol-2-published-2018-n2/",
+      "level": "N2",
+      "total": 15,
+      "counts": {
+        "MATCH": 15,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N3 Mock Test – December 2017 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n3-mock-test-december-2017/",
+      "level": "N3",
+      "total": 28,
+      "counts": {
+        "MATCH": 28,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N3 Mock Test – December 2019 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n3-mock-test-december-2019/",
+      "level": "N3",
+      "total": 16,
+      "counts": {
+        "MATCH": 16,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N3 Mock Test – December 2020 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n3-mock-test-december-2020/",
+      "level": "N3",
+      "total": 16,
+      "counts": {
+        "MATCH": 16,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N3 Mock Test – December 2021 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n3-mock-test-december-2021/",
+      "level": "N3",
+      "total": 14,
+      "counts": {
+        "MATCH": 14,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N3 Mock Test – December 2022 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n3-mock-test-december-2022/",
+      "level": "N3",
+      "total": 16,
+      "counts": {
+        "MATCH": 16,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N3 Mock Test – December 2023 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n3-mock-test-december-2023/",
+      "level": "N3",
+      "total": 16,
+      "counts": {
+        "MATCH": 16,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N3 Mock Test – December 2024 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n3-mock-test-december-2024/",
+      "level": "N3",
+      "total": 16,
+      "counts": {
+        "MATCH": 16,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N3 Mock Test – December 2025 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n3-mock-test-december-2025/",
+      "level": "N3",
+      "total": 28,
+      "counts": {
+        "MATCH": 28,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N3 Mock Test – July 2019 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n3-mock-test-july-2019/",
+      "level": "N3",
+      "total": 16,
+      "counts": {
+        "MATCH": 16,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N3 Mock Test – July 2021 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n3-mock-test-july-2021/",
+      "level": "N3",
+      "total": 12,
+      "counts": {
+        "MATCH": 12,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N3 Mock Test – July 2022 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n3-mock-test-july-2022/",
+      "level": "N3",
+      "total": 16,
+      "counts": {
+        "MATCH": 16,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N3 Mock Test – July 2023 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n3-mock-test-july-2023/",
+      "level": "N3",
+      "total": 16,
+      "counts": {
+        "MATCH": 16,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N3 Mock Test – July 2024 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n3-mock-test-july-2024/",
+      "level": "N3",
+      "total": 19,
+      "counts": {
+        "MATCH": 19,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N3 Mock Test – July 2025 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n3-mock-test-july-2025/",
+      "level": "N3",
+      "total": 27,
+      "counts": {
+        "MATCH": 27,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT Practice Workbook Vol. 2 (2018) – N3 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-practice-workbook-vol-2-published-2018-n3/",
+      "level": "N3",
+      "total": 16,
+      "counts": {
+        "MATCH": 16,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N4 Mock Test – 2010-2011 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n4-mock-test-2010-2011/",
+      "level": "N4",
+      "total": 15,
+      "counts": {
+        "MATCH": 15,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N4 Mock Test – December 2013 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n4-mock-test-december-2013/",
+      "level": "N4",
+      "total": 28,
+      "counts": {
+        "MATCH": 0,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 28,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N4 Mock Test – December 2021 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n4-mock-test-december-2021/",
+      "level": "N4",
+      "total": 15,
+      "counts": {
+        "MATCH": 15,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N4 Mock Test – December 2024 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n4-mock-test-december-2024/",
+      "level": "N4",
+      "total": 28,
+      "counts": {
+        "MATCH": 28,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N4 Mock Test – December 2025 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n4-mock-test-december-2025/",
+      "level": "N4",
+      "total": 28,
+      "counts": {
+        "MATCH": 28,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N4 Mock Test – July 2013 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n4-mock-test-july-2013/",
+      "level": "N4",
+      "total": 15,
+      "counts": {
+        "MATCH": 15,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N4 Mock Test – July 2014 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n4-mock-test-july-2014/",
+      "level": "N4",
+      "total": 20,
+      "counts": {
+        "MATCH": 20,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N4 Mock Test – July 2017 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n4-mock-test-july-2017/",
+      "level": "N4",
+      "total": 20,
+      "counts": {
+        "MATCH": 20,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N4 Mock Test – July 2021 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n4-mock-test-july-2021/",
+      "level": "N4",
+      "total": 20,
+      "counts": {
+        "MATCH": 20,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N4 Mock Test – July 2024 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n4-mock-test-july-2024/",
+      "level": "N4",
+      "total": 20,
+      "counts": {
+        "MATCH": 20,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N4 Mock Test – July 2025 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n4-mock-test-july-2025/",
+      "level": "N4",
+      "total": 28,
+      "counts": {
+        "MATCH": 28,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT Practice Workbook (published 2012) – N4 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-official-practice-workbook-published-2012-n4/",
+      "level": "N4",
+      "total": 28,
+      "counts": {
+        "MATCH": 28,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT Practice Workbook Vol. 2 (2018) – N4 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-practice-workbook-vol-2-published-2018-n4/",
+      "level": "N4",
+      "total": 19,
+      "counts": {
+        "MATCH": 19,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N5 Mock Test – 2010-2011 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n5-mock-test-2010-2011/",
+      "level": "N5",
+      "total": 24,
+      "counts": {
+        "MATCH": 24,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N5 Mock Test – December 2012 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n5-mock-test-december-2012/",
+      "level": "N5",
+      "total": 18,
+      "counts": {
+        "MATCH": 18,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N5 Mock Test – December 2021 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n5-mock-test-december-2021/",
+      "level": "N5",
+      "total": 18,
+      "counts": {
+        "MATCH": 18,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N5 Mock Test – December 2025 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n5-mock-test-december-2025/",
+      "level": "N5",
+      "total": 24,
+      "counts": {
+        "MATCH": 24,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N5 Mock Test – July 2013 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n5-mock-test-july-2013/",
+      "level": "N5",
+      "total": 18,
+      "counts": {
+        "MATCH": 18,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N5 Mock Test – July 2017 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n5-mock-test-july-2017/",
+      "level": "N5",
+      "total": 18,
+      "counts": {
+        "MATCH": 18,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N5 Mock Test – July 2024 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n5-mock-test-july-2024/",
+      "level": "N5",
+      "total": 13,
+      "counts": {
+        "MATCH": 13,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    },
+    {
+      "test_name": "JLPT N5 Mock Test – July 2025 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n5-mock-test-july-2025/",
+      "level": "N5",
+      "total": 24,
+      "counts": {
+        "MATCH": 24,
+        "ORDER_MISMATCH": 0,
+        "TEXT_MISMATCH": 0,
+        "MISSING_OPTIONS_HTML": 0,
+        "INVALID_HTML": 0,
+        "UNPARSABLE": 0,
+        "CORRECT_ANSWER_MISSING": 0
+      }
+    }
+  ],
+  "anomalies": [
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9734",
+      "test_name": "JLPT N4 Mock Test – December 2013 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n4-mock-test-december-2013/",
+      "level": "N4",
+      "subsection_order": null,
+      "question_number": 1,
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "options_html": null,
+      "correct_answer": "C",
+      "status": "MISSING_OPTIONS_HTML",
+      "normalizedOptions": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "normalizedOptionsHtml": [],
+      "reasons": [
+        "options_html is absent or empty"
+      ]
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9735",
+      "test_name": "JLPT N4 Mock Test – December 2013 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n4-mock-test-december-2013/",
+      "level": "N4",
+      "subsection_order": null,
+      "question_number": 2,
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "options_html": null,
+      "correct_answer": "B",
+      "status": "MISSING_OPTIONS_HTML",
+      "normalizedOptions": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "normalizedOptionsHtml": [],
+      "reasons": [
+        "options_html is absent or empty"
+      ]
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9736",
+      "test_name": "JLPT N4 Mock Test – December 2013 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n4-mock-test-december-2013/",
+      "level": "N4",
+      "subsection_order": null,
+      "question_number": 3,
+      "options": [
+        "4こ",
+        "5こ",
+        "9こ",
+        "10こ"
+      ],
+      "options_html": null,
+      "correct_answer": "D",
+      "status": "MISSING_OPTIONS_HTML",
+      "normalizedOptions": [
+        "4こ",
+        "5こ",
+        "9こ",
+        "10こ"
+      ],
+      "normalizedOptionsHtml": [],
+      "reasons": [
+        "options_html is absent or empty"
+      ]
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9737",
+      "test_name": "JLPT N4 Mock Test – December 2013 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n4-mock-test-december-2013/",
+      "level": "N4",
+      "subsection_order": null,
+      "question_number": 4,
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "options_html": null,
+      "correct_answer": "B",
+      "status": "MISSING_OPTIONS_HTML",
+      "normalizedOptions": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "normalizedOptionsHtml": [],
+      "reasons": [
+        "options_html is absent or empty"
+      ]
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9738",
+      "test_name": "JLPT N4 Mock Test – December 2013 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n4-mock-test-december-2013/",
+      "level": "N4",
+      "subsection_order": null,
+      "question_number": 5,
+      "options": [
+        "おかしと にんぎょう",
+        "おかしと はし",
+        "おちゃと にんぎょう",
+        "おちゃと はし"
+      ],
+      "options_html": null,
+      "correct_answer": "D",
+      "status": "MISSING_OPTIONS_HTML",
+      "normalizedOptions": [
+        "おかしと にんぎょう",
+        "おかしと はし",
+        "おちゃと にんぎょう",
+        "おちゃと はし"
+      ],
+      "normalizedOptionsHtml": [],
+      "reasons": [
+        "options_html is absent or empty"
+      ]
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9739",
+      "test_name": "JLPT N4 Mock Test – December 2013 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n4-mock-test-december-2013/",
+      "level": "N4",
+      "subsection_order": null,
+      "question_number": 6,
+      "options": [
+        "ちず",
+        "しゃしん",
+        "「まつり」の さくぶん",
+        "「食べもの」の さくぶん"
+      ],
+      "options_html": null,
+      "correct_answer": "C",
+      "status": "MISSING_OPTIONS_HTML",
+      "normalizedOptions": [
+        "ちず",
+        "しゃしん",
+        "「まつり」の さくぶん",
+        "「食べもの」の さくぶん"
+      ],
+      "normalizedOptionsHtml": [],
+      "reasons": [
+        "options_html is absent or empty"
+      ]
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9740",
+      "test_name": "JLPT N4 Mock Test – December 2013 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n4-mock-test-december-2013/",
+      "level": "N4",
+      "subsection_order": null,
+      "question_number": 7,
+      "options": [
+        "とりにくと なす",
+        "とりにくと りんご",
+        "トマトと なす",
+        "トマトと りんご"
+      ],
+      "options_html": null,
+      "correct_answer": "D",
+      "status": "MISSING_OPTIONS_HTML",
+      "normalizedOptions": [
+        "とりにくと なす",
+        "とりにくと りんご",
+        "トマトと なす",
+        "トマトと りんご"
+      ],
+      "normalizedOptionsHtml": [],
+      "reasons": [
+        "options_html is absent or empty"
+      ]
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9741",
+      "test_name": "JLPT N4 Mock Test – December 2013 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n4-mock-test-december-2013/",
+      "level": "N4",
+      "subsection_order": null,
+      "question_number": 8,
+      "options": [
+        "アイ",
+        "イエ",
+        "アウエ",
+        "イウエ"
+      ],
+      "options_html": null,
+      "correct_answer": "C",
+      "status": "MISSING_OPTIONS_HTML",
+      "normalizedOptions": [
+        "アイ",
+        "イエ",
+        "アウエ",
+        "イウエ"
+      ],
+      "normalizedOptionsHtml": [],
+      "reasons": [
+        "options_html is absent or empty"
+      ]
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9747",
+      "test_name": "JLPT N4 Mock Test – December 2013 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n4-mock-test-december-2013/",
+      "level": "N4",
+      "subsection_order": null,
+      "question_number": 1,
+      "options": [
+        "今週の 木ようび",
+        "今週の 金ようび",
+        "来週の 木ようび",
+        "来週の 金ようび"
+      ],
+      "options_html": null,
+      "correct_answer": "C",
+      "status": "MISSING_OPTIONS_HTML",
+      "normalizedOptions": [
+        "今週の 木ようび",
+        "今週の 金ようび",
+        "来週の 木ようび",
+        "来週の 金ようび"
+      ],
+      "normalizedOptionsHtml": [],
+      "reasons": [
+        "options_html is absent or empty"
+      ]
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9748",
+      "test_name": "JLPT N4 Mock Test – December 2013 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n4-mock-test-december-2013/",
+      "level": "N4",
+      "subsection_order": null,
+      "question_number": 2,
+      "options": [
+        "びょういんに つれて いくこと",
+        "としょかんに 本を かえすこと",
+        "買いものを すること",
+        "ごはんを つくること"
+      ],
+      "options_html": null,
+      "correct_answer": "B",
+      "status": "MISSING_OPTIONS_HTML",
+      "normalizedOptions": [
+        "びょういんに つれて いくこと",
+        "としょかんに 本を かえすこと",
+        "買いものを すること",
+        "ごはんを つくること"
+      ],
+      "normalizedOptionsHtml": [],
+      "reasons": [
+        "options_html is absent or empty"
+      ]
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9749",
+      "test_name": "JLPT N4 Mock Test – December 2013 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n4-mock-test-december-2013/",
+      "level": "N4",
+      "subsection_order": null,
+      "question_number": 3,
+      "options": [
+        "毎日",
+        "1週間に 2かい",
+        "1週間に 1かい",
+        "1か月に 1かい"
+      ],
+      "options_html": null,
+      "correct_answer": "D",
+      "status": "MISSING_OPTIONS_HTML",
+      "normalizedOptions": [
+        "毎日",
+        "1週間に 2かい",
+        "1週間に 1かい",
+        "1か月に 1かい"
+      ],
+      "normalizedOptionsHtml": [],
+      "reasons": [
+        "options_html is absent or empty"
+      ]
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9750",
+      "test_name": "JLPT N4 Mock Test – December 2013 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n4-mock-test-december-2013/",
+      "level": "N4",
+      "subsection_order": null,
+      "question_number": 4,
+      "options": [
+        "しりょうの コピーを するから",
+        "先生の しごとを てつだうから",
+        "レポートを 出しに 行くから",
+        "じむしょに 行くから"
+      ],
+      "options_html": null,
+      "correct_answer": "C",
+      "status": "MISSING_OPTIONS_HTML",
+      "normalizedOptions": [
+        "しりょうの コピーを するから",
+        "先生の しごとを てつだうから",
+        "レポートを 出しに 行くから",
+        "じむしょに 行くから"
+      ],
+      "normalizedOptionsHtml": [],
+      "reasons": [
+        "options_html is absent or empty"
+      ]
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9751",
+      "test_name": "JLPT N4 Mock Test – December 2013 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n4-mock-test-december-2013/",
+      "level": "N4",
+      "subsection_order": null,
+      "question_number": 5,
+      "options": [
+        "れいぞうこと 電子レンジ",
+        "れいぞうこだけ",
+        "電子レンジと テーブル",
+        "テーブルだけ"
+      ],
+      "options_html": null,
+      "correct_answer": "B",
+      "status": "MISSING_OPTIONS_HTML",
+      "normalizedOptions": [
+        "れいぞうこと 電子レンジ",
+        "れいぞうこだけ",
+        "電子レンジと テーブル",
+        "テーブルだけ"
+      ],
+      "normalizedOptionsHtml": [],
+      "reasons": [
+        "options_html is absent or empty"
+      ]
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9752",
+      "test_name": "JLPT N4 Mock Test – December 2013 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n4-mock-test-december-2013/",
+      "level": "N4",
+      "subsection_order": null,
+      "question_number": 6,
+      "options": [
+        "ぎんこうの たてもの",
+        "えいがかんの たてもの",
+        "ちゅうしゃじょう",
+        "こうえん"
+      ],
+      "options_html": null,
+      "correct_answer": "A",
+      "status": "MISSING_OPTIONS_HTML",
+      "normalizedOptions": [
+        "ぎんこうの たてもの",
+        "えいがかんの たてもの",
+        "ちゅうしゃじょう",
+        "こうえん"
+      ],
+      "normalizedOptionsHtml": [],
+      "reasons": [
+        "options_html is absent or empty"
+      ]
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9753",
+      "test_name": "JLPT N4 Mock Test – December 2013 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n4-mock-test-december-2013/",
+      "level": "N4",
+      "subsection_order": null,
+      "question_number": 7,
+      "options": [
+        "べんきょう",
+        "ギター",
+        "うた",
+        "りょうり"
+      ],
+      "options_html": null,
+      "correct_answer": "A",
+      "status": "MISSING_OPTIONS_HTML",
+      "normalizedOptions": [
+        "べんきょう",
+        "ギター",
+        "うた",
+        "りょうり"
+      ],
+      "normalizedOptionsHtml": [],
+      "reasons": [
+        "options_html is absent or empty"
+      ]
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9754",
+      "test_name": "JLPT N4 Mock Test – December 2013 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n4-mock-test-december-2013/",
+      "level": "N4",
+      "subsection_order": null,
+      "question_number": 1,
+      "options": [
+        "1",
+        "2",
+        "3"
+      ],
+      "options_html": null,
+      "correct_answer": "B",
+      "status": "MISSING_OPTIONS_HTML",
+      "normalizedOptions": [
+        "1",
+        "2",
+        "3"
+      ],
+      "normalizedOptionsHtml": [],
+      "reasons": [
+        "options_html is absent or empty"
+      ]
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9755",
+      "test_name": "JLPT N4 Mock Test – December 2013 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n4-mock-test-december-2013/",
+      "level": "N4",
+      "subsection_order": null,
+      "question_number": 2,
+      "options": [
+        "1",
+        "2",
+        "3"
+      ],
+      "options_html": null,
+      "correct_answer": "B",
+      "status": "MISSING_OPTIONS_HTML",
+      "normalizedOptions": [
+        "1",
+        "2",
+        "3"
+      ],
+      "normalizedOptionsHtml": [],
+      "reasons": [
+        "options_html is absent or empty"
+      ]
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9756",
+      "test_name": "JLPT N4 Mock Test – December 2013 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n4-mock-test-december-2013/",
+      "level": "N4",
+      "subsection_order": null,
+      "question_number": 3,
+      "options": [
+        "1",
+        "2",
+        "3"
+      ],
+      "options_html": null,
+      "correct_answer": "C",
+      "status": "MISSING_OPTIONS_HTML",
+      "normalizedOptions": [
+        "1",
+        "2",
+        "3"
+      ],
+      "normalizedOptionsHtml": [],
+      "reasons": [
+        "options_html is absent or empty"
+      ]
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9757",
+      "test_name": "JLPT N4 Mock Test – December 2013 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n4-mock-test-december-2013/",
+      "level": "N4",
+      "subsection_order": null,
+      "question_number": 4,
+      "options": [
+        "1",
+        "2",
+        "3"
+      ],
+      "options_html": null,
+      "correct_answer": "A",
+      "status": "MISSING_OPTIONS_HTML",
+      "normalizedOptions": [
+        "1",
+        "2",
+        "3"
+      ],
+      "normalizedOptionsHtml": [],
+      "reasons": [
+        "options_html is absent or empty"
+      ]
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9758",
+      "test_name": "JLPT N4 Mock Test – December 2013 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n4-mock-test-december-2013/",
+      "level": "N4",
+      "subsection_order": null,
+      "question_number": 5,
+      "options": [
+        "1",
+        "2",
+        "3"
+      ],
+      "options_html": null,
+      "correct_answer": "B",
+      "status": "MISSING_OPTIONS_HTML",
+      "normalizedOptions": [
+        "1",
+        "2",
+        "3"
+      ],
+      "normalizedOptionsHtml": [],
+      "reasons": [
+        "options_html is absent or empty"
+      ]
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9764",
+      "test_name": "JLPT N4 Mock Test – December 2013 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n4-mock-test-december-2013/",
+      "level": "N4",
+      "subsection_order": null,
+      "question_number": 1,
+      "options": [
+        "1",
+        "2",
+        "3"
+      ],
+      "options_html": null,
+      "correct_answer": "A",
+      "status": "MISSING_OPTIONS_HTML",
+      "normalizedOptions": [
+        "1",
+        "2",
+        "3"
+      ],
+      "normalizedOptionsHtml": [],
+      "reasons": [
+        "options_html is absent or empty"
+      ]
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9765",
+      "test_name": "JLPT N4 Mock Test – December 2013 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n4-mock-test-december-2013/",
+      "level": "N4",
+      "subsection_order": null,
+      "question_number": 2,
+      "options": [
+        "1",
+        "2",
+        "3"
+      ],
+      "options_html": null,
+      "correct_answer": "B",
+      "status": "MISSING_OPTIONS_HTML",
+      "normalizedOptions": [
+        "1",
+        "2",
+        "3"
+      ],
+      "normalizedOptionsHtml": [],
+      "reasons": [
+        "options_html is absent or empty"
+      ]
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9766",
+      "test_name": "JLPT N4 Mock Test – December 2013 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n4-mock-test-december-2013/",
+      "level": "N4",
+      "subsection_order": null,
+      "question_number": 3,
+      "options": [
+        "1",
+        "2",
+        "3"
+      ],
+      "options_html": null,
+      "correct_answer": "C",
+      "status": "MISSING_OPTIONS_HTML",
+      "normalizedOptions": [
+        "1",
+        "2",
+        "3"
+      ],
+      "normalizedOptionsHtml": [],
+      "reasons": [
+        "options_html is absent or empty"
+      ]
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9767",
+      "test_name": "JLPT N4 Mock Test – December 2013 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n4-mock-test-december-2013/",
+      "level": "N4",
+      "subsection_order": null,
+      "question_number": 4,
+      "options": [
+        "1",
+        "2",
+        "3"
+      ],
+      "options_html": null,
+      "correct_answer": "C",
+      "status": "MISSING_OPTIONS_HTML",
+      "normalizedOptions": [
+        "1",
+        "2",
+        "3"
+      ],
+      "normalizedOptionsHtml": [],
+      "reasons": [
+        "options_html is absent or empty"
+      ]
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9768",
+      "test_name": "JLPT N4 Mock Test – December 2013 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n4-mock-test-december-2013/",
+      "level": "N4",
+      "subsection_order": null,
+      "question_number": 5,
+      "options": [
+        "1",
+        "2",
+        "3"
+      ],
+      "options_html": null,
+      "correct_answer": "A",
+      "status": "MISSING_OPTIONS_HTML",
+      "normalizedOptions": [
+        "1",
+        "2",
+        "3"
+      ],
+      "normalizedOptionsHtml": [],
+      "reasons": [
+        "options_html is absent or empty"
+      ]
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9769",
+      "test_name": "JLPT N4 Mock Test – December 2013 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n4-mock-test-december-2013/",
+      "level": "N4",
+      "subsection_order": null,
+      "question_number": 6,
+      "options": [
+        "1",
+        "2",
+        "3"
+      ],
+      "options_html": null,
+      "correct_answer": "A",
+      "status": "MISSING_OPTIONS_HTML",
+      "normalizedOptions": [
+        "1",
+        "2",
+        "3"
+      ],
+      "normalizedOptionsHtml": [],
+      "reasons": [
+        "options_html is absent or empty"
+      ]
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9770",
+      "test_name": "JLPT N4 Mock Test – December 2013 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n4-mock-test-december-2013/",
+      "level": "N4",
+      "subsection_order": null,
+      "question_number": 7,
+      "options": [
+        "1",
+        "2",
+        "3"
+      ],
+      "options_html": null,
+      "correct_answer": "C",
+      "status": "MISSING_OPTIONS_HTML",
+      "normalizedOptions": [
+        "1",
+        "2",
+        "3"
+      ],
+      "normalizedOptionsHtml": [],
+      "reasons": [
+        "options_html is absent or empty"
+      ]
+    },
+    {
+      "id": "nihonez-n4-jlpt-n4-mock-test-december-2013-9771",
+      "test_name": "JLPT N4 Mock Test – December 2013 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n4-mock-test-december-2013/",
+      "level": "N4",
+      "subsection_order": null,
+      "question_number": 8,
+      "options": [
+        "1",
+        "2",
+        "3"
+      ],
+      "options_html": null,
+      "correct_answer": "B",
+      "status": "MISSING_OPTIONS_HTML",
+      "normalizedOptions": [
+        "1",
+        "2",
+        "3"
+      ],
+      "normalizedOptionsHtml": [],
+      "reasons": [
+        "options_html is absent or empty"
+      ]
+    }
+  ]
+}

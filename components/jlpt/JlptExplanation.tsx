@@ -1,6 +1,7 @@
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { isHtmlContent, normalizeExplanationMarkdown, sanitizeExplanationHtml } from "@/lib/jlpt/explanation-format";
+import { parseListeningExplanation, type ListeningExplanationSection } from "@/lib/jlpt/listening-explanation";
+import { isHtmlContent, normalizeExplanationMarkdown, sanitizeExplanationHtml, tiptapJsonToHtml } from "@/lib/jlpt/explanation-format";
 
 /**
  * Renders a JLPT question's pembahasan (explanation) with real structure —
@@ -16,6 +17,14 @@ import { isHtmlContent, normalizeExplanationMarkdown, sanitizeExplanationHtml } 
  */
 export function JlptExplanation({ content, className }: { content: string | null | undefined; className?: string }) {
   if (!content || !content.trim()) return null;
+
+  const listening = parseListeningExplanation(content);
+  if (listening) return <ListeningExplanation sections={listening.sections} className={className} />;
+
+  const tiptapHtml = tiptapJsonToHtml(content);
+  if (tiptapHtml !== null) {
+    return <div className={`jlpt-rich-text ${className ?? ""}`} dangerouslySetInnerHTML={{ __html: tiptapHtml }} />;
+  }
 
   if (isHtmlContent(content)) {
     const html = sanitizeExplanationHtml(content);
@@ -52,6 +61,38 @@ export function JlptExplanation({ content, className }: { content: string | null
       >
         {markdown}
       </ReactMarkdown>
+    </div>
+  );
+}
+
+function ListeningExplanation({ sections, className }: { sections: ListeningExplanationSection[]; className?: string }) {
+  return (
+    <div className={`jlpt-listening-explanation ${className ?? ""}`}>
+      {sections.map((section, index) => {
+        const key = `${section.kind}-${index}`;
+        if (section.kind === "answer") {
+          return (
+            <section key={key} aria-label="Jawaban benar" className="jlpt-listening-answer">
+              <p className="jlpt-listening-label">Jawaban Benar</p>
+              <div className="jlpt-listening-body" dangerouslySetInnerHTML={{ __html: section.html }} />
+            </section>
+          );
+        }
+        if (section.kind === "transcript" || section.kind === "translation") {
+          return (
+            <details key={key} className="jlpt-listening-accordion">
+              <summary>{section.kind === "transcript" ? "Transkrip Audio" : "Terjemahan Indonesia"}</summary>
+              <div className="jlpt-listening-body" lang={section.kind === "transcript" ? "ja" : "id"} dangerouslySetInnerHTML={{ __html: section.html }} />
+            </details>
+          );
+        }
+        return (
+          <section key={key} className="jlpt-listening-section" aria-labelledby={`${key}-title`}>
+            <h3 id={`${key}-title`}>{section.kind === "rationale" ? "Pembahasan Jawaban" : "Kosakata / Poin Penting"}</h3>
+            <div className="jlpt-listening-body" dangerouslySetInnerHTML={{ __html: section.html }} />
+          </section>
+        );
+      })}
     </div>
   );
 }

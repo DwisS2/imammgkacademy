@@ -1,0 +1,2156 @@
+{
+  "mode": "read-only",
+  "generated_at": "2026-07-20T06:41:01.201Z",
+  "summary": {
+    "scope": "ALL",
+    "total": 1247,
+    "COMPLETE": 17,
+    "PARTIAL": 867,
+    "FALLBACK": 137,
+    "EMPTY": 226,
+    "INVALID": 0,
+    "NEEDS_SOURCE": 0
+  },
+  "levels": [
+    {
+      "scope": "N1",
+      "total": 186,
+      "COMPLETE": 17,
+      "PARTIAL": 32,
+      "FALLBACK": 137,
+      "EMPTY": 0,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "scope": "N2",
+      "total": 348,
+      "COMPLETE": 0,
+      "PARTIAL": 165,
+      "FALLBACK": 0,
+      "EMPTY": 183,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "scope": "N3",
+      "total": 272,
+      "COMPLETE": 0,
+      "PARTIAL": 256,
+      "FALLBACK": 0,
+      "EMPTY": 16,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "scope": "N4",
+      "total": 284,
+      "COMPLETE": 0,
+      "PARTIAL": 257,
+      "FALLBACK": 0,
+      "EMPTY": 27,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "scope": "N5",
+      "total": 157,
+      "COMPLETE": 0,
+      "PARTIAL": 157,
+      "FALLBACK": 0,
+      "EMPTY": 0,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    }
+  ],
+  "packages": [
+    {
+      "level": "N1",
+      "package": "2024 Dec",
+      "test_name": "JLPT N1 Mock Test - December 2024 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n1-mock-test-december-2024/",
+      "total": 14,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 5
+        },
+        {
+          "name": "Mondai 2",
+          "count": 6
+        },
+        {
+          "name": "Mondai 5",
+          "count": 3
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 0,
+      "FALLBACK": 14,
+      "EMPTY": 0,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N1",
+      "package": "2019 Dec",
+      "test_name": "JLPT N1 Mock Test – December 2019 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n1-mock-test-december-2019/",
+      "total": 4,
+      "mondai": [
+        {
+          "name": "Mondai 5",
+          "count": 4
+        }
+      ],
+      "COMPLETE": 4,
+      "PARTIAL": 0,
+      "FALLBACK": 0,
+      "EMPTY": 0,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N1",
+      "package": "2020 Dec",
+      "test_name": "JLPT N1 Mock Test – December 2020 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n1-mock-test-december-2020/",
+      "total": 16,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 6
+        },
+        {
+          "name": "Mondai 2",
+          "count": 7
+        },
+        {
+          "name": "Mondai 5",
+          "count": 3
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 0,
+      "FALLBACK": 16,
+      "EMPTY": 0,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N1",
+      "package": "2021 Dec",
+      "test_name": "JLPT N1 Mock Test – December 2021 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n1-mock-test-december-2021/",
+      "total": 16,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 6
+        },
+        {
+          "name": "Mondai 2",
+          "count": 7
+        },
+        {
+          "name": "Mondai 5",
+          "count": 3
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 0,
+      "FALLBACK": 16,
+      "EMPTY": 0,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N1",
+      "package": "2022 Dec",
+      "test_name": "JLPT N1 Mock Test – December 2022 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n1-mock-test-december-2022/",
+      "total": 14,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 5
+        },
+        {
+          "name": "Mondai 2",
+          "count": 6
+        },
+        {
+          "name": "Mondai 5",
+          "count": 3
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 0,
+      "FALLBACK": 14,
+      "EMPTY": 0,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N1",
+      "package": "2023 Dec",
+      "test_name": "JLPT N1 Mock Test – December 2023 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n1-mock-test-december-2023/",
+      "total": 14,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 5
+        },
+        {
+          "name": "Mondai 2",
+          "count": 6
+        },
+        {
+          "name": "Mondai 5",
+          "count": 3
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 0,
+      "FALLBACK": 14,
+      "EMPTY": 0,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N1",
+      "package": "2025 Dec",
+      "test_name": "JLPT N1 Mock Test – December 2025 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n1-mock-test-december-2025-real-exam/",
+      "total": 30,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 5
+        },
+        {
+          "name": "Mondai 2",
+          "count": 6
+        },
+        {
+          "name": "Mondai 3",
+          "count": 5
+        },
+        {
+          "name": "Mondai 4",
+          "count": 11
+        },
+        {
+          "name": "Mondai 5",
+          "count": 3
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 30,
+      "FALLBACK": 0,
+      "EMPTY": 0,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N1",
+      "package": "2021 Jul",
+      "test_name": "JLPT N1 Mock Test – July 2021 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n1-mock-test-july-2021/",
+      "total": 16,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 6
+        },
+        {
+          "name": "Mondai 2",
+          "count": 7
+        },
+        {
+          "name": "Mondai 5",
+          "count": 3
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 0,
+      "FALLBACK": 16,
+      "EMPTY": 0,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N1",
+      "package": "2022 Jul",
+      "test_name": "JLPT N1 Mock Test – July 2022 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n1-mock-test-july-2022/",
+      "total": 16,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 6
+        },
+        {
+          "name": "Mondai 2",
+          "count": 7
+        },
+        {
+          "name": "Mondai 5",
+          "count": 3
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 0,
+      "FALLBACK": 16,
+      "EMPTY": 0,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N1",
+      "package": "2023 Jul",
+      "test_name": "JLPT N1 Mock Test – July 2023 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n1-mock-test-july-2023/",
+      "total": 14,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 5
+        },
+        {
+          "name": "Mondai 2",
+          "count": 6
+        },
+        {
+          "name": "Mondai 5",
+          "count": 3
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 0,
+      "FALLBACK": 14,
+      "EMPTY": 0,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N1",
+      "package": "2024 Jul",
+      "test_name": "JLPT N1 Mock Test – July 2024 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n1-mock-test-july-2024/",
+      "total": 13,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 5
+        },
+        {
+          "name": "Mondai 2",
+          "count": 6
+        },
+        {
+          "name": "Mondai 5",
+          "count": 2
+        }
+      ],
+      "COMPLETE": 13,
+      "PARTIAL": 0,
+      "FALLBACK": 0,
+      "EMPTY": 0,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N1",
+      "package": "2025 Jul",
+      "test_name": "JLPT N1 Mock Test – July 2025 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n1-mock-test-july-2025/",
+      "total": 2,
+      "mondai": [
+        {
+          "name": "Mondai 5",
+          "count": 2
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 2,
+      "FALLBACK": 0,
+      "EMPTY": 0,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N1",
+      "package": "2018 Workbook",
+      "test_name": "JLPT Practice Workbook Vol. 2 (2018) – N1 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-practice-workbook-vol-2-published-2018-n1/",
+      "total": 17,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 6
+        },
+        {
+          "name": "Mondai 2",
+          "count": 7
+        },
+        {
+          "name": "Mondai 5",
+          "count": 4
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 0,
+      "FALLBACK": 17,
+      "EMPTY": 0,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N2",
+      "package": "2016 Dec",
+      "test_name": "JLPT N2 Mock Test – December 2016 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n2-mock-test-december-2016/",
+      "total": 32,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 5
+        },
+        {
+          "name": "Mondai 2",
+          "count": 6
+        },
+        {
+          "name": "Mondai 3",
+          "count": 5
+        },
+        {
+          "name": "Mondai 4",
+          "count": 12
+        },
+        {
+          "name": "Mondai 5",
+          "count": 4
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 32,
+      "FALLBACK": 0,
+      "EMPTY": 0,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N2",
+      "package": "2017 Dec",
+      "test_name": "JLPT N2 Mock Test – December 2017 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n2-mock-test-december-2017/",
+      "total": 4,
+      "mondai": [
+        {
+          "name": "Mondai 5",
+          "count": 4
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 0,
+      "FALLBACK": 0,
+      "EMPTY": 4,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N2",
+      "package": "2018 Dec",
+      "test_name": "JLPT N2 Mock Test – December 2018 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n2-mock-test-december-2018/",
+      "total": 12,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 5
+        },
+        {
+          "name": "Mondai 2",
+          "count": 5
+        },
+        {
+          "name": "Mondai 5",
+          "count": 2
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 12,
+      "FALLBACK": 0,
+      "EMPTY": 0,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N2",
+      "package": "2019 Dec",
+      "test_name": "JLPT N2 Mock Test – December 2019 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n2-mock-test-december-2019/",
+      "total": 14,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 5
+        },
+        {
+          "name": "Mondai 2",
+          "count": 5
+        },
+        {
+          "name": "Mondai 5",
+          "count": 4
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 0,
+      "FALLBACK": 0,
+      "EMPTY": 14,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N2",
+      "package": "2020 Dec",
+      "test_name": "JLPT N2 Mock Test – December 2020 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n2-mock-test-december-2020/",
+      "total": 30,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 5
+        },
+        {
+          "name": "Mondai 2",
+          "count": 6
+        },
+        {
+          "name": "Mondai 3",
+          "count": 5
+        },
+        {
+          "name": "Mondai 4",
+          "count": 11
+        },
+        {
+          "name": "Mondai 5",
+          "count": 3
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 0,
+      "FALLBACK": 0,
+      "EMPTY": 30,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N2",
+      "package": "2021 Dec",
+      "test_name": "JLPT N2 Mock Test – December 2021 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n2-mock-test-december-2021/",
+      "total": 8,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 5
+        },
+        {
+          "name": "Mondai 5",
+          "count": 3
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 0,
+      "FALLBACK": 0,
+      "EMPTY": 8,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N2",
+      "package": "2022 Dec",
+      "test_name": "JLPT N2 Mock Test – December 2022 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n2-mock-test-december-2022/",
+      "total": 14,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 5
+        },
+        {
+          "name": "Mondai 2",
+          "count": 6
+        },
+        {
+          "name": "Mondai 5",
+          "count": 3
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 0,
+      "FALLBACK": 0,
+      "EMPTY": 14,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N2",
+      "package": "2023 Dec",
+      "test_name": "JLPT N2 Mock Test – December 2023 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n2-mock-test-december-2023/",
+      "total": 14,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 5
+        },
+        {
+          "name": "Mondai 2",
+          "count": 6
+        },
+        {
+          "name": "Mondai 5",
+          "count": 3
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 0,
+      "FALLBACK": 0,
+      "EMPTY": 14,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N2",
+      "package": "2024 Dec",
+      "test_name": "JLPT N2 Mock Test – December 2024 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n2-mock-test-december-2024/",
+      "total": 14,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 5
+        },
+        {
+          "name": "Mondai 2",
+          "count": 6
+        },
+        {
+          "name": "Mondai 5",
+          "count": 3
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 14,
+      "FALLBACK": 0,
+      "EMPTY": 0,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N2",
+      "package": "2025 Dec",
+      "test_name": "JLPT N2 Mock Test – December 2025 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n2-mock-test-december-2025/",
+      "total": 30,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 5
+        },
+        {
+          "name": "Mondai 2",
+          "count": 6
+        },
+        {
+          "name": "Mondai 3",
+          "count": 5
+        },
+        {
+          "name": "Mondai 4",
+          "count": 11
+        },
+        {
+          "name": "Mondai 5",
+          "count": 3
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 30,
+      "FALLBACK": 0,
+      "EMPTY": 0,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N2",
+      "package": "2016 Jul",
+      "test_name": "JLPT N2 Mock Test – July 2016 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n2-mock-test-july-2016/",
+      "total": 32,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 5
+        },
+        {
+          "name": "Mondai 2",
+          "count": 6
+        },
+        {
+          "name": "Mondai 3",
+          "count": 5
+        },
+        {
+          "name": "Mondai 4",
+          "count": 12
+        },
+        {
+          "name": "Mondai 5",
+          "count": 4
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 32,
+      "FALLBACK": 0,
+      "EMPTY": 0,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N2",
+      "package": "2017 Jul",
+      "test_name": "JLPT N2 Mock Test – July 2017 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n2-mock-test-july-2017/",
+      "total": 15,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 5
+        },
+        {
+          "name": "Mondai 2",
+          "count": 6
+        },
+        {
+          "name": "Mondai 5",
+          "count": 4
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 0,
+      "FALLBACK": 0,
+      "EMPTY": 15,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N2",
+      "package": "2018 Jul",
+      "test_name": "JLPT N2 Mock Test – July 2018 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n2-mock-test-july-2018/",
+      "total": 14,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 5
+        },
+        {
+          "name": "Mondai 2",
+          "count": 5
+        },
+        {
+          "name": "Mondai 5",
+          "count": 4
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 0,
+      "FALLBACK": 0,
+      "EMPTY": 14,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N2",
+      "package": "2019 Jul",
+      "test_name": "JLPT N2 Mock Test – July 2019 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n2-mock-test-july-2019/",
+      "total": 14,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 5
+        },
+        {
+          "name": "Mondai 2",
+          "count": 5
+        },
+        {
+          "name": "Mondai 5",
+          "count": 4
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 0,
+      "FALLBACK": 0,
+      "EMPTY": 14,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N2",
+      "package": "2021 Jul",
+      "test_name": "JLPT N2 Mock Test – July 2021 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n2-mock-test-july-2021/",
+      "total": 14,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 5
+        },
+        {
+          "name": "Mondai 2",
+          "count": 6
+        },
+        {
+          "name": "Mondai 5",
+          "count": 3
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 0,
+      "FALLBACK": 0,
+      "EMPTY": 14,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N2",
+      "package": "2022 Jul",
+      "test_name": "JLPT N2 Mock Test – July 2022 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n2-mock-test-july-2022/",
+      "total": 14,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 5
+        },
+        {
+          "name": "Mondai 2",
+          "count": 6
+        },
+        {
+          "name": "Mondai 5",
+          "count": 3
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 0,
+      "FALLBACK": 0,
+      "EMPTY": 14,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N2",
+      "package": "2023 Jul",
+      "test_name": "JLPT N2 Mock Test – July 2023 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n2-mock-test-july-2023/",
+      "total": 14,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 5
+        },
+        {
+          "name": "Mondai 2",
+          "count": 6
+        },
+        {
+          "name": "Mondai 5",
+          "count": 3
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 0,
+      "FALLBACK": 0,
+      "EMPTY": 14,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N2",
+      "package": "2024 Jul",
+      "test_name": "JLPT N2 Mock Test – July 2024 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n2-mock-test-july-2024/",
+      "total": 14,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 5
+        },
+        {
+          "name": "Mondai 2",
+          "count": 6
+        },
+        {
+          "name": "Mondai 5",
+          "count": 3
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 14,
+      "FALLBACK": 0,
+      "EMPTY": 0,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N2",
+      "package": "2025 Jul",
+      "test_name": "JLPT N2 Mock Test – July 2025 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n2-mock-test-july-2025/",
+      "total": 30,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 5
+        },
+        {
+          "name": "Mondai 2",
+          "count": 6
+        },
+        {
+          "name": "Mondai 3",
+          "count": 5
+        },
+        {
+          "name": "Mondai 4",
+          "count": 11
+        },
+        {
+          "name": "Mondai 5",
+          "count": 3
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 30,
+      "FALLBACK": 0,
+      "EMPTY": 0,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N2",
+      "package": "2018 Workbook",
+      "test_name": "JLPT Practice Workbook Vol. 2 (2018) – N2 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-practice-workbook-vol-2-published-2018-n2/",
+      "total": 15,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 5
+        },
+        {
+          "name": "Mondai 2",
+          "count": 6
+        },
+        {
+          "name": "Mondai 5",
+          "count": 4
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 1,
+      "FALLBACK": 0,
+      "EMPTY": 14,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N3",
+      "package": "2017 Dec",
+      "test_name": "JLPT N3 Mock Test – December 2017 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n3-mock-test-december-2017/",
+      "total": 28,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 6
+        },
+        {
+          "name": "Mondai 2",
+          "count": 6
+        },
+        {
+          "name": "Mondai 3",
+          "count": 3
+        },
+        {
+          "name": "Mondai 4",
+          "count": 4
+        },
+        {
+          "name": "Mondai 5",
+          "count": 9
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 28,
+      "FALLBACK": 0,
+      "EMPTY": 0,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N3",
+      "package": "2019 Dec",
+      "test_name": "JLPT N3 Mock Test – December 2019 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n3-mock-test-december-2019/",
+      "total": 16,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 6
+        },
+        {
+          "name": "Mondai 2",
+          "count": 6
+        },
+        {
+          "name": "Mondai 4",
+          "count": 4
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 16,
+      "FALLBACK": 0,
+      "EMPTY": 0,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N3",
+      "package": "2020 Dec",
+      "test_name": "JLPT N3 Mock Test – December 2020 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n3-mock-test-december-2020/",
+      "total": 16,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 6
+        },
+        {
+          "name": "Mondai 2",
+          "count": 6
+        },
+        {
+          "name": "Mondai 4",
+          "count": 4
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 16,
+      "FALLBACK": 0,
+      "EMPTY": 0,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N3",
+      "package": "2021 Dec",
+      "test_name": "JLPT N3 Mock Test – December 2021 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n3-mock-test-december-2021/",
+      "total": 14,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 4
+        },
+        {
+          "name": "Mondai 2",
+          "count": 6
+        },
+        {
+          "name": "Mondai 4",
+          "count": 4
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 14,
+      "FALLBACK": 0,
+      "EMPTY": 0,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N3",
+      "package": "2022 Dec",
+      "test_name": "JLPT N3 Mock Test – December 2022 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n3-mock-test-december-2022/",
+      "total": 16,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 6
+        },
+        {
+          "name": "Mondai 2",
+          "count": 6
+        },
+        {
+          "name": "Mondai 4",
+          "count": 4
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 16,
+      "FALLBACK": 0,
+      "EMPTY": 0,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N3",
+      "package": "2023 Dec",
+      "test_name": "JLPT N3 Mock Test – December 2023 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n3-mock-test-december-2023/",
+      "total": 16,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 6
+        },
+        {
+          "name": "Mondai 2",
+          "count": 6
+        },
+        {
+          "name": "Mondai 4",
+          "count": 4
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 16,
+      "FALLBACK": 0,
+      "EMPTY": 0,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N3",
+      "package": "2024 Dec",
+      "test_name": "JLPT N3 Mock Test – December 2024 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n3-mock-test-december-2024/",
+      "total": 16,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 6
+        },
+        {
+          "name": "Mondai 2",
+          "count": 6
+        },
+        {
+          "name": "Mondai 4",
+          "count": 4
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 16,
+      "FALLBACK": 0,
+      "EMPTY": 0,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N3",
+      "package": "2025 Dec",
+      "test_name": "JLPT N3 Mock Test – December 2025 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n3-mock-test-december-2025/",
+      "total": 28,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 6
+        },
+        {
+          "name": "Mondai 2",
+          "count": 6
+        },
+        {
+          "name": "Mondai 3",
+          "count": 3
+        },
+        {
+          "name": "Mondai 4",
+          "count": 4
+        },
+        {
+          "name": "Mondai 5",
+          "count": 9
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 28,
+      "FALLBACK": 0,
+      "EMPTY": 0,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N3",
+      "package": "2019 Jul",
+      "test_name": "JLPT N3 Mock Test – July 2019 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n3-mock-test-july-2019/",
+      "total": 16,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 6
+        },
+        {
+          "name": "Mondai 2",
+          "count": 6
+        },
+        {
+          "name": "Mondai 4",
+          "count": 4
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 16,
+      "FALLBACK": 0,
+      "EMPTY": 0,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N3",
+      "package": "2021 Jul",
+      "test_name": "JLPT N3 Mock Test – July 2021 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n3-mock-test-july-2021/",
+      "total": 12,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 6
+        },
+        {
+          "name": "Mondai 2",
+          "count": 6
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 12,
+      "FALLBACK": 0,
+      "EMPTY": 0,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N3",
+      "package": "2022 Jul",
+      "test_name": "JLPT N3 Mock Test – July 2022 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n3-mock-test-july-2022/",
+      "total": 16,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 6
+        },
+        {
+          "name": "Mondai 2",
+          "count": 6
+        },
+        {
+          "name": "Mondai 4",
+          "count": 4
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 16,
+      "FALLBACK": 0,
+      "EMPTY": 0,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N3",
+      "package": "2023 Jul",
+      "test_name": "JLPT N3 Mock Test – July 2023 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n3-mock-test-july-2023/",
+      "total": 16,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 6
+        },
+        {
+          "name": "Mondai 2",
+          "count": 6
+        },
+        {
+          "name": "Mondai 4",
+          "count": 4
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 16,
+      "FALLBACK": 0,
+      "EMPTY": 0,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N3",
+      "package": "2024 Jul",
+      "test_name": "JLPT N3 Mock Test – July 2024 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n3-mock-test-july-2024/",
+      "total": 19,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 6
+        },
+        {
+          "name": "Mondai 2",
+          "count": 6
+        },
+        {
+          "name": "Mondai 3",
+          "count": 3
+        },
+        {
+          "name": "Mondai 4",
+          "count": 4
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 19,
+      "FALLBACK": 0,
+      "EMPTY": 0,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N3",
+      "package": "2025 Jul",
+      "test_name": "JLPT N3 Mock Test – July 2025 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n3-mock-test-july-2025/",
+      "total": 27,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 5
+        },
+        {
+          "name": "Mondai 2",
+          "count": 6
+        },
+        {
+          "name": "Mondai 3",
+          "count": 3
+        },
+        {
+          "name": "Mondai 4",
+          "count": 4
+        },
+        {
+          "name": "Mondai 5",
+          "count": 9
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 27,
+      "FALLBACK": 0,
+      "EMPTY": 0,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N3",
+      "package": "2018 Workbook",
+      "test_name": "JLPT Practice Workbook Vol. 2 (2018) – N3 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-practice-workbook-vol-2-published-2018-n3/",
+      "total": 16,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 6
+        },
+        {
+          "name": "Mondai 2",
+          "count": 6
+        },
+        {
+          "name": "Mondai 4",
+          "count": 4
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 0,
+      "FALLBACK": 0,
+      "EMPTY": 16,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N4",
+      "package": "2010 Other",
+      "test_name": "JLPT N4 Mock Test – 2010-2011 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n4-mock-test-2010-2011/",
+      "total": 15,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 8
+        },
+        {
+          "name": "Mondai 2",
+          "count": 7
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 12,
+      "FALLBACK": 0,
+      "EMPTY": 3,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N4",
+      "package": "2013 Dec",
+      "test_name": "JLPT N4 Mock Test – December 2013 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n4-mock-test-december-2013/",
+      "total": 28,
+      "mondai": [
+        {
+          "name": "Unspecified",
+          "count": 28
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 28,
+      "FALLBACK": 0,
+      "EMPTY": 0,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N4",
+      "package": "2021 Dec",
+      "test_name": "JLPT N4 Mock Test – December 2021 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n4-mock-test-december-2021/",
+      "total": 15,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 8
+        },
+        {
+          "name": "Mondai 2",
+          "count": 7
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 15,
+      "FALLBACK": 0,
+      "EMPTY": 0,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N4",
+      "package": "2024 Dec",
+      "test_name": "JLPT N4 Mock Test – December 2024 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n4-mock-test-december-2024/",
+      "total": 28,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 8
+        },
+        {
+          "name": "Mondai 2",
+          "count": 7
+        },
+        {
+          "name": "Mondai 3",
+          "count": 5
+        },
+        {
+          "name": "Mondai 4",
+          "count": 8
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 28,
+      "FALLBACK": 0,
+      "EMPTY": 0,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N4",
+      "package": "2025 Dec",
+      "test_name": "JLPT N4 Mock Test – December 2025 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n4-mock-test-december-2025/",
+      "total": 28,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 8
+        },
+        {
+          "name": "Mondai 2",
+          "count": 7
+        },
+        {
+          "name": "Mondai 3",
+          "count": 5
+        },
+        {
+          "name": "Mondai 4",
+          "count": 8
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 28,
+      "FALLBACK": 0,
+      "EMPTY": 0,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N4",
+      "package": "2013 Jul",
+      "test_name": "JLPT N4 Mock Test – July 2013 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n4-mock-test-july-2013/",
+      "total": 15,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 8
+        },
+        {
+          "name": "Mondai 2",
+          "count": 7
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 13,
+      "FALLBACK": 0,
+      "EMPTY": 2,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N4",
+      "package": "2014 Jul",
+      "test_name": "JLPT N4 Mock Test – July 2014 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n4-mock-test-july-2014/",
+      "total": 20,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 8
+        },
+        {
+          "name": "Mondai 2",
+          "count": 7
+        },
+        {
+          "name": "Mondai 3",
+          "count": 5
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 20,
+      "FALLBACK": 0,
+      "EMPTY": 0,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N4",
+      "package": "2017 Jul",
+      "test_name": "JLPT N4 Mock Test – July 2017 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n4-mock-test-july-2017/",
+      "total": 20,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 8
+        },
+        {
+          "name": "Mondai 2",
+          "count": 7
+        },
+        {
+          "name": "Mondai 3",
+          "count": 5
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 20,
+      "FALLBACK": 0,
+      "EMPTY": 0,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N4",
+      "package": "2021 Jul",
+      "test_name": "JLPT N4 Mock Test – July 2021 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n4-mock-test-july-2021/",
+      "total": 20,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 8
+        },
+        {
+          "name": "Mondai 2",
+          "count": 7
+        },
+        {
+          "name": "Mondai 3",
+          "count": 5
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 0,
+      "FALLBACK": 0,
+      "EMPTY": 20,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N4",
+      "package": "2024 Jul",
+      "test_name": "JLPT N4 Mock Test – July 2024 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n4-mock-test-july-2024/",
+      "total": 20,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 8
+        },
+        {
+          "name": "Mondai 2",
+          "count": 7
+        },
+        {
+          "name": "Mondai 3",
+          "count": 5
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 20,
+      "FALLBACK": 0,
+      "EMPTY": 0,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N4",
+      "package": "2025 Jul",
+      "test_name": "JLPT N4 Mock Test – July 2025 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n4-mock-test-july-2025/",
+      "total": 28,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 8
+        },
+        {
+          "name": "Mondai 2",
+          "count": 7
+        },
+        {
+          "name": "Mondai 3",
+          "count": 5
+        },
+        {
+          "name": "Mondai 4",
+          "count": 8
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 28,
+      "FALLBACK": 0,
+      "EMPTY": 0,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N4",
+      "package": "2012 Workbook",
+      "test_name": "JLPT Practice Workbook (published 2012) – N4 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-official-practice-workbook-published-2012-n4/",
+      "total": 28,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 8
+        },
+        {
+          "name": "Mondai 2",
+          "count": 7
+        },
+        {
+          "name": "Mondai 3",
+          "count": 5
+        },
+        {
+          "name": "Mondai 4",
+          "count": 8
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 28,
+      "FALLBACK": 0,
+      "EMPTY": 0,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N4",
+      "package": "2018 Workbook",
+      "test_name": "JLPT Practice Workbook Vol. 2 (2018) – N4 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-practice-workbook-vol-2-published-2018-n4/",
+      "total": 19,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 7
+        },
+        {
+          "name": "Mondai 2",
+          "count": 7
+        },
+        {
+          "name": "Mondai 3",
+          "count": 5
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 17,
+      "FALLBACK": 0,
+      "EMPTY": 2,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N5",
+      "package": "2010 Other",
+      "test_name": "JLPT N5 Mock Test – 2010-2011 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n5-mock-test-2010-2011/",
+      "total": 24,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 7
+        },
+        {
+          "name": "Mondai 2",
+          "count": 6
+        },
+        {
+          "name": "Mondai 3",
+          "count": 5
+        },
+        {
+          "name": "Mondai 4",
+          "count": 6
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 24,
+      "FALLBACK": 0,
+      "EMPTY": 0,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N5",
+      "package": "2012 Dec",
+      "test_name": "JLPT N5 Mock Test – December 2012 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n5-mock-test-december-2012/",
+      "total": 18,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 7
+        },
+        {
+          "name": "Mondai 2",
+          "count": 6
+        },
+        {
+          "name": "Mondai 3",
+          "count": 5
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 18,
+      "FALLBACK": 0,
+      "EMPTY": 0,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N5",
+      "package": "2021 Dec",
+      "test_name": "JLPT N5 Mock Test – December 2021 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n5-mock-test-december-2021/",
+      "total": 18,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 7
+        },
+        {
+          "name": "Mondai 2",
+          "count": 6
+        },
+        {
+          "name": "Mondai 3",
+          "count": 5
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 18,
+      "FALLBACK": 0,
+      "EMPTY": 0,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N5",
+      "package": "2025 Dec",
+      "test_name": "JLPT N5 Mock Test – December 2025 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n5-mock-test-december-2025/",
+      "total": 24,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 7
+        },
+        {
+          "name": "Mondai 2",
+          "count": 6
+        },
+        {
+          "name": "Mondai 3",
+          "count": 5
+        },
+        {
+          "name": "Mondai 4",
+          "count": 6
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 24,
+      "FALLBACK": 0,
+      "EMPTY": 0,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N5",
+      "package": "2013 Jul",
+      "test_name": "JLPT N5 Mock Test – July 2013 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n5-mock-test-july-2013/",
+      "total": 18,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 7
+        },
+        {
+          "name": "Mondai 2",
+          "count": 6
+        },
+        {
+          "name": "Mondai 3",
+          "count": 5
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 18,
+      "FALLBACK": 0,
+      "EMPTY": 0,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N5",
+      "package": "2017 Jul",
+      "test_name": "JLPT N5 Mock Test – July 2017 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n5-mock-test-july-2017/",
+      "total": 18,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 7
+        },
+        {
+          "name": "Mondai 2",
+          "count": 6
+        },
+        {
+          "name": "Mondai 3",
+          "count": 5
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 18,
+      "FALLBACK": 0,
+      "EMPTY": 0,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N5",
+      "package": "2024 Jul",
+      "test_name": "JLPT N5 Mock Test – July 2024 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n5-mock-test-july-2024/",
+      "total": 13,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 7
+        },
+        {
+          "name": "Mondai 2",
+          "count": 6
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 13,
+      "FALLBACK": 0,
+      "EMPTY": 0,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    },
+    {
+      "level": "N5",
+      "package": "2025 Jul",
+      "test_name": "JLPT N5 Mock Test – July 2025 - Nihonez",
+      "test_url": "https://nihonez.com/jlpt-test/jlpt-n5-mock-test-july-2025/",
+      "total": 24,
+      "mondai": [
+        {
+          "name": "Mondai 1",
+          "count": 7
+        },
+        {
+          "name": "Mondai 2",
+          "count": 6
+        },
+        {
+          "name": "Mondai 3",
+          "count": 5
+        },
+        {
+          "name": "Mondai 4",
+          "count": 6
+        }
+      ],
+      "COMPLETE": 0,
+      "PARTIAL": 24,
+      "FALLBACK": 0,
+      "EMPTY": 0,
+      "INVALID": 0,
+      "NEEDS_SOURCE": 0
+    }
+  ],
+  "signals": {
+    "japanese_text": 1004,
+    "indonesian_translation": 114,
+    "english_translation": 761,
+    "answer_heading": 211,
+    "rationale": 154
+  },
+  "audio": {
+    "distinct": 222,
+    "available": 222,
+    "missing": 0,
+    "skipped": 0,
+    "cross_package_reuse": 0,
+    "failures": []
+  },
+  "attempt_snapshots": {
+    "total": 252,
+    "attempts": 14,
+    "empty": 0,
+    "fallback": 0,
+    "complete": 34,
+    "content_differs_from_current": 171,
+    "key_differs_from_current": 0
+  },
+  "anomalies": {
+    "invalid_questions": [],
+    "needs_source_questions": [],
+    "cross_package_duplicate_content": [
+      {
+        "hash": "b97bc78a4165349135e636ebcf7d3b8e5d797fd2f0d4e226be53fa60a4b9e0d5",
+        "questions": 3,
+        "statuses": [
+          "FALLBACK"
+        ],
+        "packages": [
+          "JLPT N1 Mock Test - December 2024 - Nihonez",
+          "JLPT N1 Mock Test – December 2022 - Nihonez",
+          "JLPT N1 Mock Test – July 2022 - Nihonez"
+        ],
+        "question_ids": [
+          "nihonez-n1-jlpt-n1-mock-test-december-2024-9185",
+          "nihonez-n1-jlpt-n1-mock-test-december-2022-4932",
+          "nihonez-n1-jlpt-n1-mock-test-july-2022-5479"
+        ]
+      },
+      {
+        "hash": "457499a58430efa6b98a3b241fbcc27a4da921a1dd1f312c035dc33012d98cdd",
+        "questions": 3,
+        "statuses": [
+          "FALLBACK"
+        ],
+        "packages": [
+          "JLPT N1 Mock Test – December 2020 - Nihonez",
+          "JLPT N1 Mock Test – December 2023 - Nihonez",
+          "JLPT N1 Mock Test – July 2021 - Nihonez"
+        ],
+        "question_ids": [
+          "nihonez-n1-jlpt-n1-mock-test-december-2020-9020",
+          "nihonez-n1-jlpt-n1-mock-test-december-2023-3966",
+          "nihonez-n1-jlpt-n1-mock-test-july-2021-6135"
+        ]
+      },
+      {
+        "hash": "f3e70cf07f379b3559c634a0359679d7d50f6f342ff47c6998fc63f0bf14cceb",
+        "questions": 2,
+        "statuses": [
+          "FALLBACK"
+        ],
+        "packages": [
+          "JLPT N1 Mock Test – December 2021 - Nihonez",
+          "JLPT Practice Workbook Vol. 2 (2018) – N1 - Nihonez"
+        ],
+        "question_ids": [
+          "nihonez-n1-jlpt-n1-mock-test-december-2021-5599",
+          "nihonez-n1-jlpt-practice-workbook-vol-2-published-2018-n1-3205"
+        ]
+      }
+    ],
+    "cross_package_duplicate_transcript": [
+      {
+        "hash": "ad23955a6c98174000612b762d26c767d94778afd162c44c9017781d9b818824",
+        "questions": 2,
+        "packages": [
+          "JLPT N4 Mock Test – July 2017 - Nihonez",
+          "JLPT Practice Workbook (published 2012) – N4 - Nihonez"
+        ],
+        "question_ids": [
+          "nihonez-n4-jlpt-n4-mock-test-july-2017-7619",
+          "nihonez-n4-jlpt-official-practice-workbook-published-2012-n4-10044"
+        ]
+      },
+      {
+        "hash": "5a27fbd37818911a7d4ff4b61ea8157935f47d69a0d5cc0ebd0c3888f639966f",
+        "questions": 2,
+        "packages": [
+          "JLPT N4 Mock Test – July 2017 - Nihonez",
+          "JLPT Practice Workbook (published 2012) – N4 - Nihonez"
+        ],
+        "question_ids": [
+          "nihonez-n4-jlpt-n4-mock-test-july-2017-7623",
+          "nihonez-n4-jlpt-official-practice-workbook-published-2012-n4-10048"
+        ]
+      },
+      {
+        "hash": "0003e5a884d16903f3503e38c495172223f40e1731d44af236a0a73f39d52174",
+        "questions": 2,
+        "packages": [
+          "JLPT N4 Mock Test – July 2017 - Nihonez",
+          "JLPT Practice Workbook (published 2012) – N4 - Nihonez"
+        ],
+        "question_ids": [
+          "nihonez-n4-jlpt-n4-mock-test-july-2017-7624",
+          "nihonez-n4-jlpt-official-practice-workbook-published-2012-n4-10049"
+        ]
+      },
+      {
+        "hash": "41931a76c866dff46cd4671f75e6b094c9d9ebb8d3af9ebae195e2bc637e78e2",
+        "questions": 2,
+        "packages": [
+          "JLPT N4 Mock Test – July 2017 - Nihonez",
+          "JLPT Practice Workbook (published 2012) – N4 - Nihonez"
+        ],
+        "question_ids": [
+          "nihonez-n4-jlpt-n4-mock-test-july-2017-7631",
+          "nihonez-n4-jlpt-official-practice-workbook-published-2012-n4-10056"
+        ]
+      },
+      {
+        "hash": "7ac35530b93f230a6add2530bd99bd70268ce92ea958c4e6542a0e73a12c7834",
+        "questions": 2,
+        "packages": [
+          "JLPT N4 Mock Test – July 2017 - Nihonez",
+          "JLPT Practice Workbook (published 2012) – N4 - Nihonez"
+        ],
+        "question_ids": [
+          "nihonez-n4-jlpt-n4-mock-test-july-2017-7633",
+          "nihonez-n4-jlpt-official-practice-workbook-published-2012-n4-10058"
+        ]
+      },
+      {
+        "hash": "e60c0707af06dfb1031cacd204a4e9d34892cc17cb82552a707e7bcb4daccbd6",
+        "questions": 2,
+        "packages": [
+          "JLPT N4 Mock Test – July 2017 - Nihonez",
+          "JLPT Practice Workbook (published 2012) – N4 - Nihonez"
+        ],
+        "question_ids": [
+          "nihonez-n4-jlpt-n4-mock-test-july-2017-7635",
+          "nihonez-n4-jlpt-official-practice-workbook-published-2012-n4-10060"
+        ]
+      },
+      {
+        "hash": "db018f7142db6506ead0a3dc5bbdd5078b0c286797c54b8489b1ded997887d2e",
+        "questions": 2,
+        "packages": [
+          "JLPT N4 Mock Test – July 2017 - Nihonez",
+          "JLPT Practice Workbook (published 2012) – N4 - Nihonez"
+        ],
+        "question_ids": [
+          "nihonez-n4-jlpt-n4-mock-test-july-2017-7636",
+          "nihonez-n4-jlpt-official-practice-workbook-published-2012-n4-10061"
+        ]
+      },
+      {
+        "hash": "59d9f8629e66545202caf03948e52c33a7cafee0b1d54fd6efa2f6d12b546b0c",
+        "questions": 2,
+        "packages": [
+          "JLPT N4 Mock Test – July 2017 - Nihonez",
+          "JLPT Practice Workbook (published 2012) – N4 - Nihonez"
+        ],
+        "question_ids": [
+          "nihonez-n4-jlpt-n4-mock-test-july-2017-7637",
+          "nihonez-n4-jlpt-official-practice-workbook-published-2012-n4-10062"
+        ]
+      }
+    ]
+  }
+}

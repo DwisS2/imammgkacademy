@@ -1,0 +1,183 @@
+- generic [ref=f77e2]:
+  - banner [ref=f77e4]:
+    - generic [ref=f77e6]:
+      - generic [ref=f77e7]:
+        - button "Guide" [active] [ref=f77e9] [cursor=pointer]
+        - generic [ref=f77e11]:
+          - link "YouTube Home" [ref=f77e12] [cursor=pointer]:
+            - /url: /
+          - generic [ref=f77e16]: ID
+        - button "Skip navigation" [ref=f77e20] [cursor=pointer]
+      - generic [ref=f77e24]:
+        - search [ref=f77e25]:
+          - generic [ref=f77e27]:
+            - generic [ref=f77e28]:
+              - combobox "Search" [expanded] [ref=f77e30]: JLPT N3 聴解 2022年7月
+              - button "Clear search query" [ref=f77e32] [cursor=pointer]
+            - button "Search" [ref=f77e37] [cursor=pointer]
+        - generic [ref=f77e40]:
+          - button "Search with your voice" [ref=f77e42] [cursor=pointer]
+          - tooltip "tooltip"
+  - navigation [ref=f77e51]
+  - main [ref=f77e53]:
+    - generic [ref=f77e54]:
+      - generic [ref=f77e56]:
+        - tablist [ref=f77e61]:
+          - tab "All" [selected] [ref=f77e65] [cursor=pointer]
+          - tab "Shorts" [ref=f77e74] [cursor=pointer]
+          - tab "Unwatched" [ref=f77e83] [cursor=pointer]
+          - tab "Watched" [ref=f77e92] [cursor=pointer]
+          - tab "Videos" [ref=f77e101] [cursor=pointer]
+          - tab "Recently uploaded" [ref=f77e110] [cursor=pointer]
+          - tab "Live" [ref=f77e119] [cursor=pointer]
+        - generic [ref=f77e126]:
+          - button "Search filters" [ref=f77e128] [cursor=pointer]:
+            - generic: Filters
+          - tooltip "tooltip"
+      - generic [ref=f77e137]:
+        - generic [ref=f77e139]:
+          - text: "Did you mean:"
+          - link "JLPT N3 聽解 2022年7月" [ref=f77e140] [cursor=pointer]:
+            - /url: /results?search_query=JLPT+N3+%E8%81%BD%E8%A7%A3+2022%E5%B9%B47%E6%9C%88
+        - generic [ref=f77e143]:
+          - link [ref=f77e145] [cursor=pointer]:
+            - /url: /watch?v=uaet1eDh0-g&pp=ygUaSkxQVCBOMyDogbTop6MgMjAyMuW5tDfmnIjSBwkJowsBhyohjO8%3D
+          - generic [ref=f77e147] [cursor=pointer]:
+            - generic [ref=f77e148]:
+              - heading [level=3] [ref=f77e150]:
+                - link "JLPT N3 Listening 2022/07 | Listening Comprehension July 2022 | July 2022 N3 Listening Test | Off... 34 minutes" [ref=f77e151]:
+                  - /url: /watch?v=uaet1eDh0-g&pp=ygUaSkxQVCBOMyDogbTop6MgMjAyMuW5tDfmnIjSBwkJowsBhyohjO8%3D
+                  - text: JLPT N3 Listening 2022/07 | Listening Comprehension July 2022 | July 2022 N3 Listening Test | Off...
+              - generic [ref=f77e154]:
+                - generic [ref=f77e155]: 407 views
+                - generic [ref=f77e156]: •1 year ago
+            - generic [ref=f77e157]:
+              - link "Go to channel HUGO" [ref=f77e158]:
+                - /url: /@HUGO_SAMA1
+              - link "HUGO" [ref=f77e164]:
+                - /url: /@HUGO_SAMA1
+            - generic [ref=f77e165]:
+              - text: 🎧 JLPT N3 Listening Practice – June 2023 | Official Audio + On-Screen Answers Welcome to my JLPT N3 listening series! Trimmed ...
+              - tooltip "tooltip"
+            - img "4K" [ref=f77e170]
+        - generic [ref=f77e173]:
+          - link [ref=f77e175] [cursor=pointer]:
+            - /url: /watch?v=X371dnG4LFU&pp=ygUaSkxQVCBOMyDogbTop6MgMjAyMuW5tDfmnIg%3D
+          - generic [ref=f77e177] [cursor=pointer]:
+            - generic [ref=f77e178]:
+              - heading [level=3] [ref=f77e180]:
+                - link "JLPT N3 Listening 2022/07 | JLPT N3 聴解 2022/07 | Script and answers 59 minutes" [ref=f77e181]:
+                  - /url: /watch?v=X371dnG4LFU&pp=ygUaSkxQVCBOMyDogbTop6MgMjAyMuW5tDfmnIg%3D
+                  - text: JLPT N3 Listening 2022/07 | JLPT N3 聴解 2022/07 | Script and answers
+              - generic [ref=f77e184]:
+                - generic [ref=f77e185]: 507 views
+                - generic [ref=f77e186]: •3 months ago
+            - generic [ref=f77e187]:
+              - link "Go to channel JapaneseRadio" [ref=f77e188]:
+                - /url: /@JapaneseRadioJP
+              - link "JapaneseRadio" [ref=f77e194]:
+                - /url: /@JapaneseRadioJP
+            - generic [ref=f77e195]:
+              - generic [ref=f77e196]: JLPT N3 Listening 2022/07 (Script and answers) JLPT N3 Listening Practice 2022/07 JLPT N3 learners Intermediate Japanese ...
+              - tooltip "tooltip"
+            - img "4K" [ref=f77e201]
+        - generic [ref=f77e204]:
+          - link [ref=f77e206] [cursor=pointer]:
+            - /url: /watch?v=XNzHVBYYWjE&pp=ygUaSkxQVCBOMyDogbTop6MgMjAyMuW5tDfmnIg%3D
+          - generic [ref=f77e208] [cursor=pointer]:
+            - generic [ref=f77e209]:
+              - heading [level=3] [ref=f77e211]:
+                - link "ĐỀ THI N3 - 聴解 - JLPT 7/2022 35 minutes" [ref=f77e212]:
+                  - /url: /watch?v=XNzHVBYYWjE&pp=ygUaSkxQVCBOMyDogbTop6MgMjAyMuW5tDfmnIg%3D
+                  - text: ĐỀ THI N3 - 聴解 - JLPT 7/2022
+              - generic [ref=f77e215]:
+                - generic [ref=f77e216]: 54 views
+                - generic [ref=f77e217]: •3 years ago
+            - generic [ref=f77e218]:
+              - link "Go to channel Nhân Ánh" [ref=f77e219]:
+                - /url: /@nhananh1586
+              - link "Nhân Ánh" [ref=f77e224]:
+                - /url: /@nhananh1586
+            - generic [ref=f77e225]:
+              - generic [ref=f77e226]: trọn bộ đề nghe n3 JLPT tháng 7 /2022.
+              - tooltip "tooltip"
+        - generic [ref=f77e228]:
+          - link [ref=f77e230] [cursor=pointer]:
+            - /url: /watch?v=fYg63nxoCTY&pp=ygUaSkxQVCBOMyDogbTop6MgMjAyMuW5tDfmnIg%3D
+          - generic [ref=f77e232] [cursor=pointer]:
+            - generic [ref=f77e233]:
+              - heading [level=3] [ref=f77e235]:
+                - 'link "JLPTN3 日本語能力試験【2022年7月】聴解問題1 #分からない文章は文字おこしで確認してください 10 minutes, 26 seconds" [ref=f77e236]':
+                  - /url: /watch?v=fYg63nxoCTY&pp=ygUaSkxQVCBOMyDogbTop6MgMjAyMuW5tDfmnIg%3D
+                  - text: "JLPTN3 日本語能力試験【2022年7月】聴解問題1 #分からない文章は文字おこしで確認してください"
+              - generic [ref=f77e239]:
+                - generic [ref=f77e240]: 1.3K views
+                - generic [ref=f77e241]: •3 years ago
+            - generic [ref=f77e242]:
+              - link "Go to channel ゆっくり日本語JLPT" [ref=f77e243]:
+                - /url: /@JLPTJAPAN
+              - link "ゆっくり日本語JLPT" [ref=f77e249]:
+                - /url: /@JLPTJAPAN
+            - generic [ref=f77e250]:
+              - generic [ref=f77e251]: JLPT日本語能力試験 N3【2022年7月】聴解問題1 listening with answers 実際のテストで最初にある音の確認や説明、休憩時間等 ...
+              - tooltip "tooltip"
+        - generic [ref=f77e253]:
+          - link [ref=f77e255] [cursor=pointer]:
+            - /url: /watch?v=BRb1-18_ANY&pp=ygUaSkxQVCBOMyDogbTop6MgMjAyMuW5tDfmnIg%3D
+          - generic [ref=f77e257] [cursor=pointer]:
+            - generic [ref=f77e258]:
+              - heading [level=3] [ref=f77e260]:
+                - link "Choukai JLPT N3 7/2022 (Script) - JLPT Listening N3 test script 7/2022 34 minutes" [ref=f77e261]:
+                  - /url: /watch?v=BRb1-18_ANY&pp=ygUaSkxQVCBOMyDogbTop6MgMjAyMuW5tDfmnIg%3D
+                  - text: Choukai JLPT N3 7/2022 (Script) - JLPT Listening N3 test script 7/2022
+              - generic [ref=f77e264]:
+                - generic [ref=f77e265]: 4.5K views
+                - generic [ref=f77e266]: •2 years ago
+            - generic [ref=f77e267]:
+              - link "Go to channel Ánh sensei" [ref=f77e268]:
+                - /url: /@Anhsensei
+              - link "Ánh sensei" [ref=f77e273]:
+                - /url: /@Anhsensei
+            - generic [ref=f77e274]:
+              - text: Video of a lesson in the online course Anh sensei. To see all the lessons, you can register for the online course by inboxing ...
+              - tooltip "tooltip"
+        - generic [ref=f77e276]:
+          - link [ref=f77e278] [cursor=pointer]:
+            - /url: /watch?v=U3OB2ldYqqE&pp=ygUaSkxQVCBOMyDogbTop6MgMjAyMuW5tDfmnIjSBwkJowsBhyohjO8%3D
+          - generic [ref=f77e280] [cursor=pointer]:
+            - generic [ref=f77e281]:
+              - heading [level=3] [ref=f77e283]:
+                - link "Đề Thi JLPT N3 Tháng 7 Năm 2022 [ 日本語能力試験 聴解 N3 ] 39 minutes" [ref=f77e284]:
+                  - /url: /watch?v=U3OB2ldYqqE&pp=ygUaSkxQVCBOMyDogbTop6MgMjAyMuW5tDfmnIjSBwkJowsBhyohjO8%3D
+                  - text: Đề Thi JLPT N3 Tháng 7 Năm 2022 [ 日本語能力試験 聴解 N3 ]
+              - generic [ref=f77e287]:
+                - generic [ref=f77e288]: 1K views
+                - generic [ref=f77e289]: •2 years ago
+            - generic [ref=f77e290]:
+              - link "Go to channel jlpt for you" [ref=f77e291]:
+                - /url: /@jlptforyou5655
+              - link "jlpt for you" [ref=f77e296]:
+                - /url: /@jlptforyou5655
+            - generic [ref=f77e297]:
+              - generic [ref=f77e298]: "KÊNH CỦA MÌNH CHUYÊN TỔNG HỢP ĐỀ THI NGHE JLPT CÁC NĂM: ⇒ TỔNG HỢP ĐỀ THI JLPT N3 [ 2010 - 2021] ..."
+              - tooltip "tooltip"
+        - generic [ref=f77e300]:
+          - link [ref=f77e302] [cursor=pointer]:
+            - /url: /watch?v=aY-lAx2E2OQ&pp=ygUaSkxQVCBOMyDogbTop6MgMjAyMuW5tDfmnIg%3D
+          - generic [ref=f77e304] [cursor=pointer]:
+            - generic [ref=f77e305]:
+              - heading [level=3] [ref=f77e307]:
+                - link "【JLPT N3 排序題❗️】真題（2022年7月）一句一句詳細解説 11 minutes, 46 seconds" [ref=f77e308]:
+                  - /url: /watch?v=aY-lAx2E2OQ&pp=ygUaSkxQVCBOMyDogbTop6MgMjAyMuW5tDfmnIg%3D
+                  - text: 【JLPT N3 排序題❗️】真題（2022年7月）一句一句詳細解説
+              - generic [ref=f77e311]:
+                - generic [ref=f77e312]: 7.7K views
+                - generic [ref=f77e313]: •3 years ago
+            - generic [ref=f77e314]:
+              - link "Go to channel alan日語" [ref=f77e315]:
+                - /url: /@alan-nihongo
+              - link "alan日語" [ref=f77e320]:
+                - /url: /@alan-nihongo
+            - generic [ref=f77e321]:
+              - text: 請大家靜下心來多做一些試題✨ 大家好✨ 我是一名在日本的公立小學校和語言學校教日語的老師。 希望透過我的影片能幫助大家 ...
+              - tooltip "tooltip"

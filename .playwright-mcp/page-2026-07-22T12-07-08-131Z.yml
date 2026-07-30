@@ -1,0 +1,244 @@
+- generic [ref=f110e1]:
+  - generic [ref=f110e2]:
+    - banner [ref=f110e3]:
+      - generic [ref=f110e6]:
+        - link [ref=f110e7] [cursor=pointer]:
+          - /url: https://www.tiengnhatdongian.com/
+          - img "TIẾNG NHẬT ĐƠN GIẢN" [ref=f110e8]
+        - link [ref=f110e9] [cursor=pointer]:
+          - /url: https://www.tiengnhatdongian.com/phim/
+      - generic [ref=f110e13]:
+        - link "" [ref=f110e14] [cursor=pointer]:
+          - /url: https://www.tiengnhatdongian.com/
+        - link "" [ref=f110e16] [cursor=pointer]:
+          - /url: javascript:void(0)
+        - text:                                          
+    - insertion [ref=f110e19]:
+      - generic [ref=f110e22]:
+        - heading "Đây là những chủ đề liên quan đến bài viết mà bạn có thể quan tâm" [level=2] [ref=f110e24]: Khám phá thêm
+        - link "Ổ đĩa & Bộ lưu trữ máy tính" [ref=f110e25] [cursor=pointer]
+        - link "Tài nguyên Ngôn ngữ" [ref=f110e30] [cursor=pointer]
+        - link "Người Đông Á & Cộng đồng người Do Thái" [ref=f110e35] [cursor=pointer]
+    - generic [ref=f110e41]:
+      - textbox "telusuri" [ref=f110e50]:
+        - /placeholder: Tìm kiếm Ngữ Pháp...
+      - generic [ref=f110e52]:
+        - link [ref=f110e55] [cursor=pointer]:
+          - /url: https://www.tiengnhatdongian.com/series/tong-hop-ngu-phap-n5/
+          - img "Tổng hợp ngữ pháp N5" [ref=f110e56]
+        - link [ref=f110e59] [cursor=pointer]:
+          - /url: https://www.tiengnhatdongian.com/series/tong-hop-ngu-phap-n4/
+          - img "Tổng hợp ngữ pháp N4" [ref=f110e60]
+        - link [ref=f110e63] [cursor=pointer]:
+          - /url: https://www.tiengnhatdongian.com/series/tong-hop-ngu-phap-n3/
+          - img "Tổng hợp ngữ pháp N3" [ref=f110e64]
+        - link [ref=f110e67] [cursor=pointer]:
+          - /url: https://www.tiengnhatdongian.com/series/tong-hop-ngu-phap-n2/
+          - img "Tổng hợp ngữ pháp N2" [ref=f110e68]
+        - link [ref=f110e71] [cursor=pointer]:
+          - /url: https://www.tiengnhatdongian.com/series/tong-hop-ngu-phap-n1/
+          - img "Tổng hợp ngữ pháp N1" [ref=f110e72]
+    - generic [ref=f110e74]:
+      - main [ref=f110e76]:
+        - alert [ref=f110e77]:
+          - heading "TỔNG HỢP ĐỀ THI JLPT N1" [level=1] [ref=f110e78]
+        - generic [ref=f110e79]: Đề thi JLPT N1 được Tiếng Nhật Đơn Giản tổng hợp đầy đủ và chi tiết nhất, giúp các bạn thuận tiện hơn trong quá trình luyện đề. Ngoài ra, trong mỗi đề đều có phần đáp án và file nghe. Hy vọng rằng Tiếng nhật Đơn Giản sẽ là nơi các bạn thường xuyên lui tới mỗi khi luyện đề thi. Chúc các bạn thi tốt!
+        - generic [ref=f110e81]:
+          - link [ref=f110e83] [cursor=pointer]:
+            - /url: https://www.facebook.com/JLPTEducationCourse/posts/pfbid0TJJEsALvCD9DsAGwhwTzwbvcyacSe6RFZDUtVDh24Bxpx7RnDPmJvdUp7CYyV6k2l
+            - img "Full Video khóa học từ N1-N5" [ref=f110e84]
+          - generic [ref=f110e85]:
+            - link [ref=f110e87] [cursor=pointer]:
+              - /url: https://www.tiengnhatdongian.com/series/hoc-tu-vung-mimikara-oboeru-n3/
+              - img "Học từ vựng Mimikara Oboeru N3" [ref=f110e88]
+            - link [ref=f110e90] [cursor=pointer]:
+              - /url: https://www.tiengnhatdongian.com/series/hoc-tu-vung-mimikara-oboeru-n2/
+              - img "Học từ vựng Mimikara Oboeru N2" [ref=f110e91]
+        - generic [ref=f110e92]:
+          - link "Đề Thi N5" [ref=f110e93] [cursor=pointer]:
+            - /url: https://www.tiengnhatdongian.com/de-thi-n5/
+          - link "Đề Thi N4" [ref=f110e94] [cursor=pointer]:
+            - /url: https://www.tiengnhatdongian.com/de-thi-n4-2/
+          - link "Đề Thi N3" [ref=f110e95] [cursor=pointer]:
+            - /url: https://www.tiengnhatdongian.com/de-thi-n3/
+          - link "Đề Thi N2" [ref=f110e96] [cursor=pointer]:
+            - /url: https://www.tiengnhatdongian.com/de-thi-n2/
+        - search [ref=f110e97]:
+          - generic [ref=f110e98]:
+            - textbox "Nhập tên Đề Thi..." [ref=f110e99]
+            - button "Tìm Kiếm" [ref=f110e101] [cursor=pointer]
+        - generic [ref=f110e103]:
+          - generic [ref=f110e105]:
+            - link [ref=f110e107] [cursor=pointer]:
+              - /url: https://www.tiengnhatdongian.com/de-thi-jlpt-n1-thang-12-2025-bo-de-chuan-co-dap-an/
+            - heading [level=5] [ref=f110e109]:
+              - link "Đề thi JLPT N1 Tháng 12/2025 – Bộ đề chuẩn có đáp án" [ref=f110e110] [cursor=pointer]:
+                - /url: https://www.tiengnhatdongian.com/de-thi-jlpt-n1-thang-12-2025-bo-de-chuan-co-dap-an/
+            - generic [ref=f110e111]: Cập nhật 1 tháng trước
+          - generic [ref=f110e113]:
+            - link [ref=f110e115] [cursor=pointer]:
+              - /url: https://www.tiengnhatdongian.com/de-thi-jlpt-n1-thang-7-2025-bo-de-chuan-co-dap-an-va-file-nghe/
+            - heading [level=5] [ref=f110e117]:
+              - link "Đề thi JLPT N1 Tháng 7/2025 – Bộ đề chuẩn có đáp án và File nghe" [ref=f110e118] [cursor=pointer]:
+                - /url: https://www.tiengnhatdongian.com/de-thi-jlpt-n1-thang-7-2025-bo-de-chuan-co-dap-an-va-file-nghe/
+            - generic [ref=f110e119]: Cập nhật 1 tháng trước
+          - generic [ref=f110e121]:
+            - link [ref=f110e123] [cursor=pointer]:
+              - /url: https://www.tiengnhatdongian.com/de-thi-jlpt-n1-thang-12-2024-bo-de-chuan-co-dap-an/
+            - heading [level=5] [ref=f110e125]:
+              - link "Đề thi JLPT N1 Tháng 12/2024 – Bộ đề chuẩn có đáp án" [ref=f110e126] [cursor=pointer]:
+                - /url: https://www.tiengnhatdongian.com/de-thi-jlpt-n1-thang-12-2024-bo-de-chuan-co-dap-an/
+            - generic [ref=f110e127]: Cập nhật 1 tháng trước
+          - generic [ref=f110e129]:
+            - link [ref=f110e131] [cursor=pointer]:
+              - /url: https://www.tiengnhatdongian.com/de-thi-jlpt-n1-thang-7-2024-bo-de-chuan-co-dap-an/
+            - heading [level=5] [ref=f110e133]:
+              - link "Đề thi JLPT N1 Tháng 7/2024 – Bộ đề chuẩn có đáp án" [ref=f110e134] [cursor=pointer]:
+                - /url: https://www.tiengnhatdongian.com/de-thi-jlpt-n1-thang-7-2024-bo-de-chuan-co-dap-an/
+            - generic [ref=f110e135]: Cập nhật 1 tháng trước
+          - generic [ref=f110e137]:
+            - link [ref=f110e139] [cursor=pointer]:
+              - /url: https://www.tiengnhatdongian.com/de-thi-jlpt-n1-thang-12-2023-bo-de-chuan-co-dap-an/
+            - heading [level=5] [ref=f110e141]:
+              - link "Đề thi JLPT N1 Tháng 12/2023 – Bộ đề chuẩn có đáp án" [ref=f110e142] [cursor=pointer]:
+                - /url: https://www.tiengnhatdongian.com/de-thi-jlpt-n1-thang-12-2023-bo-de-chuan-co-dap-an/
+            - generic [ref=f110e143]: Cập nhật 1 tháng trước
+          - generic [ref=f110e145]:
+            - link [ref=f110e147] [cursor=pointer]:
+              - /url: https://www.tiengnhatdongian.com/de-thi-jlpt-n1-thang-7-2023-bo-de-chuan-co-dap-an/
+            - heading [level=5] [ref=f110e149]:
+              - link "Đề thi JLPT N1 Tháng 7/2023 – Bộ đề chuẩn có đáp án" [ref=f110e150] [cursor=pointer]:
+                - /url: https://www.tiengnhatdongian.com/de-thi-jlpt-n1-thang-7-2023-bo-de-chuan-co-dap-an/
+            - generic [ref=f110e151]: Cập nhật 1 tháng trước
+          - generic [ref=f110e152]:
+            - generic [ref=f110e153]: Quảng cáo giúp Tiếng Nhật Đơn Giản duy trì Website LUÔN MIỄN PHÍ Xin lỗi vì đã làm phiền mọi người!
+            - insertion [ref=f110e154]:
+              - generic [ref=f110e157]:
+                - heading "Đây là những chủ đề liên quan đến bài viết mà bạn có thể quan tâm" [level=2] [ref=f110e159]: Khám phá thêm
+                - link "Tài nguyên Ngôn ngữ Nước ngoài" [ref=f110e160] [cursor=pointer]
+                - link "Học ngoại ngữ" [ref=f110e165] [cursor=pointer]
+                - link "Bài kiểm tra đầu vào và tiêu chuẩn hoá" [ref=f110e170] [cursor=pointer]
+          - generic [ref=f110e176]:
+            - link [ref=f110e178] [cursor=pointer]:
+              - /url: https://www.tiengnhatdongian.com/de-thi-jlpt-n1-thang-12-2022-bo-de-chuan-co-dap-an-va-file-nghe/
+            - heading [level=5] [ref=f110e180]:
+              - link "Đề thi JLPT N1 Tháng 12/2022 – Bộ đề chuẩn có đáp án và File nghe" [ref=f110e181] [cursor=pointer]:
+                - /url: https://www.tiengnhatdongian.com/de-thi-jlpt-n1-thang-12-2022-bo-de-chuan-co-dap-an-va-file-nghe/
+            - generic [ref=f110e182]: Cập nhật 1 tháng trước
+          - generic [ref=f110e184]:
+            - link [ref=f110e186] [cursor=pointer]:
+              - /url: https://www.tiengnhatdongian.com/de-thi-jlpt-n1-thang-12-2021-bo-de-chuan-co-dap-an-va-file-nghe/
+            - heading [level=5] [ref=f110e188]:
+              - link "Đề thi JLPT N1 Tháng 12/2021 – Bộ đề chuẩn có đáp án và File nghe" [ref=f110e189] [cursor=pointer]:
+                - /url: https://www.tiengnhatdongian.com/de-thi-jlpt-n1-thang-12-2021-bo-de-chuan-co-dap-an-va-file-nghe/
+            - generic [ref=f110e190]: Cập nhật 1 tháng trước
+          - generic [ref=f110e192]:
+            - link [ref=f110e194] [cursor=pointer]:
+              - /url: https://www.tiengnhatdongian.com/de-thi-jlpt-n1-thang-12-2020-bo-de-chuan-co-dap-an-va-file-nghe/
+            - heading [level=5] [ref=f110e196]:
+              - link "Đề thi JLPT N1 Tháng 12/2020 – Bộ đề chuẩn có đáp án và File nghe" [ref=f110e197] [cursor=pointer]:
+                - /url: https://www.tiengnhatdongian.com/de-thi-jlpt-n1-thang-12-2020-bo-de-chuan-co-dap-an-va-file-nghe/
+            - generic [ref=f110e198]: Cập nhật 1 tháng trước
+          - generic [ref=f110e200]:
+            - link [ref=f110e202] [cursor=pointer]:
+              - /url: https://www.tiengnhatdongian.com/de-thi-jlpt-n1-thang-12-2019-bo-de-chuan-co-dap-an-va-file-nghe/
+            - heading [level=5] [ref=f110e204]:
+              - link "Đề thi JLPT N1 Tháng 12/2019 – Bộ đề chuẩn có đáp án và File nghe" [ref=f110e205] [cursor=pointer]:
+                - /url: https://www.tiengnhatdongian.com/de-thi-jlpt-n1-thang-12-2019-bo-de-chuan-co-dap-an-va-file-nghe/
+            - generic [ref=f110e206]: Cập nhật 1 tháng trước
+          - generic [ref=f110e208]:
+            - link [ref=f110e210] [cursor=pointer]:
+              - /url: https://www.tiengnhatdongian.com/de-thi-jlpt-n1-thang-12-2018-bo-de-chuan-co-dap-an-va-file-nghe/
+            - heading [level=5] [ref=f110e212]:
+              - link "Đề thi JLPT N1 Tháng 12/2018 – Bộ đề chuẩn có đáp án và File nghe" [ref=f110e213] [cursor=pointer]:
+                - /url: https://www.tiengnhatdongian.com/de-thi-jlpt-n1-thang-12-2018-bo-de-chuan-co-dap-an-va-file-nghe/
+            - generic [ref=f110e214]: Cập nhật 1 tháng trước
+          - generic [ref=f110e216]:
+            - link [ref=f110e218] [cursor=pointer]:
+              - /url: https://www.tiengnhatdongian.com/de-thi-jlpt-n1-thang-12-2017-bo-de-chuan-co-dap-an-va-file-nghe/
+            - heading [level=5] [ref=f110e220]:
+              - link "Đề thi JLPT N1 Tháng 12/2017 – Bộ đề chuẩn có đáp án và File nghe" [ref=f110e221] [cursor=pointer]:
+                - /url: https://www.tiengnhatdongian.com/de-thi-jlpt-n1-thang-12-2017-bo-de-chuan-co-dap-an-va-file-nghe/
+            - generic [ref=f110e222]: Cập nhật 1 tháng trước
+          - generic [ref=f110e223]:
+            - generic [ref=f110e224]: Quảng cáo giúp Tiếng Nhật Đơn Giản duy trì Website LUÔN MIỄN PHÍ Xin lỗi vì đã làm phiền mọi người!
+            - insertion [ref=f110e225]:
+              - generic [ref=f110e228]:
+                - heading "Đây là những chủ đề liên quan đến bài viết mà bạn có thể quan tâm" [level=2] [ref=f110e230]: Khám phá thêm
+                - link "Các Ngày lễ & Sự kiện Theo mùa" [ref=f110e231] [cursor=pointer]
+                - link "Thủy điện" [ref=f110e236] [cursor=pointer]
+                - link "Xử lý và cung cấp nước" [ref=f110e241] [cursor=pointer]
+        - navigation "Page navigation nav" [ref=f110e246]:
+          - list [ref=f110e247]:
+            - listitem [ref=f110e248]:
+              - link "Trang sau »" [ref=f110e249] [cursor=pointer]:
+                - /url: https://www.tiengnhatdongian.com/de-thi-n1/page/2/
+      - complementary [ref=f110e250]:
+        - generic [ref=f110e255]:
+          - heading "ĐỀ THI" [level=4] [ref=f110e256]
+          - list [ref=f110e257]:
+            - listitem [ref=f110e258]:
+              - link " Đề Thi JLPT N5" [ref=f110e259] [cursor=pointer]:
+                - /url: https://tiengnhatdongian.com/de-thi/de-thi-jlpt-n5/
+            - listitem [ref=f110e260]:
+              - link " Đề Thi JLPT N4" [ref=f110e261] [cursor=pointer]:
+                - /url: https://tiengnhatdongian.com/de-thi/de-thi-jlpt-n4/
+            - listitem [ref=f110e262]:
+              - link " Đề Thi JLPT N3" [ref=f110e263] [cursor=pointer]:
+                - /url: https://tiengnhatdongian.com/de-thi/de-thi-jlpt-n3/
+            - listitem [ref=f110e264]:
+              - link " Đề Thi JLPT N2" [ref=f110e265] [cursor=pointer]:
+                - /url: https://tiengnhatdongian.com/de-thi/de-thi-jlpt-n2/
+            - listitem [ref=f110e266]:
+              - link " Đề Thi JLPT N1" [ref=f110e267] [cursor=pointer]:
+                - /url: https://tiengnhatdongian.com/de-thi/de-thi-jlpt-n1/
+        - insertion [ref=f110e270]
+        - generic [ref=f110e274]:
+          - heading "GIÁO TRÌNH" [level=4] [ref=f110e275]
+          - list [ref=f110e276]:
+            - listitem [ref=f110e277]:
+              - link " Giáo trình JLPT N5" [ref=f110e278] [cursor=pointer]:
+                - /url: https://tiengnhatdongian.com/giao-trinh-n5/
+            - listitem [ref=f110e279]:
+              - link " Giáo trình JLPT N4" [ref=f110e280] [cursor=pointer]:
+                - /url: https://tiengnhatdongian.com/giao-trinh-n4/
+            - listitem [ref=f110e281]:
+              - link " Giáo trình JLPT N3" [ref=f110e282] [cursor=pointer]:
+                - /url: https://tiengnhatdongian.com/giao-trinh-n3/
+            - listitem [ref=f110e283]:
+              - link " Giáo trình JLPT N2" [ref=f110e284] [cursor=pointer]:
+                - /url: https://tiengnhatdongian.com/giao-trinh-n2/
+            - listitem [ref=f110e285]:
+              - link " Giáo trình JLPT N1" [ref=f110e286] [cursor=pointer]:
+                - /url: https://tiengnhatdongian.com/giao-trinh-n1/
+    - contentinfo [ref=f110e287]:
+      - link [ref=f110e289] [cursor=pointer]:
+        - /url: https://www.dmca.com/Protection/Status.aspx?ID=46d372f2-eafb-451a-8c5c-0dd38e25a87e&refurl=https://www.tiengnhatdongian.com/de-thi-n1/
+        - img "DMCA.com Protection Status" [ref=f110e290]
+      - insertion [ref=f110e292]
+      - generic [ref=f110e295]:
+        - generic [ref=f110e296]:
+          - text: Tiếng Nhật Đơn Giản | © 2014
+          - link "Tiengnhatdongian.com" [ref=f110e297] [cursor=pointer]:
+            - /url: https://tiengnhatdongian.com/
+          - text: . All rights reserved
+        - navigation
+  - text:  
+  - insertion [ref=f110e298]:
+    - iframe [ref=f110e301]:
+      - iframe [ref=f121e1]:
+        - generic [ref=f126e2]:
+          - link [ref=f126e4] [cursor=pointer]:
+            - /url: https://ad.doubleclick.net/pcs/click?xai=AKAOjsuhqcy2-sZKajrlVLzCBgJJ2ips096NB3h7EhQv2TMTyiGOI4lAaXgDLs1aB7781p9Sk3EtYddbi6JrWAi_UMtRtF_bQAnCYOuQab64rMfkZNuc1zmIBR7y_ECHfKcYOyvahzVOdo934LiO8dthbjsAyIXSQZcBBtGXrZyKfHbhg1RG0LBSH7maMBSgpCSX66lLDLT8rbtobEadZQWbSuoEYUn-C_hm2XvidHF6hjfkijZvnDO2lCcnQ4jwkCyVSAvxNgP4o9KWAIrL3WVhWvENRnPVzD4haOzASbk2a8h_GDvIkSouRPRAICk3bGCVH5mwGUSGRUmLWrTuI7DohrkKMEr_lt7RHtquOFtYklEuPZlglilvdnFyKBlbmW-BGwUVILYiedvpjTXILqf_hCHkFcDQhafhkldmHRPZ56zRAFov4KDKc9GX91C3m7svg9fkdbJ3oZhV4L4VzBaHfFFgD2X-UEoXCP7Vqj-GmCc4ixlLnJzFm823T5NWmn-jMx8IlxVaAxd8RV2Wx6k4LUSkm6F-CLf7r7jMA8ZKnf7kuz5LzFMCT1oEpomKXBLM-ZPjrHOkeKEyUP7AeO41QdS_rhWFAkRnfSKC_nHQe2V98TKutBVB9HxmPRBulXG3s0gd2ROgM8JtHp9BKrf_dhUzA9hB6omw1ADk5QC1My3My31X2m1PTu2ueimtHyUTmb1xkWS6MY3cbM6HOwftdvVLdfHtTCix6njtRZnZqshhOnLFfR95QOtSVpk2zo9nzIdM5t4TreYnCqUweNw8eFEmB3V4N-kMwQAvRlfBnwetzqnlMZbhX3s_f_k5QuWbWaD5fG4c8YOtsgZvv4MuCU8wUtmfAu0lw3BrgQepQ7-AciLw9erKAuAXyR9H0v7vp7AVsuCKOGM_bo7UdzCxnXo8Sq2vdd7RxFysOFmgwltsY0A8tye8myGAqMehKts6UqH04AuhrdZjVjtCJpOlpsOO6tvn_G9i6Zrb83H1BZxoDFta_k9JYOR8qdP6cicqpmnqdbup24xix2OWoaHwfSoLMytOyNNu90BAoG4kMFqduYGDrs3lvJvWhsQZjfzBSeee0w2fgu4Mr1KtIi6jpNu4eEnnAd6Z46XOtLUNHiWLw2RixhXPxEffff1KowzvHRzqycAWyI3zOcPRe5DHM4C7KKDJBIDmLJ0ugLD-c_nGkoOYO6dSI66uZmLCq1ct4Yklpe7E3zMbjBqJpUEA9le-araaE2QwSBININ7-smHBh1nmmIEJZ5cprfkg7mE2H73wR96QIreBcu7nMVubVy3cQas0yZUGzGDtH6vrRBcohDHB6Jf79TvrICq0w7RR106uMRv_0cTf_GFyDmWAEnI74aH_3TfHlA6AQpor2zGtSHZ2zaBferwMFFXshZPFfOyBXakG743lF-JqJwYAEtlTt9DsaAof7gH5vMVjCuR1h4QNGvfZbCE422WStNgb3QCUT6Wik7ioHK0vfUA5jEwIruQ3kXLKmXxmaUQvz65ZFlygumitPqUoH9nIJ7bZKax91dnI6qnLnwNWwnas_5H9UJbNwx1Hz1ARsw_bzkPxoINrB9aMFXlNY-SnqIN2FIhGupHs2-CMOsiEv9_TVeeS6-QvxrwJpHKsxkiywRo0cLUZg-UnBrfJtqPbYt7z4CY7vyWat1ni5bbj_w71SXI&sai=AMfl-YQ-vJoeN616jbKWqNq2G3Jc-66lSuwytcrT0nd1UgVPyeF01Yd6VFgZx8IVrHeyWaXqkSUb1X03HgsCLzR8sIFaBvzIPp-bIohXuYbndGfRw3-YymHubtn9kgsP27AlDqq5Z4Z0NXTRMH1li0O7s2BiaU4yjpYf-V1-qOHKuyKosTW39YbgWm151H8pEf0frHcCddqgLuVjJ6BeGUFLkDKaDr3GladJumxqwEKgZhY3yMLfbdmZJWzT2y9_oTRlkkDRxTE4VpXMVwsjj8__3yQ1QzJygEArZHoLLjT0x_GAB2Slrh0aTONWbafKkDBXaFYXSBAc-BOqwQWqqr8ipmrm5tku7vFb2IF7d7DXRsDL3TEZxJPqtCC1xXsID1YeokGr3qYsBXXCuphNotQlGOaZXkdrpAk5kFS1y3iZwQYcWN1p_OB7XQrlfwb2MSQ93seHtjDwEwgpQbLr_WnUi3zO9hUmAj7ereaqZb7Tw5cnLeWak95P2x8QoYyziGltgKlXPMDKl6TpDT8vCBEkHi44GW0KkQwjx9OT_NVz6ZtuX7Jhf5CK9lburB5E4qyHRQa05J8KcdllliZV_2zWsKOlq9-piwCH3YVAEb705UyGsNM5Fwq86bvf_qSN2_tWRRaWKJCgJ6LOyE9eM2byUZ18ZyS33GQwr1otCVppuD967krcRaBTRqrH_u8G-EivS6hAo5Oy5VNmQu0EUy6md4tvohPoVdYUTeY_u7iNXqsppcWdHWEyXfl6T9bdLGSjip4HitmwjaBrH102gvPn__8Q7YNWIXWJEW6nJuT7Gvt9pcZkvstZu-hcjPU67wQRSKZi3khH4sB4eDgaS86Hx5CXeIMUPaYCgoClXmN8hvnVUg&sig=Cg0ArKJSzGcaa2Rm9P2q&fbs_aeid=%5Bgw_fbsaeid%5D&crd=aHR0cHM6Ly9paGcuY29t&urlfix=1&adurl=https://www.ihg.com/voco/hotels/us/en/kuching/kchkj/hoteldetail%3F
+            - img "Advertisement" [ref=f126e5]
+          - button [ref=f126e12] [cursor=pointer]
+  - dialog "Chúng mình cần bạn hỗ trợ!" [active] [ref=f110e304]:
+    - generic [ref=f110e305]:
+      - img "Chào mừng bạn đến với tiengnhatdongian.com" [ref=f110e308]
+      - generic [ref=f110e309]:
+        - heading "Chúng mình cần bạn hỗ trợ!" [level=1] [ref=f110e310]
+        - paragraph [ref=f110e312]: "Để Tiếng Nhật Đơn Giản luôn có thể duy trì bài học miễn phí, cập nhật đều đặn và làm thêm nhiều tính năng hay cho bạn, tụi mình chỉ cần một chút đóng góp nhỏ từ bạn: XEM MỘT ĐOẠN QUẢNG CÁO NGẮN. Hành động nhỏ của bạn sẽ giúp tụi mình tiếp tục duy trì toàn bộ trang học tiếng Nhật miễn phí cho mọi người. Cảm ơn bạn nhiều lắm."
+      - button "Xem một quảng cáo ngắn Mở quyền truy cập trên toàn trang web" [ref=f110e314] [cursor=pointer]:
+        - generic [ref=f110e315]:
+          - generic [ref=f110e316]: Xem một quảng cáo ngắn
+          - generic [ref=f110e317]: Mở quyền truy cập trên toàn trang web

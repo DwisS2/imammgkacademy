@@ -1,0 +1,183 @@
+- generic [ref=f49e2]:
+  - banner [ref=f49e4]:
+    - generic [ref=f49e6]:
+      - generic [ref=f49e7]:
+        - button "Guide" [active] [ref=f49e9] [cursor=pointer]
+        - generic [ref=f49e11]:
+          - link "YouTube Home" [ref=f49e12] [cursor=pointer]:
+            - /url: /
+          - generic [ref=f49e16]: ID
+        - button "Skip navigation" [ref=f49e20] [cursor=pointer]
+      - generic [ref=f49e24]:
+        - search [ref=f49e25]:
+          - generic [ref=f49e27]:
+            - generic [ref=f49e28]:
+              - combobox "Search" [expanded] [ref=f49e30]: N2 聴解 2021 script answer
+              - button "Clear search query" [ref=f49e32] [cursor=pointer]
+            - button "Search" [ref=f49e37] [cursor=pointer]
+        - generic [ref=f49e40]:
+          - button "Search with your voice" [ref=f49e42] [cursor=pointer]
+          - tooltip "tooltip"
+  - navigation [ref=f49e51]
+  - main [ref=f49e53]:
+    - generic [ref=f49e54]:
+      - generic [ref=f49e56]:
+        - tablist [ref=f49e61]:
+          - tab "All" [selected] [ref=f49e65] [cursor=pointer]
+          - tab "Shorts" [ref=f49e74] [cursor=pointer]
+          - tab "Unwatched" [ref=f49e83] [cursor=pointer]
+          - tab "Watched" [ref=f49e92] [cursor=pointer]
+          - tab "Videos" [ref=f49e101] [cursor=pointer]
+          - tab "Recently uploaded" [ref=f49e110] [cursor=pointer]
+          - tab "Live" [ref=f49e119] [cursor=pointer]
+        - generic [ref=f49e126]:
+          - button "Search filters" [ref=f49e128] [cursor=pointer]:
+            - generic: Filters
+          - tooltip "tooltip"
+      - generic [ref=f49e137]:
+        - generic [ref=f49e139]:
+          - text: "Did you mean:"
+          - link "N2 聽解 2021 script answer" [ref=f49e140] [cursor=pointer]:
+            - /url: /results?search_query=N2+%E8%81%BD%E8%A7%A3+2021+script+answer
+        - generic [ref=f49e143]:
+          - link [ref=f49e145] [cursor=pointer]:
+            - /url: /watch?v=lS3GdDlVj6Q&pp=ygUcTjIg6IG06KejIDIwMjEgc2NyaXB0IGFuc3dlctIHCQmjCwGHKiGM7w%3D%3D
+          - generic [ref=f49e147] [cursor=pointer]:
+            - generic [ref=f49e148]:
+              - heading [level=3] [ref=f49e150]:
+                - link "JLPT N2 2021回答・聴解 2021 07 聴解 Đề nghe tiếng nhật chính thức 2021 07 with answer 42 minutes" [ref=f49e151]:
+                  - /url: /watch?v=lS3GdDlVj6Q&pp=ygUcTjIg6IG06KejIDIwMjEgc2NyaXB0IGFuc3dlctIHCQmjCwGHKiGM7w%3D%3D
+                  - text: JLPT N2 2021回答・聴解 2021 07 聴解 Đề nghe tiếng nhật chính thức 2021 07 with answer
+              - generic [ref=f49e154]:
+                - generic [ref=f49e155]: 149 views
+                - generic [ref=f49e156]: •4 years ago
+            - generic [ref=f49e157]:
+              - link "Go to channel KUMAKUN" [ref=f49e158]:
+                - /url: /@kumakun2149
+              - link "KUMAKUN" [ref=f49e163]:
+                - /url: /@kumakun2149
+            - generic [ref=f49e164]:
+              - text: "Tổng hợp Kanji N1 (総合漢字） : *** Tổng hợp Từ vựng N1（総合語彙）: *** Tổng hợp Ngữ pháp N1 (総合文法）： *** Tổng hợp ..."
+              - tooltip "tooltip"
+        - generic [ref=f49e166] [cursor=pointer]:
+          - link [ref=f49e167]:
+            - /url: /watch?v=f2iGc1ZtlEA&list=PLUc9XxXTwov0n_VCZGbugSgw8P7mIzSQ4
+            - generic [ref=f49e168]: 27 lessons
+          - generic [ref=f49e182]:
+            - heading "JLPT N2 Japanese Listening Test with answers 2010 - 2022." [level=3] [ref=f49e183]:
+              - link "JLPT N2 Japanese Listening Test with answers 2010 - 2022." [ref=f49e184]:
+                - /url: /watch?v=f2iGc1ZtlEA&list=PLUc9XxXTwov0n_VCZGbugSgw8P7mIzSQ4
+            - generic [ref=f49e186]:
+              - group [ref=f49e187]:
+                - link "MoMo Nihongo" [ref=f49e190]:
+                  - /url: /@momo-nihongo
+                - generic [ref=f49e191]: •
+                - link "Course" [ref=f49e194]:
+                  - /url: /@momo-nihongo
+              - group [ref=f49e195]
+              - group [ref=f49e196]:
+                - link "#1 2010/7JLPT N2 Japanese Listening Test with answers. · 43:31" [ref=f49e198]:
+                  - /url: /watch?v=f2iGc1ZtlEA&list=PLUc9XxXTwov0n_VCZGbugSgw8P7mIzSQ4
+              - group [ref=f49e199]:
+                - link "#2 2010/12 JLPT N2 Japanese Listening Test with answers. · 44:06" [ref=f49e201]:
+                  - /url: /watch?v=CpWteDtgTFU&list=PLUc9XxXTwov0n_VCZGbugSgw8P7mIzSQ4
+              - group [ref=f49e202]
+              - group [ref=f49e203]:
+                - link "View full course" [ref=f49e206]:
+                  - /url: /playlist?list=PLUc9XxXTwov0n_VCZGbugSgw8P7mIzSQ4
+        - generic [ref=f49e208]:
+          - link [ref=f49e210] [cursor=pointer]:
+            - /url: /watch?v=M1VdEzJbUfc&pp=ygUcTjIg6IG06KejIDIwMjEgc2NyaXB0IGFuc3dlcg%3D%3D
+          - generic [ref=f49e212] [cursor=pointer]:
+            - generic [ref=f49e213]:
+              - heading [level=3] [ref=f49e215]:
+                - 'link "[N2 聴解] Tổng Hợp Đề N2 2010-2020 問題１ - Listening N2 With Script & Answer #1 - Luyện Nghe N2 2 hours, 23 minutes" [ref=f49e216]':
+                  - /url: /watch?v=M1VdEzJbUfc&pp=ygUcTjIg6IG06KejIDIwMjEgc2NyaXB0IGFuc3dlcg%3D%3D
+                  - text: "[N2 聴解] Tổng Hợp Đề N2 2010-2020 問題１ - Listening N2 With Script & Answer #1 - Luyện Nghe N2"
+              - generic [ref=f49e219]:
+                - generic [ref=f49e220]: 85K views
+                - generic [ref=f49e221]: •5 years ago
+            - generic [ref=f49e222]:
+              - link "Go to channel MANTEN Tiếng Nhật & Anh" [ref=f49e223]:
+                - /url: /@mantentiengnhatanh7208
+              - link "MANTEN Tiếng Nhật & Anh" [ref=f49e228]:
+                - /url: /@mantentiengnhatanh7208
+            - generic [ref=f49e229]:
+              - generic [ref=f49e230]: "[N2 聴解] Tổng Hợp Đề N2 2010-2020 問題１ - Listening N2 With Script & Answer #1 - Luyện Nghe N2 Mình tổng hợp lại đề thi ..."
+              - tooltip "tooltip"
+            - generic [ref=f49e233]:
+              - generic [ref=f49e234]:
+                - generic [ref=f49e237]: 19 chapters
+                - button "07/2010 問題 1 | 12/2010 問題 1 | 07/2011 問題 1 | 12/2011 問題 1 | 12/2012 問題 1 | 07/2013 問題 1 | 12/2013 問題 1 | 07/2014 問題 1 | 12/2014 問題 1 | 07/2015 問題 1 | 12/2015 問題 1 | 07/2016 問題 1 | 12/2016 問題 1 | 07/2017 問題 1 | 12/2017 問題 1 | 07/2018 問題 1 | 07/2019 問題 1 | 12/2019 問題 1 | 12/2010 問題 1" [ref=f49e239]
+              - button "More" [ref=f49e244]
+        - generic [ref=f49e249]:
+          - link [ref=f49e251] [cursor=pointer]:
+            - /url: /watch?v=4a9zXmbnAeI&pp=ygUcTjIg6IG06KejIDIwMjEgc2NyaXB0IGFuc3dlctIHCQmjCwGHKiGM7w%3D%3D
+          - generic [ref=f49e253] [cursor=pointer]:
+            - generic [ref=f49e254]:
+              - heading [level=3] [ref=f49e256]:
+                - 'link "[N2 聴解] Tổng Hợp Đề N2 2010-2020 問題 3 - Listening N2 With Script & Answer #3 - Luyện Nghe N2 2 hours, 36 minutes" [ref=f49e257]':
+                  - /url: /watch?v=4a9zXmbnAeI&pp=ygUcTjIg6IG06KejIDIwMjEgc2NyaXB0IGFuc3dlctIHCQmjCwGHKiGM7w%3D%3D
+                  - text: "[N2 聴解] Tổng Hợp Đề N2 2010-2020 問題 3 - Listening N2 With Script & Answer #3 - Luyện Nghe N2"
+              - generic [ref=f49e260]:
+                - generic [ref=f49e261]: 68K views
+                - generic [ref=f49e262]: •5 years ago
+            - generic [ref=f49e263]:
+              - link "Go to channel MANTEN Tiếng Nhật & Anh" [ref=f49e264]:
+                - /url: /@mantentiengnhatanh7208
+              - link "MANTEN Tiếng Nhật & Anh" [ref=f49e269]:
+                - /url: /@mantentiengnhatanh7208
+            - generic [ref=f49e270]:
+              - generic [ref=f49e271]: "[N2 聴解] Tổng Hợp Đề N2 2010-2020 問題 3 - Listening N2 With Script & Answer #3 - Luyện Nghe N2 [N2 聴解] Tổng Hợp Đề ..."
+              - tooltip "tooltip"
+            - generic [ref=f49e274]:
+              - generic [ref=f49e275]:
+                - generic [ref=f49e278]: 19 chapters
+                - button "N2 - 07/2010 問題 3 | N2 - 07/2011 問題 3 | N2 - 12/2011 問題 3 | N2 - 07/2012 問題 3 | N2 - 12/2012 問題 3 | N2 - 07/2013 問題 3 | N2 - 12/2013 問題 3 | N2 - 07/2014 問題 3 | N2 - 12/2014 問題 3 | N2 - 07/2015 問題 3 | N2 - 12/2015 問題 3 | N2 - 07/2016 問題 3 | N2 - 12/2016 問題 3 | N2 - 07/2017 問題 3 | N2 - 12/2017 問題 3 | N2 - 07/2018 問題 3 | N2 - 12/2018 問題 3 | N2 - 07/2019 問題 3 | N2 - 12/2020 問題 3" [ref=f49e280]
+              - button "More" [ref=f49e285]
+        - generic [ref=f49e290] [cursor=pointer]:
+          - link [ref=f49e291]:
+            - /url: /watch?v=89rWvGqBink&list=PL_LiM95KRcbwRHSPnFWEsqhmgFE4uAeLt&pp=0gcJCfICOCosWNin
+            - generic [ref=f49e292]: 17 videos
+          - generic [ref=f49e306]:
+            - heading "JLPT N2 Listening With Answers" [level=3] [ref=f49e307]:
+              - link "JLPT N2 Listening With Answers" [ref=f49e308]:
+                - /url: /watch?v=89rWvGqBink&list=PL_LiM95KRcbwRHSPnFWEsqhmgFE4uAeLt&pp=0gcJCfICOCosWNin
+            - generic [ref=f49e310]:
+              - group [ref=f49e311]:
+                - link "Grow Yourself" [ref=f49e314]:
+                  - /url: /@GrowYourself14
+                - generic [ref=f49e315]: •
+                - link "Playlist" [ref=f49e318]:
+                  - /url: /@GrowYourself14
+              - group [ref=f49e319]
+              - group [ref=f49e320]:
+                - link "JLPT N2 Old Questions Listening With Answers · 43:53" [ref=f49e322]:
+                  - /url: /watch?v=89rWvGqBink&list=PL_LiM95KRcbwRHSPnFWEsqhmgFE4uAeLt
+              - group [ref=f49e323]:
+                - link "JLPT N2 Old Questions Listening With Answers · 42:41" [ref=f49e325]:
+                  - /url: /watch?v=z-KMbr-wrIM&list=PL_LiM95KRcbwRHSPnFWEsqhmgFE4uAeLt
+              - group [ref=f49e326]
+              - group [ref=f49e327]:
+                - link "View full playlist" [ref=f49e330]:
+                  - /url: /playlist?list=PL_LiM95KRcbwRHSPnFWEsqhmgFE4uAeLt
+        - generic [ref=f49e332]:
+          - link [ref=f49e334] [cursor=pointer]:
+            - /url: /watch?v=Da72DYQdDR0&pp=ygUcTjIg6IG06KejIDIwMjEgc2NyaXB0IGFuc3dlcg%3D%3D
+          - generic [ref=f49e336] [cursor=pointer]:
+            - generic [ref=f49e337]:
+              - heading [level=3] [ref=f49e339]:
+                - link "JLPT N2 聴解 Listening Practice with Answers [#1] 41 minutes" [ref=f49e340]:
+                  - /url: /watch?v=Da72DYQdDR0&pp=ygUcTjIg6IG06KejIDIwMjEgc2NyaXB0IGFuc3dlcg%3D%3D
+                  - text: JLPT N2 聴解 Listening Practice with Answers [#1]
+              - generic [ref=f49e343]:
+                - generic [ref=f49e344]: 36K views
+                - generic [ref=f49e345]: •10 months ago
+            - generic [ref=f49e346]:
+              - link "Go to channel JLPT ListenUp" [ref=f49e347]:
+                - /url: /@JLPTListenUp
+              - link "JLPT ListenUp" [ref=f49e352]:
+                - /url: /@JLPTListenUp
+            - generic [ref=f49e353]:
+              - generic [ref=f49e354]: Welcome to JLPT ListenUp! 日本語能力試験N2の聴解練習 In this video, JLPT N2 聴解 Listening Practice with Answers [#1] ...
+              - tooltip "tooltip"

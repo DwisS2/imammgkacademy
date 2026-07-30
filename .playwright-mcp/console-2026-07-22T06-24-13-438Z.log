@@ -1,0 +1,4 @@
+[   15085ms] [WARNING] AdSense head tag doesn't support data-nscript attribute. @ https://passjapanese.com/_next/static/chunks/5673-ed681372073729c5.js?dpl=dpl_9tLjFtTUJxzDRi9hJQYKr952LhhE:4
+[   15663ms] [ERROR] Failed to load resource: the server responded with a status of 401 () @ https://api.passjapanese.com/api/v1/auth/me:0
+[   15793ms] [ERROR] Failed to load resource: the server responded with a status of 400 () @ https://api.passjapanese.com/api/v1/auth/refresh:0
+[   16358ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://www.googletagmanager.com/gtag/js?id=G-8W4L8RK5J6:0

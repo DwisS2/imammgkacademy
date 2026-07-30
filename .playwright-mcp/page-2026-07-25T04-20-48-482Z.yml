@@ -1,0 +1,147 @@
+- generic [ref=f23e2]:
+  - banner [ref=f23e4]:
+    - generic [ref=f23e6]:
+      - generic [ref=f23e7]:
+        - button "Guide" [active] [ref=f23e9] [cursor=pointer]
+        - generic [ref=f23e11]:
+          - link "YouTube Home" [ref=f23e12] [cursor=pointer]:
+            - /url: /
+          - generic [ref=f23e16]: ID
+        - button "Skip navigation" [ref=f23e20] [cursor=pointer]
+      - generic [ref=f23e24]:
+        - search [ref=f23e25]:
+          - generic [ref=f23e27]:
+            - generic [ref=f23e28]:
+              - combobox "Search" [expanded] [ref=f23e30]: anh sensei JLPT N2 listening script 12/2020
+              - button "Clear search query" [ref=f23e32] [cursor=pointer]
+            - button "Search" [ref=f23e37] [cursor=pointer]
+        - generic [ref=f23e40]:
+          - button "Search with your voice" [ref=f23e42] [cursor=pointer]
+          - tooltip "tooltip"
+  - navigation [ref=f23e51]
+  - main [ref=f23e53]:
+    - generic [ref=f23e54]:
+      - generic [ref=f23e56]:
+        - tablist [ref=f23e61]:
+          - tab "All" [selected] [ref=f23e65] [cursor=pointer]
+          - tab "Shorts" [ref=f23e74] [cursor=pointer]
+          - tab "Unwatched" [ref=f23e83] [cursor=pointer]
+          - tab "Watched" [ref=f23e92] [cursor=pointer]
+          - tab "Videos" [ref=f23e101] [cursor=pointer]
+          - tab "Recently uploaded" [ref=f23e110] [cursor=pointer]
+          - tab "Live" [ref=f23e119] [cursor=pointer]
+        - generic [ref=f23e126]:
+          - button "Search filters" [ref=f23e128] [cursor=pointer]:
+            - generic: Filters
+          - tooltip "tooltip"
+      - generic [ref=f23e137]:
+        - generic [ref=f23e139]:
+          - link [ref=f23e141] [cursor=pointer]:
+            - /url: /watch?v=HErbAb4cNlQ&pp=ygUrYW5oIHNlbnNlaSBKTFBUIE4yIGxpc3RlbmluZyBzY3JpcHQgMTIvMjAyMNIHCQmjCwGHKiGM7w%3D%3D
+            - img [ref=f23e146]:
+              - generic [ref=f23e147]: 38:28
+            - generic: Now playing
+          - generic [ref=f23e148] [cursor=pointer]:
+            - generic [ref=f23e149]:
+              - heading [level=3] [ref=f23e151]:
+                - link "Choukai JLPT N2 12/2020 (Script) - Script đề thi JLPT Nghe hiểu N2 12/2020 38 minutes" [ref=f23e152]:
+                  - /url: /watch?v=HErbAb4cNlQ&pp=ygUrYW5oIHNlbnNlaSBKTFBUIE4yIGxpc3RlbmluZyBzY3JpcHQgMTIvMjAyMNIHCQmjCwGHKiGM7w%3D%3D
+                  - text: Choukai JLPT N2 12/2020 (Script) - Script đề thi JLPT Nghe hiểu N2 12/2020
+              - generic [ref=f23e155]:
+                - generic [ref=f23e156]: 8.5K views
+                - generic [ref=f23e157]: •3 years ago
+            - generic [ref=f23e158]:
+              - link "Go to channel Ánh sensei" [ref=f23e159]:
+                - /url: /@Anhsensei
+              - link "Ánh sensei" [ref=f23e165]:
+                - /url: /@Anhsensei
+            - generic [ref=f23e166]:
+              - generic [ref=f23e167]: Video một bài phần bài học thuộc khóa học online Ánh sensei. Để xem đầy đủ tất cả các bài học, các bạn có thể đăng ký khóa ...
+              - tooltip "tooltip"
+        - generic [ref=f23e169]:
+          - link [ref=f23e171] [cursor=pointer]:
+            - /url: /watch?v=sy1zh1TJkko&pp=ygUrYW5oIHNlbnNlaSBKTFBUIE4yIGxpc3RlbmluZyBzY3JpcHQgMTIvMjAyMA%3D%3D
+          - generic [ref=f23e174] [cursor=pointer]:
+            - generic [ref=f23e175]:
+              - heading [level=3] [ref=f23e177]:
+                - link "Choukai JLPT N2 12/2020 (Question and Answer) - Đề thi và đáp án JLPT Nghe hiểu N2 12/2020 41 minutes" [ref=f23e178]:
+                  - /url: /watch?v=sy1zh1TJkko&pp=ygUrYW5oIHNlbnNlaSBKTFBUIE4yIGxpc3RlbmluZyBzY3JpcHQgMTIvMjAyMA%3D%3D
+                  - text: Choukai JLPT N2 12/2020 (Question and Answer) - Đề thi và đáp án JLPT Nghe hiểu N2 12/2020
+              - generic [ref=f23e181]:
+                - generic [ref=f23e182]: 4.3K views
+                - generic [ref=f23e183]: •4 years ago
+            - generic [ref=f23e184]:
+              - link "Go to channel Ánh sensei" [ref=f23e185]:
+                - /url: /@Anhsensei
+              - link "Ánh sensei" [ref=f23e191]:
+                - /url: /@Anhsensei
+            - generic [ref=f23e192]:
+              - generic [ref=f23e193]: Đề thi Nghe hiểu JLPT N2 tháng 12/2020. Có video script để check và luyện nghe lại. Video là một bài phần bài học thuộc khóa ...
+              - tooltip "tooltip"
+        - generic [ref=f23e195] [cursor=pointer]:
+          - link [ref=f23e196]:
+            - /url: /watch?v=Eg9eq5oNLzc&list=PLn20vZTaC_oFBUaJ5wplrQvIbU0XsObYL
+            - generic [ref=f23e197]: 66 lessons
+          - generic [ref=f23e211]:
+            - heading "Nghe hiểu N2 (Đề JLPT chính thức các năm)" [level=3] [ref=f23e212]:
+              - link "Nghe hiểu N2 (Đề JLPT chính thức các năm)" [ref=f23e213]:
+                - /url: /watch?v=Eg9eq5oNLzc&list=PLn20vZTaC_oFBUaJ5wplrQvIbU0XsObYL
+            - generic [ref=f23e215]:
+              - group [ref=f23e216]:
+                - link "Ánh sensei" [ref=f23e219]:
+                  - /url: /@Anhsensei
+                - generic [ref=f23e220]: •
+                - link "Course" [ref=f23e223]:
+                  - /url: /@Anhsensei
+              - group [ref=f23e224]
+              - group [ref=f23e225]:
+                - link "Choukai JLPT N2 12/2025 (Question and Answer) - Đề thi và đáp án JLPT Nghe hiểu N2 12/2025 · 46:36" [ref=f23e227]:
+                  - /url: /watch?v=Eg9eq5oNLzc&list=PLn20vZTaC_oFBUaJ5wplrQvIbU0XsObYL
+              - group [ref=f23e228]:
+                - link "Choukai JLPT N2 12/2025 (Script) - Script JLPT Nghe hiểu N2 12/2025 · 39:33" [ref=f23e230]:
+                  - /url: /watch?v=fZHRw1Tr7ts&list=PLn20vZTaC_oFBUaJ5wplrQvIbU0XsObYL
+              - group [ref=f23e231]
+              - group [ref=f23e232]:
+                - link "View full course" [ref=f23e235]:
+                  - /url: /playlist?list=PLn20vZTaC_oFBUaJ5wplrQvIbU0XsObYL
+        - generic [ref=f23e237]:
+          - link [ref=f23e239] [cursor=pointer]:
+            - /url: /watch?v=wrlrrC4GLT0&pp=ygUrYW5oIHNlbnNlaSBKTFBUIE4yIGxpc3RlbmluZyBzY3JpcHQgMTIvMjAyMA%3D%3D
+          - generic [ref=f23e241] [cursor=pointer]:
+            - generic [ref=f23e242]:
+              - heading [level=3] [ref=f23e244]:
+                - link "JLPT N2 12/2020 Choukai with Answers 🎧 Đề Nghe N2 Luyện Tập có đáp án 💯 JLPT N2 Listening Practice 40 minutes" [ref=f23e245]:
+                  - /url: /watch?v=wrlrrC4GLT0&pp=ygUrYW5oIHNlbnNlaSBKTFBUIE4yIGxpc3RlbmluZyBzY3JpcHQgMTIvMjAyMA%3D%3D
+                  - text: JLPT N2 12/2020 Choukai with Answers 🎧 Đề Nghe N2 Luyện Tập có đáp án 💯 JLPT N2 Listening Practice
+              - generic [ref=f23e248]:
+                - generic [ref=f23e249]: 40 views
+                - generic [ref=f23e250]: •4 days ago
+            - generic [ref=f23e251]:
+              - link "Go to channel 日本語 Luyện Nghe Tiếng Nhật JLPT 🇯🇵" [ref=f23e252]:
+                - /url: /@Krystallee0705
+              - link "日本語 Luyện Nghe Tiếng Nhật JLPT 🇯🇵" [ref=f23e258]:
+                - /url: /@Krystallee0705
+            - generic [ref=f23e259]:
+              - generic [ref=f23e260]: Practice the JLPT N2 Listening Test This video provides the actual exam audio along with the full transcript (script) and correct ...
+              - tooltip "tooltip"
+            - img "New" [ref=f23e265]
+        - generic [ref=f23e268]:
+          - link [ref=f23e270] [cursor=pointer]:
+            - /url: /watch?v=1S8oedh81Zk&pp=ygUrYW5oIHNlbnNlaSBKTFBUIE4yIGxpc3RlbmluZyBzY3JpcHQgMTIvMjAyMA%3D%3D
+          - generic [ref=f23e272] [cursor=pointer]:
+            - generic [ref=f23e273]:
+              - heading [level=3] [ref=f23e275]:
+                - link "(Pass the Test) JLPT N2 Listening Practice - December 2020 - Full Exam with Answers 43 minutes" [ref=f23e276]:
+                  - /url: /watch?v=1S8oedh81Zk&pp=ygUrYW5oIHNlbnNlaSBKTFBUIE4yIGxpc3RlbmluZyBzY3JpcHQgMTIvMjAyMA%3D%3D
+                  - text: (Pass the Test) JLPT N2 Listening Practice - December 2020 - Full Exam with Answers
+              - generic [ref=f23e279]:
+                - generic [ref=f23e280]: 17K views
+                - generic [ref=f23e281]: •2 years ago
+            - generic [ref=f23e282]:
+              - link "Go to channel Luyện đề JLPT cùng tớ!" [ref=f23e283]:
+                - /url: /@LuyendeJLPTcungto
+              - link "Luyện đề JLPT cùng tớ!" [ref=f23e288]:
+                - /url: /@LuyendeJLPTcungto
+            - generic [ref=f23e289]:
+              - text: My channel compiles past Japanese listening comprehension test papers from previous years, including N5, N4, N3, N2, and N1 ...
+              - tooltip "tooltip"

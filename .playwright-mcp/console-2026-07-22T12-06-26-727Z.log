@@ -1,0 +1,10 @@
+[     413ms] [LOG] JQMIGRATE: Migrate is installed, version 3.4.1 @ https://www.tiengnhatdongian.com/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1:1
+[     798ms] [LOG] [VisibilityKit] Core initialized {sessionId: 1af7b022-e38f-454d-a343-63a1ecf1253d, visitorId: 4463f5a9-cbe7-48f1-889a-0e044b850682, referrerKey: direct, isNewSession: false} @ https://cdn.visibilitykit.ai/vk-core.min.js?v=5:0
+[     847ms] [WARNING] reCAPTCHA couldn't find user-provided function: onRecaptchaLoadCallback @ https://www.gstatic.com/recaptcha/releases/A7KpaEASfhDcK0nXxgQEyyYv/recaptcha__en.js:762
+[     847ms] Error: Invalid site key or not loaded in api.js: 6LdjdmcpAAAAAFsXVrLZnmxddlfUzBXrWFcFEr1W
+    at Array.<anonymous> (https://www.gstatic.com/recaptcha/releases/A7KpaEASfhDcK0nXxgQEyyYv/recaptcha__en.js:187:12)
+    at https://www.gstatic.com/recaptcha/releases/A7KpaEASfhDcK0nXxgQEyyYv/recaptcha__en.js:159:347
+    at o (https://www.tiengnhatdongian.com/wp-content/plugins/contact-form-7/modules/recaptcha/index.js?ver=6.1.6:1:256)
+    at https://www.tiengnhatdongian.com/wp-content/plugins/contact-form-7/modules/recaptcha/index.js?ver=6.1.6:1:496
+[    1728ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://www.temu.com/api/adx/cm/pixel?google_gid=CAESEP7I38G5izvMJyFqD2KZzDw&google_cver=1&google_push=AXcoOmSo2V_AB_SkcEbPBq9G4t-XzPdxeqwK1Qfd2esjUJd8c6rpF71HiUY1dHotNYCig84MF7t5dTQjwoLbYWO9y495TveX_MDMJHhKybR1CNL-wRnsckoHQBokLguF8XcWk3gVG--NhXm_oR4r:0
+[    1728ms] [ERROR] Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID @ https://www.temu.com/api/adx/cm/pixel?google_gid=CAESEP7I38G5izvMJyFqD2KZzDw&google_cver=1&google_push=AXcoOmSo2V_AB_SkcEbPBq9G4t-XzPdxeqwK1Qfd2esjUJd8c6rpF71HiUY1dHotNYCig84MF7t5dTQjwoLbYWO9y495TveX_MDMJHhKybR1CNL-wRnsckoHQBokLguF8XcWk3gVG--NhXm_oR4r:0

@@ -1,0 +1,309 @@
+- generic [active] [ref=f279e1]:
+  - generic:
+    - generic:
+      - link "Lewati ke konten utama" [ref=f279e2] [cursor=pointer]
+      - link "Bantuan aksesibilitas" [ref=f279e3] [cursor=pointer]:
+        - /url: https://support.google.com/websearch/answer/181196?hl=id
+  - generic [ref=f279e8]:
+    - search [ref=f279e9]:
+      - generic [ref=f279e11]:
+        - link "Ke Beranda Google" [ref=f279e13] [cursor=pointer]:
+          - /url: https://www.google.com/webhp?hl=id&sa=X&ved=0ahUKEwjVtYXiq-aVAxWF3jgGHSS7EwwQPAgI
+        - generic [ref=f279e21]:
+          - generic [ref=f279e22]:
+            - combobox "Cari" [ref=f279e25]: "\"N1 T7-2022\" 聴解 スクリプト 問題1 \"N1 T7-2022\" 聴解 スクリプト 問題1"
+            - generic [ref=f279e26]:
+              - button "Hapus" [ref=f279e28] [cursor=pointer]
+              - generic [ref=f279e33]:
+                - button "Telusuri dengan suara" [ref=f279e34] [cursor=pointer]
+                - button "Telusuri pakai gambar" [ref=f279e37] [cursor=pointer]
+          - button "Telusuri" [ref=f279e40] [cursor=pointer]
+    - generic [ref=f279e45]:
+      - button "Setelan" [ref=f279e47] [cursor=pointer]
+      - button "Bagikan" [ref=f279e53] [cursor=pointer]
+      - generic [ref=f279e59]:
+        - button "Aplikasi Google" [ref=f279e61] [cursor=pointer]
+        - link "Login" [ref=f279e66] [cursor=pointer]:
+          - /url: https://accounts.google.com/ServiceLogin?hl=id&passive=true&continue=https://www.google.com/search%3Fq%3D%2522N1%2BT7-2022%2522%2B%25E8%2581%25B4%25E8%25A7%25A3%2B%25E3%2582%25B9%25E3%2582%25AF%25E3%2583%25AA%25E3%2583%2597%25E3%2583%2588%2B%25E5%2595%258F%25E9%25A1%258C1&ec=futura_srp_og_si_72236_p
+  - generic [ref=f279e68]:
+    - navigation [ref=f279e74]:
+      - generic [ref=f279e80]:
+        - list [ref=f279e81]:
+          - listitem [ref=f279e82]:
+            - link "Mode AI" [ref=f279e85] [cursor=pointer]:
+              - /url: /search?q=%22N1+T7-2022%22+%E8%81%B4%E8%A7%A3+%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88+%E5%95%8F%E9%A1%8C1&sca_esv=1b93c7d8b3710a2a&udm=50&fbs=ABfTbFXkH79LpJAM6qQ10I9NqX8ljvKqasql0dhrGkziIOVMj5TRiIw9WGNbXSnx--86qgdHwnCrMLjOpqpTrcThRazyMGRDFf22xa8hNIEhMKL50l5OKCYqXMMIlxwhvokeAo7nfe2zee3267e2mpN3-RgFYTLVu0iZWlLShDQP0XE5tzUhGN4CKYkGjTWzqxKqEZZx-pHjnTIk461ntqVR7ENMakKxew&aep=1&ntc=1&cs=0&sa=X&ved=2ahUKEwjVtYXiq-aVAxWF3jgGHSS7EwwQ2J8OegQIERAD
+          - listitem [ref=f279e89]:
+            - link "Semua" [disabled] [ref=f279e90]
+          - listitem [ref=f279e93]:
+            - link "Video" [ref=f279e94] [cursor=pointer]:
+              - /url: /search?sca_esv=1b93c7d8b3710a2a&udm=7&fbs=ABfTbFXkH79LpJAM6qQ10I9NqX8ljvKqasql0dhrGkziIOVMj5TRiIw9WGNbXSnx--86qgdHwnCrMLjOpqpTrcThRazyMGRDFf22xa8hNIEhMKL50l5OKCYqXMMIlxwhvokeAo7nfe2zee3267e2mpN3-RgFYTLVu0iZWlLShDQP0XE5tzUhGN4CKYkGjTWzqxKqEZZx-pHjnTIk461ntqVR7ENMakKxew&q=%22N1+T7-2022%22+%E8%81%B4%E8%A7%A3+%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88+%E5%95%8F%E9%A1%8C1&sa=X&ved=2ahUKEwjVtYXiq-aVAxWF3jgGHSS7EwwQtKgLegQIFhAB
+          - listitem [ref=f279e97]:
+            - link "Gambar" [ref=f279e98] [cursor=pointer]:
+              - /url: /search?sca_esv=1b93c7d8b3710a2a&udm=2&fbs=ABfTbFXkH79LpJAM6qQ10I9NqX8ljvKqasql0dhrGkziIOVMj5TRiIw9WGNbXSnx--86qgdHwnCrMLjOpqpTrcThRazyMGRDFf22xa8hNIEhMKL50l5OKCYqXMMIlxwhvokeAo7nfe2zee3267e2mpN3-RgFYTLVu0iZWlLShDQP0XE5tzUhGN4CKYkGjTWzqxKqEZZx-pHjnTIk461ntqVR7ENMakKxew&q=%22N1+T7-2022%22+%E8%81%B4%E8%A7%A3+%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88+%E5%95%8F%E9%A1%8C1&sa=X&ved=2ahUKEwjVtYXiq-aVAxWF3jgGHSS7EwwQtKgLegQIFRAB
+          - listitem [ref=f279e101]:
+            - link "Shopping" [ref=f279e102] [cursor=pointer]:
+              - /url: /search?sca_esv=1b93c7d8b3710a2a&udm=28&fbs=ABfTbFXkH79LpJAM6qQ10I9NqX8ljvKqasql0dhrGkziIOVMj5TRiIw9WGNbXSnx--86qgdHwnCrMLjOpqpTrcThRazyMGRDFf22xa8hNIEhMKL50l5OKCYqXMMIlxwhvokeAo7nfe2zee3267e2mpN3-RgFYTLVu0iZWlLShDQP0XE5tzUhGN4CKYkGjTWzqxKqEZZx-pHjnTIk461ntqVR7ENMakKxew&q=%22N1+T7-2022%22+%E8%81%B4%E8%A7%A3+%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88+%E5%95%8F%E9%A1%8C1&ved=1t:220175&ictx=111
+          - listitem [ref=f279e105]:
+            - link "Video singkat" [ref=f279e106] [cursor=pointer]:
+              - /url: /search?sca_esv=1b93c7d8b3710a2a&udm=39&fbs=ABfTbFXkH79LpJAM6qQ10I9NqX8ljvKqasql0dhrGkziIOVMj5TRiIw9WGNbXSnx--86qgdHwnCrMLjOpqpTrcThRazyMGRDFf22xa8hNIEhMKL50l5OKCYqXMMIlxwhvokeAo7nfe2zee3267e2mpN3-RgFYTLVu0iZWlLShDQP0XE5tzUhGN4CKYkGjTWzqxKqEZZx-pHjnTIk461ntqVR7ENMakKxew&q=%22N1+T7-2022%22+%E8%81%B4%E8%A7%A3+%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88+%E5%95%8F%E9%A1%8C1&sa=X&ved=2ahUKEwjVtYXiq-aVAxWF3jgGHSS7EwwQs6gLegQIFBAB
+          - listitem [ref=f279e109]:
+            - link "Berita" [ref=f279e110] [cursor=pointer]:
+              - /url: /search?sca_esv=1b93c7d8b3710a2a&q=%22N1+T7-2022%22+%E8%81%B4%E8%A7%A3+%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88+%E5%95%8F%E9%A1%8C1&tbm=nws&source=lnms&fbs=ABfTbFXkH79LpJAM6qQ10I9NqX8ljvKqasql0dhrGkziIOVMj5TRiIw9WGNbXSnx--86qgdHwnCrMLjOpqpTrcThRazyMGRDFf22xa8hNIEhMKL50l5OKCYqXMMIlxwhvokeAo7nfe2zee3267e2mpN3-RgFYTLVu0iZWlLShDQP0XE5tzUhGN4CKYkGjTWzqxKqEZZx-pHjnTIk461ntqVR7ENMakKxew&sa=X&ved=2ahUKEwjVtYXiq-aVAxWF3jgGHSS7EwwQ0pQJegQIExAB
+          - listitem [ref=f279e113]:
+            - button [ref=f279e114] [cursor=pointer]:
+              - generic "Filter lainnya" [ref=f279e115]: Lainnya
+        - button "Alat" [ref=f279e122] [cursor=pointer]
+    - heading "Hasil Telusur" [level=1] [ref=f279e129]
+    - generic [ref=f279e135]:
+      - generic [ref=f279e136]: Looking for results in English?
+      - link [ref=f279e137] [cursor=pointer]:
+        - /url: "#"
+      - link "Change to English" [ref=f279e141] [cursor=pointer]:
+        - /url: /setprefs?sig=0_a3zjoUCJ0tFQ7QIcS5UgQcJxMhA%3D&source=en_ignored_notification&prev=https://www.google.com/search?q%3D%2522N1%2BT7-2022%2522%2B%25E8%2581%25B4%25E8%25A7%25A3%2B%25E3%2582%25B9%25E3%2582%25AF%25E3%2583%25AA%25E3%2583%2597%25E3%2583%2588%2B%25E5%2595%258F%25E9%25A1%258C1&hl=en&sa=X&ved=2ahUKEwjVtYXiq-aVAxWF3jgGHSS7EwwQhoQCKAF6BAgOEAQ
+      - link "Tetap dalam bahasa Bahasa Indonesia" [ref=f279e142] [cursor=pointer]:
+        - /url: "#"
+      - link "Setelan bahasa" [ref=f279e144] [cursor=pointer]:
+        - /url: /preferences?lang=1&hl=id&sa=X&ved=2ahUKEwjVtYXiq-aVAxWF3jgGHSS7EwwQiIQCKAN6BAgOEAY#languages
+    - main [ref=f279e146]:
+      - generic [ref=f279e150]:
+        - generic [ref=f279e153]:
+          - heading "ウェブ検索結果" [level=2] [ref=f279e154]
+          - generic [ref=f279e155]:
+            - generic [ref=f279e158]:
+              - link "Script Nghe N1 T7-2022 | PDF Scribd https://www.scribd.com › S..." [ref=f279e160] [cursor=pointer]:
+                - /url: https://www.scribd.com/document/643291469/Script-Nghe-N1-T7-2022
+                - heading "Script Nghe N1 T7-2022 | PDF" [level=3] [ref=f279e161]
+                - generic [ref=f279e167]:
+                  - generic [ref=f279e168]: Scribd
+                  - generic [ref=f279e170]: https://www.scribd.com › S...
+              - generic [ref=f279e172]:
+                - generic [ref=f279e173]: ·
+                - link "Terjemahkan halaman ini" [ref=f279e174] [cursor=pointer]:
+                  - /url: https://translate.google.com/translate?u=https://www.scribd.com/document/643291469/Script-Nghe-N1-T7-2022&hl=id&sl=ja&tl=id&client=search
+              - button "Tentang hasil ini" [ref=f279e177] [cursor=pointer]
+            - generic [ref=f279e184]:
+              - text: up. Script Nghe
+              - emphasis [ref=f279e185]: N1 T7-2022
+              - text: . Bù Gro Yuuki Bùi Tôi yêu Ngoại ngữ Group uki Ngữ
+              - emphasis [ref=f279e186]: 問題 1
+              - text: i oại. 1.大学で女の先生と男の学生が話しています。男の学生はこの後、先生 ...
+        - generic [ref=f279e197]:
+          - generic [ref=f279e199]:
+            - generic [ref=f279e201]:
+              - heading "Ringkasan AI" [level=2] [ref=f279e205]
+              - button "読み上げ" [ref=f279e209]
+              - button "Tentang hasil ini" [ref=f279e219]
+            - generic [ref=f279e246]:
+              - text: 2022年7月の日本語能力試験（JLPT）N1聴解・問題1のスクリプトは、
+              - mark [ref=f279e247]: 大学で女の先生と男の学生が推薦状の提出先の詳細について話す内容
+              - text: です。男の学生はこの後、志望動機に関連する「推薦状の提出先の詳細」を送らなければなりません。
+              - button "Lihat link terkait" [disabled] [ref=f279e250]
+          - button "Tampilkan Ringkasan AI lainnya" [ref=f279e265]:
+            - generic [ref=f279e266] [cursor=pointer]: Tampilkan lainnya
+        - generic [ref=f279e275]:
+          - heading "ウェブ検索結果" [level=2] [ref=f279e276]
+          - generic [ref=f279e277]:
+            - generic [ref=f279e280]:
+              - link "ボーナス模試 答え＆聴解スクリプト | PDF Scribd https://www.scribd.com › ..." [ref=f279e282] [cursor=pointer]:
+                - /url: https://www.scribd.com/document/964452903/%E3%83%9B-%E3%83%BC%E3%83%8A%E3%82%B9%E6%A8%A1%E8%A9%A6-%E7%AD%94%E3%81%88-%E8%81%B4%E8%A7%A3%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%95-%E3%83%88
+                - heading "ボーナス模試 答え＆聴解スクリプト | PDF" [level=3] [ref=f279e283]
+                - generic [ref=f279e289]:
+                  - generic [ref=f279e290]: Scribd
+                  - generic [ref=f279e292]: https://www.scribd.com › ...
+              - generic [ref=f279e294]:
+                - generic [ref=f279e295]: ·
+                - link "Terjemahkan halaman ini" [ref=f279e296] [cursor=pointer]:
+                  - /url: https://translate.google.com/translate?u=https://www.scribd.com/document/964452903/%25E3%2583%259B-%25E3%2583%25BC%25E3%2583%258A%25E3%2582%25B9%25E6%25A8%25A1%25E8%25A9%25A6-%25E7%25AD%2594%25E3%2581%2588-%25E8%2581%25B4%25E8%25A7%25A3%25E3%2582%25B9%25E3%2582%25AF%25E3%2583%25AA%25E3%2583%2595-%25E3%2583%2588&hl=id&sl=ja&tl=id&client=search
+              - button "Tentang hasil ini" [ref=f279e299] [cursor=pointer]
+            - generic [ref=f279e306]:
+              - text: ちょうかい
+              - emphasis [ref=f279e307]: 聴解問題1
+              - text: 例 1 2 3 4 5. P.37 3 2 2 2 4 2. 問題2 例 1 2 3 4 5 6. P.41 2 ... Script Nghe
+              - emphasis [ref=f279e308]: N1 T7-2022
+              - text: . 17 pages. (Studyjapanese - Net) Speed Master N3 ...
+        - generic [ref=f279e312]:
+          - generic [ref=f279e315]:
+            - link "Bai 9 | PDF Scribd https://www.scribd.com › B..." [ref=f279e317] [cursor=pointer]:
+              - /url: https://www.scribd.com/document/728655609/Bai-9
+              - heading "Bai 9 | PDF" [level=3] [ref=f279e318]
+              - generic [ref=f279e324]:
+                - generic [ref=f279e325]: Scribd
+                - generic [ref=f279e327]: https://www.scribd.com › B...
+            - generic [ref=f279e329]:
+              - generic [ref=f279e330]: ·
+              - link "Terjemahkan halaman ini" [ref=f279e331] [cursor=pointer]:
+                - /url: https://translate.google.com/translate?u=https://www.scribd.com/document/728655609/Bai-9&hl=id&sl=ja&tl=id&client=search
+            - button "Tentang hasil ini" [ref=f279e334] [cursor=pointer]
+          - generic [ref=f279e341]:
+            - text: ・
+            - emphasis [ref=f279e342]: 聴解
+            - text: 問題
+            - emphasis [ref=f279e343]: 問題1
+            - text: ： 明日ヒエンさんはどこで待ち合わせますか? 1 匠で 2 ... Script Nghe
+            - emphasis [ref=f279e344]: N1 T7-2022
+            - text: . 17 pages. Chap 04. PDF. No ratings yet. Chap 04. 42 pages.
+        - generic [ref=f279e348]:
+          - generic [ref=f279e351]:
+            - link "Tôi Yêu Ngoại Ngữ Group Yuuki Bùi Tiếng Nhật Đơn Giản https://www.tiengnhatdongian.com › 2023/04" [ref=f279e353] [cursor=pointer]:
+              - /url: https://www.tiengnhatdongian.com/wp-content/uploads/2023/04/Dap-anScript-N1-7-2022.pdf
+              - heading "Tôi Yêu Ngoại Ngữ Group Yuuki Bùi" [level=3] [ref=f279e354]
+              - generic [ref=f279e360]:
+                - generic [ref=f279e361]: Tiếng Nhật Đơn Giản
+                - generic [ref=f279e363]: https://www.tiengnhatdongian.com › 2023/04
+            - generic [ref=f279e365]: PDF
+            - button "Tentang hasil ini" [ref=f279e368] [cursor=pointer]
+          - generic [ref=f279e375]:
+            - emphasis [ref=f279e376]: 問題1
+            - text: 133424. 1. 勇敢 (ゆうかん)に戦う主人公に子どもたちは夢中だ. 2.その ... SCRIPT NGHE
+            - emphasis [ref=f279e377]: N1 T7-2022
+            - text: algür Grop i Bùi. 一番正解:3. | 学部での研究内容. 2 進学 ...
+        - generic [ref=f279e381]:
+          - generic [ref=f279e384]:
+            - link "ニューアプローチ中上級日本語ーNew Approach Japanese ... Scribd https://es.scribd.com › ニュ..." [ref=f279e386] [cursor=pointer]:
+              - /url: https://es.scribd.com/document/418271659/%E3%83%8B%E3%83%A5%E3%83%BC%E3%82%A2%E3%83%97%E3%83%AD%E3%83%BC%E3%83%81%E4%B8%AD%E4%B8%8A%E7%B4%9A%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%83%BCNew-Approach-Japanese-Pre-Advanced
+              - heading "ニューアプローチ中上級日本語ーNew Approach Japanese ..." [level=3] [ref=f279e387]
+              - generic [ref=f279e393]:
+                - generic [ref=f279e394]: Scribd
+                - generic [ref=f279e396]: https://es.scribd.com › ニュ...
+            - generic [ref=f279e398]:
+              - generic [ref=f279e399]: ·
+              - link "Terjemahkan halaman ini" [ref=f279e400] [cursor=pointer]:
+                - /url: https://translate.google.com/translate?u=https://es.scribd.com/document/418271659/%25E3%2583%258B%25E3%2583%25A5%25E3%2583%25BC%25E3%2582%25A2%25E3%2583%2597%25E3%2583%25AD%25E3%2583%25BC%25E3%2583%2581%25E4%25B8%25AD%25E4%25B8%258A%25E7%25B4%259A%25E6%2597%25A5%25E6%259C%25AC%25E8%25AA%259E%25E3%2583%25BCNew-Approach-Japanese-Pre-Advanced&hl=id&sl=es&tl=id&client=search
+            - button "Tentang hasil ini" [ref=f279e403] [cursor=pointer]
+          - generic [ref=f279e410]:
+            - text: Aún no hay calificaciones. Script Nghe
+            - emphasis [ref=f279e411]: N1 T7-2022
+            - text: . 17 páginas. 語種と複合語. PDF ... ボーナス模試 答え＆
+            - emphasis [ref=f279e412]: 聴解スクリプト
+            - text: . 20 páginas. 24 コロケーションリスト.
+        - generic [ref=f279e416]:
+          - generic [ref=f279e419]:
+            - link "2025年12月日语N1听力原文 | PDF Scribd https://www.scribd.com › 2..." [ref=f279e421] [cursor=pointer]:
+              - /url: https://www.scribd.com/document/1002756583/2025%E5%B9%B412%E6%9C%88%E6%97%A5%E8%AF%ADN1%E5%90%AC%E5%8A%9B%E5%8E%9F%E6%96%87
+              - heading "2025年12月日语N1听力原文 | PDF" [level=3] [ref=f279e422]
+              - generic [ref=f279e428]:
+                - generic [ref=f279e429]: Scribd
+                - generic [ref=f279e431]: https://www.scribd.com › 2...
+            - generic [ref=f279e433]:
+              - generic [ref=f279e434]: ·
+              - link "Terjemahkan halaman ini" [ref=f279e435] [cursor=pointer]:
+                - /url: https://translate.google.com/translate?u=https://www.scribd.com/document/1002756583/2025%25E5%25B9%25B412%25E6%259C%2588%25E6%2597%25A5%25E8%25AF%25ADN1%25E5%2590%25AC%25E5%258A%259B%25E5%258E%259F%25E6%2596%2587&hl=id&sl=ja&tl=id&client=search
+            - button "Tentang hasil ini" [ref=f279e438] [cursor=pointer]
+          - generic [ref=f279e445]:
+            - text: Script Nghe
+            - emphasis [ref=f279e446]: N1 T7-2022
+            - text: . PDF. No ratings yet. Script Nghe
+            - emphasis [ref=f279e447]: N1 T7-2022
+            - text: . 17 pages. N2 Thi Thử Lần 2 (12.2025) - Đề Thi. PDF. No ratings yet. N2 Thi Thử Lần 2 ( ...
+        - generic [ref=f279e451]:
+          - generic [ref=f279e454]:
+            - link "NIHONGO EXPRESS 1 | PDF Scribd https://www.scribd.com › N..." [ref=f279e456] [cursor=pointer]:
+              - /url: https://www.scribd.com/document/807090220/NIHONGO-EXPRESS-%EF%BC%91
+              - heading "NIHONGO EXPRESS 1 | PDF" [level=3] [ref=f279e457]
+              - generic [ref=f279e463]:
+                - generic [ref=f279e464]: Scribd
+                - generic [ref=f279e466]: https://www.scribd.com › N...
+            - generic [ref=f279e468]:
+              - generic [ref=f279e469]: ·
+              - link "Terjemahkan halaman ini" [ref=f279e470] [cursor=pointer]:
+                - /url: https://translate.google.com/translate?u=https://www.scribd.com/document/807090220/NIHONGO-EXPRESS-%25EF%25BC%2591&hl=id&sl=ja&tl=id&client=search
+            - button "Tentang hasil ini" [ref=f279e473] [cursor=pointer]
+          - generic [ref=f279e480]:
+            - text: ボーナス模試 答え＆
+            - emphasis [ref=f279e481]: 聴解スクリプト
+            - text: . 20 pages. 日本語総まとめN3 語彙 this ... Script Nghe
+            - emphasis [ref=f279e482]: N1 T7-2022
+            - text: . 17 pages. JLPT N5-N4 Common Kanji Compounds Reference.
+          - img "Diberi rating 1,0 dari 5, (1) ulasan pengguna" [ref=f279e487]: 1,0(1)
+        - generic [ref=f279e494]:
+          - generic [ref=f279e497]:
+            - link "Gabarito Dekiru Nihongo 1 | PDF Scribd https://www.scribd.com › G..." [ref=f279e499] [cursor=pointer]:
+              - /url: https://www.scribd.com/document/877237246/Gabarito-Dekiru-Nihongo-1
+              - heading "Gabarito Dekiru Nihongo 1 | PDF" [level=3] [ref=f279e500]
+              - generic [ref=f279e506]:
+                - generic [ref=f279e507]: Scribd
+                - generic [ref=f279e509]: https://www.scribd.com › G...
+            - generic [ref=f279e511]:
+              - generic [ref=f279e512]: ·
+              - link "Terjemahkan halaman ini" [ref=f279e513] [cursor=pointer]:
+                - /url: https://translate.google.com/translate?u=https://www.scribd.com/document/877237246/Gabarito-Dekiru-Nihongo-1&hl=id&sl=ja&tl=id&client=search
+            - button "Tentang hasil ini" [ref=f279e516] [cursor=pointer]
+          - generic [ref=f279e523]:
+            - text: Script Nghe
+            - emphasis [ref=f279e524]: N1 T7-2022
+            - text: . PDF. No ratings yet. Script Nghe
+            - emphasis [ref=f279e525]: N1 T7-2022
+            - text: . 17 pages. N4 Tochigi V3 13 4 2024. PDF. No ratings yet. N4 Tochigi V3 13 4 2024. 4 pages.
+        - generic [ref=f279e529]:
+          - heading "Gambar" [level=2] [ref=f279e533]
+          - generic [ref=f279e537]:
+            - generic [ref=f279e541] [cursor=pointer]:
+              - link "Script Nghe N1 T7-2022 | PDF Scribd" [ref=f279e542]:
+                - /url: https://www.scribd.com/document/643291469/Script-Nghe-N1-T7-2022
+              - button [ref=f279e544]:
+                - img "Script Nghe N1 T7-2022 | PDF" [ref=f279e546]
+              - generic [ref=f279e548]:
+                - generic [ref=f279e549]: Script Nghe N1 T7-2022 | PDF
+                - generic [ref=f279e551]:
+                  - generic [ref=f279e552]: Scribd
+                  - button "Tentang hasil ini" [ref=f279e561]
+            - generic [ref=f279e569] [cursor=pointer]:
+              - link "ボーナス模試 答え＆聴解スクリプト | PDF Scribd" [ref=f279e570]:
+                - /url: https://www.scribd.com/document/964452903/%E3%83%9B-%E3%83%BC%E3%83%8A%E3%82%B9%E6%A8%A1%E8%A9%A6-%E7%AD%94%E3%81%88-%E8%81%B4%E8%A7%A3%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%95-%E3%83%88
+              - button [ref=f279e572]:
+                - img "ボーナス模試 答え＆聴解スクリプト | PDF" [ref=f279e574]
+              - generic [ref=f279e576]:
+                - generic [ref=f279e577]: ボーナス模試 答え＆聴解スクリプト | PDF
+                - generic [ref=f279e579]:
+                  - generic [ref=f279e580]: Scribd
+                  - button "Tentang hasil ini" [ref=f279e589]
+            - generic [ref=f279e597] [cursor=pointer]:
+              - link "JLPT N4 2024 July - Script | PDF Scribd" [ref=f279e598]:
+                - /url: https://www.scribd.com/document/834738564/JLPT-N4-2024-July-Script
+              - button [ref=f279e600]:
+                - img "JLPT N4 2024 July - Script | PDF" [ref=f279e602]
+              - generic [ref=f279e604]:
+                - generic [ref=f279e605]: JLPT N4 2024 July - Script | PDF
+                - generic [ref=f279e607]:
+                  - generic [ref=f279e608]: Scribd
+                  - button "Tentang hasil ini" [ref=f279e617]
+          - button "Tampilkan gambar lainnya" [ref=f279e623] [cursor=pointer]:
+            - separator [ref=f279e624]
+      - navigation [ref=f279e632]:
+        - heading "Navigasi Halaman" [level=1] [ref=f279e633]
+        - text: "1"
+        - link "Page 2" [ref=f279e636] [cursor=pointer]:
+          - /url: /search?q=%22N1+T7-2022%22+%E8%81%B4%E8%A7%A3+%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88+%E5%95%8F%E9%A1%8C1&sca_esv=1b93c7d8b3710a2a&ei=Hr9gatWuJ4W94-EPpPbOYA&start=10&sa=N&sstk=AU9db-DNzkLxmp3jLuwDlWwXP6zRieH1vs6fe1Ek9kpvt6HJJHrVdfnM7tyB0KjCL_xFDb4-lSb8L-wpFHGR5X2h9ObMpEzuvqP_wQ&ved=2ahUKEwjVtYXiq-aVAxWF3jgGHSS7EwwQ8tMDegQIHhAE
+          - text: "2"
+        - link "Page 3" [ref=f279e638] [cursor=pointer]:
+          - /url: /search?q=%22N1+T7-2022%22+%E8%81%B4%E8%A7%A3+%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88+%E5%95%8F%E9%A1%8C1&sca_esv=1b93c7d8b3710a2a&ei=Hr9gatWuJ4W94-EPpPbOYA&start=20&sa=N&sstk=AU9db-DNzkLxmp3jLuwDlWwXP6zRieH1vs6fe1Ek9kpvt6HJJHrVdfnM7tyB0KjCL_xFDb4-lSb8L-wpFHGR5X2h9ObMpEzuvqP_wQ&ved=2ahUKEwjVtYXiq-aVAxWF3jgGHSS7EwwQ8tMDegQIHhAG
+          - text: "3"
+        - link "Page 4" [ref=f279e640] [cursor=pointer]:
+          - /url: /search?q=%22N1+T7-2022%22+%E8%81%B4%E8%A7%A3+%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88+%E5%95%8F%E9%A1%8C1&sca_esv=1b93c7d8b3710a2a&ei=Hr9gatWuJ4W94-EPpPbOYA&start=30&sa=N&sstk=AU9db-DNzkLxmp3jLuwDlWwXP6zRieH1vs6fe1Ek9kpvt6HJJHrVdfnM7tyB0KjCL_xFDb4-lSb8L-wpFHGR5X2h9ObMpEzuvqP_wQ&ved=2ahUKEwjVtYXiq-aVAxWF3jgGHSS7EwwQ8tMDegQIHhAI
+          - text: "4"
+        - heading [level=2] [ref=f279e642]:
+          - link "Berikutnya" [ref=f279e643] [cursor=pointer]:
+            - /url: /search?q=%22N1+T7-2022%22+%E8%81%B4%E8%A7%A3+%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88+%E5%95%8F%E9%A1%8C1&sca_esv=1b93c7d8b3710a2a&ei=Hr9gatWuJ4W94-EPpPbOYA&start=10&sa=N&sstk=AU9db-DNzkLxmp3jLuwDlWwXP6zRieH1vs6fe1Ek9kpvt6HJJHrVdfnM7tyB0KjCL_xFDb4-lSb8L-wpFHGR5X2h9ObMpEzuvqP_wQ&ved=2ahUKEwjVtYXiq-aVAxWF3jgGHSS7EwwQ8NMDegQIHhAK
+      - navigation
+    - contentinfo [ref=f279e646]:
+      - heading "Link Footer" [level=1] [ref=f279e647]
+      - generic [ref=f279e651]:
+        - generic [ref=f279e653]:
+          - text: Indonesia
+          - generic [ref=f279e655]:
+            - button "Kec. Bandung Wetan, Jawa Barat - Dari alamat IP Anda" [ref=f279e657] [cursor=pointer]:
+              - generic [ref=f279e658]: Kec. Bandung Wetan, Jawa Barat
+              - generic [ref=f279e660]:
+                - text: "-"
+                - generic [ref=f279e661]: Dari alamat IP Anda
+            - text: "-"
+            - button "Perbarui lokasi" [ref=f279e663] [cursor=pointer]
+        - generic [ref=f279e666]:
+          - link "Bantuan" [ref=f279e667] [cursor=pointer]:
+            - /url: https://support.google.com/websearch/?p=ws_results_help&hl=id&fg=1
+          - link "Kirim masukan" [ref=f279e668] [cursor=pointer]:
+            - /url: "#"
+          - link "Privasi" [ref=f279e669] [cursor=pointer]:
+            - /url: https://policies.google.com/privacy?hl=id&fg=1
+          - link "Persyaratan" [ref=f279e670] [cursor=pointer]:
+            - /url: https://policies.google.com/terms?hl=id&fg=1

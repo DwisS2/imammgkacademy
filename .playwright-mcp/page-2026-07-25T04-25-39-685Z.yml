@@ -1,0 +1,43 @@
+- generic [ref=f37e2]:
+  - banner [ref=f37e4]:
+    - generic [ref=f37e6]:
+      - generic [ref=f37e7]:
+        - button "Guide" [active] [ref=f37e9] [cursor=pointer]
+        - generic [ref=f37e13]:
+          - link "YouTube Home" [ref=f37e14] [cursor=pointer]:
+            - /url: /
+          - generic [ref=f37e20]: ID
+        - button "Skip navigation" [ref=f37e24] [cursor=pointer]
+      - generic [ref=f37e28]:
+        - search [ref=f37e29]:
+          - generic [ref=f37e31]:
+            - combobox "Search" [expanded] [ref=f37e34]
+            - button "Search" [ref=f37e35] [cursor=pointer]
+        - generic [ref=f37e40]:
+          - button "Search with your voice" [ref=f37e42] [cursor=pointer]
+          - tooltip "tooltip"
+      - generic [ref=f37e47]:
+        - button "Settings" [ref=f37e52] [cursor=pointer]
+        - link "Sign in" [ref=f37e56] [cursor=pointer]:
+          - /url: https://accounts.google.com/ServiceLogin?service=youtube&uilel=3&passive=true&continue=https%3A%2F%2Fwww.youtube.com%2Fsignin%3Faction_handle_signin%3Dtrue%26app%3Ddesktop%26hl%3Den%26next%3Dhttps%253A%252F%252Fwww.youtube.com%252Fresults%253Fquery%253Danh%252Bsensei%252BN2%252Blistening%252Bscript%252Bchoukai&hl=en&ec=65620
+  - navigation [ref=f37e60]:
+    - generic [ref=f37e61]:
+      - link "Home" [ref=f37e63] [cursor=pointer]:
+        - /url: /
+      - link "Shorts" [ref=f37e67] [cursor=pointer]:
+        - /url: /shorts/
+      - link "Subscriptions" [ref=f37e71] [cursor=pointer]:
+        - /url: /feed/subscriptions
+      - link "You" [ref=f37e75] [cursor=pointer]:
+        - /url: /feed/you
+  - generic [ref=f37e78]:
+    - main [ref=f37e79]:
+      - generic [ref=f37e80]:
+        - generic [ref=f37e84]:
+          - button "Search filters" [ref=f37e86] [cursor=pointer]:
+            - generic: Filters
+          - tooltip "tooltip"
+        - generic [ref=f37e97]:
+          - generic [ref=f37e98]: No results found
+          - text: Try different keywords or remove search filters
+    - text: •

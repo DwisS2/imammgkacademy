@@ -169,6 +169,35 @@ test.describe.serial("JLPT mock exam lengkap", () => {
     await expect(page.locator("header").getByText(/1\/3/)).toBeVisible();
   });
 
+  test("snapshot attempt tetap immutable saat pembahasan dan kunci source berubah", async ({ page }) => {
+    await login(page);
+    await startFixture(page, "practice");
+    await chooseA(page);
+
+    const [attemptBefore] = await sql`select id, score_percent from jlpt_mock_exam_attempts where user_id=${USER_ID} and exam_id=${EXAM_ID} and status='active'`;
+    const [snapshotBefore] = await sql`select id, explanation, correct_answer from jlpt_mock_exam_attempt_questions where attempt_id=${attemptBefore.id} and source_question_id=${QUESTION_IDS[0]}`;
+    const [answerBefore] = await sql`select chosen_answer, is_correct from jlpt_mock_exam_answers where attempt_id=${attemptBefore.id} and attempt_question_id=${snapshotBefore.id}`;
+
+    try {
+      await sql`update nihonez_questions set explanation='Pembahasan source yang lebih baru', correct_answer='B' where id=${QUESTION_IDS[0]}`;
+      const [snapshotAfterSourceUpdate] = await sql`select explanation, correct_answer from jlpt_mock_exam_attempt_questions where id=${snapshotBefore.id}`;
+      const [answerAfterSourceUpdate] = await sql`select chosen_answer, is_correct from jlpt_mock_exam_answers where attempt_id=${attemptBefore.id} and attempt_question_id=${snapshotBefore.id}`;
+
+      expect(snapshotAfterSourceUpdate).toEqual({ explanation: snapshotBefore.explanation, correct_answer: "A" });
+      expect(answerAfterSourceUpdate).toEqual(answerBefore);
+
+      page.once("dialog", (dialog) => dialog.accept());
+      await page.getByRole("button", { name: "Submit Latihan" }).click();
+      await expect(page.getByText("25%", { exact: true })).toBeVisible();
+      await expect(page.getByText("Pembahasan Vocabulary")).toBeVisible();
+
+      const [attemptAfter] = await sql`select score_percent, correct from jlpt_mock_exam_attempts where id=${attemptBefore.id}`;
+      expect(attemptAfter).toEqual({ score_percent: 25, correct: 1 });
+    } finally {
+      await sql`update nihonez_questions set explanation='Pembahasan Vocabulary', correct_answer='A' where id=${QUESTION_IDS[0]}`;
+    }
+  });
+
   test("ExamMode: preflight, timer, resume, section lock, break, completion", async ({ page }) => {
     await login(page);
     await startFixture(page, "exam");

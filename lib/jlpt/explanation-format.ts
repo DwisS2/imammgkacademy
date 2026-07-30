@@ -49,6 +49,49 @@ export function isHtmlContent(content: string): boolean {
   return /<\/?(p|div|span|strong|b|em|i|u|ruby|rt|rp|ul|ol|li|table|thead|tbody|tr|th|td|blockquote|h[1-6]|a|br)\b[^>]*>/i.test(content);
 }
 
+type TiptapNode = {
+  type?: string;
+  text?: string;
+  attrs?: Record<string, unknown>;
+  marks?: Array<{ type?: string; attrs?: Record<string, unknown> }>;
+  content?: TiptapNode[];
+};
+
+function renderTiptapNode(node: TiptapNode): string {
+  const children = (node.content ?? []).map(renderTiptapNode).join("");
+  if (node.type === "doc") return children;
+  if (node.type === "paragraph") return `<p>${children || "<br />"}</p>`;
+  if (node.type === "heading") return `<h${node.attrs?.level === 3 ? 3 : 2}>${children}</h${node.attrs?.level === 3 ? 3 : 2}>`;
+  if (node.type === "bulletList") return `<ul>${children}</ul>`;
+  if (node.type === "orderedList") return `<ol>${children}</ol>`;
+  if (node.type === "listItem") return `<li>${children}</li>`;
+  if (node.type === "blockquote") return `<blockquote>${children}</blockquote>`;
+  if (node.type === "hardBreak") return "<br />";
+  if (node.type !== "text") return children;
+
+  let text = escapeHtml(node.text ?? "");
+  for (const mark of node.marks ?? []) {
+    if (mark.type === "bold") text = `<strong>${text}</strong>`;
+    else if (mark.type === "italic") text = `<em>${text}</em>`;
+    else if (mark.type === "underline") text = `<u>${text}</u>`;
+    else if (mark.type === "strike") text = `<s>${text}</s>`;
+    else if (mark.type === "link" && typeof mark.attrs?.href === "string") text = `<a href="${escapeHtml(mark.attrs.href)}">${text}</a>`;
+  }
+  return text;
+}
+
+export function tiptapJsonToHtml(raw: string): string | null {
+  const trimmed = raw.trim();
+  if (!trimmed.startsWith("{")) return null;
+  try {
+    const value = JSON.parse(trimmed) as TiptapNode;
+    if (value.type !== "doc" || !Array.isArray(value.content)) return null;
+    return sanitizeExplanationHtml(renderTiptapNode(value));
+  } catch {
+    return null;
+  }
+}
+
 // Headings actually produced by the translation batches so far (see
 // scripts/nihonez-translation-prompt.md for the canonical list going forward).
 // Matching is case-insensitive; unmatched "**Something**" bold spans are left
@@ -195,6 +238,8 @@ function escapeHtml(text: string): string {
  */
 export function toEditableHtml(raw: string | null | undefined): string {
   if (!raw || !raw.trim()) return "";
+  const tiptapHtml = tiptapJsonToHtml(raw);
+  if (tiptapHtml !== null) return tiptapHtml;
   if (isHtmlContent(raw)) return sanitizeExplanationHtml(raw);
   return sanitizeExplanationHtml(explanationMarkdownToHtml(raw));
 }
@@ -235,4 +280,21 @@ export const EXPLANATION_TEMPLATE_HTML = [
   "<p>Jelaskan pola, kosakata, kanji, atau tata bahasa yang diuji.</p>",
   "<h2>Pilihan Lain</h2>",
   "<ol><li>Jelaskan alasan pilihan pertama salah.</li><li>Jelaskan alasan pilihan kedua salah.</li><li>Jelaskan alasan pilihan ketiga salah.</li></ol>",
+].join("");
+
+export const LISTENING_EXPLANATION_TEMPLATE_HTML = [
+  "<h2>Jawaban Benar</h2>",
+  "<p>Tuliskan huruf dan pilihan jawaban yang benar.</p>",
+  "<h2>Transkrip Audio</h2>",
+  "<p><strong>ナレーター：</strong>Tuliskan pertanyaan.</p>",
+  "<p><strong>男：</strong>Tuliskan ucapan pembicara pria.</p>",
+  "<p><strong>女：</strong>Tuliskan ucapan pembicara wanita.</p>",
+  "<h2>Terjemahan Indonesia</h2>",
+  "<p><strong>Narator:</strong> Tuliskan terjemahan pertanyaan.</p>",
+  "<p><strong>Pria:</strong> Tuliskan terjemahan pembicara pria.</p>",
+  "<p><strong>Wanita:</strong> Tuliskan terjemahan pembicara wanita.</p>",
+  "<h2>Pembahasan Jawaban</h2>",
+  "<p>Jelaskan petunjuk dalam percakapan yang membuktikan jawaban benar.</p>",
+  "<h2>Kosakata/Poin Penting</h2>",
+  "<ul><li>Tambahkan kosakata atau penanda wacana yang relevan.</li></ul>",
 ].join("");

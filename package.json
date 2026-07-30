@@ -79,6 +79,9 @@
     "audit:theory": "tsx scripts/audit-theory-integrity.ts",
     "audit:kaigo-unit": "tsx scripts/audit-kaigo-unit-integrity.ts",
     "audit:video": "tsx scripts/audit-video-integrity.ts",
+    "audit:jlpt-listening": "node scripts/audit-jlpt-listening-integrity.mjs",
+    "audit:jlpt-options-html": "tsx scripts/audit-jlpt-options-html-integrity.ts",
+    "apply:jlpt-n1-december-2024-listening": "node scripts/apply-jlpt-n1-december-2024-listening-transcripts.mjs",
     "test:video:release": "node scripts/video-release-gate.mjs",
     "test:flashcard:release": "npm run db:migrate && npx tsc --noEmit && npm run test:unit:flashcard && npm run build && npm run test:e2e:flashcard && npm run audit:flashcard",
     "test:theory:release": "npm run db:migrate && npx drizzle-kit check && npx tsc --noEmit && npm run test:unit:theory && npm run build && npm run test:e2e:theory && npm run test:e2e:theory:repeat && npm run audit:theory",
@@ -92,6 +95,7 @@
     "@dnd-kit/core": "^6.3.1",
     "@dnd-kit/sortable": "^10.0.0",
     "@dnd-kit/utilities": "^3.2.2",
+    "@heroicons/react": "^2.2.0",
     "@tanstack/react-query": "^5.101.0",
     "@tiptap/extension-image": "3.26.0",
     "@tiptap/extension-link": "^3.26.0",
@@ -109,6 +113,7 @@
     "@trpc/server": "^11.13.0",
     "bcryptjs": "^3.0.3",
     "drizzle-orm": "^0.45.2",
+    "framer-motion": "^12.42.2",
     "kuroshiro": "^1.2.0",
     "kuroshiro-analyzer-kuromoji": "^1.1.0",
     "next": "16.2.6",
@@ -133,10 +138,15 @@
     "drizzle-kit": "^0.31.10",
     "eslint": "^9",
     "eslint-config-next": "16.2.6",
+    "mupdf": "^1.0.0",
+    "node-poppler": "^8.0.0",
+    "pdf-parse": "^2.4.5",
     "playwright": "^1.60.0",
     "sharp": "^0.35.3",
     "tailwindcss": "^4",
     "tsx": "^4.23.0",
-    "typescript": "^5"
+    "typescript": "^5",
+    "unpdf": "^1.1.0",
+    "youtube-transcript": "^1.3.1"
   }
 }

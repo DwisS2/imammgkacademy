@@ -1,0 +1,106 @@
+- generic [ref=f556e5]:
+  - alert
+  - generic [ref=f556e6]:
+    - generic:
+      - alert
+      - generic [ref=f556e8]:
+        - button "Skip to main content" [ref=f556e9] [cursor=pointer]
+        - generic [ref=f556e14]:
+          - generic [ref=f556e15]:
+            - link [ref=f556e16] [cursor=pointer]:
+              - /url: /
+              - img "Scribd" [ref=f556e18]
+            - search [ref=f556e19]:
+              - generic [ref=f556e20]:
+                - generic [ref=f556e21]:
+                  - generic [ref=f556e22]:
+                    - generic [ref=f556e23]: Search
+                    - combobox "Search" [ref=f556e24]
+                  - button "Search" [ref=f556e25] [cursor=pointer]
+                - alert [ref=f556e32]
+          - generic [ref=f556e33]:
+            - button "Change Language, English" [ref=f556e37] [cursor=pointer]:
+              - generic [ref=f556e43]:
+                - generic [ref=f556e44]: en
+                - generic [ref=f556e45]: Change Language, English
+            - link "Upload" [ref=f556e51] [cursor=pointer]:
+              - /url: /upload-document
+            - button "Sign in" [ref=f556e62] [cursor=pointer]
+            - link [ref=f556e69] [cursor=pointer]:
+              - /url: https://www.scribd.com/oauth/signup?doc_id=777636591
+    - generic [ref=f556e71]:
+      - text: · ·
+      - generic [ref=f556e73]:
+        - generic [ref=f556e74]:
+          - text: · ·
+          - generic [ref=f556e75]:
+            - generic [ref=f556e76]:
+              - generic [ref=f556e77]:
+                - generic [ref=f556e82]: 0 ratings
+                - generic [ref=f556e83]: 0% found this document useful (0 votes)
+              - text: ·
+              - generic [ref=f556e84]: 322 views
+              - text: ·
+              - generic [ref=f556e85]: 22 pages
+            - heading [level=1] [ref=f556e86]:
+              - paragraph [ref=f556e87]: 2022年12月N1真题
+            - button "Document Information" [ref=f556e89] [cursor=pointer]
+            - generic [ref=f556e94]:
+              - heading "Uploaded by" [level=2] [ref=f556e95]
+              - link "qmwlwqbg" [ref=f556e96] [cursor=pointer]:
+                - /url: https://www.scribd.com/user/787752032/qmwlwqbg
+            - list [ref=f556e99]:
+              - listitem [ref=f556e100]:
+                - button "Download" [ref=f556e101] [cursor=pointer]
+              - listitem [ref=f556e107]:
+                - button "Save 2022年12月N1真题 For Later" [ref=f556e108] [cursor=pointer]:
+                  - generic [ref=f556e113]:
+                    - text: Save
+                    - generic [ref=f556e114]: Save 2022年12月N1真题 For Later
+              - listitem [ref=f556e115]:
+                - button "Share" [ref=f556e117] [cursor=pointer]
+              - listitem [ref=f556e123]:
+                - button "0% found this document useful, Mark this document as useful" [ref=f556e124] [cursor=pointer]:
+                  - generic [ref=f556e129]:
+                    - text: 0%
+                    - generic [ref=f556e130]: 0% found this document useful, Mark this document as useful
+              - listitem [ref=f556e131]:
+                - button "0% found this document not useful, Mark this document as not useful" [ref=f556e132] [cursor=pointer]:
+                  - generic [ref=f556e137]:
+                    - text: 0%
+                    - generic [ref=f556e138]: 0% found this document not useful, Mark this document as not useful
+              - listitem [ref=f556e139]:
+                - button "Print" [ref=f556e140] [cursor=pointer]
+              - listitem [ref=f556e146]:
+                - button "Embed" [ref=f556e147] [cursor=pointer]
+              - listitem [ref=f556e153]:
+                - button "Ask AI" [ref=f556e154] [cursor=pointer]
+              - listitem [ref=f556e160]:
+                - button "Report" [ref=f556e161] [cursor=pointer]
+        - generic [ref=f556e169]:
+          - generic [ref=f556e170]:
+            - generic [ref=f556e173]:
+              - button "Download" [ref=f556e174] [cursor=pointer]
+              - button "More options" [ref=f556e180] [cursor=pointer]
+            - button "Save 2022年12月N1真题 For Later" [ref=f556e183] [cursor=pointer]
+            - button "Share" [ref=f556e189] [cursor=pointer]
+            - button "More options" [ref=f556e195] [cursor=pointer]
+          - button "Fullscreen" [ref=f556e202] [cursor=pointer]
+        - generic [ref=f556e207]:
+          - generic [ref=f556e208]:
+            - button [ref=f556e209] [cursor=pointer]
+            - separator [ref=f556e216]
+            - button [ref=f556e218] [cursor=pointer]
+            - separator [ref=f556e225]
+            - generic [ref=f556e226]:
+              - button [disabled] [ref=f556e227] [cursor=pointer]
+              - textbox "Jump to Page" [ref=f556e234]: "1"
+              - generic [ref=f556e235]:
+                - generic [ref=f556e236]: You are on page 1
+                - generic [ref=f556e237]: "22"
+              - button [ref=f556e238] [cursor=pointer]
+            - separator [ref=f556e245]
+            - generic [ref=f556e246]:
+              - button "Zoom out" [ref=f556e247] [cursor=pointer]
+              - button "Zoom in" [ref=f556e252] [cursor=pointer]
+          - main [ref=f556e257]

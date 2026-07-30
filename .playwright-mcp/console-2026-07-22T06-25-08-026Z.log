@@ -1,0 +1,3 @@
+[    2598ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://www.googleadservices.com/pagead/conversion/16521530460/?gad_source=1&adview_type=1&adview_query_id=CLf59ZrT5ZUDFcUOgwMdCdAK1A:0
+[    3343ms] [WARNING] A speculation rule set was inserted into the document but will be ignored. This might happen, for example, if it was previously inserted into another document, or if it was created using the innerHTML setter. @ https://www.google.com/search?q=%22tiengnhatdongian%22+%22N1%22+%2207%2F2021%22+OR+%227%2F2021%22+OR+%22July+2021%22+script+listening&sei=QmJgatqRNZOa4-EPjNnIkQk:36
+[    4879ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://pagead2.googlesyndication.com/bg/SYrOcugpS1n6h6SZzVShNjs0nUyhF7_YkhNvm6hogxw.js:0

@@ -1,0 +1,289 @@
+- generic [ref=f251e1]:
+  - generic [ref=f251e2]:
+    - banner [ref=f251e3]:
+      - generic [ref=f251e6]:
+        - link [ref=f251e7] [cursor=pointer]:
+          - /url: https://www.tiengnhatdongian.com/
+          - img "TIẾNG NHẬT ĐƠN GIẢN" [ref=f251e8]
+        - link [ref=f251e9] [cursor=pointer]:
+          - /url: https://www.tiengnhatdongian.com/phim/
+      - generic [ref=f251e13]:
+        - link "" [ref=f251e14] [cursor=pointer]:
+          - /url: https://www.tiengnhatdongian.com/
+        - link "" [ref=f251e16] [cursor=pointer]:
+          - /url: javascript:void(0)
+        - text:                                          
+    - insertion [ref=f251e19]:
+      - generic [ref=f251e22]:
+        - heading "Đây là những chủ đề liên quan đến bài viết mà bạn có thể quan tâm" [level=2] [ref=f251e24]: Khám phá thêm
+        - link "Bài kiểm tra đầu vào và tiêu chuẩn hoá" [ref=f251e25] [cursor=pointer]
+        - link "Đề thi JLPT" [ref=f251e30] [cursor=pointer]
+        - link "Tài nguyên Ngôn ngữ" [ref=f251e35] [cursor=pointer]
+    - generic [ref=f251e41]:
+      - textbox "telusuri" [ref=f251e50]:
+        - /placeholder: Tìm kiếm Ngữ Pháp...
+      - generic [ref=f251e52]:
+        - link [ref=f251e55] [cursor=pointer]:
+          - /url: https://www.tiengnhatdongian.com/series/tong-hop-ngu-phap-n5/
+          - img "Tổng hợp ngữ pháp N5" [ref=f251e56]
+        - link [ref=f251e59] [cursor=pointer]:
+          - /url: https://www.tiengnhatdongian.com/series/tong-hop-ngu-phap-n4/
+          - img "Tổng hợp ngữ pháp N4" [ref=f251e60]
+        - link [ref=f251e63] [cursor=pointer]:
+          - /url: https://www.tiengnhatdongian.com/series/tong-hop-ngu-phap-n3/
+          - img "Tổng hợp ngữ pháp N3" [ref=f251e64]
+        - link [ref=f251e67] [cursor=pointer]:
+          - /url: https://www.tiengnhatdongian.com/series/tong-hop-ngu-phap-n2/
+          - img "Tổng hợp ngữ pháp N2" [ref=f251e68]
+        - link [ref=f251e71] [cursor=pointer]:
+          - /url: https://www.tiengnhatdongian.com/series/tong-hop-ngu-phap-n1/
+          - img "Tổng hợp ngữ pháp N1" [ref=f251e72]
+    - navigation "breadcrumbs" [ref=f251e73]:
+      - paragraph [ref=f251e74]:
+        - link "Home" [ref=f251e75] [cursor=pointer]:
+          - /url: https://www.tiengnhatdongian.com
+        - text: "-"
+        - link "Đề Thi" [ref=f251e76] [cursor=pointer]:
+          - /url: https://www.tiengnhatdongian.com/category/de-thi/
+        - text: "- Đề thi JLPT N1 Tháng 7/2022 – Bộ đề chuẩn có đáp án và File nghe"
+        - link "Thi JLPT" [ref=f251e77] [cursor=pointer]:
+          - generic [ref=f251e78]: Thi
+          - text: JLPT
+    - main [ref=f251e85]:
+      - article [ref=f251e86]:
+        - generic [ref=f251e87]:
+          - heading "Đề thi JLPT N1 Tháng 7/2022 – Bộ đề chuẩn có đáp án và File nghe" [level=1] [ref=f251e88]
+          - generic [ref=f251e90]:
+            - link " 0 bình luận" [ref=f251e92] [cursor=pointer]:
+              - /url: "#comments"
+              - generic [ref=f251e93]: 
+              - generic [ref=f251e94]: "0"
+              - text: bình luận
+            - generic [ref=f251e95]:
+              - generic [ref=f251e96]: 
+              - link "Đề Thi," [ref=f251e97] [cursor=pointer]:
+                - /url: https://www.tiengnhatdongian.com/category/de-thi/
+              - link "Đề thi JLPT N1," [ref=f251e98] [cursor=pointer]:
+                - /url: https://www.tiengnhatdongian.com/category/de-thi/de-thi-jlpt-n1/
+              - link "Đề thi JLPT N1 Có Đáp Án," [ref=f251e99] [cursor=pointer]:
+                - /url: https://www.tiengnhatdongian.com/category/de-thi/de-thi-jlpt-n1/de-thi-jlpt-n1-co-dap-an/
+              - link "Đề thi JLPT N1 Có Đáp Án Và File Nghe," [ref=f251e100] [cursor=pointer]:
+                - /url: https://www.tiengnhatdongian.com/category/de-thi/de-thi-jlpt-n1/de-thi-jlpt-n1-co-dap-an-va-file-nghe-de-thi-jlpt-n1/
+              - link "Đề thi có file nghe," [ref=f251e101] [cursor=pointer]:
+                - /url: https://www.tiengnhatdongian.com/category/de-thi/de-thi-co-file-nghe/
+              - link "Đề thi N1 các năm" [ref=f251e102] [cursor=pointer]:
+                - /url: https://www.tiengnhatdongian.com/category/de-thi/de-thi-jlpt-n1/de-thi-n1-cac-nam/
+        - generic [ref=f251e103]:
+          - generic [ref=f251e104]:
+            - link [ref=f251e106] [cursor=pointer]:
+              - /url: https://www.facebook.com/JLPTEducationCourse/posts/pfbid0TJJEsALvCD9DsAGwhwTzwbvcyacSe6RFZDUtVDh24Bxpx7RnDPmJvdUp7CYyV6k2l
+              - img "Full Video khóa học từ N1-N5" [ref=f251e107]
+            - generic [ref=f251e108]:
+              - link [ref=f251e110] [cursor=pointer]:
+                - /url: https://www.tiengnhatdongian.com/series/hoc-tu-vung-mimikara-oboeru-n3/
+                - img "Học từ vựng Mimikara Oboeru N3" [ref=f251e111]
+              - link [ref=f251e113] [cursor=pointer]:
+                - /url: https://www.tiengnhatdongian.com/series/hoc-tu-vung-mimikara-oboeru-n2/
+                - img "Học từ vựng Mimikara Oboeru N2" [ref=f251e114]
+          - alert [ref=f251e115]:
+            - generic [ref=f251e116]:
+              - text: Tìm hiểu về Đề thi
+              - strong [ref=f251e118]: JLPT N1
+              - text: để chuẩn bị cho kỳ thi sắp tới.
+              - strong [ref=f251e120]: Tiếng Nhật Đơn Giản
+              - text: chia sẻ loạt bộ Đề thi JLPT N1
+              - strong [ref=f251e122]: có file nghe và đáp án
+              - text: ", hỗ trợ các bạn ôn thi hiệu quả hơn."
+              - strong [ref=f251e124]: Chúc các bạn thành công!
+          - heading [level=2] [ref=f251e127]:
+            - strong [ref=f251e129]: ĐỀ THI JLPT N1 THÁNG 7/2022
+          - generic [ref=f251e130]:
+            - generic [ref=f251e131]:
+              - generic [ref=f251e132]:
+                - button "ĐÁP ÁN VÀ SCRIPT" [ref=f251e133] [cursor=pointer]
+                - generic [ref=f251e134]: Đang tải PDF 10% ...
+                - text:   
+                - generic [ref=f251e136]:
+                  - generic "Trang trước" [ref=f251e137] [cursor=pointer]: 
+                  - generic [ref=f251e138] [cursor=pointer]:
+                    - textbox "1/20" [ref=f251e139]: "1"
+                    - generic [ref=f251e140]: 1/20
+                  - generic "Trang sau" [ref=f251e141] [cursor=pointer]: 
+                  - generic "Toggle Outline/Bookmark" [ref=f251e142] [cursor=pointer]: 
+                  - generic "Mở hình thu nhỏ" [ref=f251e143] [cursor=pointer]: 
+                  - generic "Phóng to" [ref=f251e144] [cursor=pointer]: 
+                  - generic "Thu nhỏ" [ref=f251e145] [cursor=pointer]: 
+                  - generic "Xem toàn màn hình" [ref=f251e146] [cursor=pointer]: 
+                  - generic "Chia sẻ" [ref=f251e147] [cursor=pointer]: 
+                  - generic [ref=f251e148] [cursor=pointer]:     
+                - text: 
+                - generic "Trang sau" [ref=f251e149] [cursor=pointer]: 
+                - generic [ref=f251e150]:
+                  - generic [ref=f251e151] [cursor=pointer]: 
+                  - generic [ref=f251e152]:
+                    - link "N_Page_01" [ref=f251e154] [cursor=pointer]:
+                      - /url: ""
+                    - link "N_Page_02" [ref=f251e156] [cursor=pointer]:
+                      - /url: ""
+                    - link "N_Page_03" [ref=f251e158] [cursor=pointer]:
+                      - /url: ""
+                    - link "N_Page_04" [ref=f251e160] [cursor=pointer]:
+                      - /url: ""
+                    - link "N_Page_05" [ref=f251e162] [cursor=pointer]:
+                      - /url: ""
+                    - link "N_Page_06" [ref=f251e164] [cursor=pointer]:
+                      - /url: ""
+                    - link "N_Page_07" [ref=f251e166] [cursor=pointer]:
+                      - /url: ""
+                    - link "N_Page_08" [ref=f251e168] [cursor=pointer]:
+                      - /url: ""
+                    - link "N_Page_09" [ref=f251e170] [cursor=pointer]:
+                      - /url: ""
+                    - link "N_Page_10" [ref=f251e172] [cursor=pointer]:
+                      - /url: ""
+                    - link "N_Page_11" [ref=f251e174] [cursor=pointer]:
+                      - /url: ""
+                    - link "N_Page_12" [ref=f251e176] [cursor=pointer]:
+                      - /url: ""
+                    - link "N_Page_13" [ref=f251e178] [cursor=pointer]:
+                      - /url: ""
+                    - link "N_Page_14" [ref=f251e180] [cursor=pointer]:
+                      - /url: ""
+                    - link "N_Page_15" [ref=f251e182] [cursor=pointer]:
+                      - /url: ""
+                    - link "N_Page_16" [ref=f251e184] [cursor=pointer]:
+                      - /url: ""
+                    - link "N_Page_17" [ref=f251e186] [cursor=pointer]:
+                      - /url: ""
+                    - link "N_Page_18" [ref=f251e188] [cursor=pointer]:
+                      - /url: ""
+                    - link "N_Page_19" [ref=f251e190] [cursor=pointer]:
+                      - /url: ""
+                    - link "N_Page_20" [ref=f251e192] [cursor=pointer]:
+                      - /url: ""
+                    - link "N_Page_21" [ref=f251e194] [cursor=pointer]:
+                      - /url: ""
+              - link " Tải Về Nhấn vào đây" [ref=f251e196] [cursor=pointer]:
+                - /url: https://www.tiengnhatdongian.com/download-file/?http://www.mediafire.com/folder/dsxt211pzhmubkv,gbazchsvbyakjmi/shared
+                - generic [ref=f251e197]: 
+                - generic [ref=f251e199]: Tải Về
+                - generic [ref=f251e200]: Nhấn vào đây
+            - generic [ref=f251e204]:
+              - generic [ref=f251e207]:
+                - generic [ref=f251e208]:
+                  - button "Play Nghe N1 T7-2022 BẢN CHUẨN" [ref=f251e209] [cursor=pointer]
+                  - paragraph [ref=f251e214]: Nghe N1 T7-2022 BẢN CHUẨN
+                - generic [ref=f251e215]: 00:00
+                - generic [ref=f251e218]:
+                  - generic [ref=f251e232]:
+                    - button [ref=f251e233] [cursor=pointer]
+                    - button [ref=f251e236] [cursor=pointer]
+                  - button "Toggle track listing repeat" [ref=f251e239] [cursor=pointer]
+                  - button "Toggle track listing visibility" [expanded] [ref=f251e242] [cursor=pointer]
+              - list [ref=f251e249]:
+                - listitem [ref=f251e250] [cursor=pointer]:
+                  - generic [ref=f251e251]: 1. Nghe N1 T7-2022 BẢN CHUẨN
+          - insertion [ref=f251e256]:
+            - generic [ref=f251e259]:
+              - heading "Đây là những chủ đề liên quan đến bài viết mà bạn có thể quan tâm" [level=2] [ref=f251e261]: Khám phá thêm
+              - link "Học Kanji" [ref=f251e262] [cursor=pointer]
+              - link "Học ngoại ngữ" [ref=f251e267] [cursor=pointer]
+              - link "Ngữ pháp N5" [ref=f251e272] [cursor=pointer]
+          - generic [ref=f251e277]:
+            - generic [ref=f251e278]: Quảng cáo giúp Tiếng Nhật Đơn Giản duy trì Website LUÔN MIỄN PHÍ Xin lỗi vì đã làm phiền mọi người!
+            - insertion:
+              - iframe [ref=f251e280]:
+                
+        - generic [ref=f251e282]:
+          - generic [ref=f251e286]:
+            - generic [ref=f251e287]: "0"
+            - generic [ref=f251e289]: Đánh giá bài viết
+          - generic [ref=f251e312]:
+            - generic [ref=f251e313]:
+              - generic [ref=f251e314]:
+                - generic [ref=f251e315] [cursor=pointer]:
+                  - generic [ref=f251e316]: 
+                  - text: Theo dõi
+                  - generic [ref=f251e317]: 
+                - generic [ref=f251e318]:
+                  - generic [ref=f251e319]:
+                    - text: Đăng nhập bằng tài khoản
+                    - generic [ref=f251e320]: Google
+                    - text: 
+                  - link " Đăng nhập" [ref=f251e326] [cursor=pointer]:
+                    - /url: https://www.tiengnhatdongian.com/thong-tin-tai-khoan/my-profile/
+                    - generic [ref=f251e327]: 
+                    - text: Đăng nhập
+              - generic [ref=f251e329]:
+                - generic [ref=f251e332]:
+                  - img "guest" [ref=f251e334]
+                  - generic [ref=f251e335]:
+                    - generic [ref=f251e336]:
+                      - generic [ref=f251e337]:
+                        - text: Hãy trở thành người đầu tiên bình luận!
+                        - paragraph [ref=f251e338]
+                      - text: "Visit URL: EditRemove"
+                    - generic [ref=f251e339]:
+                      - button "In đậm" [ref=f251e340] [cursor=pointer]
+                      - button "In nghiêng" [ref=f251e344] [cursor=pointer]
+                      - button "Gạch dưới" [ref=f251e347] [cursor=pointer]
+                      - button "Đình công" [ref=f251e351] [cursor=pointer]
+                      - button "Danh sách đã xếp thứ tự" [ref=f251e356] [cursor=pointer]
+                      - button "Danh sách chưa sắp xếp" [ref=f251e361] [cursor=pointer]
+                      - button "Trích dẫn" [ref=f251e363] [cursor=pointer]
+                      - button "Code Block" [ref=f251e369] [cursor=pointer]
+                      - button "Link" [ref=f251e374] [cursor=pointer]
+                      - 'button "{}" [ref=f251e379] [cursor=pointer]'
+                      - button "[+]" [ref=f251e380] [cursor=pointer]
+                - text:     Thông báo nếu có phản hồi mới cho bình luận này
+              - text: Google      Thông báo nếu có phản hồi mới cho bình luận này
+            - generic [ref=f251e382]:
+              - generic [ref=f251e383]: 0 Góp ý
+              - generic:  Bình luận phản ứng nhiều nhất  Chủ đề bình luận hot nhất 
+        - generic [ref=f251e386]:
+          - text: Thẻ
+          - link "Đề thi JLPT N1 các năm" [ref=f251e387] [cursor=pointer]:
+            - /url: https://www.tiengnhatdongian.com/tag/de-thi-jlpt-n1-cac-nam/
+        - generic [ref=f251e394]:
+          - heading "Tác giả Tiếng Nhật Đơn Giản" [level=2] [ref=f251e395]
+          - paragraph [ref=f251e399]:
+            - img "📢" [ref=f251e401]
+            - text: Trên con đường dẫn đến THÀNH CÔNG, không có DẤU CHÂN của những kẻ LƯỜI BIẾNG
+          - separator [ref=f251e402]
+          - paragraph [ref=f251e403]:
+            - text: Mình là người sáng lập và quản trị nội dung cho trang
+            - link "Tiếng Nhật Đơn Giản" [ref=f251e405] [cursor=pointer]:
+              - /url: https://www.tiengnhatdongian.com/
+            - text: Những bài viết trên trang
+            - link "Tiếng Nhật Đơn Giản" [ref=f251e407] [cursor=pointer]:
+              - /url: https://www.tiengnhatdongian.com/
+            - text: đều là kiến thức, trải nghiệm thực tế, những điều mà mình học hỏi được từ chính những đồng nghiệp Người Nhật của mình.
+          - paragraph [ref=f251e409]:
+            - text: Hy vọng rằng kinh nghiệm mà mình có được sẽ giúp các bạn hiểu thêm về tiếng nhật, cũng như văn hóa, con người nhật bản. TIẾNG NHẬT ĐƠN GIẢN !
+            - link "Khóa học tiếng Nhật" [ref=f251e410] [cursor=pointer]:
+              - generic [ref=f251e411]: Khóa
+              - text: học tiếng Nhật
+          - text: + Xem thêm
+    - insertion [ref=f251e416]
+    - contentinfo [ref=f251e418]:
+      - link [ref=f251e420] [cursor=pointer]:
+        - /url: https://www.dmca.com/Protection/Status.aspx?ID=46d372f2-eafb-451a-8c5c-0dd38e25a87e&refurl=https://www.tiengnhatdongian.com/de-thi-jlpt-n1-thang-7-2022-bo-de-chuan-co-dap-an-va-file-nghe/
+        - img "DMCA.com Protection Status" [ref=f251e421]
+      - generic [ref=f251e423]:
+        - generic [ref=f251e424]:
+          - text: Tiếng Nhật Đơn Giản | © 2014
+          - link "Tiengnhatdongian.com" [ref=f251e425] [cursor=pointer]:
+            - /url: https://tiengnhatdongian.com/
+          - text: . All rights reserved
+        - navigation
+  - text:  
+  - dialog "Chúng mình cần bạn hỗ trợ!" [active] [ref=f251e433]:
+    - generic [ref=f251e434]:
+      - img "Chào mừng bạn đến với tiengnhatdongian.com" [ref=f251e437]
+      - generic [ref=f251e438]:
+        - heading "Chúng mình cần bạn hỗ trợ!" [level=1] [ref=f251e439]
+        - paragraph [ref=f251e441]: "Để Tiếng Nhật Đơn Giản luôn có thể duy trì bài học miễn phí, cập nhật đều đặn và làm thêm nhiều tính năng hay cho bạn, tụi mình chỉ cần một chút đóng góp nhỏ từ bạn: XEM MỘT ĐOẠN QUẢNG CÁO NGẮN. Hành động nhỏ của bạn sẽ giúp tụi mình tiếp tục duy trì toàn bộ trang học tiếng Nhật miễn phí cho mọi người. Cảm ơn bạn nhiều lắm."
+      - button "Xem một quảng cáo ngắn Mở quyền truy cập trên toàn trang web" [ref=f251e443] [cursor=pointer]:
+        - generic [ref=f251e444]:
+          - generic [ref=f251e445]: Xem một quảng cáo ngắn
+          - generic [ref=f251e446]: Mở quyền truy cập trên toàn trang web

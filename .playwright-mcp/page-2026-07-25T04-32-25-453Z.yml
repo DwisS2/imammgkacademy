@@ -1,0 +1,616 @@
+- generic [ref=f55e2]:
+  - banner [ref=f55e4]:
+    - generic [ref=f55e6]:
+      - generic [ref=f55e7]:
+        - button "Guide" [active] [ref=f55e9] [cursor=pointer]
+        - generic [ref=f55e11]:
+          - link "YouTube Home" [ref=f55e12] [cursor=pointer]:
+            - /url: /
+          - generic [ref=f55e16]: ID
+        - button "Skip navigation" [ref=f55e20] [cursor=pointer]
+      - generic [ref=f55e24]:
+        - search [ref=f55e25]:
+          - generic [ref=f55e27]:
+            - generic [ref=f55e28]:
+              - combobox "Search" [expanded] [ref=f55e30]: N2 聴解 2023 script answer
+              - button "Clear search query" [ref=f55e32] [cursor=pointer]
+            - button "Search" [ref=f55e37] [cursor=pointer]
+        - generic [ref=f55e40]:
+          - button "Search with your voice" [ref=f55e42] [cursor=pointer]
+          - tooltip "tooltip"
+      - generic [ref=f55e47]:
+        - button "Settings" [ref=f55e52] [cursor=pointer]
+        - link "Sign in" [ref=f55e56] [cursor=pointer]:
+          - /url: https://accounts.google.com/ServiceLogin?service=youtube&uilel=3&passive=true&continue=https%3A%2F%2Fwww.youtube.com%2Fsignin%3Faction_handle_signin%3Dtrue%26app%3Ddesktop%26hl%3Den%26next%3Dhttps%253A%252F%252Fwww.youtube.com%252Fresults%253Fsearch_query%253DN2%252B%2525E8%252581%2525B4%2525E8%2525A7%2525A3%252B2023%252Bscript%252Banswer&hl=en&ec=65620
+  - navigation [ref=f55e60]
+  - main [ref=f55e62]:
+    - generic [ref=f55e63]:
+      - generic [ref=f55e65]:
+        - tablist [ref=f55e70]:
+          - tab "All" [selected] [ref=f55e74] [cursor=pointer]
+          - tab "Shorts" [ref=f55e83] [cursor=pointer]
+          - tab "Unwatched" [ref=f55e92] [cursor=pointer]
+          - tab "Watched" [ref=f55e101] [cursor=pointer]
+          - tab "Videos" [ref=f55e110] [cursor=pointer]
+          - tab "Recently uploaded" [ref=f55e119] [cursor=pointer]
+          - tab "Live" [ref=f55e128] [cursor=pointer]
+        - generic [ref=f55e135]:
+          - button "Search filters" [ref=f55e137] [cursor=pointer]:
+            - generic: Filters
+          - tooltip "tooltip"
+      - generic [ref=f55e146]:
+        - generic [ref=f55e148]:
+          - text: "Did you mean:"
+          - link "N2 聽解 2023 script answer" [ref=f55e149] [cursor=pointer]:
+            - /url: /results?search_query=N2+%E8%81%BD%E8%A7%A3+2023+script+answer
+        - generic [ref=f55e152] [cursor=pointer]:
+          - link [ref=f55e153]:
+            - /url: /watch?v=f2iGc1ZtlEA&list=PLUc9XxXTwov0n_VCZGbugSgw8P7mIzSQ4
+            - generic [ref=f55e154]: 27 lessons
+          - generic [ref=f55e168]:
+            - heading "JLPT N2 Japanese Listening Test with answers 2010 - 2022." [level=3] [ref=f55e169]:
+              - link "JLPT N2 Japanese Listening Test with answers 2010 - 2022." [ref=f55e170]:
+                - /url: /watch?v=f2iGc1ZtlEA&list=PLUc9XxXTwov0n_VCZGbugSgw8P7mIzSQ4
+            - generic [ref=f55e172]:
+              - group [ref=f55e173]:
+                - link "MoMo Nihongo" [ref=f55e176]:
+                  - /url: /@momo-nihongo
+                - generic [ref=f55e177]: •
+                - link "Course" [ref=f55e180]:
+                  - /url: /@momo-nihongo
+              - group [ref=f55e181]
+              - group [ref=f55e182]:
+                - link "#1 2010/7JLPT N2 Japanese Listening Test with answers. · 43:31" [ref=f55e184]:
+                  - /url: /watch?v=f2iGc1ZtlEA&list=PLUc9XxXTwov0n_VCZGbugSgw8P7mIzSQ4
+              - group [ref=f55e185]:
+                - link "#2 2010/12 JLPT N2 Japanese Listening Test with answers. · 44:06" [ref=f55e187]:
+                  - /url: /watch?v=CpWteDtgTFU&list=PLUc9XxXTwov0n_VCZGbugSgw8P7mIzSQ4
+              - group [ref=f55e188]
+              - group [ref=f55e189]:
+                - link "View full course" [ref=f55e192]:
+                  - /url: /playlist?list=PLUc9XxXTwov0n_VCZGbugSgw8P7mIzSQ4
+        - generic [ref=f55e194]:
+          - link [ref=f55e196] [cursor=pointer]:
+            - /url: /watch?v=6HYxkbEdGYM&pp=ygUcTjIg6IG06KejIDIwMjMgc2NyaXB0IGFuc3dlcg%3D%3D
+            - img [ref=f55e201]:
+              - generic [ref=f55e202]: 40:47
+            - generic: Now playing
+          - generic [ref=f55e203] [cursor=pointer]:
+            - generic [ref=f55e204]:
+              - heading [level=3] [ref=f55e206]:
+                - link "JLPT N2 Listening 2023/12 | 聴解 2023年12月 | 2023年12月N2听力 | 듣기 | Official Audio + Answers 40 minutes" [ref=f55e207]:
+                  - /url: /watch?v=6HYxkbEdGYM&pp=ygUcTjIg6IG06KejIDIwMjMgc2NyaXB0IGFuc3dlcg%3D%3D
+                  - text: JLPT N2 Listening 2023/12 | 聴解 2023年12月 | 2023年12月N2听力 | 듣기 | Official Audio + Answers
+              - generic [ref=f55e210]:
+                - generic [ref=f55e211]: 5.5K views
+                - generic [ref=f55e212]: •1 year ago
+            - generic [ref=f55e213]:
+              - link "Go to channel HUGO" [ref=f55e214]:
+                - /url: /@HUGO_SAMA1
+              - link "HUGO" [ref=f55e220]:
+                - /url: /@HUGO_SAMA1
+            - generic [ref=f55e221]:
+              - generic [ref=f55e222]: JLPT N2 Listening Practice – December 2023 | Official Audio + On-Screen Answers Welcome to my JLPT N2 listening series!
+              - tooltip "tooltip"
+            - img "4K" [ref=f55e227]
+        - generic [ref=f55e230] [cursor=pointer]:
+          - link [ref=f55e231]:
+            - /url: /watch?v=0uj-P2A_vTw&list=PLiOdqBu1tDzjbgfzINL66TClLQ2_2lu4K
+            - generic [ref=f55e232]: 27 videos
+          - generic [ref=f55e246]:
+            - heading "LISTENING JLPT N2 2010-2023" [level=3] [ref=f55e247]:
+              - link "LISTENING JLPT N2 2010-2023" [ref=f55e248]:
+                - /url: /watch?v=0uj-P2A_vTw&list=PLiOdqBu1tDzjbgfzINL66TClLQ2_2lu4K
+            - generic [ref=f55e250]:
+              - group [ref=f55e251]:
+                - link "Japan Freelance" [ref=f55e254]:
+                  - /url: /@JapanFreelance
+                - generic [ref=f55e255]: •
+                - link "Playlist" [ref=f55e258]:
+                  - /url: /@JapanFreelance
+              - group [ref=f55e259]
+              - group [ref=f55e260]:
+                - link "LISTENING JLPT 2010 年 7 月 · 50:01" [ref=f55e262]:
+                  - /url: /watch?v=0uj-P2A_vTw&list=PLiOdqBu1tDzjbgfzINL66TClLQ2_2lu4K
+              - group [ref=f55e263]:
+                - link "LISTENING JLPT 2010 年 12 月 · 46:49" [ref=f55e265]:
+                  - /url: /watch?v=ylGZZzk1vVE&list=PLiOdqBu1tDzjbgfzINL66TClLQ2_2lu4K
+              - group [ref=f55e266]
+              - group [ref=f55e267]:
+                - link "View full playlist" [ref=f55e270]:
+                  - /url: /playlist?list=PLiOdqBu1tDzjbgfzINL66TClLQ2_2lu4K
+        - generic [ref=f55e272]:
+          - link [ref=f55e274] [cursor=pointer]:
+            - /url: /watch?v=q-ywr-4tcIs&pp=ygUcTjIg6IG06KejIDIwMjMgc2NyaXB0IGFuc3dlcg%3D%3D
+          - generic [ref=f55e276] [cursor=pointer]:
+            - generic [ref=f55e277]:
+              - heading [level=3] [ref=f55e279]:
+                - link "[JLPT N2] Listening Practice - Mondai 1 with December 2023 Exam (with Answers and Script) | N2 Ex... 15 minutes" [ref=f55e280]:
+                  - /url: /watch?v=q-ywr-4tcIs&pp=ygUcTjIg6IG06KejIDIwMjMgc2NyaXB0IGFuc3dlcg%3D%3D
+                  - text: "[JLPT N2] Listening Practice - Mondai 1 with December 2023 Exam (with Answers and Script) | N2 Ex..."
+              - generic [ref=f55e283]:
+                - generic [ref=f55e284]: 4.6K views
+                - generic [ref=f55e285]: •11 months ago
+            - generic [ref=f55e286]:
+              - link "Go to channel 日本語の旅" [ref=f55e287]:
+                - /url: /@NihongoNoTabi5
+              - link "日本語の旅" [ref=f55e293]:
+                - /url: /@NihongoNoTabi5
+            - generic [ref=f55e294]:
+              - text: 📚 JLPT N2 Listening Playlists 👉 https://www.youtube.com/playlist?list=PLKyY76JU-anVFKybS0wPq3ztyrKmA1l2W 🎯 Mondai 1 Scripts ...
+              - tooltip "tooltip"
+            - img "4K" [ref=f55e299]
+        - generic [ref=f55e302] [cursor=pointer]:
+          - link [ref=f55e303]:
+            - /url: /watch?v=89rWvGqBink&list=PL_LiM95KRcbwRHSPnFWEsqhmgFE4uAeLt
+            - generic [ref=f55e304]: 17 videos
+          - generic [ref=f55e318]:
+            - heading "JLPT N2 Listening With Answers" [level=3] [ref=f55e319]:
+              - link "JLPT N2 Listening With Answers" [ref=f55e320]:
+                - /url: /watch?v=89rWvGqBink&list=PL_LiM95KRcbwRHSPnFWEsqhmgFE4uAeLt
+            - generic [ref=f55e322]:
+              - group [ref=f55e323]:
+                - link "Grow Yourself" [ref=f55e326]:
+                  - /url: /@GrowYourself14
+                - generic [ref=f55e327]: •
+                - link "Playlist" [ref=f55e330]:
+                  - /url: /@GrowYourself14
+              - group [ref=f55e331]
+              - group [ref=f55e332]:
+                - link "JLPT N2 Old Questions Listening With Answers · 43:53" [ref=f55e334]:
+                  - /url: /watch?v=89rWvGqBink&list=PL_LiM95KRcbwRHSPnFWEsqhmgFE4uAeLt
+              - group [ref=f55e335]:
+                - link "JLPT N2 Old Questions Listening With Answers · 42:41" [ref=f55e337]:
+                  - /url: /watch?v=z-KMbr-wrIM&list=PL_LiM95KRcbwRHSPnFWEsqhmgFE4uAeLt&pp=0gcJCdoE0aJEHMZM
+              - group [ref=f55e338]
+              - group [ref=f55e339]:
+                - link "View full playlist" [ref=f55e342]:
+                  - /url: /playlist?list=PL_LiM95KRcbwRHSPnFWEsqhmgFE4uAeLt
+        - generic [ref=f55e344]:
+          - link [ref=f55e346] [cursor=pointer]:
+            - /url: /watch?v=eHpJHzOjcIA&pp=ygUcTjIg6IG06KejIDIwMjMgc2NyaXB0IGFuc3dlcg%3D%3D
+          - generic [ref=f55e348] [cursor=pointer]:
+            - generic [ref=f55e349]:
+              - heading [level=3] [ref=f55e351]:
+                - link "JLPT N2 7/2023 Choukai with Answers 🎧 Đề Nghe N2 Luyện Tập có đáp án 💯 JLPT N2 Listening Practice 41 minutes" [ref=f55e352]:
+                  - /url: /watch?v=eHpJHzOjcIA&pp=ygUcTjIg6IG06KejIDIwMjMgc2NyaXB0IGFuc3dlcg%3D%3D
+                  - text: JLPT N2 7/2023 Choukai with Answers 🎧 Đề Nghe N2 Luyện Tập có đáp án 💯 JLPT N2 Listening Practice
+              - generic [ref=f55e355]:
+                - generic [ref=f55e356]: 25 views
+                - generic [ref=f55e357]: •9 days ago
+            - generic [ref=f55e358]:
+              - link "Go to channel 日本語 Luyện Nghe Tiếng Nhật JLPT 🇯🇵" [ref=f55e359]:
+                - /url: /@Krystallee0705
+              - link "日本語 Luyện Nghe Tiếng Nhật JLPT 🇯🇵" [ref=f55e364]:
+                - /url: /@Krystallee0705
+            - generic [ref=f55e365]:
+              - generic [ref=f55e366]: Practice the JLPT N2 Listening Test This video provides the actual exam audio along with the full transcript (script) and correct ...
+              - tooltip "tooltip"
+        - generic [ref=f55e368]:
+          - heading "People also watched" [level=2] [ref=f55e371]
+          - generic [ref=f55e375]:
+            - generic [ref=f55e376]:
+              - generic [ref=f55e378]:
+                - link [ref=f55e380] [cursor=pointer]:
+                  - /url: /watch?v=Yv87FIEvolo&pp=ygUcTjIg6IG06KejIDIwMjMgc2NyaXB0IGFuc3dlcg%3D%3D
+                - generic [ref=f55e382] [cursor=pointer]:
+                  - generic [ref=f55e383]:
+                    - heading [level=3] [ref=f55e385]:
+                      - 'link "Choukai N2 7/2022 With Answer - Listening N2 - N2청취（回答-answer）#listening #jlpt #n2 37 minutes" [ref=f55e386]':
+                        - /url: /watch?v=Yv87FIEvolo&pp=ygUcTjIg6IG06KejIDIwMjMgc2NyaXB0IGFuc3dlcg%3D%3D
+                        - text: "Choukai N2 7/2022 With Answer - Listening N2 - N2청취（回答-answer）#listening #jlpt #n2"
+                    - generic [ref=f55e389]:
+                      - generic [ref=f55e390]: 18K views
+                      - generic [ref=f55e391]: •4 years ago
+                  - generic [ref=f55e392]:
+                    - link "Go to channel Japanese Listening JLPT" [ref=f55e393]:
+                      - /url: /@JapaneseListeningJLPT
+                    - link "Japanese Listening JLPT" [ref=f55e398]:
+                      - /url: /@JapaneseListeningJLPT
+              - generic [ref=f55e400]:
+                - link [ref=f55e402] [cursor=pointer]:
+                  - /url: /watch?v=m-z0QGmRwAM&pp=ygUcTjIg6IG06KejIDIwMjMgc2NyaXB0IGFuc3dlcg%3D%3D
+                - generic [ref=f55e404] [cursor=pointer]:
+                  - generic [ref=f55e405]:
+                    - heading [level=3] [ref=f55e407]:
+                      - 'link "JLPT N2 Listening | Practice Test #01 with Answers & Script [N2日本語聽解] 43 minutes" [ref=f55e408]':
+                        - /url: /watch?v=m-z0QGmRwAM&pp=ygUcTjIg6IG06KejIDIwMjMgc2NyaXB0IGFuc3dlcg%3D%3D
+                        - text: "JLPT N2 Listening | Practice Test #01 with Answers & Script [N2日本語聽解]"
+                    - generic [ref=f55e411]:
+                      - generic [ref=f55e412]: 17K views
+                      - generic [ref=f55e413]: •5 years ago
+                  - generic [ref=f55e414]:
+                    - link "Go to channel Japan Fast Pass / 速食日本" [ref=f55e415]:
+                      - /url: /@japanfastpass1991
+                    - link "Japan Fast Pass / 速食日本" [ref=f55e420]:
+                      - /url: /@japanfastpass1991
+                  - generic [ref=f55e421]:
+                    - text: "Thank you for watching! Question 1: 00:00 - 08:20 Question 2: 08:21 - 18:03 Question 3: 18:04 - 27:02 Question 4: 27:03 - 34:41 ..."
+                    - tooltip "tooltip"
+                  - generic [ref=f55e424]:
+                    - generic [ref=f55e425]:
+                      - generic [ref=f55e428]: 5 chapters
+                      - button "Question 1. | Question 2. | Question 3. | Question 4. | Question 5." [ref=f55e430]
+                    - button "More" [ref=f55e435]
+              - generic [ref=f55e440]:
+                - link [ref=f55e442] [cursor=pointer]:
+                  - /url: /watch?v=sF8JpSObYO0&pp=ygUcTjIg6IG06KejIDIwMjMgc2NyaXB0IGFuc3dlcg%3D%3D
+                - generic [ref=f55e444] [cursor=pointer]:
+                  - generic [ref=f55e445]:
+                    - heading [level=3] [ref=f55e447]:
+                      - 'link "JLPT N2 Choukai 7/2024 Listening Practice with Answers - Japanese Language Proficiency Test #10 L... 40 minutes" [ref=f55e448]':
+                        - /url: /watch?v=sF8JpSObYO0&pp=ygUcTjIg6IG06KejIDIwMjMgc2NyaXB0IGFuc3dlcg%3D%3D
+                        - text: "JLPT N2 Choukai 7/2024 Listening Practice with Answers - Japanese Language Proficiency Test #10 L..."
+                    - generic [ref=f55e451]:
+                      - generic [ref=f55e452]: 1.9K views
+                      - generic [ref=f55e453]: •2 years ago
+                  - generic [ref=f55e454]:
+                    - link "Go to channel Japanese Listening JLPT" [ref=f55e455]:
+                      - /url: /@JapaneseListeningJLPT
+                    - link "Japanese Listening JLPT" [ref=f55e460]:
+                      - /url: /@JapaneseListeningJLPT
+                  - generic [ref=f55e461]:
+                    - text: "#JLPT #JapaneseLanguage #N2Listening #JLPTN2 #JapaneseProficiency #LanguageLearning #jlpt2024 #ListeningPractice ..."
+                    - tooltip "tooltip"
+              - generic [ref=f55e463]:
+                - link [ref=f55e465] [cursor=pointer]:
+                  - /url: /watch?v=Vjv5uyPl0uU&pp=ygUcTjIg6IG06KejIDIwMjMgc2NyaXB0IGFuc3dlcg%3D%3D
+                - generic [ref=f55e467] [cursor=pointer]:
+                  - generic [ref=f55e468]:
+                    - heading [level=3] [ref=f55e470]:
+                      - link "JLPT N2 2025 Listening Practice with Answers - Japanese Language Proficiency Test [#1] 47 minutes" [ref=f55e471]:
+                        - /url: /watch?v=Vjv5uyPl0uU&pp=ygUcTjIg6IG06KejIDIwMjMgc2NyaXB0IGFuc3dlcg%3D%3D
+                        - text: JLPT N2 2025 Listening Practice with Answers - Japanese Language Proficiency Test [#1]
+                    - generic [ref=f55e474]:
+                      - generic [ref=f55e475]: 13K views
+                      - generic [ref=f55e476]: •10 months ago
+                  - generic [ref=f55e477]:
+                    - link "Go to channel JLPT Test" [ref=f55e478]:
+                      - /url: /@JLPTTest001
+                    - link "JLPT Test" [ref=f55e483]:
+                      - /url: /@JLPTTest001
+                  - generic [ref=f55e484]:
+                    - text: JLPT N2 2025 Listening Practice with Answers - 日本語能力試験 [#1] Welcome to the JLPT Test channel! In this video, we ...
+                    - tooltip "tooltip"
+                  - generic [ref=f55e487]:
+                    - generic [ref=f55e488]:
+                      - generic [ref=f55e491]: 6 chapters
+                      - button "Introduction | 問題❶ | 問題❷ | 問題❸ | 問題❹ | 問題❺" [ref=f55e493]
+                    - button "More" [ref=f55e498]
+            - generic "+6 more" [ref=f55e503] [cursor=pointer]
+        - generic [ref=f55e505]:
+          - link [ref=f55e507] [cursor=pointer]:
+            - /url: /watch?v=Da72DYQdDR0&pp=ygUcTjIg6IG06KejIDIwMjMgc2NyaXB0IGFuc3dlcg%3D%3D
+          - generic [ref=f55e509] [cursor=pointer]:
+            - generic [ref=f55e510]:
+              - heading [level=3] [ref=f55e512]:
+                - link "JLPT N2 聴解 Listening Practice with Answers [#1] 41 minutes" [ref=f55e513]:
+                  - /url: /watch?v=Da72DYQdDR0&pp=ygUcTjIg6IG06KejIDIwMjMgc2NyaXB0IGFuc3dlcg%3D%3D
+                  - text: JLPT N2 聴解 Listening Practice with Answers [#1]
+              - generic [ref=f55e516]:
+                - generic [ref=f55e517]: 36K views
+                - generic [ref=f55e518]: •10 months ago
+            - generic [ref=f55e519]:
+              - link "Go to channel JLPT ListenUp" [ref=f55e520]:
+                - /url: /@JLPTListenUp
+              - link "JLPT ListenUp" [ref=f55e525]:
+                - /url: /@JLPTListenUp
+            - generic [ref=f55e526]:
+              - generic [ref=f55e527]: Welcome to JLPT ListenUp! 日本語能力試験N2の聴解練習 In this video, JLPT N2 聴解 Listening Practice with Answers [#1] ...
+              - tooltip "tooltip"
+        - generic [ref=f55e529]:
+          - link [ref=f55e531] [cursor=pointer]:
+            - /url: /watch?v=HErbAb4cNlQ&pp=ygUcTjIg6IG06KejIDIwMjMgc2NyaXB0IGFuc3dlcg%3D%3D
+          - generic [ref=f55e533] [cursor=pointer]:
+            - generic [ref=f55e534]:
+              - heading [level=3] [ref=f55e536]:
+                - link "Choukai JLPT N2 12/2020 (Script) - Script đề thi JLPT Nghe hiểu N2 12/2020 38 minutes" [ref=f55e537]:
+                  - /url: /watch?v=HErbAb4cNlQ&pp=ygUcTjIg6IG06KejIDIwMjMgc2NyaXB0IGFuc3dlcg%3D%3D
+                  - text: Choukai JLPT N2 12/2020 (Script) - Script đề thi JLPT Nghe hiểu N2 12/2020
+              - generic [ref=f55e540]:
+                - generic [ref=f55e541]: 8.5K views
+                - generic [ref=f55e542]: •3 years ago
+            - generic [ref=f55e543]:
+              - link "Go to channel Ánh sensei" [ref=f55e544]:
+                - /url: /@Anhsensei
+              - link "Ánh sensei" [ref=f55e549]:
+                - /url: /@Anhsensei
+            - generic [ref=f55e550]:
+              - text: Video một bài phần bài học thuộc khóa học online Ánh sensei. Để xem đầy đủ tất cả các bài học, các bạn có thể đăng ký khóa ...
+              - tooltip "tooltip"
+        - generic [ref=f55e552]:
+          - link [ref=f55e554] [cursor=pointer]:
+            - /url: /watch?v=IecUh9Fh-4g&pp=ygUcTjIg6IG06KejIDIwMjMgc2NyaXB0IGFuc3dlcg%3D%3D
+          - generic [ref=f55e556] [cursor=pointer]:
+            - generic [ref=f55e557]:
+              - heading [level=3] [ref=f55e559]:
+                - link "Full Listening Test N2 12/2023 - Choukai N2 - Listening Practice N2 - Listening Full Answer 43 minutes" [ref=f55e560]:
+                  - /url: /watch?v=IecUh9Fh-4g&pp=ygUcTjIg6IG06KejIDIwMjMgc2NyaXB0IGFuc3dlcg%3D%3D
+                  - text: Full Listening Test N2 12/2023 - Choukai N2 - Listening Practice N2 - Listening Full Answer
+              - generic [ref=f55e563]:
+                - generic [ref=f55e564]: 9.3K views
+                - generic [ref=f55e565]: •2 years ago
+            - generic [ref=f55e566]:
+              - link "Go to channel Luyện đề JLPT cùng tớ!" [ref=f55e567]:
+                - /url: /@LuyendeJLPTcungto
+              - link "Luyện đề JLPT cùng tớ!" [ref=f55e572]:
+                - /url: /@LuyendeJLPTcungto
+            - generic [ref=f55e573]:
+              - text: "My channel compiles Japanese listening tests from previous years including: N5 - N4 - N3 - N2 - N1 After listening, see how ..."
+              - tooltip "tooltip"
+        - generic [ref=f55e575]:
+          - link [ref=f55e577] [cursor=pointer]:
+            - /url: /watch?v=LGmPRE0zkGk&pp=ygUcTjIg6IG06KejIDIwMjMgc2NyaXB0IGFuc3dlcg%3D%3D
+          - generic [ref=f55e579] [cursor=pointer]:
+            - generic [ref=f55e580]:
+              - heading [level=3] [ref=f55e582]:
+                - 'link "Choukai Listening JLPT N2 - Exam Preparation 7/2023 #1 43 minutes" [ref=f55e583]':
+                  - /url: /watch?v=LGmPRE0zkGk&pp=ygUcTjIg6IG06KejIDIwMjMgc2NyaXB0IGFuc3dlcg%3D%3D
+                  - text: "Choukai Listening JLPT N2 - Exam Preparation 7/2023 #1"
+              - generic [ref=f55e586]:
+                - generic [ref=f55e587]: 116K views
+                - generic [ref=f55e588]: •3 years ago
+            - generic [ref=f55e589]:
+              - link "Go to channel 1Hour Languages" [ref=f55e590]:
+                - /url: /@1hourlanguages
+              - link "1Hour Languages" [ref=f55e595]:
+                - /url: /@1hourlanguages
+            - generic [ref=f55e596]:
+              - text: Preparing for JLPT Choukai N2 listening test The July 2023 exam is coming up soon! Wishing you all effective study methods and ...
+              - tooltip "tooltip"
+        - generic [ref=f55e598]:
+          - link [ref=f55e600] [cursor=pointer]:
+            - /url: /watch?v=thWr4J73wM0&pp=ygUcTjIg6IG06KejIDIwMjMgc2NyaXB0IGFuc3dlctIHCQmjCwGHKiGM7w%3D%3D
+          - generic [ref=f55e602] [cursor=pointer]:
+            - generic [ref=f55e603]:
+              - heading [level=3] [ref=f55e605]:
+                - link "JLPT N2 Listening with Answers (December 2023) - Japanese Language Proficiency Test N2 Listening ... 1 hour, 24 minutes" [ref=f55e606]:
+                  - /url: /watch?v=thWr4J73wM0&pp=ygUcTjIg6IG06KejIDIwMjMgc2NyaXB0IGFuc3dlctIHCQmjCwGHKiGM7w%3D%3D
+                  - text: JLPT N2 Listening with Answers (December 2023) - Japanese Language Proficiency Test N2 Listening ...
+              - generic [ref=f55e609]:
+                - generic [ref=f55e610]: 490 views
+                - generic [ref=f55e611]: •9 months ago
+            - generic [ref=f55e612]:
+              - link "Go to channel みのりん" [ref=f55e613]:
+                - /url: /@JLPT888
+              - link "みのりん" [ref=f55e618]:
+                - /url: /@JLPT888
+            - generic [ref=f55e619]:
+              - text: 0:00-44:20 Listening 44:30-1:24:35 Listening with Answers N2 12/2023 JLPT Japanese Language Proficiency Test past exam ...
+              - tooltip "tooltip"
+            - generic [ref=f55e622]:
+              - generic [ref=f55e623]:
+                - generic [ref=f55e626]: 2 chapters
+                - button "聽力 听力 | 1:24:35 附字幕和答案" [ref=f55e628]
+              - button "More" [ref=f55e633]
+        - generic [ref=f55e638]:
+          - link [ref=f55e640] [cursor=pointer]:
+            - /url: /watch?v=3ZKxtkQHGSk&pp=ygUcTjIg6IG06KejIDIwMjMgc2NyaXB0IGFuc3dlcg%3D%3D
+          - generic [ref=f55e642] [cursor=pointer]:
+            - generic [ref=f55e643]:
+              - heading [level=3] [ref=f55e645]:
+                - link "N2 Choukai JLPT 7/2023 - N2 Choukai With Answer 40 minutes" [ref=f55e646]:
+                  - /url: /watch?v=3ZKxtkQHGSk&pp=ygUcTjIg6IG06KejIDIwMjMgc2NyaXB0IGFuc3dlcg%3D%3D
+                  - text: N2 Choukai JLPT 7/2023 - N2 Choukai With Answer
+              - generic [ref=f55e649]:
+                - generic [ref=f55e650]: 4K views
+                - generic [ref=f55e651]: •2 years ago
+            - generic [ref=f55e652]:
+              - link "Go to channel Japanese Listening JLPT" [ref=f55e653]:
+                - /url: /@JapaneseListeningJLPT
+              - link "Japanese Listening JLPT" [ref=f55e658]:
+                - /url: /@JapaneseListeningJLPT
+        - generic [ref=f55e660]:
+          - link [ref=f55e662] [cursor=pointer]:
+            - /url: /watch?v=P8qLedqd54Y&pp=ygUcTjIg6IG06KejIDIwMjMgc2NyaXB0IGFuc3dlctIHCQmjCwGHKiGM7w%3D%3D
+          - generic [ref=f55e664] [cursor=pointer]:
+            - generic [ref=f55e665]:
+              - heading [level=3] [ref=f55e667]:
+                - link "[#1] JLPT N2 2023 Listening Practice with Answers - Japanese Language Proficiency Test 42 minutes" [ref=f55e668]:
+                  - /url: /watch?v=P8qLedqd54Y&pp=ygUcTjIg6IG06KejIDIwMjMgc2NyaXB0IGFuc3dlctIHCQmjCwGHKiGM7w%3D%3D
+                  - text: "[#1] JLPT N2 2023 Listening Practice with Answers - Japanese Language Proficiency Test"
+              - generic [ref=f55e671]:
+                - generic [ref=f55e672]: 419K views
+                - generic [ref=f55e673]: •2 years ago
+            - generic [ref=f55e674]:
+              - link "Go to channel JLPT Test" [ref=f55e675]:
+                - /url: /@JLPTTest001
+              - link "JLPT Test" [ref=f55e680]:
+                - /url: /@JLPTTest001
+            - generic [ref=f55e681]:
+              - text: Welcome to the JLPT Test channel! In this video, we present the JLPT N2 2023 Listening Practice with answers. Whether you're ...
+              - tooltip "tooltip"
+        - generic [ref=f55e683]:
+          - link [ref=f55e685] [cursor=pointer]:
+            - /url: /watch?v=DuN_AFl01L0&pp=ygUcTjIg6IG06KejIDIwMjMgc2NyaXB0IGFuc3dlcg%3D%3D
+          - generic [ref=f55e687] [cursor=pointer]:
+            - generic [ref=f55e688]:
+              - heading [level=3] [ref=f55e690]:
+                - link "HOT!!! Listening Test N2 07/2023 - Choukai N2 - Listening Practice N2 - Listening Full Answer 41 minutes" [ref=f55e691]:
+                  - /url: /watch?v=DuN_AFl01L0&pp=ygUcTjIg6IG06KejIDIwMjMgc2NyaXB0IGFuc3dlcg%3D%3D
+                  - text: HOT!!! Listening Test N2 07/2023 - Choukai N2 - Listening Practice N2 - Listening Full Answer
+              - generic [ref=f55e694]:
+                - generic [ref=f55e695]: 2.9K views
+                - generic [ref=f55e696]: •2 years ago
+            - generic [ref=f55e697]:
+              - link "Go to channel Luyện đề JLPT cùng tớ!" [ref=f55e698]:
+                - /url: /@LuyendeJLPTcungto
+              - link "Luyện đề JLPT cùng tớ!" [ref=f55e703]:
+                - /url: /@LuyendeJLPTcungto
+            - generic [ref=f55e704]:
+              - text: "My channel compiles Japanese listening tests from previous years including: N5 - N4 - N3 - N2 - N1 After listening, see how ..."
+              - tooltip "tooltip"
+        - generic [ref=f55e706]:
+          - heading "Explore more" [level=2] [ref=f55e709]
+          - generic [ref=f55e713]:
+            - generic [ref=f55e714]:
+              - generic [ref=f55e716]:
+                - link [ref=f55e718] [cursor=pointer]:
+                  - /url: /watch?v=YtqYVlEFDtw&pp=ygUcTjIg6IG06KejIDIwMjMgc2NyaXB0IGFuc3dlcg%3D%3D
+                - generic [ref=f55e720] [cursor=pointer]:
+                  - generic [ref=f55e721]:
+                    - heading [level=3] [ref=f55e723]:
+                      - link "JLPT N2 - PRACTICE LISTENING OF MONDAI 1 (50 QUESTIONS) with SCRIPT & ANSWER 2 hours, 34 minutes" [ref=f55e724]:
+                        - /url: /watch?v=YtqYVlEFDtw&pp=ygUcTjIg6IG06KejIDIwMjMgc2NyaXB0IGFuc3dlcg%3D%3D
+                        - text: JLPT N2 - PRACTICE LISTENING OF MONDAI 1 (50 QUESTIONS) with SCRIPT & ANSWER
+                    - generic [ref=f55e727]:
+                      - generic [ref=f55e728]: 9.6K views
+                      - generic [ref=f55e729]: •4 years ago
+                  - generic [ref=f55e730]:
+                    - link "Go to channel Trần Quang Anh JP" [ref=f55e731]:
+                      - /url: /@tranquanganh9486
+                    - link "Trần Quang Anh JP" [ref=f55e736]:
+                      - /url: /@tranquanganh9486
+                  - generic [ref=f55e737]:
+                    - generic [ref=f55e738]: TỔNG HỢP 50 BÀI NGHE DANG MONDAI 1 (JLPT N2) Đây là các bài nghe theo dạng Mondai 1, trong cấu trúc đề nghe tiếng ...
+                    - tooltip "tooltip"
+              - generic [ref=f55e740]:
+                - link [ref=f55e742] [cursor=pointer]:
+                  - /url: /watch?v=RE31sT0HVsg&pp=ygUcTjIg6IG06KejIDIwMjMgc2NyaXB0IGFuc3dlctIHCQmjCwGHKiGM7w%3D%3D
+                - generic [ref=f55e744] [cursor=pointer]:
+                  - generic [ref=f55e745]:
+                    - heading [level=3] [ref=f55e747]:
+                      - 'link "[NGHE LÀ ĐỖ] Luyện Nghe N2 12/2020 | Listening Japanese N2 12/2020 | Script & Answer #1 37 minutes" [ref=f55e748]':
+                        - /url: /watch?v=RE31sT0HVsg&pp=ygUcTjIg6IG06KejIDIwMjMgc2NyaXB0IGFuc3dlctIHCQmjCwGHKiGM7w%3D%3D
+                        - text: "[NGHE LÀ ĐỖ] Luyện Nghe N2 12/2020 | Listening Japanese N2 12/2020 | Script & Answer #1"
+                    - generic [ref=f55e751]:
+                      - generic [ref=f55e752]: 4.2K views
+                      - generic [ref=f55e753]: •5 years ago
+                  - generic [ref=f55e754]:
+                    - link "Go to channel JLPT Vlog" [ref=f55e755]:
+                      - /url: /@JLPTVlog
+                    - link "JLPT Vlog" [ref=f55e760]:
+                      - /url: /@JLPTVlog
+                  - generic [ref=f55e761]:
+                    - generic [ref=f55e762]: Mình cập nhật thêm đề chính thức 12/2020, để mọi người nghe cho quen ạ. Cũng có sẵn đáp án và script để check luôn được ạ.
+                    - tooltip "tooltip"
+              - generic [ref=f55e764]:
+                - link [ref=f55e766] [cursor=pointer]:
+                  - /url: /watch?v=nmtQxearWZc&pp=ygUcTjIg6IG06KejIDIwMjMgc2NyaXB0IGFuc3dlcg%3D%3D
+                - generic [ref=f55e768] [cursor=pointer]:
+                  - generic [ref=f55e769]:
+                    - heading [level=3] [ref=f55e771]:
+                      - link "JLPT N2 Listening December 2020 || JLPT Listening December 2020 (full scripts at the end of video) 41 minutes" [ref=f55e772]:
+                        - /url: /watch?v=nmtQxearWZc&pp=ygUcTjIg6IG06KejIDIwMjMgc2NyaXB0IGFuc3dlcg%3D%3D
+                        - text: JLPT N2 Listening December 2020 || JLPT Listening December 2020 (full scripts at the end of video)
+                    - generic [ref=f55e775]:
+                      - generic [ref=f55e776]: 1.7K views
+                      - generic [ref=f55e777]: •3 years ago
+                  - generic [ref=f55e778]:
+                    - link "Go to channel Nihongo - Hoi Nippon" [ref=f55e779]:
+                      - /url: /@nihongo-hoinippon7326
+                    - link "Nihongo - Hoi Nippon" [ref=f55e784]:
+                      - /url: /@nihongo-hoinippon7326
+                  - generic [ref=f55e785]:
+                    - text: "🔴 Please subscribe, like 👍, and share to support me: https://bit.ly/2ZpHB3r ⏬ Please leave comments below with suggestions to ..."
+                    - tooltip "tooltip"
+            - generic "+15 more" [ref=f55e787] [cursor=pointer]
+        - generic [ref=f55e789]:
+          - link [ref=f55e791] [cursor=pointer]:
+            - /url: /watch?v=M1VdEzJbUfc&pp=ygUcTjIg6IG06KejIDIwMjMgc2NyaXB0IGFuc3dlcg%3D%3D
+          - generic [ref=f55e793] [cursor=pointer]:
+            - generic [ref=f55e794]:
+              - heading [level=3] [ref=f55e796]:
+                - 'link "[N2 聴解] Tổng Hợp Đề N2 2010-2020 問題１ - Listening N2 With Script & Answer #1 - Luyện Nghe N2 2 hours, 23 minutes" [ref=f55e797]':
+                  - /url: /watch?v=M1VdEzJbUfc&pp=ygUcTjIg6IG06KejIDIwMjMgc2NyaXB0IGFuc3dlcg%3D%3D
+                  - text: "[N2 聴解] Tổng Hợp Đề N2 2010-2020 問題１ - Listening N2 With Script & Answer #1 - Luyện Nghe N2"
+              - generic [ref=f55e800]:
+                - generic [ref=f55e801]: 85K views
+                - generic [ref=f55e802]: •5 years ago
+            - generic [ref=f55e803]:
+              - link "Go to channel MANTEN Tiếng Nhật & Anh" [ref=f55e804]:
+                - /url: /@mantentiengnhatanh7208
+              - link "MANTEN Tiếng Nhật & Anh" [ref=f55e809]:
+                - /url: /@mantentiengnhatanh7208
+            - generic [ref=f55e810]:
+              - generic [ref=f55e811]: "[N2 聴解] Tổng Hợp Đề N2 2010-2020 問題１ - Listening N2 With Script & Answer #1 - Luyện Nghe N2 Mình tổng hợp lại đề thi ..."
+              - tooltip "tooltip"
+            - generic [ref=f55e814]:
+              - generic [ref=f55e815]:
+                - generic [ref=f55e818]: 19 chapters
+                - button "07/2010 問題 1 | 12/2010 問題 1 | 07/2011 問題 1 | 12/2011 問題 1 | 12/2012 問題 1 | 07/2013 問題 1 | 12/2013 問題 1 | 07/2014 問題 1 | 12/2014 問題 1 | 07/2015 問題 1 | 12/2015 問題 1 | 07/2016 問題 1 | 12/2016 問題 1 | 07/2017 問題 1 | 12/2017 問題 1 | 07/2018 問題 1 | 07/2019 問題 1 | 12/2019 問題 1 | 12/2010 問題 1" [ref=f55e820]
+              - button "More" [ref=f55e825]
+        - generic [ref=f55e830]:
+          - link [ref=f55e832] [cursor=pointer]:
+            - /url: /watch?v=Vm1Bt_CzhuQ&pp=ygUcTjIg6IG06KejIDIwMjMgc2NyaXB0IGFuc3dlcg%3D%3D
+          - generic [ref=f55e834] [cursor=pointer]:
+            - generic [ref=f55e835]:
+              - heading [level=3] [ref=f55e837]:
+                - link "JLPT N2 Listening 07/2023 With Answer | JLPT N2 Listening Practice - Thanh sensei 40 minutes" [ref=f55e838]:
+                  - /url: /watch?v=Vm1Bt_CzhuQ&pp=ygUcTjIg6IG06KejIDIwMjMgc2NyaXB0IGFuc3dlcg%3D%3D
+                  - text: JLPT N2 Listening 07/2023 With Answer | JLPT N2 Listening Practice - Thanh sensei
+              - generic [ref=f55e841]:
+                - generic [ref=f55e842]: 316 views
+                - generic [ref=f55e843]: •3 years ago
+            - generic [ref=f55e844]:
+              - link "Go to channel Thanh sensei" [ref=f55e845]:
+                - /url: /@Thanhsensei
+              - link "Thanh sensei" [ref=f55e850]:
+                - /url: /@Thanhsensei
+            - generic [ref=f55e851]:
+              - text: "#n2listening #jlptn2 #n2choukai #n2 #tiengnhatn2"
+              - tooltip "tooltip"
+        - generic [ref=f55e852]:
+          - heading "Shorts" [level=2] [ref=f55e860]
+          - generic [ref=f55e862]:
+            - generic [ref=f55e865]:
+              - link [ref=f55e866] [cursor=pointer]:
+                - /url: /shorts/8ArOjELeAJ8
+              - generic [ref=f55e870] [cursor=pointer]:
+                - 'link "JLPT N2 Listening Part Practice with answer #jlpt #n2#listening #JLPT Japanese" [ref=f55e871]':
+                  - /url: /shorts/8ArOjELeAJ8
+                - generic [ref=f55e872]: 26K views
+              - button "More actions" [ref=f55e874] [cursor=pointer]
+            - generic [ref=f55e880]:
+              - link [ref=f55e881] [cursor=pointer]:
+                - /url: /shorts/85XxmigZvHk
+              - generic [ref=f55e885] [cursor=pointer]:
+                - 'link "JLPT N2 Listening😍🔊N2 Choukai #japan #listening #jlpt #choukai #japanese #anime #kanji #kaiwa #日本" [ref=f55e886]':
+                  - /url: /shorts/85XxmigZvHk
+                - generic [ref=f55e887]: 38K views
+              - button "More actions" [ref=f55e889] [cursor=pointer]
+            - generic [ref=f55e895]:
+              - link [ref=f55e896] [cursor=pointer]:
+                - /url: /shorts/Ihm7dcvgiag
+              - generic [ref=f55e900] [cursor=pointer]:
+                - link "JLPT【N2】Listening - 1" [ref=f55e901]:
+                  - /url: /shorts/Ihm7dcvgiag
+                - generic [ref=f55e902]: 6.2K views
+              - button "More actions" [ref=f55e904] [cursor=pointer]
+            - generic [ref=f55e910]:
+              - link [ref=f55e911] [cursor=pointer]:
+                - /url: /shorts/xasgv5MzbGw
+              - generic [ref=f55e915] [cursor=pointer]:
+                - 'link "JLPT N2 Listening Practice #japanese #jlpt #n2 #jlptn2" [ref=f55e916]':
+                  - /url: /shorts/xasgv5MzbGw
+                - generic [ref=f55e917]: 65K views
+              - button "More actions" [ref=f55e919] [cursor=pointer]
+            - generic [ref=f55e925]:
+              - link [ref=f55e926] [cursor=pointer]:
+                - /url: /shorts/IH13WqDsvjM
+              - generic [ref=f55e930] [cursor=pointer]:
+                - 'link "N2 listening part practice #jlpt #listening_practice #n2" [ref=f55e931]':
+                  - /url: /shorts/IH13WqDsvjM
+                - generic [ref=f55e932]: 5.9K views
+              - button "More actions" [ref=f55e934] [cursor=pointer]
+        - generic [ref=f55e939]:
+          - link [ref=f55e941] [cursor=pointer]:
+            - /url: /watch?v=lmRdst9VYoU&pp=ygUcTjIg6IG06KejIDIwMjMgc2NyaXB0IGFuc3dlcg%3D%3D
+          - generic [ref=f55e943] [cursor=pointer]:
+            - generic [ref=f55e944]:
+              - heading [level=3] [ref=f55e946]:
+                - link "[JLPT N2] Listening Practice Mondai 3 with December 2023 Exam (with Answers and Script) | N2 Exam... 17 minutes" [ref=f55e947]:
+                  - /url: /watch?v=lmRdst9VYoU&pp=ygUcTjIg6IG06KejIDIwMjMgc2NyaXB0IGFuc3dlcg%3D%3D
+                  - text: "[JLPT N2] Listening Practice Mondai 3 with December 2023 Exam (with Answers and Script) | N2 Exam..."
+              - generic [ref=f55e950]:
+                - generic [ref=f55e951]: 1.4K views
+                - generic [ref=f55e952]: •3 months ago
+            - generic [ref=f55e953]:
+              - link "Go to channel 日本語の旅" [ref=f55e954]:
+                - /url: /@NihongoNoTabi5
+              - link "日本語の旅" [ref=f55e959]:
+                - /url: /@NihongoNoTabi5
+            - generic [ref=f55e960]:
+              - text: 📚 JLPT N2 Listening Test Playlists 👉 https://www.youtube.com/playlist?list=PLKyY76JU-anVFKybS0wPq3ztyrKmA1l2W 🎯 Mondai 1 ...
+              - tooltip "tooltip"
+            - img "4K" [ref=f55e965]

@@ -1,0 +1,58 @@
+- generic [ref=f40e2]:
+  - banner [ref=f40e4]:
+    - generic [ref=f40e6]:
+      - generic [ref=f40e7]:
+        - button "Guide" [active] [ref=f40e9] [cursor=pointer]
+        - generic [ref=f40e13]:
+          - link "YouTube Home" [ref=f40e14] [cursor=pointer]:
+            - /url: /
+          - generic [ref=f40e20]: ID
+        - button "Skip navigation" [ref=f40e24] [cursor=pointer]
+      - generic [ref=f40e28]:
+        - search [ref=f40e29]:
+          - generic [ref=f40e31]
+        - generic [ref=f40e48]:
+          - button "Search with your voice" [ref=f40e50] [cursor=pointer]
+          - tooltip "tooltip"
+      - generic [ref=f40e55]:
+        - button "Settings" [ref=f40e60] [cursor=pointer]
+        - link "Sign in" [ref=f40e64] [cursor=pointer]:
+          - /url: https://accounts.google.com/ServiceLogin?service=youtube&uilel=3&passive=true&continue=https%3A%2F%2Fwww.youtube.com%2Fsignin%3Faction_handle_signin%3Dtrue%26app%3Ddesktop%26hl%3Den%26next%3Dhttps%253A%252F%252Fwww.youtube.com%252Fresults%253Fsearch_query%253Danh%252Bsensei%252BJLPT%252BN2%252Bchoukai%252Bscript%2526sp%253DEgIQAQ%25253D%25253D&hl=en&ec=65620
+  - navigation [ref=f40e68]:
+    - generic [ref=f40e69]:
+      - link "Home" [ref=f40e71] [cursor=pointer]:
+        - /url: /
+      - link "Shorts" [ref=f40e75] [cursor=pointer]:
+        - /url: /shorts/
+      - link "Subscriptions" [ref=f40e79] [cursor=pointer]:
+        - /url: /feed/subscriptions
+      - link "You" [ref=f40e83] [cursor=pointer]:
+        - /url: /feed/you
+  - generic [ref=f40e86]:
+    - main [ref=f40e87]:
+      - generic [ref=f40e88]:
+        - generic [ref=f40e90]:
+          - tablist [ref=f40e95]
+          - generic [ref=f40e160]
+        - generic [ref=f40e171]:
+          - generic [ref=f40e173]
+          - generic [ref=f40e202]
+          - generic [ref=f40e231]
+          - generic [ref=f40e260]
+          - generic [ref=f40e284]
+          - generic [ref=f40e307]
+          - generic [ref=f40e330]
+          - generic [ref=f40e353]
+          - generic [ref=f40e377]
+          - generic [ref=f40e418]
+          - generic [ref=f40e442]
+          - generic [ref=f40e483]
+          - generic [ref=f40e506]
+          - generic [ref=f40e530]
+          - generic [ref=f40e553]
+          - generic [ref=f40e576]
+          - generic [ref=f40e599]
+          - generic [ref=f40e622]
+          - generic [ref=f40e645]
+          - generic [ref=f40e668]
+    - text: •

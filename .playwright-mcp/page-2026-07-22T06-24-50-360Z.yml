@@ -1,0 +1,103 @@
+- generic [active] [ref=f9e1]:
+  - generic [ref=f9e2]:
+    - banner [ref=f9e3]:
+      - generic [ref=f9e6]:
+        - link [ref=f9e7] [cursor=pointer]:
+          - /url: https://www.tiengnhatdongian.com/
+          - img "TIẾNG NHẬT ĐƠN GIẢN" [ref=f9e8]
+        - link [ref=f9e9] [cursor=pointer]:
+          - /url: https://www.tiengnhatdongian.com/phim/
+      - generic [ref=f9e13]:
+        - link "" [ref=f9e14] [cursor=pointer]:
+          - /url: https://www.tiengnhatdongian.com/
+        - link "" [ref=f9e16] [cursor=pointer]:
+          - /url: javascript:void(0)
+        - text:                                          
+    - insertion [ref=f9e19]:
+      - iframe [ref=f9e21]:
+        - generic [ref=f16e3]:
+          - strong [ref=f16e4]: googleads.g.doubleclick.net
+          - text: refused to connect.
+    - generic [ref=f9e23]:
+      - textbox "telusuri" [ref=f9e32]:
+        - /placeholder: Tìm kiếm Ngữ Pháp...
+      - generic [ref=f9e34]:
+        - link [ref=f9e37] [cursor=pointer]:
+          - /url: https://www.tiengnhatdongian.com/series/tong-hop-ngu-phap-n5/
+          - img "Tổng hợp ngữ pháp N5" [ref=f9e38]
+        - link [ref=f9e41] [cursor=pointer]:
+          - /url: https://www.tiengnhatdongian.com/series/tong-hop-ngu-phap-n4/
+          - img "Tổng hợp ngữ pháp N4" [ref=f9e42]
+        - link [ref=f9e45] [cursor=pointer]:
+          - /url: https://www.tiengnhatdongian.com/series/tong-hop-ngu-phap-n3/
+          - img "Tổng hợp ngữ pháp N3" [ref=f9e46]
+        - link [ref=f9e49] [cursor=pointer]:
+          - /url: https://www.tiengnhatdongian.com/series/tong-hop-ngu-phap-n2/
+          - img "Tổng hợp ngữ pháp N2" [ref=f9e50]
+        - link [ref=f9e53] [cursor=pointer]:
+          - /url: https://www.tiengnhatdongian.com/series/tong-hop-ngu-phap-n1/
+          - img "Tổng hợp ngữ pháp N1" [ref=f9e54]
+    - main [ref=f9e58]:
+      - generic [ref=f9e59]:
+        - heading "Úi ! Đường link của bạn không chuẩn rồi." [level=1] [ref=f9e61]
+        - generic [ref=f9e62]: Lỗi 404
+        - generic [ref=f9e63]:
+          - heading "Bạn có thể nhập từ khóa tìm kiếm ở dưới !" [level=2] [ref=f9e64]
+          - search [ref=f9e66]:
+            - generic [ref=f9e67]:
+              - generic [ref=f9e68]: "Tìm kiếm cho:"
+              - searchbox "Tìm kiếm cho:" [ref=f9e69]
+            - button "Tìm kiếm" [ref=f9e70] [cursor=pointer]
+          - generic [ref=f9e71]:
+            - alert [ref=f9e73]: Có thể bạn đang tìm
+            - generic [ref=f9e75]:
+              - link "Tổng Hợp Ngữ Pháp" [ref=f9e76] [cursor=pointer]:
+                - /url: "#"
+              - link "Ngữ Pháp N5" [ref=f9e77] [cursor=pointer]:
+                - /url: https://www.tiengnhatdongian.com/series/tong-hop-ngu-phap-n5/
+              - link "Ngữ Pháp N4" [ref=f9e78] [cursor=pointer]:
+                - /url: https://www.tiengnhatdongian.com/series/tong-hop-ngu-phap-n4/
+              - link "Ngữ Pháp N3" [ref=f9e79] [cursor=pointer]:
+                - /url: https://www.tiengnhatdongian.com/series/tong-hop-ngu-phap-n3/
+              - link "Ngữ Pháp N2" [ref=f9e80] [cursor=pointer]:
+                - /url: https://www.tiengnhatdongian.com/series/tong-hop-ngu-phap-n2/
+              - link "Ngữ Pháp N1" [ref=f9e81] [cursor=pointer]:
+                - /url: https://www.tiengnhatdongian.com/series/tong-hop-ngu-phap-n1/
+            - generic [ref=f9e83]:
+              - link "Tổng Hợp Đề Thi" [ref=f9e84] [cursor=pointer]:
+                - /url: "#"
+              - link "Đề Thi JLPT N5" [ref=f9e85] [cursor=pointer]:
+                - /url: https://www.tiengnhatdongian.com/de-thi/de-thi-jlpt-n5/
+              - link "Đề Thi JLPT N4" [ref=f9e86] [cursor=pointer]:
+                - /url: https://www.tiengnhatdongian.com/de-thi/de-thi-jlpt-n4/
+              - link "Đề Thi JLPT N3" [ref=f9e87] [cursor=pointer]:
+                - /url: https://www.tiengnhatdongian.com/de-thi/de-thi-jlpt-n3/
+              - link "Đề Thi JLPT N2" [ref=f9e88] [cursor=pointer]:
+                - /url: https://www.tiengnhatdongian.com/de-thi/de-thi-jlpt-n2/
+              - link "Đề Thi JLPT N1" [ref=f9e89] [cursor=pointer]:
+                - /url: https://www.tiengnhatdongian.com/de-thi/de-thi-jlpt-n1/
+            - generic [ref=f9e91]:
+              - link "Tổng Hợp Giáo Trình" [ref=f9e92] [cursor=pointer]:
+                - /url: "#"
+              - link "Giáo Trình JLPT N5" [ref=f9e93] [cursor=pointer]:
+                - /url: https://www.tiengnhatdongian.com/giao-trinh-n5/
+              - link "Giáo Trình JLPT N4" [ref=f9e94] [cursor=pointer]:
+                - /url: https://www.tiengnhatdongian.com/giao-trinh-n4/
+              - link "Giáo Trình JLPT N3" [ref=f9e95] [cursor=pointer]:
+                - /url: https://www.tiengnhatdongian.com/giao-trinh-n3/
+              - link "Giáo Trình JLPT N2" [ref=f9e96] [cursor=pointer]:
+                - /url: https://www.tiengnhatdongian.com/giao-trinh-n2/
+              - link "Giáo Trình JLPT N1" [ref=f9e97] [cursor=pointer]:
+                - /url: https://www.tiengnhatdongian.com/giao-trinh-n1/
+    - contentinfo [ref=f9e98]:
+      - link [ref=f9e100] [cursor=pointer]:
+        - /url: https://www.dmca.com/Protection/Status.aspx?ID=46d372f2-eafb-451a-8c5c-0dd38e25a87e&refurl=https://www.tiengnhatdongian.com/wp-content/uploads/2023/04/Dap-an-Script-N1-07-2021.pdf
+        - img "DMCA.com Protection Status" [ref=f9e101]
+      - generic [ref=f9e103]:
+        - generic [ref=f9e104]:
+          - text: Tiếng Nhật Đơn Giản | © 2014
+          - link "Tiengnhatdongian.com" [ref=f9e105] [cursor=pointer]:
+            - /url: https://tiengnhatdongian.com/
+          - text: . All rights reserved
+        - navigation
+  - text:  

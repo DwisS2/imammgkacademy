@@ -1,0 +1,591 @@
+- generic [ref=f70e2]:
+  - banner [ref=f70e4]:
+    - generic [ref=f70e6]:
+      - generic [ref=f70e7]:
+        - button "Guide" [active] [ref=f70e9] [cursor=pointer]
+        - generic [ref=f70e13]:
+          - link "YouTube Home" [ref=f70e14] [cursor=pointer]:
+            - /url: /
+          - generic [ref=f70e20]: ID
+        - button "Skip navigation" [ref=f70e24] [cursor=pointer]
+      - generic [ref=f70e28]:
+        - search [ref=f70e29]:
+          - generic [ref=f70e31]:
+            - generic [ref=f70e32]:
+              - combobox "Search" [expanded] [ref=f70e34]: JLPT N3 聴解 2019年7月
+              - button "Clear search query" [ref=f70e36] [cursor=pointer]
+            - button "Search" [ref=f70e43] [cursor=pointer]
+        - generic [ref=f70e48]:
+          - button "Search with your voice" [ref=f70e50] [cursor=pointer]
+          - tooltip "tooltip"
+      - generic [ref=f70e55]:
+        - button "Settings" [ref=f70e60] [cursor=pointer]
+        - link "Sign in" [ref=f70e64] [cursor=pointer]:
+          - /url: https://accounts.google.com/ServiceLogin?service=youtube&uilel=3&passive=true&continue=https%3A%2F%2Fwww.youtube.com%2Fsignin%3Faction_handle_signin%3Dtrue%26app%3Ddesktop%26hl%3Den%26next%3Dhttps%253A%252F%252Fwww.youtube.com%252Fresults%253Fsearch_query%253DJLPT%252BN3%252B%2525E8%252581%2525B4%2525E8%2525A7%2525A3%252B2019%2525E5%2525B9%2525B47%2525E6%25259C%252588&hl=en&ec=65620
+  - navigation [ref=f70e68]
+  - main [ref=f70e70]:
+    - generic [ref=f70e71]:
+      - generic [ref=f70e73]:
+        - tablist [ref=f70e78]:
+          - tab "All" [selected] [ref=f70e82] [cursor=pointer]
+          - tab "Shorts" [ref=f70e91] [cursor=pointer]
+          - tab "Unwatched" [ref=f70e100] [cursor=pointer]
+          - tab "Watched" [ref=f70e109] [cursor=pointer]
+          - tab "Videos" [ref=f70e118] [cursor=pointer]
+          - tab "Recently uploaded" [ref=f70e127] [cursor=pointer]
+          - tab "Live" [ref=f70e136] [cursor=pointer]
+        - generic [ref=f70e143]:
+          - button "Search filters" [ref=f70e145] [cursor=pointer]:
+            - generic: Filters
+          - tooltip "tooltip"
+      - generic [ref=f70e154]:
+        - generic [ref=f70e156]:
+          - text: "Did you mean:"
+          - link "JLPT N3 聽解 2019年7月" [ref=f70e157] [cursor=pointer]:
+            - /url: /results?search_query=JLPT+N3+%E8%81%BD%E8%A7%A3+2019%E5%B9%B47%E6%9C%88
+        - generic [ref=f70e160]:
+          - link [ref=f70e162] [cursor=pointer]:
+            - /url: /watch?v=aLCq_9teLd4&pp=ygUaSkxQVCBOMyDogbTop6MgMjAxOeW5tDfmnIg%3D
+            - img [ref=f70e167]:
+              - generic [ref=f70e168]: 31:59
+            - generic: Now playing
+          - generic [ref=f70e169] [cursor=pointer]:
+            - generic [ref=f70e170]:
+              - heading [level=3] [ref=f70e172]:
+                - link "JLPT N3 Listening 2019/07 | 聴解 2019年07月 | 2019年07月N3听力 | 듣기 | Official Audio + Answers 31 minutes" [ref=f70e173]:
+                  - /url: /watch?v=aLCq_9teLd4&pp=ygUaSkxQVCBOMyDogbTop6MgMjAxOeW5tDfmnIg%3D
+                  - text: JLPT N3 Listening 2019/07 | 聴解 2019年07月 | 2019年07月N3听力 | 듣기 | Official Audio + Answers
+              - generic [ref=f70e176]:
+                - generic [ref=f70e177]: 244 views
+                - generic [ref=f70e178]: •1 year ago
+            - generic [ref=f70e179]:
+              - link "Go to channel HUGO" [ref=f70e180]:
+                - /url: /@HUGO_SAMA1
+              - link "HUGO" [ref=f70e186]:
+                - /url: /@HUGO_SAMA1
+            - generic [ref=f70e187]:
+              - generic [ref=f70e188]: JLPT N3 Listening Practice – June 2019 | Official Audio + On-Screen Answers Welcome to my JLPT N3 listening series! Trimmed ...
+              - tooltip "tooltip"
+            - img "4K" [ref=f70e193]
+        - generic [ref=f70e196]:
+          - link [ref=f70e198] [cursor=pointer]:
+            - /url: /watch?v=vPmNNWDsElE&pp=ygUaSkxQVCBOMyDogbTop6MgMjAxOeW5tDfmnIg%3D
+            - img [ref=f70e203]:
+              - generic [ref=f70e204]: 35:24
+            - generic: Now playing
+          - generic [ref=f70e205] [cursor=pointer]:
+            - generic [ref=f70e206]:
+              - heading [level=3] [ref=f70e208]:
+                - link "JLPT N3 聴解 2019年07月 35 minutes" [ref=f70e209]:
+                  - /url: /watch?v=vPmNNWDsElE&pp=ygUaSkxQVCBOMyDogbTop6MgMjAxOeW5tDfmnIg%3D
+                  - text: JLPT N3 聴解 2019年07月
+              - generic [ref=f70e212]:
+                - generic [ref=f70e213]: 1.8K views
+                - generic [ref=f70e214]: •5 years ago
+            - generic [ref=f70e215]:
+              - link "Go to channel A NHOC BAKA" [ref=f70e216]:
+                - /url: /@anhocbaka5931
+              - link "A NHOC BAKA" [ref=f70e222]:
+                - /url: /@anhocbaka5931
+            - generic [ref=f70e223]:
+              - generic [ref=f70e224]: "CHOUKAI | \"GÃ LỰC ĐIỀN\" KHUẤY ĐẢO JLPT ----------------------------------------------------------------------- © Description: None ..."
+              - tooltip "tooltip"
+        - generic [ref=f70e226]:
+          - link [ref=f70e228] [cursor=pointer]:
+            - /url: /watch?v=x7_vSF2KZFE&pp=ygUaSkxQVCBOMyDogbTop6MgMjAxOeW5tDfmnIg%3D
+            - img [ref=f70e233]:
+              - generic [ref=f70e234]: 33:12
+            - generic: Now playing
+          - generic [ref=f70e235] [cursor=pointer]:
+            - generic [ref=f70e236]:
+              - heading [level=3] [ref=f70e238]:
+                - link "JLPT N3 Listening 07/2019 - N3 Listening with Answers 33 minutes" [ref=f70e239]:
+                  - /url: /watch?v=x7_vSF2KZFE&pp=ygUaSkxQVCBOMyDogbTop6MgMjAxOeW5tDfmnIg%3D
+                  - text: JLPT N3 Listening 07/2019 - N3 Listening with Answers
+              - generic [ref=f70e242]:
+                - generic [ref=f70e243]: 4.6K views
+                - generic [ref=f70e244]: •4 years ago
+            - generic [ref=f70e245]:
+              - link "Go to channel Khuelx" [ref=f70e246]:
+                - /url: /@Khuelx
+              - link "Khuelx" [ref=f70e252]:
+                - /url: /@Khuelx
+            - generic [ref=f70e253]:
+              - text: "#yumenihongo A channel for learning and sharing Japanese knowledge from beginner to advanced levels. YouTube link: https ..."
+              - tooltip "tooltip"
+        - generic [ref=f70e255]:
+          - link [ref=f70e257] [cursor=pointer]:
+            - /url: /watch?v=9R-Wf2Wh0U4&pp=ygUaSkxQVCBOMyDogbTop6MgMjAxOeW5tDfmnIg%3D
+          - generic [ref=f70e259] [cursor=pointer]:
+            - generic [ref=f70e260]:
+              - heading [level=3] [ref=f70e262]:
+                - 'link "N3 2019/7 Old Question Listening #jlpt #n3 #listening #oldquestionpapers 36 minutes" [ref=f70e263]':
+                  - /url: /watch?v=9R-Wf2Wh0U4&pp=ygUaSkxQVCBOMyDogbTop6MgMjAxOeW5tDfmnIg%3D
+                  - text: "N3 2019/7 Old Question Listening #jlpt #n3 #listening #oldquestionpapers"
+              - generic [ref=f70e266]:
+                - generic [ref=f70e267]: 30K views
+                - generic [ref=f70e268]: •3 years ago
+            - generic [ref=f70e269]:
+              - link "Go to channel YK Japanese Language" [ref=f70e270]:
+                - /url: /@ykjplc
+              - link "YK Japanese Language" [ref=f70e276]:
+                - /url: /@ykjplc
+            - generic [ref=f70e277]:
+              - link "33 minutes, 59 seconds <b>7</b> 番 あの 何か 書く もの お 借り でき ます か 1 まだ お 返し し て い ませ ん 2 すみ ませ ん 結構 です 3 こちら の ペン を お 使い&nbsp;..." [ref=f70e278]:
+                - /url: /watch?v=9R-Wf2Wh0U4&t=2039s
+                - text: 33:59
+                - generic [ref=f70e279]: 7 番 あの 何か 書く もの お 借り でき ます か 1 まだ お 返し し て い ませ ん 2 すみ ませ ん 結構 です 3 こちら の ペン を お 使い ...
+              - tooltip "tooltip"
+        - generic [ref=f70e281]:
+          - link [ref=f70e283] [cursor=pointer]:
+            - /url: /watch?v=Pr3MZQ7WFhE&pp=ygUaSkxQVCBOMyDogbTop6MgMjAxOeW5tDfmnIjSBwkJowsBhyohjO8%3D
+          - generic [ref=f70e285] [cursor=pointer]:
+            - generic [ref=f70e286]:
+              - heading [level=3] [ref=f70e288]:
+                - link "#18 2019/7JLPT N3 Japanese Listening Test with answers. 36 minutes" [ref=f70e289]:
+                  - /url: /watch?v=Pr3MZQ7WFhE&pp=ygUaSkxQVCBOMyDogbTop6MgMjAxOeW5tDfmnIjSBwkJowsBhyohjO8%3D
+                  - text: "#18 2019/7JLPT N3 Japanese Listening Test with answers."
+              - generic [ref=f70e292]:
+                - generic [ref=f70e293]: 7K views
+                - generic [ref=f70e294]: •2 years ago
+            - generic [ref=f70e295]:
+              - link "Go to channel MoMo Nihongo" [ref=f70e296]:
+                - /url: /@momo-nihongo
+              - link "MoMo Nihongo" [ref=f70e301]:
+                - /url: /@momo-nihongo
+            - generic [ref=f70e302]:
+              - generic [ref=f70e303]: JLPT N3 Japanese Listening Comprehension Test with answers. July 2023 exam is coming! Wish you have effective exam ...
+              - tooltip "tooltip"
+            - img "Closed captions" [ref=f70e308]:
+              - generic [ref=f70e309]: CC
+        - generic [ref=f70e311]:
+          - link [ref=f70e313] [cursor=pointer]:
+            - /url: /watch?v=DrXHVF1yGsc&pp=ygUaSkxQVCBOMyDogbTop6MgMjAxOeW5tDfmnIg%3D
+          - generic [ref=f70e315] [cursor=pointer]:
+            - generic [ref=f70e316]:
+              - heading [level=3] [ref=f70e318]:
+                - link "JLPT N3 Listening July 2019 Japanese Language Proficiency Test II Sample Exam with Answers 35 minutes" [ref=f70e319]:
+                  - /url: /watch?v=DrXHVF1yGsc&pp=ygUaSkxQVCBOMyDogbTop6MgMjAxOeW5tDfmnIg%3D
+                  - text: JLPT N3 Listening July 2019 Japanese Language Proficiency Test II Sample Exam with Answers
+              - generic [ref=f70e322]:
+                - generic [ref=f70e323]: 5.5K views
+                - generic [ref=f70e324]: •6 years ago
+            - generic [ref=f70e325]:
+              - link "Go to channel Learning Japanese" [ref=f70e326]:
+                - /url: /@JLPTN1N5
+              - link "Learning Japanese" [ref=f70e331]:
+                - /url: /@JLPTN1N5
+            - generic [ref=f70e332]:
+              - text: •••••••Contact me•••••• ★★Please Subscribe Now★★ https://www.youtube.com/channel/UCVYnLZauiT4kEM3DiZNM2lQ Video Aims to ...
+              - tooltip "tooltip"
+        - generic [ref=f70e334]:
+          - link [ref=f70e336] [cursor=pointer]:
+            - /url: /watch?v=YQ5uOiOtp5U&pp=ygUaSkxQVCBOMyDogbTop6MgMjAxOeW5tDfmnIg%3D
+          - generic [ref=f70e338] [cursor=pointer]:
+            - generic [ref=f70e339]:
+              - heading [level=3] [ref=f70e341]:
+                - link "JLPT N3 Listening July 2019｜JLPT N3 聴解 2019年7月｜Answers & Script 53 minutes" [ref=f70e342]:
+                  - /url: /watch?v=YQ5uOiOtp5U&pp=ygUaSkxQVCBOMyDogbTop6MgMjAxOeW5tDfmnIg%3D
+                  - text: JLPT N3 Listening July 2019｜JLPT N3 聴解 2019年7月｜Answers & Script
+              - generic [ref=f70e345]:
+                - generic [ref=f70e346]: 273 views
+                - generic [ref=f70e347]: •3 months ago
+            - generic [ref=f70e348]:
+              - link "Go to channel JapaneseRadio" [ref=f70e349]:
+                - /url: /@JapaneseRadioJP
+              - link "JapaneseRadio" [ref=f70e354]:
+                - /url: /@JapaneseRadioJP
+            - generic [ref=f70e355]:
+              - generic [ref=f70e356]: JLPT N3 聴解 2019年7月｜解答＆スクリプト付き 実際の試験形式に近いリスニング問題で、理解力をしっかりチェックしま ...
+              - tooltip "tooltip"
+            - img "4K" [ref=f70e361]
+        - generic [ref=f70e364]:
+          - link [ref=f70e366] [cursor=pointer]:
+            - /url: /watch?v=dy8CE-MpG5c&pp=ygUaSkxQVCBOMyDogbTop6MgMjAxOeW5tDfmnIg%3D
+          - generic [ref=f70e368] [cursor=pointer]:
+            - generic [ref=f70e369]:
+              - heading [level=3] [ref=f70e371]:
+                - link "Choukai N3 2019/7 with Answer || July 2019 Japanese Language Proficiency Test N3 Listening Compre... 33 minutes" [ref=f70e372]:
+                  - /url: /watch?v=dy8CE-MpG5c&pp=ygUaSkxQVCBOMyDogbTop6MgMjAxOeW5tDfmnIg%3D
+                  - text: Choukai N3 2019/7 with Answer || July 2019 Japanese Language Proficiency Test N3 Listening Compre...
+              - generic [ref=f70e375]:
+                - generic [ref=f70e376]: 368 views
+                - generic [ref=f70e377]: •4 years ago
+            - generic [ref=f70e378]:
+              - link "Go to channel Nihongo - Hoi Nippon" [ref=f70e379]:
+                - /url: /@nihongo-hoinippon7326
+              - link "Nihongo - Hoi Nippon" [ref=f70e384]:
+                - /url: /@nihongo-hoinippon7326
+            - generic [ref=f70e385]:
+              - text: 🈴 JLPT N3 Japanese Listening Test Questions 2010 to present https://bit.ly/3fVMDy5 🔴 Please SUBSCRIBE, Like 👍, and Share to ...
+              - tooltip "tooltip"
+        - generic [ref=f70e387]:
+          - link [ref=f70e389] [cursor=pointer]:
+            - /url: /watch?v=w-VGVKPHJbI&pp=ygUaSkxQVCBOMyDogbTop6MgMjAxOeW5tDfmnIg%3D
+          - generic [ref=f70e391] [cursor=pointer]:
+            - generic [ref=f70e392]:
+              - heading [level=3] [ref=f70e394]:
+                - link "Nghe hiểu JLPT N3 – Đề thi tháng 07/2019 | N3 Choukai JLPT Listening 34 minutes" [ref=f70e395]:
+                  - /url: /watch?v=w-VGVKPHJbI&pp=ygUaSkxQVCBOMyDogbTop6MgMjAxOeW5tDfmnIg%3D
+                  - text: Nghe hiểu JLPT N3 – Đề thi tháng 07/2019 | N3 Choukai JLPT Listening
+              - generic [ref=f70e398]:
+                - generic [ref=f70e399]: 231 views
+                - generic [ref=f70e400]: •8 months ago
+            - generic [ref=f70e401]:
+              - link "Go to channel Kokoro nihongo" [ref=f70e402]:
+                - /url: /@Kokoronihongo2026
+              - link "Kokoro nihongo" [ref=f70e407]:
+                - /url: /@Kokoronihongo2026
+            - generic [ref=f70e408]:
+              - generic [ref=f70e409]: Luyện nghe JLPT N3 - Kỳ thi tháng 07/2019 (Có đáp án) Video tổng hợp toàn bộ phần nghe hiểu (聴解) trong kỳ thi JLPT N3 ...
+              - tooltip "tooltip"
+        - generic [ref=f70e411]:
+          - heading "People also watched" [level=2] [ref=f70e414]
+          - generic [ref=f70e418]:
+            - generic [ref=f70e419]:
+              - generic [ref=f70e421]:
+                - link [ref=f70e423] [cursor=pointer]:
+                  - /url: /watch?v=tav5KcnaStM&pp=ygUaSkxQVCBOMyDogbTop6MgMjAxOeW5tDfmnIg%3D
+                - generic [ref=f70e425] [cursor=pointer]:
+                  - generic [ref=f70e426]:
+                    - heading [level=3] [ref=f70e428]:
+                      - link "JLPT N3 2019 7 文字・語量 Part 1 2 minutes, 40 seconds" [ref=f70e429]:
+                        - /url: /watch?v=tav5KcnaStM&pp=ygUaSkxQVCBOMyDogbTop6MgMjAxOeW5tDfmnIg%3D
+                        - text: JLPT N3 2019 7 文字・語量 Part 1
+                    - generic [ref=f70e432]:
+                      - generic [ref=f70e433]: 758 views
+                      - generic [ref=f70e434]: •7 years ago
+                  - generic [ref=f70e435]:
+                    - link "Go to channel Ishan & Udari" [ref=f70e436]:
+                      - /url: /@ishanrajith
+                    - link "Ishan & Udari" [ref=f70e441]:
+                      - /url: /@ishanrajith
+                  - generic [ref=f70e442]:
+                    - generic [ref=f70e443]: JLPT 2019 ජූලි විභාගයේ 文字・語量පේපර් එකේ ප්‍රශ්ණ සහ උත්තර පලවෙනි කොටස.
+                    - tooltip "tooltip"
+              - generic [ref=f70e445]:
+                - link [ref=f70e447] [cursor=pointer]:
+                  - /url: /watch?v=3I_6FliRyt8&pp=ygUaSkxQVCBOMyDogbTop6MgMjAxOeW5tDfmnIjSBwkJowsBhyohjO8%3D
+                - generic [ref=f70e449] [cursor=pointer]:
+                  - generic [ref=f70e450]:
+                    - heading [level=3] [ref=f70e452]:
+                      - link "Real test JLPT N3 2010年07月 日本語能力試験 聴解 N3 Choukai 2010 청취 Listening 36 minutes" [ref=f70e453]:
+                        - /url: /watch?v=3I_6FliRyt8&pp=ygUaSkxQVCBOMyDogbTop6MgMjAxOeW5tDfmnIjSBwkJowsBhyohjO8%3D
+                        - text: Real test JLPT N3 2010年07月 日本語能力試験 聴解 N3 Choukai 2010 청취 Listening
+                    - generic [ref=f70e456]:
+                      - generic [ref=f70e457]: 12K views
+                      - generic [ref=f70e458]: •5 years ago
+                  - generic [ref=f70e459]:
+                    - link "Go to channel Moshi Japan" [ref=f70e460]:
+                      - /url: /@moshijapan1514
+                    - link "Moshi Japan" [ref=f70e465]:
+                      - /url: /@moshijapan1514
+                  - generic [ref=f70e466]:
+                    - link "34 minutes, 21 seconds <b>7</b> 番. ねぇ. 田中 君 の こと を 気 だ. 1. そう な ん だ. 2. 何 か あっ た の. 3. そんな こと ない よー. 8 番. すい ませ ん 分 丈. この 書類&nbsp;..." [ref=f70e467]:
+                      - /url: /watch?v=3I_6FliRyt8&t=2061s
+                      - text: 34:21
+                      - generic [ref=f70e468]: 7 番. ねぇ. 田中 君 の こと を 気 だ. 1. そう な ん だ. 2. 何 か あっ た の. 3. そんな こと ない よー. 8 番. すい ませ ん 分 丈. この 書類 ...
+                    - tooltip "tooltip"
+              - generic [ref=f70e470]:
+                - link [ref=f70e472] [cursor=pointer]:
+                  - /url: /watch?v=QGslx4Bxd6o&pp=ygUaSkxQVCBOMyDogbTop6MgMjAxOeW5tDfmnIjSBwkJowsBhyohjO8%3D
+                - generic [ref=f70e474] [cursor=pointer]:
+                  - generic [ref=f70e475]:
+                    - heading [level=3] [ref=f70e477]:
+                      - link "JLPT N1 Old Question Listening July 2018 52 minutes" [ref=f70e478]:
+                        - /url: /watch?v=QGslx4Bxd6o&pp=ygUaSkxQVCBOMyDogbTop6MgMjAxOeW5tDfmnIjSBwkJowsBhyohjO8%3D
+                        - text: JLPT N1 Old Question Listening July 2018
+                    - generic [ref=f70e481]:
+                      - generic [ref=f70e482]: 832 views
+                      - generic [ref=f70e483]: •3 years ago
+                  - generic [ref=f70e484]:
+                    - link "Go to channel OiRa Japan-Myanmar" [ref=f70e485]:
+                      - /url: /@oirajapan-myanmar
+                    - link "OiRa Japan-Myanmar" [ref=f70e490]:
+                      - /url: /@oirajapan-myanmar
+                  - generic [ref=f70e491]:
+                    - text: There are two sections for JLPT N1. 1) Language knowledge (Vocabulary, Grammar, Reading) - 110 min 2) Listening - 60 min ...
+                    - tooltip "tooltip"
+              - generic [ref=f70e493]:
+                - link [ref=f70e495] [cursor=pointer]:
+                  - /url: /watch?v=7CAGMcqogK8&pp=ygUaSkxQVCBOMyDogbTop6MgMjAxOeW5tDfmnIg%3D
+                - generic [ref=f70e497] [cursor=pointer]:
+                  - generic [ref=f70e498]:
+                    - heading [level=3] [ref=f70e500]:
+                      - link "LUYỆN ĐỀ THI NGHE JLPT N3 7/2019 | CHOUKAI JLPT N3 - 7/2019 (Có chi tiết lời thoại và đáp án) 34 minutes" [ref=f70e501]:
+                        - /url: /watch?v=7CAGMcqogK8&pp=ygUaSkxQVCBOMyDogbTop6MgMjAxOeW5tDfmnIg%3D
+                        - text: LUYỆN ĐỀ THI NGHE JLPT N3 7/2019 | CHOUKAI JLPT N3 - 7/2019 (Có chi tiết lời thoại và đáp án)
+                    - generic [ref=f70e504]:
+                      - generic [ref=f70e505]: 6.4K views
+                      - generic [ref=f70e506]: •5 years ago
+                  - generic [ref=f70e507]:
+                    - link "Go to channel Huong TLU - Tiếng Nhật IT" [ref=f70e508]:
+                      - /url: /@HuongTLU
+                    - link "Huong TLU - Tiếng Nhật IT" [ref=f70e513]:
+                      - /url: /@HuongTLU
+                  - generic [ref=f70e514]:
+                    - generic [ref=f70e515]: ... N3 7/2019 | CHOUKAI JLPT N3 - 7/2019 (Có chi tiết lời thoại và đáp án) Listening choukai N3 with Answer N3聴解 JLPT | JLPT ...
+                    - tooltip "tooltip"
+            - generic "+6 more" [ref=f70e517] [cursor=pointer]
+        - generic [ref=f70e519]:
+          - link [ref=f70e521] [cursor=pointer]:
+            - /url: /watch?v=Iye58XixeJg&pp=ygUaSkxQVCBOMyDogbTop6MgMjAxOeW5tDfmnIg%3D
+          - generic [ref=f70e523] [cursor=pointer]:
+            - generic [ref=f70e524]:
+              - heading [level=3] [ref=f70e526]:
+                - link "Đề Thi N3 Tháng 7 Năm 2019 [ 日本語能力試験 聴解 N3 ] 35 minutes" [ref=f70e527]:
+                  - /url: /watch?v=Iye58XixeJg&pp=ygUaSkxQVCBOMyDogbTop6MgMjAxOeW5tDfmnIg%3D
+                  - text: Đề Thi N3 Tháng 7 Năm 2019 [ 日本語能力試験 聴解 N3 ]
+              - generic [ref=f70e530]:
+                - generic [ref=f70e531]: 8K views
+                - generic [ref=f70e532]: •4 years ago
+            - generic [ref=f70e533]:
+              - link "Go to channel jlpt for you" [ref=f70e534]:
+                - /url: /@jlptforyou5655
+              - link "jlpt for you" [ref=f70e539]:
+                - /url: /@jlptforyou5655
+            - generic [ref=f70e540]:
+              - generic [ref=f70e541]: "KÊNH CỦA MÌNH CHUYÊN TỔNG HỢP ĐỀ THI NGHE JLPT CÁC NĂM: ⇒ TỔNG HỢP ĐỀ THI JLPT N3 [ 2010 - 2021] ..."
+              - tooltip "tooltip"
+        - generic [ref=f70e543]:
+          - link [ref=f70e545] [cursor=pointer]:
+            - /url: /watch?v=e2SmbDiumLE&pp=ygUaSkxQVCBOMyDogbTop6MgMjAxOeW5tDfmnIg%3D
+          - generic [ref=f70e547] [cursor=pointer]:
+            - generic [ref=f70e548]:
+              - heading [level=3] [ref=f70e550]:
+                - link "7/2019 n3 jlpt listening 36 minutes" [ref=f70e551]:
+                  - /url: /watch?v=e2SmbDiumLE&pp=ygUaSkxQVCBOMyDogbTop6MgMjAxOeW5tDfmnIg%3D
+                  - text: 7/2019 n3 jlpt listening
+              - generic [ref=f70e554]:
+                - generic [ref=f70e555]: 1.5K views
+                - generic [ref=f70e556]: •2 years ago
+            - generic [ref=f70e557]:
+              - link "Go to channel JAPAN GYI" [ref=f70e558]:
+                - /url: /@japangyi-7325
+              - link "JAPAN GYI" [ref=f70e563]:
+                - /url: /@japangyi-7325
+            - generic [ref=f70e564]:
+              - text: n3listening.
+              - tooltip "tooltip"
+        - generic [ref=f70e566]:
+          - link [ref=f70e568] [cursor=pointer]:
+            - /url: /watch?v=IEfoD1OIKkw&pp=ygUaSkxQVCBOMyDogbTop6MgMjAxOeW5tDfmnIg%3D
+          - generic [ref=f70e570] [cursor=pointer]:
+            - generic [ref=f70e571]:
+              - heading [level=3] [ref=f70e573]:
+                - 'link "JLPTN3日本語能力試験【2019年7月】聴解問題1＃分からない文章は文字おこしで確認してください #listening #practice #n3 #jlptlistening 8 minutes, 51 seconds" [ref=f70e574]':
+                  - /url: /watch?v=IEfoD1OIKkw&pp=ygUaSkxQVCBOMyDogbTop6MgMjAxOeW5tDfmnIg%3D
+                  - text: "JLPTN3日本語能力試験【2019年7月】聴解問題1＃分からない文章は文字おこしで確認してください #listening #practice #n3 #jlptlistening"
+              - generic [ref=f70e577]:
+                - generic [ref=f70e578]: 1.6K views
+                - generic [ref=f70e579]: •3 years ago
+            - generic [ref=f70e580]:
+              - link "Go to channel ゆっくり日本語JLPT" [ref=f70e581]:
+                - /url: /@JLPTJAPAN
+              - link "ゆっくり日本語JLPT" [ref=f70e586]:
+                - /url: /@JLPTJAPAN
+            - generic [ref=f70e587]:
+              - generic [ref=f70e588]: JLPT日本語能力試験N3【2019年7月】聴解問題1 listening with answers 実際のテストで最初にある音の確認や説明、休憩時間等 ...
+              - tooltip "tooltip"
+            - generic [ref=f70e591]:
+              - generic [ref=f70e592]:
+                - generic [ref=f70e595]: 7 chapters
+                - button "2019年7月 問題1 | 4. 参加者の名札を作る | 4. にもつをロッカーに入れる | 4. 食事をする場所を決める | 4. 窓ガラスをそうじする | 4. 電話番号、住所 | 4. 受付へ連絡する" [ref=f70e597]
+              - button "More" [ref=f70e602]
+        - generic [ref=f70e607]:
+          - link [ref=f70e609] [cursor=pointer]:
+            - /url: /watch?v=BlEci6hPMPA&pp=ygUaSkxQVCBOMyDogbTop6MgMjAxOeW5tDfmnIg%3D
+          - generic [ref=f70e611] [cursor=pointer]:
+            - generic [ref=f70e612]:
+              - heading [level=3] [ref=f70e614]:
+                - link "N3 Choukai JLPT 7/2012 - N3 Choukai With Answer 37 minutes" [ref=f70e615]:
+                  - /url: /watch?v=BlEci6hPMPA&pp=ygUaSkxQVCBOMyDogbTop6MgMjAxOeW5tDfmnIg%3D
+                  - text: N3 Choukai JLPT 7/2012 - N3 Choukai With Answer
+              - generic [ref=f70e618]:
+                - generic [ref=f70e619]: 25K views
+                - generic [ref=f70e620]: •4 years ago
+            - generic [ref=f70e621]:
+              - link "Go to channel Khuelx" [ref=f70e622]:
+                - /url: /@Khuelx
+              - link "Khuelx" [ref=f70e627]:
+                - /url: /@Khuelx
+            - generic [ref=f70e628]:
+              - generic [ref=f70e629]: "Đề thi chính thức JLPT N3 Kênh học, chia sẻ kiến thức tiếng Nhật từ sơ cấp đến nâng cao. link youtube: ..."
+              - tooltip "tooltip"
+        - generic [ref=f70e631]:
+          - link [ref=f70e633] [cursor=pointer]:
+            - /url: /watch?v=CvpzXg_VHns&pp=ygUaSkxQVCBOMyDogbTop6MgMjAxOeW5tDfmnIjSBwkJowsBhyohjO8%3D
+          - generic [ref=f70e635] [cursor=pointer]:
+            - generic [ref=f70e636]:
+              - heading [level=3] [ref=f70e638]:
+                - 'link "JLPTN3日本語能力試験【2019年7月】聴解問題2＃分からない文章は文字おこしで確認してください #listening #practice #n3 #jlptlistening 9 minutes, 49 seconds" [ref=f70e639]':
+                  - /url: /watch?v=CvpzXg_VHns&pp=ygUaSkxQVCBOMyDogbTop6MgMjAxOeW5tDfmnIjSBwkJowsBhyohjO8%3D
+                  - text: "JLPTN3日本語能力試験【2019年7月】聴解問題2＃分からない文章は文字おこしで確認してください #listening #practice #n3 #jlptlistening"
+              - generic [ref=f70e642]:
+                - generic [ref=f70e643]: 1.2K views
+                - generic [ref=f70e644]: •3 years ago
+            - generic [ref=f70e645]:
+              - link "Go to channel ゆっくり日本語JLPT" [ref=f70e646]:
+                - /url: /@JLPTJAPAN
+              - link "ゆっくり日本語JLPT" [ref=f70e651]:
+                - /url: /@JLPTJAPAN
+            - generic [ref=f70e652]:
+              - generic [ref=f70e653]: JLPT日本語能力試験N3【2019年7月】聴解問題2 listening with answers 実際のテストで最初にある音の確認や説明、休憩時間等 ...
+              - tooltip "tooltip"
+            - generic [ref=f70e656]:
+              - generic [ref=f70e657]:
+                - generic [ref=f70e660]: 7 chapters
+                - button "先頭 | 2. 部屋でギターをひいたから | 2. 見せ方が新しいところ | 2. Tシャツのサイズ | 2. 親を手伝いたかったから | 2. 店が静かなところ | 2. 素晴らしい自然が見られるから" [ref=f70e662]
+              - button "More" [ref=f70e667]
+        - generic [ref=f70e672]:
+          - heading "Explore more" [level=2] [ref=f70e675]
+          - generic [ref=f70e679]:
+            - generic [ref=f70e680]:
+              - generic [ref=f70e682]:
+                - link [ref=f70e684] [cursor=pointer]:
+                  - /url: /watch?v=V7EsU9eOV2c&pp=ygUaSkxQVCBOMyDogbTop6MgMjAxOeW5tDfmnIg%3D
+                - generic [ref=f70e686] [cursor=pointer]:
+                  - generic [ref=f70e687]:
+                    - heading [level=3] [ref=f70e689]:
+                      - link "Choukai JLPT N2 7/2019 (Script) - Script đề thi JLPT Nghe hiểu N2 7/2019 41 minutes" [ref=f70e690]:
+                        - /url: /watch?v=V7EsU9eOV2c&pp=ygUaSkxQVCBOMyDogbTop6MgMjAxOeW5tDfmnIg%3D
+                        - text: Choukai JLPT N2 7/2019 (Script) - Script đề thi JLPT Nghe hiểu N2 7/2019
+                    - generic [ref=f70e693]:
+                      - generic [ref=f70e694]: 5K views
+                      - generic [ref=f70e695]: •3 years ago
+                  - generic [ref=f70e696]:
+                    - link "Go to channel Ánh sensei" [ref=f70e697]:
+                      - /url: /@Anhsensei
+                    - link "Ánh sensei" [ref=f70e702]:
+                      - /url: /@Anhsensei
+                  - generic [ref=f70e703]:
+                    - text: Video một bài phần bài học thuộc khóa học online Ánh sensei. Để xem đầy đủ tất cả các bài học, các bạn có thể đăng ký khóa ...
+                    - tooltip "tooltip"
+              - generic [ref=f70e705]:
+                - link [ref=f70e707] [cursor=pointer]:
+                  - /url: /watch?v=MRysfpskEVI&pp=ygUaSkxQVCBOMyDogbTop6MgMjAxOeW5tDfmnIg%3D
+                - generic [ref=f70e709] [cursor=pointer]:
+                  - generic [ref=f70e710]:
+                    - heading [level=3] [ref=f70e712]:
+                      - link "Choukai JLPT N2 7/2019 (Question and Answer) - Đề thi và đáp án JLPT Nghe hiểu N2 7/2019 44 minutes" [ref=f70e713]:
+                        - /url: /watch?v=MRysfpskEVI&pp=ygUaSkxQVCBOMyDogbTop6MgMjAxOeW5tDfmnIg%3D
+                        - text: Choukai JLPT N2 7/2019 (Question and Answer) - Đề thi và đáp án JLPT Nghe hiểu N2 7/2019
+                    - generic [ref=f70e716]:
+                      - generic [ref=f70e717]: 3.2K views
+                      - generic [ref=f70e718]: •4 years ago
+                  - generic [ref=f70e719]:
+                    - link "Go to channel Ánh sensei" [ref=f70e720]:
+                      - /url: /@Anhsensei
+                    - link "Ánh sensei" [ref=f70e725]:
+                      - /url: /@Anhsensei
+                  - generic [ref=f70e726]:
+                    - generic [ref=f70e727]: Đề thi Nghe hiểu JLPT N2 tháng 7/2019. Có video script để check và luyện nghe lại. Video là một bài phần bài học thuộc khóa ...
+                    - tooltip "tooltip"
+              - generic [ref=f70e729]:
+                - link [ref=f70e731] [cursor=pointer]:
+                  - /url: /watch?v=M1VdEzJbUfc&pp=ygUaSkxQVCBOMyDogbTop6MgMjAxOeW5tDfmnIg%3D
+                - generic [ref=f70e733] [cursor=pointer]:
+                  - generic [ref=f70e734]:
+                    - heading [level=3] [ref=f70e736]:
+                      - 'link "[N2 聴解] Tổng Hợp Đề N2 2010-2020 問題１ - Listening N2 With Script & Answer #1 - Luyện Nghe N2 2 hours, 23 minutes" [ref=f70e737]':
+                        - /url: /watch?v=M1VdEzJbUfc&pp=ygUaSkxQVCBOMyDogbTop6MgMjAxOeW5tDfmnIg%3D
+                        - text: "[N2 聴解] Tổng Hợp Đề N2 2010-2020 問題１ - Listening N2 With Script & Answer #1 - Luyện Nghe N2"
+                    - generic [ref=f70e740]:
+                      - generic [ref=f70e741]: 85K views
+                      - generic [ref=f70e742]: •5 years ago
+                  - generic [ref=f70e743]:
+                    - link "Go to channel MANTEN Tiếng Nhật & Anh" [ref=f70e744]:
+                      - /url: /@mantentiengnhatanh7208
+                    - link "MANTEN Tiếng Nhật & Anh" [ref=f70e749]:
+                      - /url: /@mantentiengnhatanh7208
+                  - generic [ref=f70e750]:
+                    - generic [ref=f70e751]: "[N2 聴解] Tổng Hợp Đề N2 2010-2020 問題１ - Listening N2 With Script & Answer #1 - Luyện Nghe N2 Mình tổng hợp lại đề thi ..."
+                    - tooltip "tooltip"
+                  - generic [ref=f70e754]:
+                    - generic [ref=f70e755]:
+                      - generic [ref=f70e758]: 19 chapters
+                      - button "07/2010 問題 1 | 12/2010 問題 1 | 07/2011 問題 1 | 12/2011 問題 1 | 12/2012 問題 1 | 07/2013 問題 1 | 12/2013 問題 1 | 07/2014 問題 1 | 12/2014 問題 1 | 07/2015 問題 1 | 12/2015 問題 1 | 07/2016 問題 1 | 12/2016 問題 1 | 07/2017 問題 1 | 12/2017 問題 1 | 07/2018 問題 1 | 07/2019 問題 1 | 12/2019 問題 1 | 12/2010 問題 1" [ref=f70e760]
+                    - button "More" [ref=f70e765]
+            - generic "+6 more" [ref=f70e770] [cursor=pointer]
+        - generic [ref=f70e772] [cursor=pointer]:
+          - link [ref=f70e773]:
+            - /url: /watch?v=77-JebFaOfE&list=PLOCVhlik6iCvv0WgY-yV3OWYzQKns8xKI
+            - generic [ref=f70e774]: 17 videos
+          - generic [ref=f70e788]:
+            - heading "JPLT N3 聴解" [level=3] [ref=f70e789]:
+              - link "JPLT N3 聴解" [ref=f70e790]:
+                - /url: /watch?v=77-JebFaOfE&list=PLOCVhlik6iCvv0WgY-yV3OWYzQKns8xKI
+            - generic [ref=f70e792]:
+              - group [ref=f70e793]:
+                - link "A NHOC BAKA" [ref=f70e796]:
+                  - /url: /@anhocbaka5931
+                - generic [ref=f70e797]: •
+                - link "Playlist" [ref=f70e800]:
+                  - /url: /@anhocbaka5931
+              - group [ref=f70e801]
+              - group [ref=f70e802]:
+                - link "JLPT N3 聴解 2019年12月 · 33:35" [ref=f70e804]:
+                  - /url: /watch?v=77-JebFaOfE&list=PLOCVhlik6iCvv0WgY-yV3OWYzQKns8xKI
+              - group [ref=f70e805]:
+                - link "JLPT N3 聴解 2019年07月 · 35:24" [ref=f70e807]:
+                  - /url: /watch?v=vPmNNWDsElE&list=PLOCVhlik6iCvv0WgY-yV3OWYzQKns8xKI
+              - group [ref=f70e808]
+              - group [ref=f70e809]:
+                - link "View full playlist" [ref=f70e812]:
+                  - /url: /playlist?list=PLOCVhlik6iCvv0WgY-yV3OWYzQKns8xKI
+        - generic [ref=f70e814]:
+          - link [ref=f70e816] [cursor=pointer]:
+            - /url: /watch?v=ftfha7pjV1g&pp=ygUaSkxQVCBOMyDogbTop6MgMjAxOeW5tDfmnIg%3D
+          - generic [ref=f70e818] [cursor=pointer]:
+            - generic [ref=f70e819]:
+              - heading [level=3] [ref=f70e821]:
+                - link "JLPTN3 Listening with Answers 2019年 7月 36 minutes" [ref=f70e822]:
+                  - /url: /watch?v=ftfha7pjV1g&pp=ygUaSkxQVCBOMyDogbTop6MgMjAxOeW5tDfmnIg%3D
+                  - text: JLPTN3 Listening with Answers 2019年 7月
+              - generic [ref=f70e825]:
+                - generic [ref=f70e826]: 160 views
+                - generic [ref=f70e827]: •1 year ago
+            - generic [ref=f70e828]:
+              - link "Go to channel Learning Japanese" [ref=f70e829]:
+                - /url: /@%E6%AF%8E%E6%97%A5%E3%81%AE%E6%97%A5%E6%9C%AC%E8%AA%9E
+              - link "Learning Japanese" [ref=f70e834]:
+                - /url: /@%E6%AF%8E%E6%97%A5%E3%81%AE%E6%97%A5%E6%9C%AC%E8%AA%9E
+            - generic [ref=f70e835]:
+              - generic [ref=f70e836]: Learning Japanese Japanese Language Proficiency Test N3 - Listening If you liked this video, please help us by clicking the ...
+              - tooltip "tooltip"
+            - img "4K" [ref=f70e841]
+        - generic [ref=f70e843]:
+          - heading "Shorts" [level=2] [ref=f70e851]
+          - generic [ref=f70e853]:
+            - generic [ref=f70e856]:
+              - link [ref=f70e857] [cursor=pointer]:
+                - /url: /shorts/NqVNs2-glPM
+              - generic [ref=f70e861] [cursor=pointer]:
+                - link "JLPT N3聴解 即時応答3" [ref=f70e862]:
+                  - /url: /shorts/NqVNs2-glPM
+                - generic [ref=f70e863]: 519 views
+              - button "More actions" [ref=f70e865] [cursor=pointer]
+            - generic [ref=f70e871]:
+              - link [ref=f70e872] [cursor=pointer]:
+                - /url: /shorts/O-VYiFQM8QY
+              - generic [ref=f70e876] [cursor=pointer]:
+                - link "JLPT【N3】Grammar- 103" [ref=f70e877]:
+                  - /url: /shorts/O-VYiFQM8QY
+                - generic [ref=f70e878]: 199 views
+              - button "More actions" [ref=f70e880] [cursor=pointer]
+            - generic [ref=f70e886]:
+              - link [ref=f70e887] [cursor=pointer]:
+                - /url: /shorts/Bvy0VnXkzsk
+              - generic [ref=f70e891] [cursor=pointer]:
+                - 'link "JLPT N3 - Vocabulary 日本語能力試験 N3 文字語彙 #jlpt #jlpt2023 #jlptn3 #jlptn5n4n3n2n1 #japaneselesson" [ref=f70e892]':
+                  - /url: /shorts/Bvy0VnXkzsk
+                - generic [ref=f70e893]: 1.5K views
+              - button "More actions" [ref=f70e895] [cursor=pointer]
+            - generic [ref=f70e901]:
+              - link [ref=f70e902] [cursor=pointer]:
+                - /url: /shorts/FI5zwGOXBN0
+              - generic [ref=f70e906] [cursor=pointer]:
+                - link "JLPT【N3】Grammar- 77" [ref=f70e907]:
+                  - /url: /shorts/FI5zwGOXBN0
+                - generic [ref=f70e908]: 320 views
+              - button "More actions" [ref=f70e910] [cursor=pointer]

@@ -1,0 +1,13 @@
+- banner [ref=f86e3]:
+  - generic [ref=f86e5]:
+    - generic [ref=f86e6]:
+      - button "Guide" [ref=f86e8] [cursor=pointer]
+      - generic [ref=f86e10]:
+        - link:
+          - /url: /
+    - search [ref=f86e12]:
+      - generic [ref=f86e14]:
+        - generic [ref=f86e15]:
+          - combobox [expanded] [ref=f86e17]: JLPT N3 聴解 2024年7月
+          - button [ref=f86e19] [cursor=pointer]
+        - button "Search" [ref=f86e24] [cursor=pointer]

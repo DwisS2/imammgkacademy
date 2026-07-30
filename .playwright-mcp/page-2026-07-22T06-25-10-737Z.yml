@@ -1,0 +1,214 @@
+- generic [active] [ref=f31e1]:
+  - generic:
+    - generic:
+      - link "Lewati ke konten utama" [ref=f31e2] [cursor=pointer]
+      - link "Bantuan aksesibilitas" [ref=f31e3] [cursor=pointer]:
+        - /url: https://support.google.com/websearch/answer/181196?hl=id
+  - generic [ref=f31e8]:
+    - search [ref=f31e9]:
+      - generic [ref=f31e11]:
+        - link "Ke Beranda Google" [ref=f31e13] [cursor=pointer]:
+          - /url: https://www.google.com/webhp?hl=id&sa=X&ved=0ahUKEwjQye2a0-WVAxVi3TgGHfWPMg8QPAgI
+        - generic [ref=f31e21]:
+          - generic [ref=f31e22]:
+            - combobox "Cari" [ref=f31e25]: "\"tiengnhatdongian\" \"N1\" \"07/2021\" OR \"7/2021\" OR \"July 2021\" script listening \"tiengnhatdongian\" \"N1\" \"07/2021\" OR \"7/2021\" OR \"July 2021\" script listening"
+            - generic [ref=f31e26]:
+              - button "Hapus" [ref=f31e28] [cursor=pointer]
+              - generic [ref=f31e33]:
+                - button "Telusuri dengan suara" [ref=f31e34] [cursor=pointer]
+                - button "Telusuri pakai gambar" [ref=f31e37] [cursor=pointer]
+          - button "Telusuri" [ref=f31e40] [cursor=pointer]
+    - generic [ref=f31e45]:
+      - button "Setelan" [ref=f31e47] [cursor=pointer]
+      - button "Bagikan" [ref=f31e53] [cursor=pointer]
+      - generic [ref=f31e59]:
+        - button "Aplikasi Google" [ref=f31e61] [cursor=pointer]
+        - link "Login" [ref=f31e66] [cursor=pointer]:
+          - /url: https://accounts.google.com/ServiceLogin?hl=id&passive=true&continue=https://www.google.com/search%3Fq%3D%2522tiengnhatdongian%2522%2B%2522N1%2522%2B%252207%252F2021%2522%2BOR%2B%25227%252F2021%2522%2BOR%2B%2522July%2B2021%2522%2Bscript%2Blistening%26sei%3DQmJgatqRNZOa4-EPjNnIkQk&ec=futura_srp_og_si_72236_p
+  - generic [ref=f31e68]:
+    - navigation [ref=f31e74]:
+      - generic [ref=f31e80]:
+        - list [ref=f31e81]:
+          - listitem [ref=f31e82]:
+            - link "Mode AI" [ref=f31e85] [cursor=pointer]:
+              - /url: /search?q=%22tiengnhatdongian%22+%22N1%22+%2207/2021%22+OR+%227/2021%22+OR+%22July+2021%22+script+listening&sca_esv=6f76ab6f29c5f099&udm=50&fbs=ABfTbFUMnOGGB6_dgvS15UesyQVC31GYIbUbTTv0lshGnc6hFASTTYv4PSkb6Gps5p_Ypqsqn4go_zDT-6Hlp9SBsGanXMJzbsfeKh92G1sZNvn9uEOJOtrvljFou_Tgioc6Wx3LsT8u6i3c7mgMFQEWA6p3NZr3XWVfWmL2Qh0Kt1MYH-gnsJ_Lfv57f_bTEdEoIHHgM7ZkiVR3PoJRhtGdEZdE00tWSg&aep=1&ntc=1&cs=0&sa=X&ved=2ahUKEwjQye2a0-WVAxVi3TgGHfWPMg8Q2J8OegQIFRAD
+          - listitem [ref=f31e89]:
+            - link "Semua" [disabled] [ref=f31e90]
+          - listitem [ref=f31e93]:
+            - link "Gambar" [ref=f31e94] [cursor=pointer]:
+              - /url: /search?sca_esv=6f76ab6f29c5f099&udm=2&fbs=ABfTbFUMnOGGB6_dgvS15UesyQVC31GYIbUbTTv0lshGnc6hFASTTYv4PSkb6Gps5p_Ypqsqn4go_zDT-6Hlp9SBsGanXMJzbsfeKh92G1sZNvn9uEOJOtrvljFou_Tgioc6Wx3LsT8u6i3c7mgMFQEWA6p3NZr3XWVfWmL2Qh0Kt1MYH-gnsJ_Lfv57f_bTEdEoIHHgM7ZkiVR3PoJRhtGdEZdE00tWSg&q=%22tiengnhatdongian%22+%22N1%22+%2207/2021%22+OR+%227/2021%22+OR+%22July+2021%22+script+listening&sa=X&ved=2ahUKEwjQye2a0-WVAxVi3TgGHfWPMg8QtKgLegQIGhAB
+          - listitem [ref=f31e97]:
+            - link "Shopping" [ref=f31e98] [cursor=pointer]:
+              - /url: /search?sca_esv=6f76ab6f29c5f099&udm=28&fbs=ABfTbFUMnOGGB6_dgvS15UesyQVC31GYIbUbTTv0lshGnc6hFASTTYv4PSkb6Gps5p_Ypqsqn4go_zDT-6Hlp9SBsGanXMJzbsfeKh92G1sZNvn9uEOJOtrvljFou_Tgioc6Wx3LsT8u6i3c7mgMFQEWA6p3NZr3XWVfWmL2Qh0Kt1MYH-gnsJ_Lfv57f_bTEdEoIHHgM7ZkiVR3PoJRhtGdEZdE00tWSg&q=%22tiengnhatdongian%22+%22N1%22+%2207/2021%22+OR+%227/2021%22+OR+%22July+2021%22+script+listening&ved=1t:220175&ictx=111
+          - listitem [ref=f31e101]:
+            - link "Video" [ref=f31e102] [cursor=pointer]:
+              - /url: /search?sca_esv=6f76ab6f29c5f099&udm=7&fbs=ABfTbFUMnOGGB6_dgvS15UesyQVC31GYIbUbTTv0lshGnc6hFASTTYv4PSkb6Gps5p_Ypqsqn4go_zDT-6Hlp9SBsGanXMJzbsfeKh92G1sZNvn9uEOJOtrvljFou_Tgioc6Wx3LsT8u6i3c7mgMFQEWA6p3NZr3XWVfWmL2Qh0Kt1MYH-gnsJ_Lfv57f_bTEdEoIHHgM7ZkiVR3PoJRhtGdEZdE00tWSg&q=%22tiengnhatdongian%22+%22N1%22+%2207/2021%22+OR+%227/2021%22+OR+%22July+2021%22+script+listening&sa=X&ved=2ahUKEwjQye2a0-WVAxVi3TgGHfWPMg8QtKgLegQIGRAB
+          - listitem [ref=f31e105]:
+            - link "Berita" [ref=f31e106] [cursor=pointer]:
+              - /url: /search?sca_esv=6f76ab6f29c5f099&q=%22tiengnhatdongian%22+%22N1%22+%2207/2021%22+OR+%227/2021%22+OR+%22July+2021%22+script+listening&tbm=nws&source=lnms&fbs=ABfTbFUMnOGGB6_dgvS15UesyQVC31GYIbUbTTv0lshGnc6hFASTTYv4PSkb6Gps5p_Ypqsqn4go_zDT-6Hlp9SBsGanXMJzbsfeKh92G1sZNvn9uEOJOtrvljFou_Tgioc6Wx3LsT8u6i3c7mgMFQEWA6p3NZr3XWVfWmL2Qh0Kt1MYH-gnsJ_Lfv57f_bTEdEoIHHgM7ZkiVR3PoJRhtGdEZdE00tWSg&sa=X&ved=2ahUKEwjQye2a0-WVAxVi3TgGHfWPMg8Q0pQJegQIGBAB
+          - listitem [ref=f31e109]:
+            - link "Video singkat" [ref=f31e110] [cursor=pointer]:
+              - /url: /search?sca_esv=6f76ab6f29c5f099&udm=39&fbs=ABfTbFUMnOGGB6_dgvS15UesyQVC31GYIbUbTTv0lshGnc6hFASTTYv4PSkb6Gps5p_Ypqsqn4go_zDT-6Hlp9SBsGanXMJzbsfeKh92G1sZNvn9uEOJOtrvljFou_Tgioc6Wx3LsT8u6i3c7mgMFQEWA6p3NZr3XWVfWmL2Qh0Kt1MYH-gnsJ_Lfv57f_bTEdEoIHHgM7ZkiVR3PoJRhtGdEZdE00tWSg&q=%22tiengnhatdongian%22+%22N1%22+%2207/2021%22+OR+%227/2021%22+OR+%22July+2021%22+script+listening&sa=X&ved=2ahUKEwjQye2a0-WVAxVi3TgGHfWPMg8Qs6gLegQIFxAB
+          - listitem [ref=f31e113]:
+            - button [ref=f31e114] [cursor=pointer]:
+              - generic "Filter lainnya" [ref=f31e115]: Lainnya
+        - button "Alat" [ref=f31e122] [cursor=pointer]
+    - heading "Hasil Telusur" [level=1] [ref=f31e129]
+    - generic [ref=f31e135]:
+      - generic [ref=f31e136]: Looking for results in English?
+      - link [ref=f31e137] [cursor=pointer]:
+        - /url: "#"
+      - link "Change to English" [ref=f31e141] [cursor=pointer]:
+        - /url: /setprefs?sig=0_a3zjoUCJ0tFQ7QIcS5UgQcJxMhA%3D&source=en_ignored_notification&prev=https://www.google.com/search?q%3D%2522tiengnhatdongian%2522%2B%2522N1%2522%2B%252207/2021%2522%2BOR%2B%25227/2021%2522%2BOR%2B%2522July%2B2021%2522%2Bscript%2Blistening%26sei%3DQmJgatqRNZOa4-EPjNnIkQk&hl=en&sa=X&ved=2ahUKEwjQye2a0-WVAxVi3TgGHfWPMg8QhoQCKAF6BAgPEAQ
+      - link "Tetap dalam bahasa Bahasa Indonesia" [ref=f31e142] [cursor=pointer]:
+        - /url: "#"
+      - link "Setelan bahasa" [ref=f31e144] [cursor=pointer]:
+        - /url: /preferences?lang=1&hl=id&sa=X&ved=2ahUKEwjQye2a0-WVAxVi3TgGHfWPMg8QiIQCKAN6BAgPEAY#languages
+    - generic [ref=f31e145]:
+      - generic [ref=f31e164]:
+        - heading "Mencari Berpikir sedikit lebih lama" [level=2] [ref=f31e168]:
+          - generic [ref=f31e169]:
+            - generic [ref=f31e170]: Mencari
+            - generic [ref=f31e172]: Berpikir sedikit lebih lama
+        - progressbar "Membuat" [ref=f31e175]
+      - main [ref=f31e226]:
+        - generic [ref=f31e230]:
+          - generic [ref=f31e233]:
+            - heading "Hasil web" [level=2] [ref=f31e234]
+            - generic [ref=f31e235]:
+              - generic [ref=f31e238]:
+                - link "Dokkai N1 Jlpt 2026 Full TikTok https://www.tiktok.com › Discover" [ref=f31e240] [cursor=pointer]:
+                  - /url: https://www.tiktok.com/discover/dokkai-n1-jlpt-2026-full
+                  - heading "Dokkai N1 Jlpt 2026 Full" [level=3] [ref=f31e241]
+                  - generic [ref=f31e247]:
+                    - generic [ref=f31e248]: TikTok
+                    - generic [ref=f31e250]: https://www.tiktok.com › Discover
+                - button "Tentang hasil ini" [ref=f31e254] [cursor=pointer]
+              - generic [ref=f31e260]:
+                - generic [ref=f31e261]: 6 Jul 2026 —
+                - generic [ref=f31e262]:
+                  - text: JLPT N3
+                  - emphasis [ref=f31e263]: Listening July 2021
+                  - text: "| Full Practice Test #JLPTN3 #jlpt ..."
+                  - emphasis [ref=f31e264]: N1 Listening
+                  - text: Practice for Japanese Language Learners. Enhance your ...
+          - generic [ref=f31e270]:
+            - generic [ref=f31e273]:
+              - link "Học Tiếng Nhật JLPT Tháng 7/2021 Cùng OoCha TikTok · Oo Cha Minato 28,7 rb+ penayangan · 1 tahun yang lalu" [ref=f31e275] [cursor=pointer]:
+                - /url: https://www.tiktok.com/@oocha.minato/video/7516517440122064136
+                - heading "Học Tiếng Nhật JLPT Tháng 7/2021 Cùng OoCha" [level=3] [ref=f31e276]
+                - generic [ref=f31e282]:
+                  - generic [ref=f31e283]: TikTok · Oo Cha Minato
+                  - generic [ref=f31e285]: 28,7 rb+ penayangan · 1 tahun yang lalu
+              - button "Tentang hasil ini" [ref=f31e289] [cursor=pointer]
+            - generic [ref=f31e294]:
+              - link "Học Tiếng Nhật JLPT Tháng 7/2021 Cùng OoCha oleh oocha.minato di TikTok. Putar di TikTok. 8:45" [ref=f31e295] [cursor=pointer]:
+                - /url: https://www.tiktok.com/@oocha.minato/video/7516517440122064136
+                - generic [ref=f31e296]: 8:45
+              - generic [ref=f31e305]: "... n1 https://www.youtube.com/@ethinangluctiengnhat9337 聴解 N3 #jlpt ... tiengnhatdongian. Mẹo Đọc Hiểu JLPT N3 Nhanh Chóng. Khám phá mẹo ..."
+          - generic [ref=f31e312]:
+            - generic [ref=f31e315]:
+              - 'link "いい加減に: Thôi đủ rồi đây trong tiếng Nhật TikTok · Japanese Radio 2,8 rb+ penayangan · 5 bulan yang lalu" [ref=f31e317] [cursor=pointer]':
+                - /url: https://www.tiktok.com/@japaneseradio/video/7608083702878326024
+                - 'heading "いい加減に: Thôi đủ rồi đây trong tiếng Nhật" [level=3] [ref=f31e318]'
+                - generic [ref=f31e324]:
+                  - generic [ref=f31e325]: TikTok · Japanese Radio
+                  - generic [ref=f31e327]: 2,8 rb+ penayangan · 5 bulan yang lalu
+              - button "Tentang hasil ini" [ref=f31e331] [cursor=pointer]
+            - generic [ref=f31e336]:
+              - 'link "いい加減に: Thôi đủ rồi đây trong tiếng Nhật oleh japaneseradio di TikTok. Putar di TikTok. 0:56" [ref=f31e337] [cursor=pointer]':
+                - /url: https://www.tiktok.com/@japaneseradio/video/7608083702878326024
+                - generic [ref=f31e338]: 0:56
+              - generic [ref=f31e347]: N1 không phải là N2 Cùng dịch câu N5 đơn giản vs mình nhé ! ... Bài nghe JLPT N3 tháng 7/2021 JLPT N3 Listening July 2021 | Full ...
+          - generic [ref=f31e352]:
+            - generic [ref=f31e355]:
+              - link "Jlpt N3 2026 Only Dokkai All Qus TikTok https://www.tiktok.com › Discover" [ref=f31e357] [cursor=pointer]:
+                - /url: https://www.tiktok.com/discover/jlpt-n3-2026-only-dokkai-all-qus
+                - heading "Jlpt N3 2026 Only Dokkai All Qus" [level=3] [ref=f31e358]
+                - generic [ref=f31e364]:
+                  - generic [ref=f31e365]: TikTok
+                  - generic [ref=f31e367]: https://www.tiktok.com › Discover
+              - button "Tentang hasil ini" [ref=f31e371] [cursor=pointer]
+            - generic [ref=f31e377]:
+              - generic [ref=f31e378]: 6 Jul 2026 —
+              - generic [ref=f31e379]:
+                - text: Bài nghe JLPT N3 tháng
+                - emphasis [ref=f31e380]: 7/2021
+                - text: JLPT N3
+                - emphasis [ref=f31e381]: Listening July 2021
+                - text: "| Full Practice Test #JLPTN3 #jlpt #N3Listening #JapaneseListening #choukai ..."
+          - generic [ref=f31e385]:
+            - generic [ref=f31e388]:
+              - link "Đáp Án N3 Tháng 7 Indo TikTok https://www.tiktok.com › Discover" [ref=f31e390] [cursor=pointer]:
+                - /url: https://www.tiktok.com/discover/%C4%91%C3%A1p-%C3%A1n-n3-th%C3%A1ng-7-indo
+                - heading "Đáp Án N3 Tháng 7 Indo" [level=3] [ref=f31e391]
+                - generic [ref=f31e397]:
+                  - generic [ref=f31e398]: TikTok
+                  - generic [ref=f31e400]: https://www.tiktok.com › Discover
+              - button "Tentang hasil ini" [ref=f31e404] [cursor=pointer]
+            - generic [ref=f31e410]:
+              - generic [ref=f31e411]: 3 Jul 2026 —
+              - generic [ref=f31e412]:
+                - text: Học Tiếng Nhật JLPT Tháng
+                - emphasis [ref=f31e413]: 7/2021
+                - text: Cùng OoCha. Khám phá mẹo ôn thi JLPT tháng
+                - emphasis [ref=f31e414]: 7/2021
+                - text: cùng OoCha. Chia sẻ kiến thức học Tiếng Nhật hiệu quả ...
+          - generic [ref=f31e418]:
+            - generic [ref=f31e421]:
+              - link "Nghe hiểu tiếng Nhật N4 phần 4 - Kỹ năng nghe TikTok · Japanese Radio 890+ penayangan · 10 bulan yang lalu" [ref=f31e423] [cursor=pointer]:
+                - /url: https://www.tiktok.com/@japaneseradio/photo/7545075539694996743
+                - heading "Nghe hiểu tiếng Nhật N4 phần 4 - Kỹ năng nghe" [level=3] [ref=f31e424]
+                - generic [ref=f31e430]:
+                  - generic [ref=f31e431]: TikTok · Japanese Radio
+                  - generic [ref=f31e433]: 890+ penayangan · 10 bulan yang lalu
+              - button "Tentang hasil ini" [ref=f31e437] [cursor=pointer]
+            - generic [ref=f31e444]:
+              - text: Jlpt
+              - emphasis [ref=f31e445]: N1
+              - text: 72026 · Đáp Án Jlpt N2 T7 2026 · Jlpt N4 Answers 2026 · Jlpt ... Bài nghe JLPT N3 tháng
+              - emphasis [ref=f31e446]: 7/2021
+              - text: JLPT N3
+              - emphasis [ref=f31e447]: Listening July 2021
+              - text: "| Full ..."
+          - generic [ref=f31e451]:
+            - generic [ref=f31e454]:
+              - link "Cách Tính Điểm Jlpt N4 3 Phần TikTok https://www.tiktok.com › Discover" [ref=f31e456] [cursor=pointer]:
+                - /url: https://www.tiktok.com/discover/c%C3%A1ch-t%C3%ADnh-%C4%91i%E1%BB%83m-jlpt-n4-3-ph%E1%BA%A7n
+                - heading "Cách Tính Điểm Jlpt N4 3 Phần" [level=3] [ref=f31e457]
+                - generic [ref=f31e463]:
+                  - generic [ref=f31e464]: TikTok
+                  - generic [ref=f31e466]: https://www.tiktok.com › Discover
+              - button "Tentang hasil ini" [ref=f31e470] [cursor=pointer]
+            - generic [ref=f31e477]:
+              - text: Pelajari cara menghitung point JLPT untuk tingkat N5 hingga
+              - emphasis [ref=f31e478]: N1
+              - text: . Dapatkan ... Trả lời @anhlinh73 hướng dẫn cách xem điểm JLPT
+              - emphasis [ref=f31e479]: 7/2021
+              - text: . 12h đêm ngày chủ ...
+        - generic:
+          - generic:
+            - navigation
+        - navigation
+    - contentinfo [ref=f31e480]:
+      - heading "Link Footer" [level=1] [ref=f31e481]
+      - generic [ref=f31e485]:
+        - generic [ref=f31e487]:
+          - text: Indonesia
+          - generic [ref=f31e489]:
+            - button "Kec. Bandung Wetan, Kota Bandung, Jawa Barat - Dari alamat IP Anda" [ref=f31e491] [cursor=pointer]:
+              - generic [ref=f31e492]: Kec. Bandung Wetan, Kota Bandung, Jawa Barat
+              - generic [ref=f31e494]:
+                - text: "-"
+                - generic [ref=f31e495]: Dari alamat IP Anda
+            - text: "-"
+            - button "Perbarui lokasi" [ref=f31e497] [cursor=pointer]
+        - generic [ref=f31e500]:
+          - link "Bantuan" [ref=f31e501] [cursor=pointer]:
+            - /url: https://support.google.com/websearch/?p=ws_results_help&hl=id&fg=1
+          - link "Kirim masukan" [ref=f31e502] [cursor=pointer]:
+            - /url: "#"
+          - link "Privasi" [ref=f31e503] [cursor=pointer]:
+            - /url: https://policies.google.com/privacy?hl=id&fg=1
+          - link "Persyaratan" [ref=f31e504] [cursor=pointer]:
+            - /url: https://policies.google.com/terms?hl=id&fg=1
