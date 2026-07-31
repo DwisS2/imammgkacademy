@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   flashcardAdminActiveRoutes,
   isActivePath,
+  jlptAdminActiveRoutes,
   kaigoAdminActiveRoutes,
   kokushiAdminActiveRoutes,
   theoryAdminActiveRoutes,
@@ -129,4 +130,13 @@ test("theory admin sidebar separates manage and monitoring routes", () => {
   assert.deepEqual(activeTheoryLabels("/admin/theory/custom-kanji-n5-u1"), ["Kelola Materi"]);
   assert.deepEqual(activeTheoryLabels("/admin/theory/monitoring"), ["Monitoring Teori"]);
   assert.deepEqual(activeTheoryLabels("/admin/theory/monitoring/b7d9ba7e-7841-48d6-ac7d-67433ab81b38"), ["Monitoring Teori"]);
+});
+
+test("JLPT admin sidebar separates package attempts from global monitoring and history", () => {
+  assert.equal(isActivePath("/admin/jlpt-exams", "/admin/jlpt-exams", jlptAdminActiveRoutes.exams), true);
+  assert.equal(isActivePath("/admin/jlpt/monitoring-siswa", "/admin/jlpt/monitoring-siswa", jlptAdminActiveRoutes.monitoring), true);
+  assert.equal(isActivePath("/admin/jlpt/monitoring-siswa/b7d9ba7e-7841-48d6-ac7d-67433ab81b38", "/admin/jlpt/monitoring-siswa", jlptAdminActiveRoutes.monitoring), true);
+  assert.equal(isActivePath("/admin/jlpt/riwayat-pengerjaan", "/admin/jlpt/riwayat-pengerjaan", jlptAdminActiveRoutes.history), true);
+  assert.equal(isActivePath("/admin/jlpt/riwayat-pengerjaan/8d35252b-4e58-43ad-9dc8-6f09f9b60f1f", "/admin/jlpt/riwayat-pengerjaan", jlptAdminActiveRoutes.history), true);
+  assert.equal(isActivePath("/admin/jlpt/riwayat-pengerjaan", "/admin/jlpt/monitoring-siswa", jlptAdminActiveRoutes.monitoring), false);
 });

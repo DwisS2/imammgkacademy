@@ -51,9 +51,17 @@ export const adminJlptMockExamRouter = router({
     return { cleared: true };
   }),
 
-  listAttempts: adminProcedure.input(z.object({ status: z.enum(["active", "completed", "abandoned"]).optional() }).optional()).query(async ({ ctx, input }) => {
+  listAttempts: adminProcedure.input(z.object({
+    examId: z.string().optional(),
+    status: z.enum(["active", "completed", "abandoned"]).optional(),
+  }).optional()).query(async ({ ctx, input }) => {
     const query = ctx.db.select({ attempt: jlptMockExamAttempts, exam: jlptMockExams, userName: users.name, userEmail: users.email }).from(jlptMockExamAttempts).innerJoin(jlptMockExams, eq(jlptMockExamAttempts.examId, jlptMockExams.id)).innerJoin(users, eq(jlptMockExamAttempts.userId, users.id));
-    return input?.status ? query.where(eq(jlptMockExamAttempts.status, input.status)).orderBy(desc(jlptMockExamAttempts.startedAt)).limit(200) : query.orderBy(desc(jlptMockExamAttempts.startedAt)).limit(200);
+    const conditions = [];
+    if (input?.examId) conditions.push(eq(jlptMockExamAttempts.examId, input.examId));
+    if (input?.status) conditions.push(eq(jlptMockExamAttempts.status, input.status));
+    return conditions.length
+      ? query.where(and(...conditions)).orderBy(desc(jlptMockExamAttempts.startedAt)).limit(200)
+      : query.orderBy(desc(jlptMockExamAttempts.startedAt)).limit(200);
   }),
 
   attemptDetail: adminProcedure.input(z.object({ attemptId: z.string().uuid() })).query(async ({ ctx, input }) => {

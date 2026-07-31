@@ -129,6 +129,12 @@ export const theoryAdminActiveRoutes = {
   monitoring: { exact: ["/admin/theory/monitoring"], prefixes: ["/admin/theory/monitoring"] },
 } satisfies Record<string, RouteMatchConfig>;
 
+export const jlptAdminActiveRoutes = {
+  exams: { exact: ["/admin/jlpt-exams"] },
+  monitoring: { exact: ["/admin/jlpt/monitoring-siswa"], prefixes: ["/admin/jlpt/monitoring-siswa"] },
+  history: { exact: ["/admin/jlpt/riwayat-pengerjaan"], prefixes: ["/admin/jlpt/riwayat-pengerjaan"] },
+} satisfies Record<string, RouteMatchConfig>;
+
 export const kaigoAdminActiveRoutes = {
   globalDashboard: { exact: ["/admin"] },
   tryoutDashboard: { exact: ["/admin/kaigofukushi/dashboard"] },
@@ -238,15 +244,15 @@ const navSections: NavSection[] = [
         title: "Ujian",
         description: "Pisahkan bank soal JLPT dari monitoring Kaigo.",
         items: [
-          { href: "/admin/jlpt-exams", label: "Paket Ujian JLPT", icon: "package" },
+          { href: "/admin/jlpt-exams", label: "Paket Ujian JLPT", icon: "package", activeRoutes: jlptAdminActiveRoutes.exams },
           // { href: "/admin/jlpt", label: "Bank Soal JLPT", icon: "database" },
         ],
       },
       {
         title: "Monitoring",
         items: [
-          { label: "Monitoring Siswa", icon: "people", badge: "Segera", disabled: true },
-          { label: "Riwayat Pengerjaan", icon: "history", badge: "Segera", disabled: true },
+          { href: "/admin/jlpt/monitoring-siswa", label: "Monitoring Siswa", icon: "people", activeRoutes: jlptAdminActiveRoutes.monitoring },
+          { href: "/admin/jlpt/riwayat-pengerjaan", label: "Riwayat Pengerjaan", icon: "history", activeRoutes: jlptAdminActiveRoutes.history },
         ],
       },
     ],

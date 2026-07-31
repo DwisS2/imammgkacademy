@@ -23,7 +23,10 @@ export default function AdminJlptExamsPage() {
   const exams = trpc.adminJlptMockExam.listExams.useQuery();
   const selectedExamId = examId || exams.data?.[0]?.id || "";
   const questions = trpc.adminJlptMockExam.listQuestions.useQuery({ examId: selectedExamId, search }, { enabled: Boolean(selectedExamId) });
-  const attempts = trpc.adminJlptMockExam.listAttempts.useQuery(undefined, { enabled: tab === "attempts" });
+  const attempts = trpc.adminJlptMockExam.listAttempts.useQuery(
+    { examId: selectedExamId },
+    { enabled: tab === "attempts" && Boolean(selectedExamId) },
+  );
   const audit = trpc.adminJlptMockExam.attemptDetail.useQuery({ attemptId: auditAttemptId! }, { enabled: Boolean(auditAttemptId) });
   const reports = trpc.adminJlptMockExam.listReports.useQuery({ status: "open" }, { enabled: tab === "reports" });
   const saveOverride = trpc.adminJlptMockExam.saveOverride.useMutation({ onSuccess: () => { setEditingId(null); utils.adminJlptMockExam.listQuestions.invalidate(); } });

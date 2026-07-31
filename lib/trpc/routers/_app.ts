@@ -21,6 +21,7 @@ import { theoryRouter, adminTheoryRouter } from "./theory";
 import { flashcardRouter, adminFlashcardRouter } from "./flashcard";
 import { jlptMockExamRouter } from "./jlpt_mock_exam";
 import { adminJlptMockExamRouter } from "./admin_jlpt_mock_exam";
+import { adminJlptMonitoringRouter } from "./admin_jlpt_monitoring";
 import { adminKaigoMonitoringRouter } from "./admin_kaigo_monitoring";
 import { adminKaigoUnitsRouter } from "./admin_kaigo_units";
 
@@ -49,6 +50,7 @@ export const appRouter = router({
   adminFlashcard: adminFlashcardRouter,
   jlptMockExam: jlptMockExamRouter,
   adminJlptMockExam: adminJlptMockExamRouter,
+  adminJlptMonitoring: adminJlptMonitoringRouter,
   adminKaigoMonitoring: adminKaigoMonitoringRouter,
   adminKaigoUnits: adminKaigoUnitsRouter,
 });

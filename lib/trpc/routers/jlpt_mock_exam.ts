@@ -117,12 +117,19 @@ async function advanceExamSection(db: AppDb, attempt: typeof jlptMockExamAttempt
 }
 
 async function verifySectionAudio(db: AppDb, attemptId: string, section: MockExamSectionCode) {
-  const sectionAudio = await db.select({ sourceAudioUrl: nihonezQuestions.audioUrl, overrideAudioUrl: jlptMockExamQuestionOverrides.audioUrl })
+  const sectionAudio = await db.select({
+    snapshotAudioUrl: jlptMockExamAttemptQuestions.audioUrl,
+    sourceAudioUrl: nihonezQuestions.audioUrl,
+    overrideAudioUrl: jlptMockExamQuestionOverrides.audioUrl,
+  })
     .from(jlptMockExamAttemptQuestions)
-    .innerJoin(nihonezQuestions, eq(jlptMockExamAttemptQuestions.sourceQuestionId, nihonezQuestions.id))
+    .leftJoin(nihonezQuestions, eq(jlptMockExamAttemptQuestions.sourceQuestionId, nihonezQuestions.id))
     .leftJoin(jlptMockExamQuestionOverrides, eq(jlptMockExamQuestionOverrides.questionId, nihonezQuestions.id))
     .where(and(eq(jlptMockExamAttemptQuestions.attemptId, attemptId), eq(jlptMockExamAttemptQuestions.sectionCode, section)));
-  const mediaKeys = [...new Set(sectionAudio.map((row) => row.overrideAudioUrl ?? row.sourceAudioUrl).filter((url): url is string => Boolean(url?.startsWith("r2://"))).map((url) => url.slice(5)))];
+  const mediaKeys = [...new Set(sectionAudio
+    .map((row) => row.snapshotAudioUrl?.startsWith("r2://") ? row.snapshotAudioUrl : row.overrideAudioUrl ?? row.sourceAudioUrl)
+    .filter((url): url is string => Boolean(url?.startsWith("r2://")))
+    .map((url) => url.slice(5)))];
   await Promise.all(mediaKeys.map((Key) => r2.send(new HeadObjectCommand({ Bucket: process.env.R2_BUCKET_NAME!, Key }))));
 }
 
@@ -220,8 +227,8 @@ export const jlptMockExamRouter = router({
         options: question.options, optionsHtml: question.optionsHtml?.map((option) => sanitizeRichText(option) ?? ""),
         correctAnswer: question.correctAnswer, explanation: sanitizeRichText(question.explanation),
         passageHtml: sanitizeRichText(question.passageHtml),
-        imageUrls: question.imageUrls?.map((_, index) => `/api/jlpt-exam/media/${question.id}/image/${index}`),
-        audioUrl: question.audioUrl ? `/api/jlpt-exam/media/${question.id}/audio/0` : null,
+        imageUrls: question.imageUrls,
+        audioUrl: question.audioUrl,
       })));
       return { attemptId: attempt.id, resumed: false };
     });
@@ -259,7 +266,19 @@ export const jlptMockExamRouter = router({
         scorePercent: attempt.scorePercent, focusViolations: attempt.focusViolations,
         startedAt: attempt.startedAt, completedAt: attempt.completedAt,
       },
-      questions: questions.map((question) => completed ? question : { ...question, correctAnswer: "", explanation: null }),
+      questions: questions.map((question) => {
+        const mediaQuestionId = question.sourceQuestionId;
+        const clientQuestion = {
+          ...question,
+          imageUrls: mediaQuestionId
+            ? question.imageUrls?.map((_, index) => `/api/jlpt-exam/media/${mediaQuestionId}/image/${index}?attemptId=${attempt.id}&attemptQuestionId=${question.id}`)
+            : null,
+          audioUrl: mediaQuestionId && question.audioUrl
+            ? `/api/jlpt-exam/media/${mediaQuestionId}/audio/0?attemptId=${attempt.id}&attemptQuestionId=${question.id}`
+            : null,
+        };
+        return completed ? clientQuestion : { ...clientQuestion, correctAnswer: "", explanation: null };
+      }),
       answers: answersForClient(answers, completed),
       bookmarks: bookmarks.map((bookmark) => bookmark.questionId),
       notes: Object.fromEntries(notes.map((note) => [note.questionId, note.content])),
