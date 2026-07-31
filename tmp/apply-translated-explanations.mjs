@@ -1,7 +1,7 @@
 import postgres from 'postgres';
 import fs from 'fs';
 
-const sql = postgres('postgresql://postgres:root@localhost:5432/kursus_jepang');
+const sql = postgres('postgresql://imam:imam072018@localhost:5432/kursus_jepang');
 
 // Load translated explanations
 const translated = JSON.parse(fs.readFileSync('tmp/translated-explanations.json', 'utf8'));
