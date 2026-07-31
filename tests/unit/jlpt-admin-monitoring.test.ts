@@ -102,11 +102,12 @@ test("monitoring router is admin-only, aggregated, paginated, and snapshot based
 
 test("package Attempts tab remains package scoped instead of duplicating global history", () => {
   const packageRouter = readFileSync(join(process.cwd(), "lib/trpc/routers/admin_jlpt_mock_exam.ts"), "utf8");
-  const packagePage = readFileSync(join(process.cwd(), "app/admin/jlpt-exams/page.tsx"), "utf8");
+  const packagePage = readFileSync(join(process.cwd(), "app/admin/jlpt-exams/[examId]/ExamDetail.tsx"), "utf8");
 
-  assert.match(packageRouter, /examId: z\.string\(\)\.optional\(\)/);
+  assert.match(packageRouter, /listExamAttempts: adminProcedure/);
   assert.match(packageRouter, /eq\(jlptMockExamAttempts\.examId, input\.examId\)/);
-  assert.match(packagePage, /\{ examId: selectedExamId \}/);
+  assert.match(packagePage, /listExamAttempts\.useQuery\(query/);
+  assert.match(packagePage, /examId/);
 });
 
 test("new JLPT attempts persist media keys and the protected resolver prefers snapshots", () => {

@@ -130,7 +130,7 @@ export const theoryAdminActiveRoutes = {
 } satisfies Record<string, RouteMatchConfig>;
 
 export const jlptAdminActiveRoutes = {
-  exams: { exact: ["/admin/jlpt-exams"] },
+  exams: { exact: ["/admin/jlpt-exams"], prefixes: ["/admin/jlpt-exams"] },
   monitoring: { exact: ["/admin/jlpt/monitoring-siswa"], prefixes: ["/admin/jlpt/monitoring-siswa"] },
   history: { exact: ["/admin/jlpt/riwayat-pengerjaan"], prefixes: ["/admin/jlpt/riwayat-pengerjaan"] },
 } satisfies Record<string, RouteMatchConfig>;
