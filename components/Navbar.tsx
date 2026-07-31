@@ -128,11 +128,11 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
         <Link
           href="/"
           className="group flex-shrink-0 active:scale-[0.98] transition-transform duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-offset-2"
-          aria-label="Imam MGK Academy home"
+          aria-label="Kaigolearn.com home"
         >
           <Image
             src="/images/logo.webp"
-            alt="ImamMGK Academy"
+            alt="Kaigolearn.com Logo"
             width={160}
             height={48}
             className="h-10 w-auto object-contain"

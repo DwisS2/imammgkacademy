@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Outfit } from "next/font/google";
 import { Suspense } from "react";
 import { Providers } from "@/app/providers";
-import ConditionalLayout from "@/components/conditional-layout";
 import NavigationLoading from "@/components/NavigationLoading";
 import "./globals.css";
 
@@ -12,15 +11,18 @@ const outfit = Outfit({
   weight: ["300", "400", "500", "600", "700", "800", "900"],
 });
 
+const siteTitle =
+  "KaigoLearn | Platform Pertama Nomor 1 Pembelajaran 介護福祉士 dan JLPT";
+const siteDescription =
+  "Platform pertama nomor 1 pembelajaran 介護福祉士 dan JLPT yang lengkap dengan full furigana, penjelasan Bahasa Indonesia yang mudah dimengerti, dan dikhususkan untuk orang Indonesia yang berkarir di Jepang. Menyediakan class online 介護福祉士 & JLPT.";
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://kaigolearn.com"),
-  title: "kaigolearn.com",
-  description:
-    "Situs web pembelajaran bahasa Jepang yang lengkap dengan kursus persiapan ujian JLPT dan JFT online, materi pembelajaran berkualitas, flashcard kosakata yang efektif, serta alat latihan ujian yang cerdas. Cocok untuk semua level – dari N5 hingga N1, mendukung belajar kapan saja dan di mana saja.",
+  title: siteTitle,
+  description: siteDescription,
   openGraph: {
-    title: "kaigolearn.com",
-    description:
-      "Situs web pembelajaran bahasa Jepang yang lengkap dengan kursus persiapan ujian JLPT dan JFT online, materi pembelajaran berkualitas, flashcard kosakata yang efektif, serta alat latihan ujian yang cerdas. Cocok untuk semua level – dari N5 hingga N1, mendukung belajar kapan saja dan di mana saja.",
+    title: siteTitle,
+    description: siteDescription,
     images: [
       {
         url: "/images/logo.webp",
@@ -32,9 +34,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "kaigolearn.com",
-    description:
-      "Situs web pembelajaran bahasa Jepang yang lengkap dengan kursus persiapan ujian JLPT dan JFT online, materi pembelajaran berkualitas, flashcard kosakata yang efektif, serta alat latihan ujian yang cerdas.",
+    title: siteTitle,
+    description: siteDescription,
     images: ["/images/logo.webp"],
   },
   icons: {

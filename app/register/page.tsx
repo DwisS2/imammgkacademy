@@ -6,7 +6,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 export default function RegisterPage() {
-  const whatsappUrl = "https://wa.me/6285780123448?text=Halo%20Admin%20Imam%20MGK%20Academy%2C%20saya%20tertarik%20mendaftar%20kelas%20kursus%20persiapan%20ujian%20dan%20membuat%20akun%20baru.";
+  const whatsappUrl = "https://wa.me/6285780123448?text=Halo%20Admin%20KaigoLearn%2C%20saya%20tertarik%20mendaftar%20kelas%20kursus%20persiapan%20ujian%20dan%20membuat%20akun%20baru.";
 
   return (
     <div className="min-h-screen bg-[#fffaf5] flex flex-col font-sans select-none text-[#1C1C1C] relative">
@@ -31,7 +31,7 @@ export default function RegisterPage() {
             </div>
             <h1 className="text-xl font-black text-slate-800 tracking-tight">Pendaftaran Kelas</h1>
             <p className="text-xs font-semibold text-slate-500 leading-relaxed">
-              Registrasi siswa baru dan pembukaan kelas di Imam MGK Academy dikelola langsung secara terpusat oleh Administrator kami.
+              Registrasi siswa baru dan pembukaan kelas di KaigoLearn dikelola langsung secara terpusat oleh Administrator kami.
             </p>
           </div>
 

@@ -13,12 +13,14 @@ import {
   ArrowRightIcon
 } from '@heroicons/react/24/outline';
 
+const landingEasing: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
 const fadeInUp: Variants = {
   hidden: { opacity: 0, y: 30 },
   visible: (i: number = 0) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.6, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] as const },
+    transition: { duration: 0.6, delay: i * 0.1, ease: landingEasing },
   }),
 };
 
@@ -446,7 +448,7 @@ export default function LandingPage() {
                     <div className="text-sm text-[#F97316]">{item.role}</div>
                   </div>
                 </div>
-                <p className="text-gray-500 leading-relaxed">"{item.text}"</p>
+                <p className="text-gray-500 leading-relaxed">{'"'}{item.text}{'"'}</p>
                 <div className="flex gap-1 mt-4">
                   {[...Array(5)].map((_, j) => (
                     <StarIcon key={j} className="w-4 h-4 fill-[#FBBF24] text-[#FBBF24]" />

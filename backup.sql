@@ -7512,7 +7512,7 @@ c3645041-a0ac-4af7-aa05-6819e8a9730b	703f8348-6316-47d3-bc20-573edee23677	6b4d27
 COPY public.users (id, name, email, password_hash, created_at, phone, gender, role, allowed_menus) FROM stdin;
 cf9da6a8-7802-4b0c-a0b9-52549b8b6760	Antigravity Test User	testuser_904564@gmail.com	$2b$10$d1K8ODeqPLFgWPLpM3QpteogZiEYcxeDe9gOV0EmJvfyORnyQ99SS	2026-06-07 15:43:04.972098	081234567890	Laki-Laki	user	[]
 fd581a35-2b77-4c6c-9c12-5e67c8e4b309	Test User	tes@gmail.com	$2b$10$/WytJaRjAhbneVptGYUIFOWdN7dJeo/UtZ5uqYT4NuOowujVctUri	2026-06-07 15:34:50.048215	081234567890	Laki-Laki	user	["kaigofukushi-tryout"]
-703f8348-6316-47d3-bc20-573edee23677	imam	imammgk29@gmail.com	$2b$10$UiAwTm3hwK/LhxqxRXASeOpmxwS/HXhV0qcX7h/a1jIn35kzzJQba	2026-06-07 16:18:05.284692	\N	\N	admin	[]
+703f8348-6316-47d3-bc20-573edee23677	kaigolearn	kaigolearn@gmail.com	$2b$10$UiAwTm3hwK/LhxqxRXASeOpmxwS/HXhV0qcX7h/a1jIn35kzzJQba	2026-06-07 16:18:05.284692	\N	\N	admin	[]
 \.
 
 

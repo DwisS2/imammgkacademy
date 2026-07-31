@@ -60,7 +60,7 @@ async function requestJson(path) {
       headers: {
         accept: "application/json",
         "content-type": "application/json",
-        "user-agent": "Mozilla/5.0 (compatible; imammgkacademy-migii-kanji-detail-enricher/1.0)",
+        "user-agent": "Mozilla/5.0 (compatible; kaigolearn-migii-kanji-detail-enricher/1.0)",
       },
     });
     const text = await response.text();

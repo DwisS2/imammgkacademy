@@ -100,7 +100,7 @@ async function requestText(pathOrUrl, options = {}) {
         method: options.method || "GET",
         body: options.body,
         headers: {
-          "user-agent": "Mozilla/5.0 (compatible; imammgkacademy-migii-theory-enricher/1.0)",
+          "user-agent": "Mozilla/5.0 (compatible; kaigolearn-migii-theory-enricher/1.0)",
           ...(options.headers || {}),
         },
       });

@@ -6,9 +6,9 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import aboutPoster from "@/public/images/about.webp";
 
 export const metadata: Metadata = {
-  title: "Tentang Kami | kaigolearn.com",
+  title: "Tentang Kami | KaigoLearn",
   description:
-    "Kenali kaigolearn.com, platform belajar bahasa Jepang untuk persiapan JLPT, JFT, dan karier di Jepang dengan materi terarah dan latihan yang praktis.",
+    "KaigoLearn adalah platform pertama nomor 1 pembelajaran 介護福祉士 dan JLPT yang lengkap dengan full furigana, penjelasan Bahasa Indonesia yang mudah dimengerti, dan dikhususkan untuk orang Indonesia yang berkarir di Jepang. Menyediakan class online 介護福祉士 & JLPT.",
 };
 
 export default function AboutPage() {
@@ -34,4 +34,3 @@ export default function AboutPage() {
     </div>
   );
 }
-

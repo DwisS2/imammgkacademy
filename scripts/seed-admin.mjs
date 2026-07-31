@@ -8,7 +8,7 @@ async function main() {
   const sql = postgres(connectionString);
 
   try {
-    const adminEmail = "admin@imammgkacademy.com";
+    const adminEmail = "admin@kaigolearn.com";
     const adminName = "Admin Utama";
     const adminPassword = "adminpassword123";
 

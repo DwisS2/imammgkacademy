@@ -6,7 +6,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 export default function ForgotPasswordPage() {
-  const whatsappUrl = "https://wa.me/6285780123448?text=Halo%20Admin%20Imam%20MGK%20Academy%2C%20saya%20lupa%20kata%20sandi%20akun%20saya.%20Mohon%20bantuannya%20untuk%20melakukan%20reset%20kata%20sandi.";
+  const whatsappUrl = "https://wa.me/6285780123448?text=Halo%20Admin%20KaigoLearn%2C%20saya%20lupa%20kata%20sandi%20akun%20saya.%20Mohon%20bantuannya%20untuk%20melakukan%20reset%20kata%20sandi.";
 
   return (
     <div className="min-h-screen bg-[#fffaf5] flex flex-col font-sans select-none text-[#1C1C1C] relative">

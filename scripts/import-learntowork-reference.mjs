@@ -96,7 +96,7 @@ async function request(pathOrUrl) {
     redirect: "manual",
     headers: {
       accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-      "user-agent": "Mozilla/5.0 (compatible; imammgkacademy-learntowork-importer/2.0)",
+      "user-agent": "Mozilla/5.0 (compatible; kaigolearn-learntowork-importer/2.0)",
       cookie: cookieHeader(),
     },
   });

@@ -20,7 +20,7 @@ export default function Home() {
         <div className="absolute inset-0 pointer-events-none">
           <Image
             src="/hero2.webp"
-            alt="Belajar Jepang dengan ImamMGK Academy"
+            alt="Belajar Jepang dengan Kaigolearn.com — E-Learning JLPT & 介護福祉士"
             fill
             className="object-cover object-right-top"
             priority
@@ -153,7 +153,7 @@ export default function Home() {
         <div className="mx-auto max-w-7xl">
           <Image
             src="/fitur_unggulan.webp"
-            alt="Fitur Unggulan ImamMGK Academy"
+            alt="Fitur Unggulan Kaigolearn.com"
             width={1400}
             height={600}
             className="w-full h-auto rounded-xl sm:rounded-2xl"

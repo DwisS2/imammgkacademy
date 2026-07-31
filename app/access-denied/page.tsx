@@ -44,7 +44,7 @@ export default function AccessDeniedPage() {
             <div className="absolute w-72 h-72 rounded-full bg-orange-100/30 blur-2xl pointer-events-none" />
             <div className="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-[380px] lg:h-[380px] flex items-center justify-center">
               <img
-                src="/images/mascot/imam-mgk-fox-mascot.webp"
+                src="/images/mascot/kaigolearn-fox-mascot.webp"
                 alt="Mascot Rubah"
                 className="w-full h-auto object-contain max-h-[360px] drop-shadow-lg"
               />

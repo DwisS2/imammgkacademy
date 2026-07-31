@@ -74,7 +74,7 @@ export default function AlertShowcasePage() {
       <div className="space-y-6">
         <div>
           <h2 className="text-xl font-extrabold text-slate-900 tracking-tight">Varian & Style Showcase</h2>
-          <p className="text-xs text-slate-500 font-semibold mt-1">Eksplorasi kombinasi visual yang didesain secara spesifik untuk layout aplikasi Imam MGK Academy.</p>
+          <p className="text-xs text-slate-500 font-semibold mt-1">Eksplorasi kombinasi visual yang didesain secara spesifik untuk layout aplikasi KaigoLearn.</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

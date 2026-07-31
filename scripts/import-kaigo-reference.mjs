@@ -76,7 +76,7 @@ async function request(path, options = {}) {
     ...options,
     headers: {
       "content-type": "application/x-www-form-urlencoded",
-      "user-agent": "Mozilla/5.0 (compatible; imammgkacademy-importer/1.0)",
+      "user-agent": "Mozilla/5.0 (compatible; kaigolearn-importer/1.0)",
       cookie: cookieHeader(),
       ...(options.headers || {}),
     },
