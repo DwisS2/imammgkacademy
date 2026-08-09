@@ -4,6 +4,16 @@ type Circuit = { failures: number[]; openedAt: number | null };
 const circuits = new Map<string, Circuit>();
 const transient = (error: unknown) => error instanceof Error && /^AI_PROVIDER_(429|5\d\d)$/.test(error.message);
 
+export type AiGenerationFailure = "timeout" | "provider_unavailable" | "generation_failed";
+
+export function classifyAiGenerationFailure(error: unknown): AiGenerationFailure {
+  if (error instanceof DOMException && error.name === "TimeoutError") return "timeout";
+  if (error instanceof Error && (error.name === "TimeoutError" || /timeout|timed out/i.test(error.message))) return "timeout";
+  if (error instanceof TypeError) return "provider_unavailable";
+  if (error instanceof Error && /^(AI_PROVIDER_|AI_CIRCUIT_OPEN|AI_PROVIDER_RETRY_EXHAUSTED)/.test(error.message)) return "provider_unavailable";
+  return "generation_failed";
+}
+
 export async function reliableGenerate(provider: AiProvider, request: AiGenerateRequest, circuitKey: string): Promise<AiGenerateResult & { attempts: number }> {
   const now = Date.now();
   const circuit = circuits.get(circuitKey) ?? { failures: [], openedAt: null };

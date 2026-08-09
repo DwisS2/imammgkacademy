@@ -40,7 +40,8 @@ export async function reserveAiUsage(db: typeof database, input: { requestId: st
     }).from(aiUsageEvents);
     const projected = { userInput: Number(limits.userInput) + input.estimatedInputTokens, userOutput: Number(limits.userOutput) + input.reservedOutputTokens, globalInput: Number(limits.globalInput) + input.estimatedInputTokens, globalOutput: Number(limits.globalOutput) + input.reservedOutputTokens };
     if (Number(limits.userConcurrent) >= 1 || Number(limits.globalConcurrent) >= 4) return { allowed: false as const, reason: "concurrency_limit" as const };
-    if (Number(limits.userRequests) >= input.dailyLimits.requests || projected.userInput > input.dailyLimits.inputTokens || projected.userOutput > input.dailyLimits.outputTokens) return { allowed: false as const, reason: "quota_exceeded" as const };
+    if (Number(limits.userRequests) >= input.dailyLimits.requests) return { allowed: false as const, reason: "request_limit" as const };
+    if (projected.userInput > input.dailyLimits.inputTokens || projected.userOutput > input.dailyLimits.outputTokens) return { allowed: false as const, reason: "token_limit" as const };
     if (projected.globalInput > 20_000_000 || projected.globalOutput > 5_000_000) return { allowed: false as const, reason: "global_budget_exceeded" as const };
     await tx.insert(aiUsageEvents).values({ userId: input.userId, requestId: input.requestId, feature: input.feature, provider: input.provider, model: input.model, inputTokens: input.estimatedInputTokens, outputTokens: input.reservedOutputTokens, usageKind: "estimated", latencyMs: 0, status: "reserved", sourceIds: [] });
     return { allowed: true as const };

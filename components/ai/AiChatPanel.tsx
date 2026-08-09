@@ -6,15 +6,17 @@ import { consumeValidatedAnswerStream } from "@/lib/ai/stream-protocol";
 
 type Citation = { chunkId: string; rank: number; quotedSpan?: string; sourceTitle?: string; sourceHref?: string | null; page?: number | null; timestampSeconds?: number | null };
 type ChatLine = { id?: string; role: "user" | "assistant"; text: string; messageId?: string; citations?: Citation[] };
-type ChatState = "idle" | "loading" | "timeout" | "rate_limit" | "token_limit" | "provider_unavailable" | "feature_disabled" | "content_not_eligible" | "error";
+type ChatState = "idle" | "loading" | "timeout" | "rate_limit" | "token_limit" | "provider_unavailable" | "feature_disabled" | "content_not_eligible" | "active_exam" | "error";
 type KnowledgeModule = "theory" | "jlpt_practice" | "jlpt_mock" | "kaigo" | "mogi" | "flashcard" | "video" | "kokushi";
 
 function errorState(status: number, code?: string): ChatState {
-  if (code === "quota_exceeded") return "token_limit";
+  if (code === "token_limit") return "token_limit";
+  if (code === "timeout" || status === 504) return "timeout";
   if (status === 429) return "rate_limit";
   if (code === "provider_unavailable" || code === "global_budget_exceeded") return "provider_unavailable";
   if (code === "feature_disabled" || code === "not_entitled") return "feature_disabled";
   if (code === "content_not_eligible") return "content_not_eligible";
+  if (code === "active_exam") return "active_exam";
   return "error";
 }
 
@@ -71,7 +73,7 @@ export function AiChatPanel({ feature = "tutor", context }: { feature?: "tutor" 
 
   if (capabilities.isLoading) return <div className="rounded-2xl border border-slate-200 bg-white p-6 text-sm text-slate-500">Memuat Tutor AI…</div>;
   if (capabilities.error) return <div className="rounded-2xl border border-rose-200 bg-rose-50 p-6 text-sm text-rose-700">Status Tutor AI gagal dimuat. <button type="button" className="font-black underline" onClick={() => capabilities.refetch()}>Coba lagi</button></div>;
-  if (!enabled) return <div className="rounded-2xl border border-amber-200 bg-amber-50 p-6"><p className="font-bold text-amber-950">Tutor AI belum tersedia</p><p className="mt-1 text-sm text-amber-800">Fitur, paket, provider, atau sumber materi masih menunggu aktivasi admin.</p></div>;
+  if (!enabled) return <div className="rounded-2xl border border-amber-200 bg-amber-50 p-6"><p className="font-bold text-amber-950">Tutor AI belum tersedia</p><p className="mt-1 text-sm text-amber-800">{capabilities.data?.activeExam ? "AI dikunci selama ujian aktif untuk melindungi integritas jawaban." : "Fitur, paket, provider, atau sumber materi masih menunggu aktivasi admin."}</p></div>;
 
   return <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
     <header className="border-b border-slate-100 px-6 py-5"><p className="text-xs font-black uppercase tracking-[0.18em] text-orange-600">Tutor berbasis materi</p><h2 className="mt-1 text-xl font-black text-slate-950">Tanya dalam bahasa Indonesia atau Jepang</h2><p className="mt-1 text-sm text-slate-500">Jawaban AI adalah pelengkap. Pembahasan resmi tetap sumber utama.</p></header>
@@ -88,6 +90,7 @@ export function AiChatPanel({ feature = "tutor", context }: { feature?: "tutor" 
       {state === "provider_unavailable" ? <p className="text-sm text-rose-700">Provider AI sedang tidak tersedia.</p> : null}
       {state === "feature_disabled" ? <p className="text-sm text-amber-700">Fitur AI sedang dinonaktifkan atau tidak termasuk paket Anda.</p> : null}
       {state === "content_not_eligible" ? <p className="text-sm text-amber-700">Materi ini belum eligible untuk diproses AI.</p> : null}
+      {state === "active_exam" ? <p className="text-sm text-amber-700">AI tidak tersedia selama ujian aktif.</p> : null}
       {state === "error" ? <p className="text-sm text-rose-700">Jawaban gagal divalidasi. Materi resmi tidak terpengaruh.</p> : null}
       {!["idle", "loading"].includes(state) && lastQuestion ? <button type="button" onClick={() => void send(lastQuestion)} className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-black text-slate-700">Coba lagi</button> : null}
       {feedback.isSuccess ? <p className="text-xs font-semibold text-emerald-700">Feedback tersimpan.</p> : null}

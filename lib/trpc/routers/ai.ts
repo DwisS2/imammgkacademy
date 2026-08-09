@@ -14,7 +14,7 @@ import { generatedExerciseSchema } from "@/lib/ai/contracts";
 import { parseProviderJson } from "@/lib/ai/provider/structured-output";
 import { loadLearningEvidence } from "@/lib/ai/learning/evidence-repository";
 import { isAiGloballyEnabled, resolveAiFeatureConfig } from "@/lib/ai/config";
-import { reliableGenerate } from "@/lib/ai/provider/reliability";
+import { classifyAiGenerationFailure, reliableGenerate } from "@/lib/ai/provider/reliability";
 import { hasActiveExam } from "@/lib/ai/active-exam";
 import { assertProviderReadyForActivation, assertSafeProviderConfig } from "@/lib/ai/provider/security";
 import { selectAdaptiveQuestions } from "@/lib/ai/learning/adaptive";
@@ -150,15 +150,19 @@ export const aiRouter = router({
     const reservedInputTokens = baseInputEstimate * 2;
     const reservedOutputTokens = 6_000;
     const reservation = await reserveAiUsage(ctx.db, { requestId, userId: ctx.user.id, feature: "generated_practice", provider: providerConfig.name, model: feature.modelOverride ?? providerConfig.model, estimatedInputTokens: reservedInputTokens, reservedOutputTokens, dailyLimits: { requests: feature.dailyLimit, inputTokens: feature.inputTokenLimit, outputTokens: feature.outputTokenLimit } });
-    if (!reservation.allowed) throw new TRPCError({ code: "TOO_MANY_REQUESTS", message: "Batas penggunaan AI tercapai" });
+    if (!reservation.allowed) throw new TRPCError({ code: "TOO_MANY_REQUESTS", message: reservation.reason === "token_limit" ? "Batas token harian tercapai" : reservation.reason === "global_budget_exceeded" ? "Anggaran AI global tercapai" : "Batas permintaan AI tercapai" });
     let result;
     try { result = await reliableGenerate(provider, { maxTokens: GENERATED_EXERCISE_MAX_TOKENS, messages }, providerConfig.id); }
-    catch (error) { await ctx.db.update(aiUsageEvents).set({ inputTokens: reservedInputTokens, outputTokens: reservedOutputTokens, usageKind: "estimated", status: "error", errorClass: error instanceof Error ? error.message : "unknown" }).where(eq(aiUsageEvents.requestId, requestId)); throw error; }
+    catch (error) {
+      await ctx.db.update(aiUsageEvents).set({ inputTokens: reservedInputTokens, outputTokens: reservedOutputTokens, usageKind: "estimated", latencyMs: Date.now() - started, status: "error", errorClass: error instanceof Error ? error.message.slice(0, 100) : "unknown" }).where(eq(aiUsageEvents.requestId, requestId));
+      const failure = classifyAiGenerationFailure(error);
+      throw new TRPCError({ code: failure === "timeout" ? "GATEWAY_TIMEOUT" : failure === "provider_unavailable" ? "SERVICE_UNAVAILABLE" : "BAD_GATEWAY", message: failure === "timeout" ? "Provider melewati batas waktu 20 detik" : failure === "provider_unavailable" ? "Provider AI sedang tidak tersedia" : "Generasi latihan gagal" });
+    }
     let generated;
     try { generated = parseProviderJson(result.content, generatedExerciseSchema); }
-    catch (error) { await ctx.db.update(aiUsageEvents).set({ inputTokens: result.attempts > 1 ? reservedInputTokens : result.inputTokens, outputTokens: result.attempts > 1 ? reservedOutputTokens : result.outputTokens, usageKind: result.attempts > 1 ? "estimated" : result.usageKind, status: "error", errorClass: "AI_STRUCTURED_OUTPUT_INVALID" }).where(eq(aiUsageEvents.requestId, requestId)); throw error; }
+    catch { await ctx.db.update(aiUsageEvents).set({ inputTokens: result.attempts > 1 ? reservedInputTokens : result.inputTokens, outputTokens: result.attempts > 1 ? reservedOutputTokens : result.outputTokens, usageKind: result.attempts > 1 ? "estimated" : result.usageKind, latencyMs: Date.now() - started, status: "error", errorClass: "AI_STRUCTURED_OUTPUT_INVALID" }).where(eq(aiUsageEvents.requestId, requestId)); throw new TRPCError({ code: "BAD_GATEWAY", message: "Latihan gagal melewati validasi output" }); }
     const valid = validateGeneratedExercise(generated, chunks.map((chunk) => chunk.id), input.count);
-    if (!valid) { await ctx.db.update(aiUsageEvents).set({ inputTokens: result.attempts > 1 ? reservedInputTokens : result.inputTokens, outputTokens: result.attempts > 1 ? reservedOutputTokens : result.outputTokens, usageKind: result.attempts > 1 ? "estimated" : result.usageKind, status: "error", errorClass: "AI_EXERCISE_VALIDATION_FAILED" }).where(eq(aiUsageEvents.requestId, requestId)); throw new TRPCError({ code: "BAD_GATEWAY", message: "Latihan gagal melewati validator" }); }
+    if (!valid) { await ctx.db.update(aiUsageEvents).set({ inputTokens: result.attempts > 1 ? reservedInputTokens : result.inputTokens, outputTokens: result.attempts > 1 ? reservedOutputTokens : result.outputTokens, usageKind: result.attempts > 1 ? "estimated" : result.usageKind, latencyMs: Date.now() - started, status: "error", errorClass: "AI_EXERCISE_VALIDATION_FAILED" }).where(eq(aiUsageEvents.requestId, requestId)); throw new TRPCError({ code: "BAD_GATEWAY", message: "Latihan gagal melewati validator" }); }
     const saved = await ctx.db.transaction(async (tx) => {
       const [exercise] = await tx.insert(aiGeneratedExercises).values({ userId: ctx.user.id, validationStatus: "validated", sourceCitations: generated.sourceCitations }).returning();
       await tx.insert(aiGeneratedQuestions).values(generated.questions.map((question, orderIndex) => ({ exerciseId: exercise.id, orderIndex, prompt: question.prompt, options: question.options, correctAnswer: question.correctAnswer, explanation: question.explanation, citationChunkIds: question.citationChunkIds })));

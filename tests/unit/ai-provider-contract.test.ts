@@ -1,6 +1,15 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { OpenAiCompatibleProvider } from "../../lib/ai/provider/openai-compatible";
+import { classifyAiGenerationFailure } from "../../lib/ai/provider/reliability";
+
+test("provider failures are normalized into safe public states", () => {
+  assert.equal(classifyAiGenerationFailure(new DOMException("Timed out", "TimeoutError")), "timeout");
+  assert.equal(classifyAiGenerationFailure(new Error("AI_PROVIDER_503")), "provider_unavailable");
+  assert.equal(classifyAiGenerationFailure(new Error("AI_CIRCUIT_OPEN")), "provider_unavailable");
+  assert.equal(classifyAiGenerationFailure(new TypeError("fetch failed")), "provider_unavailable");
+  assert.equal(classifyAiGenerationFailure(new Error("AI_CITATION_INVALID")), "generation_failed");
+});
 
 test("OpenAI-compatible adapter reports verified provider usage", async (context) => {
   const originalFetch = globalThis.fetch;

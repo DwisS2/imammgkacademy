@@ -22,9 +22,13 @@ type GeneratedResult = { score: number; officialScore: boolean; results: Array<{
 
 function mutationMessage(error: { data?: { code?: string } | null; message: string } | null) {
   if (!error) return null;
-  if (error.data?.code === "TOO_MANY_REQUESTS") return "Batas penggunaan hari ini tercapai. Coba lagi setelah kuota diperbarui.";
+  if (error.data?.code === "TOO_MANY_REQUESTS" && /token/i.test(error.message)) return "Batas token harian tercapai. Coba lagi setelah kuota diperbarui.";
+  if (error.data?.code === "TOO_MANY_REQUESTS") return "Batas permintaan atau concurrency tercapai. Tunggu sebentar lalu coba lagi.";
+  if (error.data?.code === "GATEWAY_TIMEOUT" || error.data?.code === "TIMEOUT") return "Provider melewati batas waktu 20 detik. Coba lagi.";
   if (error.data?.code === "SERVICE_UNAVAILABLE") return "Provider AI sedang tidak tersedia.";
+  if (error.data?.code === "BAD_GATEWAY") return "Output AI gagal divalidasi dan tidak ditampilkan. Coba lagi.";
   if (error.data?.code === "PRECONDITION_FAILED") return error.message;
+  if (error.data?.code === "FORBIDDEN" && /ujian aktif/i.test(error.message)) return "AI tidak tersedia selama ujian aktif.";
   if (error.data?.code === "FORBIDDEN") return "Fitur belum aktif untuk paket Anda atau sedang dinonaktifkan admin.";
   return `Permintaan gagal: ${error.message}`;
 }

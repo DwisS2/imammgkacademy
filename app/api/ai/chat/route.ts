@@ -12,7 +12,7 @@ import { OpenAiCompatibleProvider } from "@/lib/ai/provider/openai-compatible";
 import { parseProviderJson } from "@/lib/ai/provider/structured-output";
 import { reserveAiUsage } from "@/lib/ai/quotas";
 import { isAiGloballyEnabled, resolveAiFeatureConfig } from "@/lib/ai/config";
-import { reliableGenerate } from "@/lib/ai/provider/reliability";
+import { classifyAiGenerationFailure, reliableGenerate } from "@/lib/ai/provider/reliability";
 import { hasActiveExam } from "@/lib/ai/active-exam";
 import { assertProviderReadyForActivation, assertSafeProviderConfig } from "@/lib/ai/provider/security";
 import { citationsMatchChunks, knowledgeSourceHref } from "@/lib/ai/knowledge/visibility";
@@ -119,6 +119,7 @@ export async function POST(request: Request) {
     return new Response(stream, { headers: { "Content-Type": "application/x-ndjson; charset=utf-8", "Cache-Control": "private, no-store", "X-Accel-Buffering": "no" } });
   } catch (error) {
     await db.update(aiUsageEvents).set({ inputTokens: hadUnmeasuredRetry || consumedInputTokens === 0 ? reservedInputTokens : consumedInputTokens, outputTokens: hadUnmeasuredRetry || consumedOutputTokens === 0 ? reservedOutputTokens : consumedOutputTokens, usageKind: hadUnmeasuredRetry || consumedInputTokens === 0 ? "estimated" : usageKind, latencyMs: Date.now() - started, status: "error", errorClass: error instanceof Error ? error.message.slice(0, 100) : "unknown", sourceIds: [...new Set(chunks.map((chunk) => chunk.sourceId))] }).where(eq(aiUsageEvents.requestId, requestId)).catch(() => undefined);
-    return json({ error: "generation_failed", requestId }, 502);
+    const failure = classifyAiGenerationFailure(error);
+    return json({ error: failure, requestId }, failure === "timeout" ? 504 : failure === "provider_unavailable" ? 503 : 502);
   }
 }
