@@ -25,7 +25,7 @@ const isAuthed = middleware(({ next, ctx }) => {
   });
 });
 
-const isAdmin = middleware(({ next, ctx }) => {
+const isAdmin = middleware(async ({ next, ctx }) => {
   if (!ctx.session?.user) {
     throw new TRPCError({
       code: "UNAUTHORIZED",
@@ -33,8 +33,8 @@ const isAdmin = middleware(({ next, ctx }) => {
     });
   }
 
-  const role = ctx.session.user.role;
-  if (role !== "admin") {
+  const [user] = await ctx.db.select({ role: users.role, allowedMenus: users.allowedMenus }).from(users).where(eq(users.id, ctx.session.user.id)).limit(1);
+  if (!user || user.role !== "admin") {
     throw new TRPCError({
       code: "FORBIDDEN",
       message: "Anda tidak memiliki akses ke fitur ini",
@@ -44,7 +44,7 @@ const isAdmin = middleware(({ next, ctx }) => {
   return next({
     ctx: {
       session: ctx.session,
-      user: ctx.session.user,
+      user: { ...ctx.session.user, role: user.role, allowedMenus: user.allowedMenus },
     },
   });
 });
@@ -57,19 +57,9 @@ const isActive = middleware(async ({ next, ctx }) => {
     });
   }
 
-  const role = ctx.session.user.role;
-  if (role === "admin") {
-    return next({
-      ctx: {
-        session: ctx.session,
-        user: ctx.session.user,
-      },
-    });
-  }
-
   const userId = ctx.session.user.id;
   const result = await ctx.db
-    .select({ accessExpirationDate: users.accessExpirationDate })
+    .select({ role: users.role, allowedMenus: users.allowedMenus, accessExpirationDate: users.accessExpirationDate })
     .from(users)
     .where(eq(users.id, userId))
     .limit(1);
@@ -82,7 +72,7 @@ const isActive = middleware(async ({ next, ctx }) => {
     });
   }
 
-  if (user.accessExpirationDate && new Date() > new Date(user.accessExpirationDate)) {
+  if (user.role !== "admin" && user.accessExpirationDate && new Date() > new Date(user.accessExpirationDate)) {
     throw new TRPCError({
       code: "FORBIDDEN",
       message: "Masa aktif akses belajar Anda telah berakhir. Silakan hubungi Administrator untuk memperpanjang.",
@@ -92,7 +82,7 @@ const isActive = middleware(async ({ next, ctx }) => {
   return next({
     ctx: {
       session: ctx.session,
-      user: ctx.session.user,
+      user: { ...ctx.session.user, role: user.role, allowedMenus: user.allowedMenus },
     },
   });
 });
@@ -103,14 +93,9 @@ function makeMenuMiddleware(menuKey: string) {
       throw new TRPCError({ code: "UNAUTHORIZED", message: "Anda harus login terlebih dahulu" });
     }
 
-    const role = ctx.session.user.role;
-    if (role === "admin") {
-      return next({ ctx: { session: ctx.session, user: ctx.session.user } });
-    }
-
     const userId = ctx.session.user.id;
     const result = await ctx.db
-      .select({ accessExpirationDate: users.accessExpirationDate, allowedMenus: users.allowedMenus })
+      .select({ role: users.role, accessExpirationDate: users.accessExpirationDate, allowedMenus: users.allowedMenus })
       .from(users)
       .where(eq(users.id, userId))
       .limit(1);
@@ -119,6 +104,8 @@ function makeMenuMiddleware(menuKey: string) {
     if (!user) {
       throw new TRPCError({ code: "NOT_FOUND", message: "User tidak ditemukan" });
     }
+
+    if (user.role === "admin") return next({ ctx: { session: ctx.session, user: { ...ctx.session.user, role: user.role, allowedMenus: user.allowedMenus } } });
 
     // Menu access is read from the database so an admin revocation takes
     // effect immediately instead of waiting for a stale JWT to expire.
@@ -133,7 +120,7 @@ function makeMenuMiddleware(menuKey: string) {
       });
     }
 
-    return next({ ctx: { session: ctx.session, user: ctx.session.user } });
+    return next({ ctx: { session: ctx.session, user: { ...ctx.session.user, role: user.role, allowedMenus: user.allowedMenus } } });
   });
 }
 

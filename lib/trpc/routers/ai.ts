@@ -99,7 +99,13 @@ export const aiRouter = router({
   getLearningProfile: activeProcedure.query(async ({ ctx }) => {
     const rows = await loadLearningEvidence(ctx.db, ctx.user.id);
     const profile = calculateLearningProfile(rows);
-    return { ...profile, evidenceKind: "calculation" as const, evidenceWindow: rows.length ? { from: rows.at(-1)!.occurredAt, to: rows[0].occurredAt } : null };
+    return {
+      ...profile,
+      weaknesses: profile.weaknesses.map((weakness) => ({ ...weakness, evidenceKind: "calculation" as const })),
+      evidenceKind: "calculation" as const,
+      evidenceLabels: { confidence: "calculation", sampleSize: "calculation", accuracy: "calculation", weaknesses: "calculation", evidenceWindow: "fact" } as const,
+      evidenceWindow: rows.length ? { from: rows.at(-1)!.occurredAt, to: rows[0].occurredAt, evidenceKind: "fact" as const } : null,
+    };
   }),
 
   listRecommendations: activeProcedure.query(async ({ ctx }) => {
@@ -113,7 +119,7 @@ export const aiRouter = router({
       if (!weakness) return null;
       return { source, weakness, score: (100 - weakness.accuracy) * weakness.attempts };
     }).filter((item): item is NonNullable<typeof item> => Boolean(item)).sort((a, b) => b.score - a.score || a.source.id.localeCompare(b.source.id));
-    return ranked.map((item, rank) => ({ ...item.source, rank: rank + 1, evidenceKind: "calculation" as const, weakness: item.weakness.category, evidenceWindow: evidence.length ? { from: evidence.at(-1)!.occurredAt, to: evidence[0].occurredAt } : null, reason: `${item.weakness.category}: akurasi ${item.weakness.accuracy}% dari ${item.weakness.attempts} attempt` }));
+    return ranked.map((item, rank) => ({ ...item.source, href: knowledgeSourceHref(item.source.module), rank: rank + 1, evidenceKind: "calculation" as const, weakness: item.weakness.category, evidenceWindow: evidence.length ? { from: evidence.at(-1)!.occurredAt, to: evidence[0].occurredAt } : null, reason: `${item.weakness.category}: akurasi ${item.weakness.accuracy}% dari ${item.weakness.attempts} attempt` }));
   }),
 
   generateAdaptiveSession: activeProcedure.input(z.object({ level: z.enum(["N1", "N2", "N3", "N4", "N5"]), limit: z.number().int().min(1).max(20).default(10) })).mutation(async ({ ctx, input }) => {

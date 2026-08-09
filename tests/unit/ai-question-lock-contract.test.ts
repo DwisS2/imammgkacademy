@@ -54,6 +54,27 @@ test("generated exercise persistence closes the usage reservation atomically or 
   assert.match(persistence, /status: "error"/);
 });
 
+test("grounded chat persists messages, citations, and usage state atomically", () => {
+  const route = readFileSync("app/api/ai/chat/route.ts", "utf8");
+  const groundedPersistence = route.slice(route.indexOf("const savedTurn = await db.transaction"), route.indexOf("const events = validatedAnswerEvents"));
+  const refusalPersistence = route.slice(route.indexOf("const saved = await db.transaction"), route.indexOf("return json({ answer: saved.refusal.content"));
+
+  for (const persistence of [groundedPersistence, refusalPersistence]) {
+    assert.match(persistence, /tx\.insert\(aiMessages\)/);
+    assert.match(persistence, /tx\.update\(aiUsageEvents\)/);
+  }
+  assert.match(groundedPersistence, /tx\.insert\(aiCitations\)/);
+  assert.doesNotMatch(groundedPersistence, /db\.insert\(aiMessages\)/);
+});
+
+test("new chat conversations are created only after quota reservation inside turn persistence", () => {
+  const route = readFileSync("app/api/ai/chat/route.ts", "utf8");
+  const beforeFirstReservation = route.slice(route.indexOf("const [conversation]"), route.indexOf("const reservation = await reserveAiUsage"));
+
+  assert.doesNotMatch(beforeFirstReservation, /insert\(aiConversations\)/);
+  assert.match(route, /conversation \?\? \(await tx\.insert\(aiConversations\)/);
+});
+
 test("package limits override feature defaults independently", () => {
   const feature = { dailyLimit: 30, inputTokenLimit: 100_000, outputTokenLimit: 20_000 };
   assert.deepEqual(effectiveAiLimits(feature, { dailyLimit: 5, inputTokenLimit: null, outputTokenLimit: 2_000 }), { requests: 5, inputTokens: 100_000, outputTokens: 2_000 });

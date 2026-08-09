@@ -14,10 +14,33 @@ import { assertRightsReadyForIndexing, rightsPermitOperation } from "../../lib/a
 import { selectAdaptiveQuestions } from "../../lib/ai/learning/adaptive";
 import { evaluateOnlineReadiness } from "../../lib/ai/online-readiness";
 import { OFFICIAL_LEARNING_EVIDENCE_SOURCES } from "../../lib/ai/learning/evidence-repository";
+import { hasCurrentAiAccountAccess } from "../../lib/ai/entitlements";
+import { readFileSync } from "node:fs";
 
 test("AI is denied for active exams and disabled sources", () => {
   assert.equal(decideAiEligibility({ globalEnabled: true, featureEnabled: true, entitled: true, sourceEligible: true, attemptMode: "exam", attemptStatus: "active", answerLocked: false }).code, "active_exam");
   assert.equal(decideAiEligibility({ globalEnabled: true, featureEnabled: true, entitled: true, sourceEligible: false, attemptMode: null, attemptStatus: null, answerLocked: true }).code, "content_not_eligible");
+});
+
+test("expired accounts cannot use package or legacy AI entitlements", () => {
+  const now = new Date("2026-08-10T00:00:00Z");
+  assert.equal(hasCurrentAiAccountAccess({ role: "user", accessExpirationDate: new Date("2026-08-09T23:59:59Z") }, now), false);
+  assert.equal(hasCurrentAiAccountAccess({ role: "user", accessExpirationDate: new Date("2026-08-10T00:00:01Z") }, now), true);
+  assert.equal(hasCurrentAiAccountAccess({ role: "user", accessExpirationDate: null }, now), true);
+  assert.equal(hasCurrentAiAccountAccess({ role: "admin", accessExpirationDate: new Date("2020-01-01T00:00:00Z") }, now), true);
+  assert.equal(hasCurrentAiAccountAccess(undefined, now), false);
+});
+
+test("admin, active-user, and menu middleware refresh authorization from the database", () => {
+  const trpc = readFileSync("lib/trpc/trpc.ts", "utf8");
+  for (const block of [
+    trpc.slice(trpc.indexOf("const isAdmin"), trpc.indexOf("const isActive")),
+    trpc.slice(trpc.indexOf("const isActive"), trpc.indexOf("function makeMenuMiddleware")),
+    trpc.slice(trpc.indexOf("function makeMenuMiddleware"), trpc.indexOf("export const protectedProcedure")),
+  ]) {
+    assert.match(block, /\.from\(users\)/);
+    assert.match(block, /role: users\.role/);
+  }
 });
 
 test("practice question requires a locked answer", () => {

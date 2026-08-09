@@ -49,9 +49,9 @@ export async function POST(request: Request) {
   if (providerConfig) { try { assertSafeProviderConfig(providerConfig); assertProviderReadyForActivation(providerConfig.capabilities); } catch { return json({ error: "provider_unavailable", requestId }, 503); } }
   const apiKey = providerConfig ? process.env[providerConfig.secretEnvKey] : undefined;
   if (!providerConfig || !apiKey || !promptVersion) return json({ error: "provider_unavailable", requestId }, 503);
-  const [conversation] = input.conversationId ? await db.select().from(aiConversations).where(and(eq(aiConversations.id, input.conversationId), eq(aiConversations.userId, userId), gt(aiConversations.expiresAt, new Date()))).limit(1) : await db.insert(aiConversations).values({ userId, feature: input.feature, title: input.message.slice(0, 80), context: input.context ?? {}, expiresAt: new Date(Date.now() + 30 * 86_400_000) }).returning();
-  if (!conversation) return json({ error: "conversation_not_found", requestId }, 404);
-  if (!conversationContextMatches(conversation.feature, conversation.context, input.feature, input.context ?? {})) return json({ error: "conversation_context_mismatch", requestId }, 409);
+  const [conversation] = input.conversationId ? await db.select().from(aiConversations).where(and(eq(aiConversations.id, input.conversationId), eq(aiConversations.userId, userId), gt(aiConversations.expiresAt, new Date()))).limit(1) : [];
+  if (input.conversationId && !conversation) return json({ error: "conversation_not_found", requestId }, 404);
+  if (conversation && !conversationContextMatches(conversation.feature, conversation.context, input.feature, input.context ?? {})) return json({ error: "conversation_context_mismatch", requestId }, 409);
   const model = featureConfig.modelOverride ?? providerConfig.model;
   const evalRuntime = { evaluatorKind: input.feature === "tutor" ? "tutor_grounded_v1" : "ask_question_locked_v1", featureConfigId: featureConfig.id, feature: input.feature, providerConfigId: providerConfig.id, model, promptVersionId: promptVersion.id, promptChecksum: promptVersion.checksum };
   const knowledgeFeatures = await resolveKnowledgeFeatureKeys(db, userId);
@@ -64,14 +64,23 @@ export async function POST(request: Request) {
     const reservation = await reserveAiUsage(db, { requestId, userId, feature: input.feature, provider: "retrieval", model: "lexical-v1", estimatedInputTokens: 0, reservedOutputTokens: 0, dailyLimits: limits });
     if (!reservation.allowed) return json({ error: reservation.reason, requestId }, reservation.reason === "global_budget_exceeded" ? 503 : 429);
     const expiresAt = new Date(Date.now() + 30 * 86_400_000);
-    await db.update(aiConversations).set({ expiresAt, updatedAt: new Date() }).where(and(eq(aiConversations.id, conversation.id), eq(aiConversations.userId, userId)));
-    await db.insert(aiMessages).values({ conversationId: conversation.id, role: "user", content: input.message, expiresAt });
-    const [refusal] = await db.insert(aiMessages).values({ conversationId: conversation.id, role: "assistant", content: "Materi yang tersedia belum cukup untuk menjawab pertanyaan ini.", expiresAt }).returning();
-    await db.update(aiUsageEvents).set({ provider: "retrieval", model: "lexical-v1", inputTokens: 0, outputTokens: 0, latencyMs: 0, status: "insufficient_context", usageKind: "verified", sourceIds: [] }).where(eq(aiUsageEvents.requestId, requestId));
-    return json({ answer: refusal.content, citations: [], insufficientContext: true, messageId: refusal.id, conversationId: conversation.id, requestId }, 200);
+    try {
+      const saved = await db.transaction(async (tx) => {
+        const activeConversation = conversation ?? (await tx.insert(aiConversations).values({ userId, feature: input.feature, title: input.message.slice(0, 80), context: input.context ?? {}, expiresAt }).returning())[0];
+        if (conversation) await tx.update(aiConversations).set({ expiresAt, updatedAt: new Date() }).where(and(eq(aiConversations.id, conversation.id), eq(aiConversations.userId, userId)));
+        await tx.insert(aiMessages).values({ conversationId: activeConversation.id, role: "user", content: input.message, expiresAt });
+        const [refusal] = await tx.insert(aiMessages).values({ conversationId: activeConversation.id, role: "assistant", content: "Materi yang tersedia belum cukup untuk menjawab pertanyaan ini.", expiresAt }).returning();
+        await tx.update(aiUsageEvents).set({ provider: "retrieval", model: "lexical-v1", inputTokens: 0, outputTokens: 0, latencyMs: 0, status: "insufficient_context", usageKind: "verified", sourceIds: [] }).where(eq(aiUsageEvents.requestId, requestId));
+        return { refusal, conversationId: activeConversation.id };
+      });
+      return json({ answer: saved.refusal.content, citations: [], insufficientContext: true, messageId: saved.refusal.id, conversationId: saved.conversationId, requestId }, 200);
+    } catch (error) {
+      await db.update(aiUsageEvents).set({ inputTokens: 0, outputTokens: 0, usageKind: "verified", latencyMs: 0, status: "error", errorClass: "AI_INSUFFICIENT_CONTEXT_PERSIST_FAILED" }).where(eq(aiUsageEvents.requestId, requestId)).catch(() => undefined);
+      throw error;
+    }
   }
   const context = chunks.map((chunk, index) => `[${index + 1}] chunk_id=${chunk.id}\n${chunk.text}`).join("\n\n");
-  const history = (await db.select({ role: aiMessages.role, content: aiMessages.content }).from(aiMessages).where(eq(aiMessages.conversationId, conversation.id)).orderBy(desc(aiMessages.createdAt)).limit(10)).reverse().filter((message): message is { role: "user" | "assistant"; content: string } => message.role === "user" || message.role === "assistant");
+  const history = conversation ? (await db.select({ role: aiMessages.role, content: aiMessages.content }).from(aiMessages).where(eq(aiMessages.conversationId, conversation.id)).orderBy(desc(aiMessages.createdAt)).limit(10)).reverse().filter((message): message is { role: "user" | "assistant"; content: string } => message.role === "user" || message.role === "assistant") : [];
   const messages = [{ role: "system" as const, content: buildGroundedSystemPrompt(promptVersion) }, ...history, { role: "user" as const, content: `CONTEXT:\n${context}\n\nPERTANYAAN:\n${input.message}` }];
   const baseInputEstimate = Math.ceil(JSON.stringify(messages).length / 4);
   const reservedInputTokens = baseInputEstimate * 4 + 4_000;
@@ -107,13 +116,17 @@ export async function POST(request: Request) {
       return { ...citation, sourceTitle: chunk.sourceTitle, sourceHref: knowledgeSourceHref(chunk.sourceModule), page: chunk.pageFrom, timestampSeconds: chunk.timestampFrom };
     });
     const expiresAt = new Date(Date.now() + 30 * 86_400_000);
-    await db.update(aiConversations).set({ expiresAt, updatedAt: new Date() }).where(and(eq(aiConversations.id, conversation.id), eq(aiConversations.userId, userId)));
-    await db.insert(aiMessages).values({ conversationId: conversation.id, role: "user", content: input.message, expiresAt });
-    const [assistantMessage] = await db.insert(aiMessages).values({ conversationId: conversation.id, role: "assistant", content: answer.answer, providerConfigId: providerConfig.id, promptVersionId: featureConfig.promptVersionId, expiresAt }).returning();
-    if (validatedCitations.length) await db.insert(aiCitations).values(validatedCitations.map((citation) => ({ messageId: assistantMessage.id, chunkId: citation.chunkId, rank: citation.rank, quotedSpan: citation.quotedSpan })));
     const validatedTtftMs = Date.now() - started;
-    await db.update(aiUsageEvents).set({ model: result.model, inputTokens: hadUnmeasuredRetry ? reservedInputTokens : consumedInputTokens, outputTokens: hadUnmeasuredRetry ? reservedOutputTokens : consumedOutputTokens, usageKind: hadUnmeasuredRetry ? "estimated" : usageKind, latencyMs: validatedTtftMs, ttftLatencyMs: validatedTtftMs, status: "streaming", sourceIds: [...new Set(chunks.map((chunk) => chunk.sourceId))] }).where(eq(aiUsageEvents.requestId, requestId));
-    const events = validatedAnswerEvents({ answer: answer.answer, citations: publicCitations, insufficientContext: answer.insufficientContext, messageId: assistantMessage.id, conversationId: conversation.id, requestId });
+    const savedTurn = await db.transaction(async (tx) => {
+      const activeConversation = conversation ?? (await tx.insert(aiConversations).values({ userId, feature: input.feature, title: input.message.slice(0, 80), context: input.context ?? {}, expiresAt }).returning())[0];
+      if (conversation) await tx.update(aiConversations).set({ expiresAt, updatedAt: new Date() }).where(and(eq(aiConversations.id, conversation.id), eq(aiConversations.userId, userId)));
+      await tx.insert(aiMessages).values({ conversationId: activeConversation.id, role: "user", content: input.message, expiresAt });
+      const [assistantMessage] = await tx.insert(aiMessages).values({ conversationId: activeConversation.id, role: "assistant", content: answer.answer, providerConfigId: providerConfig.id, promptVersionId: featureConfig.promptVersionId, expiresAt }).returning();
+      if (validatedCitations.length) await tx.insert(aiCitations).values(validatedCitations.map((citation) => ({ messageId: assistantMessage.id, chunkId: citation.chunkId, rank: citation.rank, quotedSpan: citation.quotedSpan })));
+      await tx.update(aiUsageEvents).set({ model: result.model, inputTokens: hadUnmeasuredRetry ? reservedInputTokens : consumedInputTokens, outputTokens: hadUnmeasuredRetry ? reservedOutputTokens : consumedOutputTokens, usageKind: hadUnmeasuredRetry ? "estimated" : usageKind, latencyMs: validatedTtftMs, ttftLatencyMs: validatedTtftMs, status: "streaming", sourceIds: [...new Set(chunks.map((chunk) => chunk.sourceId))] }).where(eq(aiUsageEvents.requestId, requestId));
+      return { assistantMessage, conversationId: activeConversation.id };
+    });
+    const events = validatedAnswerEvents({ answer: answer.answer, citations: publicCitations, insufficientContext: answer.insufficientContext, messageId: savedTurn.assistantMessage.id, conversationId: savedTurn.conversationId, requestId });
     const stream = createValidatedAnswerStream(events, {
       onDone: async () => { await db.update(aiUsageEvents).set({ latencyMs: Date.now() - started, status: "success" }).where(eq(aiUsageEvents.requestId, requestId)).catch(() => undefined); },
       onCancel: async () => { await db.update(aiUsageEvents).set({ latencyMs: Date.now() - started, status: "client_aborted", errorClass: "AI_STREAM_CLIENT_ABORTED" }).where(eq(aiUsageEvents.requestId, requestId)).catch(() => undefined); },
