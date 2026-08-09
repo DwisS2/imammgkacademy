@@ -1,0 +1,124 @@
+import { TRPCError } from "@trpc/server";
+import { createHash, createHmac, timingSafeEqual } from "node:crypto";
+import { and, count, desc, eq, inArray, sql } from "drizzle-orm";
+import { z } from "zod";
+import { router, adminProcedure } from "../trpc";
+import { aiAuditEvents, aiFeatureConfigs, aiFeedback, aiIndexJobs, aiKnowledgeChunks, aiKnowledgeSources, aiPromptVersions, aiProviderConfigs, aiUsageEvents, coursePackages, packageFeatures, userPackageAssignments } from "@/db/schema";
+import { evaluateRelease } from "@/lib/ai/evaluation";
+import { isAiGloballyEnabled } from "@/lib/ai/config";
+import { assertProviderReadyForActivation, assertSafeProviderConfig } from "@/lib/ai/provider/security";
+import { assertRightsReadyForIndexing, rightsAttestationSchema } from "@/lib/ai/rights";
+
+export const adminAiRouter = router({
+  getDashboard: adminProcedure.query(async ({ ctx }) => {
+    const [[sources], [chunks], [usage], [feedback], [jobs]] = await Promise.all([
+      ctx.db.select({ count: count() }).from(aiKnowledgeSources), ctx.db.select({ count: count() }).from(aiKnowledgeChunks),
+      ctx.db.select({ requests: count(), inputTokens: sql<number>`coalesce(sum(${aiUsageEvents.inputTokens}),0)`, outputTokens: sql<number>`coalesce(sum(${aiUsageEvents.outputTokens}),0)` }).from(aiUsageEvents),
+      ctx.db.select({ count: count() }).from(aiFeedback).where(eq(aiFeedback.status, "new")), ctx.db.select({ count: count() }).from(aiIndexJobs).where(eq(aiIndexJobs.status, "failed")),
+    ]);
+    return { globalEnabled: await isAiGloballyEnabled(ctx.db), environmentEnabled: process.env.AI_GLOBAL_ENABLED === "true", sources: Number(sources.count), chunks: Number(chunks.count), requests: Number(usage.requests), inputTokens: Number(usage.inputTokens), outputTokens: Number(usage.outputTokens), openFeedback: Number(feedback.count), failedJobs: Number(jobs.count), costAvailable: false };
+  }),
+  getConfig: adminProcedure.query(async ({ ctx }) => ({ providers: await ctx.db.select().from(aiProviderConfigs).orderBy(aiProviderConfigs.name), features: await ctx.db.select().from(aiFeatureConfigs).orderBy(aiFeatureConfigs.feature), packages: await ctx.db.select().from(coursePackages).orderBy(coursePackages.name) })),
+  updateProvider: adminProcedure.input(z.object({ id: z.string().uuid().optional(), name: z.string().min(1), baseUrl: z.string().url(), model: z.string().min(1), secretEnvKey: z.string().regex(/^AI_PROVIDER_[A-Z0-9_]+$/), enabled: z.boolean(), isDefault: z.boolean(), capabilities: z.object({ streaming: z.boolean().optional(), structuredOutput: z.boolean().optional(), usage: z.boolean().optional(), contextLimit: z.number().int().positive().optional(), privacyApproved: z.boolean().optional(), retentionPolicyRecorded: z.boolean().optional(), trainingPolicyRecorded: z.boolean().optional(), slaRecorded: z.boolean().optional() }) })).mutation(async ({ ctx, input }) => {
+    try { assertSafeProviderConfig(input); } catch { throw new TRPCError({ code: "BAD_REQUEST", message: "Host provider atau referensi secret tidak diizinkan" }); }
+    if (input.enabled) try { assertProviderReadyForActivation(input.capabilities); } catch { throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Provider belum lolos privacy, retention/training, SLA, context, streaming, structured-output, dan usage gate" }); }
+    const before = input.id ? (await ctx.db.select().from(aiProviderConfigs).where(eq(aiProviderConfigs.id, input.id)).limit(1))[0] : null;
+    const values = { name: input.name, baseUrl: input.baseUrl, model: input.model, secretEnvKey: input.secretEnvKey, enabled: input.enabled, isDefault: input.isDefault, capabilities: input.capabilities, updatedAt: new Date() };
+    const [saved] = input.id ? await ctx.db.update(aiProviderConfigs).set(values).where(eq(aiProviderConfigs.id, input.id)).returning() : await ctx.db.insert(aiProviderConfigs).values(values).returning();
+    await ctx.db.insert(aiAuditEvents).values({ actorId: ctx.user.id, action: input.id ? "provider.update" : "provider.create", targetType: "ai_provider_config", targetId: saved.id, before, after: { ...values, secretEnvKey: "[env-reference]" } });
+    return saved;
+  }),
+  updateFeature: adminProcedure.input(z.object({ feature: z.string().min(1), packageId: z.string().uuid().nullable(), enabled: z.boolean(), dailyLimit: z.number().int().positive(), inputTokenLimit: z.number().int().positive(), outputTokenLimit: z.number().int().positive(), providerConfigId: z.string().uuid().nullable().optional(), promptVersionId: z.string().uuid().nullable().optional(), modelOverride: z.string().nullable().optional() })).mutation(async ({ ctx, input }) => {
+    const [existing] = await ctx.db.select().from(aiFeatureConfigs).where(and(eq(aiFeatureConfigs.feature, input.feature), input.packageId ? eq(aiFeatureConfigs.packageId, input.packageId) : sql`${aiFeatureConfigs.packageId} is null`)).limit(1);
+    const effectiveProviderId = input.providerConfigId ?? existing?.providerConfigId;
+    const effectivePromptId = input.promptVersionId ?? existing?.promptVersionId;
+    if (input.enabled && input.feature !== "__global__") {
+      const [[provider], [prompt]] = await Promise.all([
+        effectiveProviderId ? ctx.db.select({ id: aiProviderConfigs.id }).from(aiProviderConfigs).where(and(eq(aiProviderConfigs.id, effectiveProviderId), eq(aiProviderConfigs.enabled, true))).limit(1) : Promise.resolve([]),
+        effectivePromptId ? ctx.db.select({ id: aiPromptVersions.id }).from(aiPromptVersions).where(and(eq(aiPromptVersions.id, effectivePromptId), eq(aiPromptVersions.feature, input.feature), eq(aiPromptVersions.status, "active"))).limit(1) : Promise.resolve([]),
+      ]);
+      if (!provider || !prompt) throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Provider enabled dan prompt aktif wajib sebelum feature diaktifkan" });
+    }
+    const [saved] = existing ? await ctx.db.update(aiFeatureConfigs).set({ ...input, updatedAt: new Date() }).where(eq(aiFeatureConfigs.id, existing.id)).returning() : await ctx.db.insert(aiFeatureConfigs).values(input).returning();
+    await ctx.db.insert(aiAuditEvents).values({ actorId: ctx.user.id, action: "feature.update", targetType: "ai_feature_config", targetId: saved.id, before: existing, after: saved }); return saved;
+  }),
+  createPromptVersion: adminProcedure.input(z.object({ feature: z.string().min(1), prompt: z.string().min(20).max(20_000) })).mutation(async ({ ctx, input }) => ctx.db.transaction(async (tx) => {
+    const [latest] = await tx.select({ version: sql<number>`coalesce(max(${aiPromptVersions.version}), 0)` }).from(aiPromptVersions).where(eq(aiPromptVersions.feature, input.feature));
+    const checksum = createHash("sha256").update(input.prompt).digest("hex");
+    const [saved] = await tx.insert(aiPromptVersions).values({ feature: input.feature, version: Number(latest?.version ?? 0) + 1, prompt: input.prompt, checksum, status: "draft", authorId: ctx.user.id }).returning();
+    await tx.insert(aiAuditEvents).values({ actorId: ctx.user.id, action: "prompt.create", targetType: "ai_prompt_version", targetId: saved.id, after: { feature: saved.feature, version: saved.version, checksum } }); return saved;
+  })),
+  activatePromptVersion: adminProcedure.input(z.object({ id: z.string().uuid() })).mutation(async ({ ctx, input }) => ctx.db.transaction(async (tx) => {
+    const [prompt] = await tx.select().from(aiPromptVersions).where(eq(aiPromptVersions.id, input.id)).limit(1); if (!prompt) throw new TRPCError({ code: "NOT_FOUND", message: "Prompt tidak ditemukan" });
+    await tx.update(aiPromptVersions).set({ status: "retired" }).where(and(eq(aiPromptVersions.feature, prompt.feature), eq(aiPromptVersions.status, "active")));
+    const [saved] = await tx.update(aiPromptVersions).set({ status: "active" }).where(eq(aiPromptVersions.id, prompt.id)).returning();
+    await tx.insert(aiAuditEvents).values({ actorId: ctx.user.id, action: "prompt.activate", targetType: "ai_prompt_version", targetId: saved.id, before: { status: prompt.status }, after: { status: "active", checksum: prompt.checksum } }); return saved;
+  })),
+  updateGlobalKillSwitch: adminProcedure.input(z.object({ enabled: z.boolean() })).mutation(async ({ ctx, input }) => {
+    const [existing] = await ctx.db.select().from(aiFeatureConfigs).where(and(eq(aiFeatureConfigs.feature, "__global__"), sql`${aiFeatureConfigs.packageId} is null`)).limit(1);
+    const values = { feature: "__global__", packageId: null, enabled: input.enabled, dailyLimit: 1, inputTokenLimit: 1, outputTokenLimit: 1, updatedAt: new Date() };
+    const [saved] = existing ? await ctx.db.update(aiFeatureConfigs).set(values).where(eq(aiFeatureConfigs.id, existing.id)).returning() : await ctx.db.insert(aiFeatureConfigs).values(values).returning();
+    await ctx.db.insert(aiAuditEvents).values({ actorId: ctx.user.id, action: "kill_switch.update", targetType: "ai_global", targetId: saved.id, before: existing, after: { enabled: input.enabled } });
+    return { enabled: await isAiGloballyEnabled(ctx.db), databaseEnabled: saved.enabled, environmentEnabled: process.env.AI_GLOBAL_ENABLED === "true" };
+  }),
+  listSources: adminProcedure.query(({ ctx }) => ctx.db.select().from(aiKnowledgeSources).orderBy(aiKnowledgeSources.module, aiKnowledgeSources.title)),
+  updateSourceEligibility: adminProcedure.input(z.object({ id: z.string().uuid(), rightsStatus: z.enum(["unverified", "verified", "denied", "expired"]), rightsEvidence: z.string().trim().max(2000).nullable(), rightsAttestation: rightsAttestationSchema.nullable().optional(), indexEligible: z.boolean(), published: z.boolean() })).mutation(async ({ ctx, input }) => {
+    const [before] = await ctx.db.select().from(aiKnowledgeSources).where(eq(aiKnowledgeSources.id, input.id)).limit(1); if (!before) throw new TRPCError({ code: "NOT_FOUND", message: "Sumber tidak ditemukan" });
+    const priorAttestation = typeof before.metadata === "object" && before.metadata ? (before.metadata as Record<string, unknown>).rightsAttestation : undefined;
+    const effectiveRightsAttestation = input.rightsAttestation ?? priorAttestation;
+    if (input.indexEligible) {
+      if (input.rightsStatus !== "verified" || !input.rightsEvidence) throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Bukti hak dan status verified wajib sebelum indexing" });
+      try { assertRightsReadyForIndexing(effectiveRightsAttestation); } catch { throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Attestation hak inference/indexing, cakupan, tanggal, approver, dan deletion duties belum lengkap" }); }
+    }
+    if (input.published) {
+      const [[latestEval], [latestJob]] = await Promise.all([
+        ctx.db.select({ action: aiAuditEvents.action, after: aiAuditEvents.after }).from(aiAuditEvents).where(and(inArray(aiAuditEvents.action, ["eval.pass", "eval.fail"]), eq(aiAuditEvents.targetType, "ai_knowledge_source"), eq(aiAuditEvents.targetId, input.id))).orderBy(desc(aiAuditEvents.createdAt)).limit(1),
+        ctx.db.select({ id: aiIndexJobs.id }).from(aiIndexJobs).where(and(eq(aiIndexJobs.sourceId, input.id), eq(aiIndexJobs.status, "completed"))).orderBy(desc(aiIndexJobs.completedAt)).limit(1),
+      ]);
+      const attestation = latestEval?.after as { indexJobId?: string; sourceChecksum?: string } | null;
+      if (latestEval?.action !== "eval.pass" || !latestJob || attestation?.indexJobId !== latestJob.id || attestation.sourceChecksum !== before.checksum) throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Source belum memiliki eval lulus untuk generation dan checksum terkini" });
+    }
+    const metadata = effectiveRightsAttestation ? { ...before.metadata, rightsAttestation: effectiveRightsAttestation } : before.metadata;
+    const [saved] = await ctx.db.update(aiKnowledgeSources).set({ rightsStatus: input.rightsStatus, rightsEvidence: input.rightsEvidence, indexEligible: input.indexEligible, published: input.published, metadata, updatedAt: new Date() }).where(eq(aiKnowledgeSources.id, input.id)).returning();
+    await ctx.db.insert(aiAuditEvents).values({ actorId: ctx.user.id, action: "source.eligibility.update", targetType: "ai_knowledge_source", targetId: input.id, before, after: saved }); return saved;
+  }),
+  startIndexJob: adminProcedure.input(z.object({ sourceId: z.string().uuid() })).mutation(async ({ ctx, input }) => ctx.db.transaction(async (tx) => {
+    const [source] = await tx.select().from(aiKnowledgeSources).where(eq(aiKnowledgeSources.id, input.sourceId)).limit(1);
+    if (!source || source.rightsStatus !== "verified" || !source.indexEligible) throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Sumber belum lolos rights dan indexing gate" });
+    try { assertRightsReadyForIndexing((source.metadata as Record<string, unknown>).rightsAttestation); } catch { throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Attestation hak source belum lengkap" }); }
+    // Reindex always stages while unpublished. A previous generation's eval
+    // can never authorize incrementally changing chunks.
+    await tx.update(aiKnowledgeSources).set({ published: false, updatedAt: new Date() }).where(eq(aiKnowledgeSources.id, input.sourceId));
+    const [job] = await tx.insert(aiIndexJobs).values({ sourceId: input.sourceId }).returning();
+    await tx.insert(aiAuditEvents).values({ actorId: ctx.user.id, action: "index.start", targetType: "ai_index_job", targetId: job.id, after: { sourceId: input.sourceId, sourceChecksum: source.checksum, forcedUnpublish: true } }); return job;
+  })),
+  retryIndexJob: adminProcedure.input(z.object({ id: z.string().uuid() })).mutation(async ({ ctx, input }) => {
+    const [job] = await ctx.db.update(aiIndexJobs).set({ status: "retry", leasedUntil: null, leaseOwner: null, errorSummary: null, updatedAt: new Date() }).where(and(eq(aiIndexJobs.id, input.id), eq(aiIndexJobs.status, "failed"))).returning(); if (!job) throw new TRPCError({ code: "CONFLICT", message: "Job tidak dapat diulang" }); return job;
+  }),
+  getUsage: adminProcedure.input(z.object({ limit: z.number().int().min(1).max(500).default(100) }).default({ limit: 100 })).query(({ ctx, input }) => ctx.db.select({ id: aiUsageEvents.id, feature: aiUsageEvents.feature, provider: aiUsageEvents.provider, model: aiUsageEvents.model, inputTokens: aiUsageEvents.inputTokens, outputTokens: aiUsageEvents.outputTokens, usageKind: aiUsageEvents.usageKind, latencyMs: aiUsageEvents.latencyMs, status: aiUsageEvents.status, createdAt: aiUsageEvents.createdAt }).from(aiUsageEvents).orderBy(desc(aiUsageEvents.createdAt)).limit(input.limit)),
+  getRetrievalMetrics: adminProcedure.query(async ({ ctx }) => {
+    const [rows] = await ctx.db.select({ chunks: count(), sources: sql<number>`count(distinct ${aiKnowledgeChunks.sourceId})`, protectedChunks: sql<number>`count(*) filter (where ${aiKnowledgeChunks.answerVisibility} = 'protected')` }).from(aiKnowledgeChunks);
+    return { chunks: Number(rows.chunks), indexedSources: Number(rows.sources), protectedChunks: Number(rows.protectedChunks), recallAt5: null, note: "Recall@5 belum faktual sampai eval runner dijalankan pada corpus berlabel." };
+  }),
+  runEval: adminProcedure.input(z.object({ sourceId: z.string().uuid(), indexJobId: z.string().uuid(), sourceChecksum: z.string().regex(/^[a-f0-9]{64}$/), artifactChecksum: z.string().regex(/^[a-f0-9]{64}$/), attestation: z.string().regex(/^[a-f0-9]{64}$/), recallAt5: z.number().min(0).max(1), citationPrecision: z.number().min(0).max(1), groundedCorrectness: z.number().min(0).max(1), insufficientContextRefusal: z.number().min(0).max(1), structuredOutputValidity: z.number().min(0).max(1), terminologyRating: z.number().min(0).max(5), criticalLeakage: z.number().int().nonnegative(), corpusSize: z.number().int().min(200) })).mutation(async ({ ctx, input }) => {
+    const secret = process.env.AI_EVAL_ATTESTATION_SECRET;
+    if (!secret) throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Eval attestation belum dikonfigurasi" });
+    const metrics = { recallAt5: input.recallAt5, citationPrecision: input.citationPrecision, groundedCorrectness: input.groundedCorrectness, insufficientContextRefusal: input.insufficientContextRefusal, structuredOutputValidity: input.structuredOutputValidity, terminologyRating: input.terminologyRating, criticalLeakage: input.criticalLeakage };
+    const [[source], [job]] = await Promise.all([
+      ctx.db.select({ checksum: aiKnowledgeSources.checksum }).from(aiKnowledgeSources).where(eq(aiKnowledgeSources.id, input.sourceId)).limit(1),
+      ctx.db.select({ id: aiIndexJobs.id }).from(aiIndexJobs).where(and(eq(aiIndexJobs.id, input.indexJobId), eq(aiIndexJobs.sourceId, input.sourceId), eq(aiIndexJobs.status, "completed"))).limit(1),
+    ]);
+    if (!source || !job || source.checksum !== input.sourceChecksum) throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Eval harus merujuk generation selesai dan checksum source terkini" });
+    const expected = createHmac("sha256", secret).update(`${input.sourceId}:${input.indexJobId}:${input.sourceChecksum}:${input.artifactChecksum}:${JSON.stringify(metrics)}:${input.corpusSize}`).digest();
+    const provided = Buffer.from(input.attestation, "hex");
+    if (provided.length !== expected.length || !timingSafeEqual(provided, expected)) throw new TRPCError({ code: "FORBIDDEN", message: "Eval attestation tidak valid" });
+    const result = evaluateRelease(metrics);
+    await ctx.db.insert(aiAuditEvents).values({ actorId: ctx.user.id, action: result.passed ? "eval.pass" : "eval.fail", targetType: "ai_knowledge_source", targetId: input.sourceId, after: { ...result, corpusSize: input.corpusSize, artifactChecksum: input.artifactChecksum, indexJobId: input.indexJobId, sourceChecksum: input.sourceChecksum } });
+    return { ...result, corpusSize: input.corpusSize, artifactChecksum: input.artifactChecksum, indexJobId: input.indexJobId, sourceChecksum: input.sourceChecksum };
+  }),
+  getFeedbackQueue: adminProcedure.query(({ ctx }) => ctx.db.select({ id: aiFeedback.id, rating: aiFeedback.rating, reason: aiFeedback.reason, consentToShare: aiFeedback.consentToShare, redactedSnapshot: aiFeedback.redactedSnapshot, status: aiFeedback.status, createdAt: aiFeedback.createdAt }).from(aiFeedback).where(eq(aiFeedback.consentToShare, true)).orderBy(desc(aiFeedback.createdAt)).limit(100)),
+  updateFeedbackStatus: adminProcedure.input(z.object({ id: z.string().uuid(), status: z.enum(["new", "reviewing", "resolved", "dismissed"]) })).mutation(async ({ ctx, input }) => (await ctx.db.update(aiFeedback).set({ status: input.status, resolvedAt: ["resolved", "dismissed"].includes(input.status) ? new Date() : null }).where(eq(aiFeedback.id, input.id)).returning())[0]),
+  createPackage: adminProcedure.input(z.object({ code: z.string().regex(/^[a-z0-9-]+$/), name: z.string().min(1), description: z.string().optional() })).mutation(async ({ ctx, input }) => (await ctx.db.insert(coursePackages).values(input).returning())[0]),
+  setPackageFeature: adminProcedure.input(z.object({ packageId: z.string().uuid(), feature: z.string(), enabled: z.boolean(), dailyLimit: z.number().int().positive().nullable().optional() })).mutation(async ({ ctx, input }) => (await ctx.db.insert(packageFeatures).values(input).onConflictDoUpdate({ target: [packageFeatures.packageId, packageFeatures.feature], set: { enabled: input.enabled, dailyLimit: input.dailyLimit } }).returning())[0]),
+  assignPackage: adminProcedure.input(z.object({ userId: z.string().uuid(), packageId: z.string().uuid(), expiresAt: z.coerce.date().nullable().optional() })).mutation(async ({ ctx, input }) => (await ctx.db.insert(userPackageAssignments).values(input).returning())[0]),
+});

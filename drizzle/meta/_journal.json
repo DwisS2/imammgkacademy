@@ -274,6 +274,13 @@
       "when": 1784174400000,
       "tag": "0038_kokushi_progress_timestamp_repair",
       "breakpoints": true
+    },
+    {
+      "idx": 39,
+      "version": "7",
+      "when": 1786292612826,
+      "tag": "0039_gray_stryfe",
+      "breakpoints": true
     }
   ]
 }

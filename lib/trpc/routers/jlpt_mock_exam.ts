@@ -10,6 +10,7 @@ import { randomUUID } from "node:crypto";
 import { canCompletePractice, canStartSection, canSubmitSection, sectionDeadline } from "@/lib/jlpt/mock-exam-state";
 import { answersForClient } from "@/lib/jlpt/mock-exam-security";
 import { sanitizeExplanationHtml } from "@/lib/jlpt/explanation-format";
+import { aiQuestionLocks } from "@/db/schema/ai";
 
 const modeSchema = z.enum(["exam", "practice"]);
 const reportCategorySchema = z.enum(["typo", "wrong_answer", "bad_options", "broken_media", "other"]);
@@ -309,6 +310,12 @@ export const jlptMockExamRouter = router({
       if (attempt.status !== "active") throw new TRPCError({ code: "CONFLICT", message: "Attempt sudah terkunci" });
       const [question] = await db.select().from(jlptMockExamAttemptQuestions).where(and(eq(jlptMockExamAttemptQuestions.id, input.attemptQuestionId), eq(jlptMockExamAttemptQuestions.attemptId, attempt.id))).limit(1);
       if (!question || (attempt.mode === "exam" && (attempt.breakDeadlineAt || question.sectionCode !== attempt.currentSection || !attempt.sectionStartedAt || attempt.lockedSections.includes(question.sectionCode)))) throw new TRPCError({ code: "CONFLICT", message: "Soal sudah terkunci" });
+      if (!question.sourceQuestionId) throw new TRPCError({ code: "CONFLICT", message: "Sumber soal tidak valid" });
+      const [aiLock] = await db.select({ id: aiQuestionLocks.id }).from(aiQuestionLocks).where(and(
+        eq(aiQuestionLocks.userId, ctx.user.id), eq(aiQuestionLocks.attemptType, "jlpt_mock_practice"),
+        eq(aiQuestionLocks.attemptId, attempt.id), eq(aiQuestionLocks.questionId, question.sourceQuestionId),
+      )).limit(1);
+      if (aiLock) throw new TRPCError({ code: "CONFLICT", message: "Jawaban telah dikunci untuk Tanya AI" });
       const answeredAt = new Date();
       await db.insert(jlptMockExamAnswers).values({
         attemptId: attempt.id, attemptQuestionId: question.id, chosenAnswer: input.chosenAnswer,

@@ -42,3 +42,5 @@ export * from "./flashcard_sessions";
 export * from "./flashcard_review_events";
 export * from "./nihonez_questions";
 export * from "./jlpt_mock_exams";
+export * from "./course_packages";
+export * from "./ai";

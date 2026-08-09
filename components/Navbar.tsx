@@ -86,6 +86,7 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
     { label: "Teori JLPT", href: "/theory" },
     // { label: "Latihan JLPT", href: "/practice-test" },
     { label: "Ujian JLPT", href: "/jlpt-exam" },
+    { label: "Tutor AI", href: "/ai-tutor" },
   ];
 
   const kaigoItems = [

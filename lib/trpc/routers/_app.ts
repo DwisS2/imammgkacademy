@@ -24,6 +24,8 @@ import { adminJlptMockExamRouter } from "./admin_jlpt_mock_exam";
 import { adminJlptMonitoringRouter } from "./admin_jlpt_monitoring";
 import { adminKaigoMonitoringRouter } from "./admin_kaigo_monitoring";
 import { adminKaigoUnitsRouter } from "./admin_kaigo_units";
+import { aiRouter } from "./ai";
+import { adminAiRouter } from "./admin_ai";
 
 export const appRouter = router({
   questions: questionsRouter,
@@ -53,6 +55,8 @@ export const appRouter = router({
   adminJlptMonitoring: adminJlptMonitoringRouter,
   adminKaigoMonitoring: adminKaigoMonitoringRouter,
   adminKaigoUnits: adminKaigoUnitsRouter,
+  ai: aiRouter,
+  adminAi: adminAiRouter,
 });
 
 export type AppRouter = typeof appRouter;

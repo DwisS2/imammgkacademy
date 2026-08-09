@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useSession } from "next-auth/react";
 import { trpc } from "@/lib/trpc/client";
 import GuestLimitModal from "@/components/GuestLimitModal";
+import { AskAiQuestionButton } from "@/components/ai/AskAiQuestionButton";
 
 interface Question {
   id: string;
@@ -792,7 +793,7 @@ export default function QuizPage() {
                       {q.text}
                     </p>
                   </div>
-                  {!isGuest && <BookmarkButton questionId={q.id} />}
+                  {!isGuest && <div className="flex flex-wrap items-center gap-2"><BookmarkButton questionId={q.id} />{sessionId && selectedAnswers[q.id] ? <AskAiQuestionButton attemptType="jlpt_practice" attemptId={sessionId} questionId={q.id} module="jlpt_practice" /> : null}</div>}
                 </div>
 
                 {(q.audioUrl || (q.imageUrls && q.imageUrls.length > 0)) && (

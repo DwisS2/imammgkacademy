@@ -33,7 +33,7 @@ const isAdmin = middleware(({ next, ctx }) => {
     });
   }
 
-  const role = (ctx.session.user as any)?.role;
+  const role = ctx.session.user.role;
   if (role !== "admin") {
     throw new TRPCError({
       code: "FORBIDDEN",
@@ -57,7 +57,7 @@ const isActive = middleware(async ({ next, ctx }) => {
     });
   }
 
-  const role = (ctx.session.user as any)?.role;
+  const role = ctx.session.user.role;
   if (role === "admin") {
     return next({
       ctx: {
@@ -103,19 +103,14 @@ function makeMenuMiddleware(menuKey: string) {
       throw new TRPCError({ code: "UNAUTHORIZED", message: "Anda harus login terlebih dahulu" });
     }
 
-    const role = (ctx.session.user as any)?.role;
+    const role = ctx.session.user.role;
     if (role === "admin") {
       return next({ ctx: { session: ctx.session, user: ctx.session.user } });
     }
 
-    const allowedMenus: string[] = (ctx.session.user as any)?.allowedMenus ?? [];
-    if (!allowedMenus.includes(menuKey)) {
-      throw new TRPCError({ code: "FORBIDDEN", message: "Anda tidak memiliki akses ke fitur ini" });
-    }
-
     const userId = ctx.session.user.id;
     const result = await ctx.db
-      .select({ accessExpirationDate: users.accessExpirationDate })
+      .select({ accessExpirationDate: users.accessExpirationDate, allowedMenus: users.allowedMenus })
       .from(users)
       .where(eq(users.id, userId))
       .limit(1);
@@ -123,6 +118,12 @@ function makeMenuMiddleware(menuKey: string) {
     const user = result[0];
     if (!user) {
       throw new TRPCError({ code: "NOT_FOUND", message: "User tidak ditemukan" });
+    }
+
+    // Menu access is read from the database so an admin revocation takes
+    // effect immediately instead of waiting for a stale JWT to expire.
+    if (!user.allowedMenus.includes(menuKey)) {
+      throw new TRPCError({ code: "FORBIDDEN", message: "Anda tidak memiliki akses ke fitur ini" });
     }
 
     if (user.accessExpirationDate && new Date() > new Date(user.accessExpirationDate)) {
@@ -145,4 +146,3 @@ export const mogiActiveProcedure = t.procedure.use(makeMenuMiddleware("kaigofuku
 export const jlptActiveProcedure = t.procedure.use(makeMenuMiddleware("practice-test"));
 export const kokushiActiveProcedure = t.procedure.use(makeMenuMiddleware("kokushi-navi"));
 export const theoryActiveProcedure = t.procedure.use(makeMenuMiddleware("theory"));
-

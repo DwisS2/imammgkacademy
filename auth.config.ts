@@ -10,9 +10,9 @@ export const authConfig = {
         token.id = user.id;
         token.email = user.email;
         token.name = user.name;
-        token.role = (user as any).role;
-        token.allowedMenus = (user as any).allowedMenus;
-        token.accessExpirationDate = (user as any).accessExpirationDate;
+        token.role = user.role;
+        token.allowedMenus = user.allowedMenus;
+        token.accessExpirationDate = user.accessExpirationDate;
       }
       return token;
     },
@@ -21,9 +21,9 @@ export const authConfig = {
         session.user.id = token.id as string;
         session.user.email = token.email as string;
         session.user.name = token.name as string;
-        (session.user as any).role = token.role as string;
-        (session.user as any).allowedMenus = token.allowedMenus as string[];
-        (session.user as any).accessExpirationDate = token.accessExpirationDate as any;
+        session.user.role = typeof token.role === "string" ? token.role : undefined;
+        session.user.allowedMenus = Array.isArray(token.allowedMenus) && token.allowedMenus.every((menu) => typeof menu === "string") ? token.allowedMenus : undefined;
+        session.user.accessExpirationDate = typeof token.accessExpirationDate === "string" || token.accessExpirationDate instanceof Date ? token.accessExpirationDate : null;
       }
       return session;
     },

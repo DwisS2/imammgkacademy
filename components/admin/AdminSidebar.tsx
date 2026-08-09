@@ -360,6 +360,7 @@ const navSections: NavSection[] = [
         title: "Pengguna",
         items: [
           { href: "/admin/users", label: "Siswa", icon: "people" },
+          { href: "/admin/ai", label: "AI Operations", icon: "activity" },
           // { label: "Pengajar", icon: "people", badge: "Segera", disabled: true },
           // { label: "Role & Permission", icon: "settings", badge: "Segera", disabled: true },
         ],

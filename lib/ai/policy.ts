@@ -1,0 +1,25 @@
+export type AiEligibilityCode =
+  | "allowed"
+  | "feature_disabled"
+  | "not_entitled"
+  | "content_not_eligible"
+  | "active_exam"
+  | "answer_not_locked";
+
+export function decideAiEligibility(input: {
+  globalEnabled: boolean;
+  featureEnabled: boolean;
+  entitled: boolean;
+  sourceEligible: boolean;
+  attemptMode: "exam" | "practice" | null;
+  attemptStatus: string | null;
+  answerLocked: boolean;
+}): { allowed: boolean; code: AiEligibilityCode } {
+  let code: AiEligibilityCode = "allowed";
+  if (!input.globalEnabled || !input.featureEnabled) code = "feature_disabled";
+  else if (!input.entitled) code = "not_entitled";
+  else if (!input.sourceEligible) code = "content_not_eligible";
+  else if (input.attemptMode === "exam" && input.attemptStatus === "active") code = "active_exam";
+  else if (input.attemptMode === "practice" && !input.answerLocked) code = "answer_not_locked";
+  return { allowed: code === "allowed", code };
+}

@@ -5,8 +5,11 @@ import { jlptSessionQuestions } from "@/db/schema/jlpt_session_questions";
 import { jlptQuestions } from "@/db/schema/jlpt_questions";
 import { studyStreaks } from "@/db/schema/study_streaks";
 import { users } from "@/db/schema/users";
-import { eq, and, desc, sql, inArray } from "drizzle-orm";
+import { eq, and, desc, sql, inArray, type SQL } from "drizzle-orm";
 import { z } from "zod";
+import { TRPCError } from "@trpc/server";
+import { practiceMutationDecision } from "@/lib/jlpt/practice-session-security";
+import { aiQuestionLocks } from "@/db/schema/ai";
 
 function shuffleArray<T>(array: T[]): T[] {
   const arr = [...array];
@@ -122,27 +125,74 @@ export const jlptProgressRouter = router({
         totalTimeSpentSeconds,
       } = input;
 
-      // 1. Fetch correct answer from DB to verify securely
-      const qResult = await ctx.db
+      return ctx.db.transaction(async (tx) => {
+      // This is the serialization point shared with prepareQuestionLock. The
+      // lock must be acquired before checking ai_question_locks so a submit
+      // and "Kunci & Tanya AI" cannot both commit for the same session.
+      await tx.execute(sql`select id from ${jlptPracticeSessions} where ${jlptPracticeSessions.id} = ${sessionId} and ${jlptPracticeSessions.userId} = ${userId} for update`);
+
+      const [session] = await tx
+        .select({
+          userId: jlptPracticeSessions.userId,
+          status: jlptPracticeSessions.status,
+        })
+        .from(jlptPracticeSessions)
+        .where(
+          and(
+            eq(jlptPracticeSessions.id, sessionId),
+            eq(jlptPracticeSessions.userId, userId),
+          ),
+        )
+        .limit(1);
+
+      // Fetching through the session snapshot is intentional: a published
+      // question outside this session must never be accepted.
+      const qResult = await tx
         .select({ correctAnswer: jlptQuestions.correctAnswer })
-        .from(jlptQuestions)
-        .where(eq(jlptQuestions.id, questionId))
+        .from(jlptSessionQuestions)
+        .innerJoin(jlptQuestions, eq(jlptSessionQuestions.questionId, jlptQuestions.id))
+        .where(
+          and(
+            eq(jlptSessionQuestions.sessionId, sessionId),
+            eq(jlptSessionQuestions.questionId, questionId),
+          ),
+        )
         .limit(1);
 
       const dbQuestion = qResult[0];
-      if (!dbQuestion) {
-        throw new Error("Pertanyaan tidak ditemukan");
+      const decision = practiceMutationDecision({
+        actorUserId: userId,
+        sessionUserId: session?.userId ?? null,
+        sessionStatus: session?.status ?? null,
+        questionBelongsToSession: Boolean(dbQuestion),
+      });
+      if (decision === "not_found") {
+        throw new TRPCError({ code: "NOT_FOUND", message: "Sesi latihan tidak ditemukan" });
       }
+      if (decision === "session_locked") {
+        throw new TRPCError({ code: "CONFLICT", message: "Sesi latihan sudah terkunci" });
+      }
+      if (decision === "question_not_in_session") {
+        throw new TRPCError({ code: "NOT_FOUND", message: "Pertanyaan tidak termasuk dalam sesi" });
+      }
+      const [aiLock] = await tx.select({ id: aiQuestionLocks.id }).from(aiQuestionLocks).where(and(
+        eq(aiQuestionLocks.userId, userId),
+        eq(aiQuestionLocks.attemptType, "jlpt_practice"),
+        eq(aiQuestionLocks.attemptId, sessionId),
+        eq(aiQuestionLocks.questionId, questionId),
+      )).limit(1);
+      if (aiLock) throw new TRPCError({ code: "CONFLICT", message: "Jawaban telah dikunci untuk Tanya AI" });
 
       const computedIsCorrect = chosenAnswer === dbQuestion.correctAnswer;
 
-      const existing = await ctx.db
+      const existing = await tx
         .select()
         .from(jlptUserAnswers)
         .where(
           and(
             eq(jlptUserAnswers.sessionId, sessionId),
-            eq(jlptUserAnswers.questionId, questionId)
+            eq(jlptUserAnswers.questionId, questionId),
+            eq(jlptUserAnswers.userId, userId),
           )
         )
         .limit(1);
@@ -152,7 +202,7 @@ export const jlptProgressRouter = router({
 
       if (wasAlreadyAnswered) {
         // Update user answer
-        await ctx.db
+        await tx
           .update(jlptUserAnswers)
           .set({
             chosenAnswer,
@@ -184,7 +234,7 @@ export const jlptProgressRouter = router({
         }
 
         // Update session counters
-        const setClause: any = {
+        const setClause: { lastActivityAt: Date; correct?: SQL; answered?: SQL; skipped?: SQL; timeSpentSeconds?: number } = {
           lastActivityAt: new Date(),
         };
         if (correctDiff !== 0) {
@@ -200,13 +250,17 @@ export const jlptProgressRouter = router({
           setClause.timeSpentSeconds = totalTimeSpentSeconds;
         }
 
-        await ctx.db
+        await tx
           .update(jlptPracticeSessions)
           .set(setClause)
-          .where(eq(jlptPracticeSessions.id, sessionId));
+          .where(and(
+            eq(jlptPracticeSessions.id, sessionId),
+            eq(jlptPracticeSessions.userId, userId),
+            eq(jlptPracticeSessions.status, "active"),
+          ));
       } else {
         // Insert new answer
-        await ctx.db.insert(jlptUserAnswers).values({
+        await tx.insert(jlptUserAnswers).values({
           userId,
           sessionId,
           questionId,
@@ -217,7 +271,7 @@ export const jlptProgressRouter = router({
         });
 
         // Update session counters
-        const setClause: any = {
+        const setClause: { lastActivityAt: Date; correct?: SQL; answered?: SQL; skipped?: SQL; timeSpentSeconds?: number } = {
           lastActivityAt: new Date(),
         };
 
@@ -235,16 +289,20 @@ export const jlptProgressRouter = router({
           setClause.timeSpentSeconds = totalTimeSpentSeconds;
         }
 
-        await ctx.db
+        await tx
           .update(jlptPracticeSessions)
           .set(setClause)
-          .where(eq(jlptPracticeSessions.id, sessionId));
+          .where(and(
+            eq(jlptPracticeSessions.id, sessionId),
+            eq(jlptPracticeSessions.userId, userId),
+            eq(jlptPracticeSessions.status, "active"),
+          ));
       }
 
       // Upsert daily study streak status
       const studyDate = new Date().toLocaleDateString("sv-SE");
       if (!wasAlreadyAnswered) {
-        await ctx.db
+        await tx
           .insert(studyStreaks)
           .values({
             userId,
@@ -268,7 +326,7 @@ export const jlptProgressRouter = router({
         }
 
         if (correctDiff !== 0) {
-          await ctx.db
+          await tx
             .insert(studyStreaks)
             .values({
               userId,
@@ -286,39 +344,29 @@ export const jlptProgressRouter = router({
       }
 
       return { success: true };
+      });
     }),
 
   completeSession: jlptActiveProcedure
     .input(z.object({ sessionId: z.string() }))
     .mutation(async ({ ctx, input }) => {
+      const userId = ctx.user.id;
       const { sessionId } = input;
-
-      const sessionResult = await ctx.db
-        .select()
-        .from(jlptPracticeSessions)
-        .where(eq(jlptPracticeSessions.id, sessionId))
-        .limit(1);
-
-      const session = sessionResult[0];
-      if (!session) {
-        throw new Error("Sesi latihan tidak ditemukan");
-      }
-
-      const scorePercent =
-        session.totalQuestions > 0 ? Math.round((session.correct / session.totalQuestions) * 100) : 0;
-
-      const [updatedSession] = await ctx.db
-        .update(jlptPracticeSessions)
-        .set({
-          scorePercent,
-          status: "completed",
-          completedAt: new Date(),
-          lastActivityAt: new Date(),
-        })
-        .where(eq(jlptPracticeSessions.id, sessionId))
-        .returning();
-
-      return updatedSession;
+      return ctx.db.transaction(async (tx) => {
+        await tx.execute(sql`select id from ${jlptPracticeSessions} where ${jlptPracticeSessions.id} = ${sessionId} and ${jlptPracticeSessions.userId} = ${userId} for update`);
+        const [session] = await tx.select().from(jlptPracticeSessions).where(and(eq(jlptPracticeSessions.id, sessionId), eq(jlptPracticeSessions.userId, userId))).limit(1);
+        if (!session) throw new TRPCError({ code: "NOT_FOUND", message: "Sesi latihan tidak ditemukan" });
+        if (session.status !== "active") throw new TRPCError({ code: "CONFLICT", message: "Sesi latihan sudah terkunci" });
+        const [summary] = await tx.select({
+          answered: sql<number>`count(*) filter (where ${jlptUserAnswers.isSkipped} = false)`,
+          skipped: sql<number>`count(*) filter (where ${jlptUserAnswers.isSkipped} = true)`,
+          correct: sql<number>`count(*) filter (where ${jlptUserAnswers.isCorrect} = true)`,
+        }).from(jlptUserAnswers).where(and(eq(jlptUserAnswers.sessionId, sessionId), eq(jlptUserAnswers.userId, userId)));
+        const correct = Number(summary?.correct ?? 0);
+        const scorePercent = session.totalQuestions > 0 ? Math.round((correct / session.totalQuestions) * 100) : 0;
+        const [updatedSession] = await tx.update(jlptPracticeSessions).set({ answered: Number(summary?.answered ?? 0), skipped: Number(summary?.skipped ?? 0), correct, scorePercent, status: "completed", completedAt: new Date(), lastActivityAt: new Date() }).where(and(eq(jlptPracticeSessions.id, sessionId), eq(jlptPracticeSessions.userId, userId), eq(jlptPracticeSessions.status, "active"))).returning();
+        return updatedSession;
+      });
     }),
 
   history: jlptActiveProcedure.query(async ({ ctx }) => {
@@ -364,7 +412,8 @@ export const jlptProgressRouter = router({
           jlptUserAnswers,
           and(
             eq(jlptUserAnswers.sessionId, sessionId),
-            eq(jlptUserAnswers.questionId, jlptQuestions.id)
+            eq(jlptUserAnswers.questionId, jlptQuestions.id),
+            eq(jlptUserAnswers.userId, userId),
           )
         )
         .where(eq(jlptSessionQuestions.sessionId, sessionId))
@@ -424,7 +473,10 @@ export const jlptProgressRouter = router({
       const answersResult = await ctx.db
         .select()
         .from(jlptUserAnswers)
-        .where(eq(jlptUserAnswers.sessionId, sessionId));
+        .where(and(
+          eq(jlptUserAnswers.sessionId, sessionId),
+          eq(jlptUserAnswers.userId, userId),
+        ));
 
       const isCompleted = session.status === "completed";
 

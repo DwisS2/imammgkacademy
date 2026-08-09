@@ -45,6 +45,7 @@
     "db:seed-kokushi": "node scripts/seed-kokushi-navi.mjs",
     "db:seed-theory": "node scripts/seed-theory.mjs",
     "db:studio": "drizzle-kit studio",
+    "ai:register-sources": "tsx scripts/register-ai-sources.ts",
     "db:generate": "drizzle-kit generate",
     "start": "next start",
     "lint": "eslint",
