@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { validateGeneratedAttemptAnswers } from "../../lib/ai/generated-exercise";
+import { effectiveAiLimits } from "../../lib/ai/limits";
 
 test("Ask AI verifies answer membership before protected-context retrieval and lock insertion", () => {
   const router = readFileSync("lib/trpc/routers/ai.ts", "utf8");
@@ -40,4 +41,9 @@ test("deterministic adaptive and planner mutations enforce active config with at
     assert.match(procedure, /status: "success"/);
     assert.match(procedure, /status: "error"/);
   }
+});
+
+test("package limits override feature defaults independently", () => {
+  const feature = { dailyLimit: 30, inputTokenLimit: 100_000, outputTokenLimit: 20_000 };
+  assert.deepEqual(effectiveAiLimits(feature, { dailyLimit: 5, inputTokenLimit: null, outputTokenLimit: 2_000 }), { requests: 5, inputTokens: 100_000, outputTokens: 2_000 });
 });

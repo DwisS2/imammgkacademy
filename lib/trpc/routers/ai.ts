@@ -22,6 +22,7 @@ import { knowledgeSourceHref } from "@/lib/ai/knowledge/visibility";
 import { GENERATED_EXERCISE_MAX_TOKENS, validateGeneratedAttemptAnswers, validateGeneratedExercise } from "@/lib/ai/generated-exercise";
 import { buildGeneratedExerciseMessages } from "@/lib/ai/prompt";
 import { feedbackDisclosure } from "@/lib/ai/feedback";
+import { effectiveAiLimits } from "@/lib/ai/limits";
 
 function throwUsageLimit(reason: string): never {
   if (reason === "global_budget_exceeded") throw new TRPCError({ code: "SERVICE_UNAVAILABLE", message: "Anggaran AI global tercapai" });
@@ -36,7 +37,8 @@ export const aiRouter = router({
     const features = await Promise.all(["tutor", "ask_question", "planner", "generated_practice"].map(async (feature) => {
       const entitlement = await resolveAiEntitlement(ctx.db, ctx.user.id, feature);
       const featureConfig = await resolveAiFeatureConfig(ctx.db, feature, entitlement.packageId);
-      const quota = entitlement.entitled && featureConfig ? await checkDailyQuota(ctx.db, { userId: ctx.user.id, feature, overrides: { requests: featureConfig.dailyLimit, inputTokens: featureConfig.inputTokenLimit, outputTokens: featureConfig.outputTokenLimit } }) : null;
+      const limits = featureConfig ? effectiveAiLimits(featureConfig, entitlement) : null;
+      const quota = entitlement.entitled && limits ? await checkDailyQuota(ctx.db, { userId: ctx.user.id, feature, overrides: limits }) : null;
       return { feature, enabled: !activeExam && globalEnabled && entitlement.entitled && Boolean(featureConfig), entitlementSource: entitlement.source, quota };
     }));
     return { globalEnabled, activeExam, retentionDays: 30, features };
@@ -119,6 +121,7 @@ export const aiRouter = router({
     const entitlement = await resolveAiEntitlement(ctx.db, ctx.user.id, "generated_practice");
     const feature = await resolveAiFeatureConfig(ctx.db, "generated_practice", entitlement.packageId);
     if (!await isAiGloballyEnabled(ctx.db) || !entitlement.entitled || !feature) throw new TRPCError({ code: "FORBIDDEN", message: "Latihan adaptif belum tersedia" });
+    const limits = effectiveAiLimits(feature, entitlement);
     const sourceFeatures = await resolveKnowledgeFeatureKeys(ctx.db, ctx.user.id);
     const evidence = await loadLearningEvidence(ctx.db, ctx.user.id);
     const profile = calculateLearningProfile(evidence);
@@ -131,7 +134,7 @@ export const aiRouter = router({
     if (!ranked.length) throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Tidak ada soal eligible yang belum dikerjakan baru-baru ini" });
     const started = Date.now();
     const requestId = randomUUID();
-    const reservation = await reserveAiUsage(ctx.db, { requestId, userId: ctx.user.id, feature: "generated_practice", provider: "deterministic", model: "selector-v1", estimatedInputTokens: 0, reservedOutputTokens: 0, dailyLimits: { requests: feature.dailyLimit, inputTokens: feature.inputTokenLimit, outputTokens: feature.outputTokenLimit } });
+    const reservation = await reserveAiUsage(ctx.db, { requestId, userId: ctx.user.id, feature: "generated_practice", provider: "deterministic", model: "selector-v1", estimatedInputTokens: 0, reservedOutputTokens: 0, dailyLimits: limits });
     if (!reservation.allowed) throwUsageLimit(reservation.reason);
     const sessionId = randomUUID();
     try {
@@ -153,6 +156,7 @@ export const aiRouter = router({
     if (!await isAiGloballyEnabled(ctx.db) || !entitlement.entitled) throw new TRPCError({ code: "FORBIDDEN", message: "Latihan buatan AI belum tersedia" });
     const feature = await resolveAiFeatureConfig(ctx.db, "generated_practice", entitlement.packageId);
     if (!feature?.providerConfigId) throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Provider belum dikonfigurasi" });
+    const limits = effectiveAiLimits(feature, entitlement);
     const [providerConfig] = await ctx.db.select().from(aiProviderConfigs).where(and(eq(aiProviderConfigs.id, feature.providerConfigId), eq(aiProviderConfigs.enabled, true))).limit(1);
     const [promptVersion] = feature.promptVersionId ? await ctx.db.select().from(aiPromptVersions).where(and(eq(aiPromptVersions.id, feature.promptVersionId), eq(aiPromptVersions.feature, "generated_practice"), eq(aiPromptVersions.status, "active"))).limit(1) : [];
     if (providerConfig) { try { assertSafeProviderConfig(providerConfig); assertProviderReadyForActivation(providerConfig.capabilities); } catch { throw new TRPCError({ code: "SERVICE_UNAVAILABLE", message: "Provider tidak tersedia" }); } }
@@ -168,7 +172,7 @@ export const aiRouter = router({
     const baseInputEstimate = Math.ceil(JSON.stringify(messages).length / 4);
     const reservedInputTokens = baseInputEstimate * 2;
     const reservedOutputTokens = 6_000;
-    const reservation = await reserveAiUsage(ctx.db, { requestId, userId: ctx.user.id, feature: "generated_practice", provider: providerConfig.name, model: feature.modelOverride ?? providerConfig.model, estimatedInputTokens: reservedInputTokens, reservedOutputTokens, dailyLimits: { requests: feature.dailyLimit, inputTokens: feature.inputTokenLimit, outputTokens: feature.outputTokenLimit } });
+    const reservation = await reserveAiUsage(ctx.db, { requestId, userId: ctx.user.id, feature: "generated_practice", provider: providerConfig.name, model: feature.modelOverride ?? providerConfig.model, estimatedInputTokens: reservedInputTokens, reservedOutputTokens, dailyLimits: limits });
     if (!reservation.allowed) throw new TRPCError({ code: "TOO_MANY_REQUESTS", message: reservation.reason === "token_limit" ? "Batas token harian tercapai" : reservation.reason === "global_budget_exceeded" ? "Anggaran AI global tercapai" : "Batas permintaan AI tercapai" });
     let result;
     try { result = await reliableGenerate(provider, { maxTokens: GENERATED_EXERCISE_MAX_TOKENS, messages }, providerConfig.id); }
@@ -209,6 +213,7 @@ export const aiRouter = router({
     const entitlement = await resolveAiEntitlement(ctx.db, ctx.user.id, "planner");
     const feature = await resolveAiFeatureConfig(ctx.db, "planner", entitlement.packageId);
     if (!await isAiGloballyEnabled(ctx.db) || !entitlement.entitled || !feature) throw new TRPCError({ code: "FORBIDDEN", message: "Planner AI belum tersedia" });
+    const limits = effectiveAiLimits(feature, entitlement);
     const evidence = await loadLearningEvidence(ctx.db, ctx.user.id);
     const profile = calculateLearningProfile(evidence);
     if (profile.confidence === "insufficient_data" || !profile.weaknesses.length) throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Data belajar belum cukup untuk membuat planner personal" });
@@ -224,7 +229,7 @@ export const aiRouter = router({
     const plan = buildStudyPlan({ ...input, recommendations });
     const started = Date.now();
     const requestId = randomUUID();
-    const reservation = await reserveAiUsage(ctx.db, { requestId, userId: ctx.user.id, feature: "planner", provider: "deterministic", model: "scheduler-v1", estimatedInputTokens: 0, reservedOutputTokens: 0, dailyLimits: { requests: feature.dailyLimit, inputTokens: feature.inputTokenLimit, outputTokens: feature.outputTokenLimit } });
+    const reservation = await reserveAiUsage(ctx.db, { requestId, userId: ctx.user.id, feature: "planner", provider: "deterministic", model: "scheduler-v1", estimatedInputTokens: 0, reservedOutputTokens: 0, dailyLimits: limits });
     if (!reservation.allowed) throwUsageLimit(reservation.reason);
     try {
       return await ctx.db.transaction(async (tx) => {

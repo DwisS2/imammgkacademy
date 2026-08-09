@@ -17,6 +17,7 @@ import { hasActiveExam } from "@/lib/ai/active-exam";
 import { assertProviderReadyForActivation, assertSafeProviderConfig } from "@/lib/ai/provider/security";
 import { citationsMatchChunks, knowledgeSourceHref } from "@/lib/ai/knowledge/visibility";
 import { createValidatedAnswerStream, validatedAnswerEvents } from "@/lib/ai/stream-protocol";
+import { effectiveAiLimits } from "@/lib/ai/limits";
 
 export const runtime = "nodejs";
 const json = (body: unknown, status: number) => Response.json(body, { status, headers: { "Cache-Control": "private, no-store" } });
@@ -42,6 +43,7 @@ export async function POST(request: Request) {
   }
   const eligibility = decideAiEligibility({ globalEnabled, featureEnabled: Boolean(featureConfig), entitled: entitlement.entitled, sourceEligible: true, attemptMode: input.context?.attemptType?.includes("exam") ? "exam" : input.context?.attemptId ? "practice" : null, attemptStatus: input.context?.attemptId ? "active" : null, answerLocked });
   if (!eligibility.allowed) return json({ error: eligibility.code, requestId }, 403);
+  const limits = effectiveAiLimits(featureConfig, entitlement);
   const [providerConfig] = await db.select().from(aiProviderConfigs).where(and(eq(aiProviderConfigs.id, featureConfig.providerConfigId!), eq(aiProviderConfigs.enabled, true))).limit(1);
   const [promptVersion] = featureConfig.promptVersionId ? await db.select().from(aiPromptVersions).where(and(eq(aiPromptVersions.id, featureConfig.promptVersionId), eq(aiPromptVersions.feature, input.feature), eq(aiPromptVersions.status, "active"))).limit(1) : [];
   if (providerConfig) { try { assertSafeProviderConfig(providerConfig); assertProviderReadyForActivation(providerConfig.capabilities); } catch { return json({ error: "provider_unavailable", requestId }, 503); } }
@@ -59,7 +61,7 @@ export async function POST(request: Request) {
   const directChunks = allowedProtectedParentKeys[0] ? await retrieveDirectQuestionContext(db, { parentKey: allowedProtectedParentKeys[0], packageFeatures: knowledgeFeatures, evalRuntime }) : [];
   const chunks = [...new Map([...directChunks, ...lexicalChunks].map((chunk) => [chunk.id, chunk])).values()].slice(0, 7);
   if (!chunks.length) {
-    const reservation = await reserveAiUsage(db, { requestId, userId, feature: input.feature, provider: "retrieval", model: "lexical-v1", estimatedInputTokens: 0, reservedOutputTokens: 0, dailyLimits: { requests: featureConfig.dailyLimit, inputTokens: featureConfig.inputTokenLimit, outputTokens: featureConfig.outputTokenLimit } });
+    const reservation = await reserveAiUsage(db, { requestId, userId, feature: input.feature, provider: "retrieval", model: "lexical-v1", estimatedInputTokens: 0, reservedOutputTokens: 0, dailyLimits: limits });
     if (!reservation.allowed) return json({ error: reservation.reason, requestId }, reservation.reason === "global_budget_exceeded" ? 503 : 429);
     const expiresAt = new Date(Date.now() + 30 * 86_400_000);
     await db.update(aiConversations).set({ expiresAt, updatedAt: new Date() }).where(and(eq(aiConversations.id, conversation.id), eq(aiConversations.userId, userId)));
@@ -74,7 +76,7 @@ export async function POST(request: Request) {
   const baseInputEstimate = Math.ceil(JSON.stringify(messages).length / 4);
   const reservedInputTokens = baseInputEstimate * 4 + 4_000;
   const reservedOutputTokens = 8_000;
-  const reservation = await reserveAiUsage(db, { requestId, userId, feature: input.feature, provider: providerConfig.name, model, estimatedInputTokens: reservedInputTokens, reservedOutputTokens, dailyLimits: { requests: featureConfig.dailyLimit, inputTokens: featureConfig.inputTokenLimit, outputTokens: featureConfig.outputTokenLimit } });
+  const reservation = await reserveAiUsage(db, { requestId, userId, feature: input.feature, provider: providerConfig.name, model, estimatedInputTokens: reservedInputTokens, reservedOutputTokens, dailyLimits: limits });
   if (!reservation.allowed) return json({ error: reservation.reason, requestId }, reservation.reason === "global_budget_exceeded" ? 503 : 429);
   const started = Date.now();
   let consumedInputTokens = 0;
