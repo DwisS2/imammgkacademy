@@ -4,7 +4,7 @@ import { useState } from "react";
 import { trpc } from "@/lib/trpc/client";
 import { AiChatPanel } from "./AiChatPanel";
 
-export function AskAiQuestionButton({ attemptType, attemptId, questionId, module }: { attemptType: "jlpt_practice" | "jlpt_mock_practice"; attemptId: string; questionId: string; module: string }) {
+export function AskAiQuestionButton({ attemptType, attemptId, questionId, module }: { attemptType: "jlpt_practice" | "jlpt_mock_practice"; attemptId: string; questionId: string; module: "jlpt_practice" | "jlpt_mock" }) {
   const [open, setOpen] = useState(false);
   const lock = trpc.ai.prepareQuestionLock.useMutation({ onSuccess: () => setOpen(true) });
   return <>

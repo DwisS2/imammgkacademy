@@ -17,7 +17,7 @@ export const evaluatedForRuntime = (runtime: EvalRuntimeIdentity) => sql`exists 
     and eval.after->>'promptChecksum' = ${runtime.promptChecksum}
 )`;
 
-export async function retrieveKnowledge(db: typeof database, input: { query: string; packageFeatures: string[]; allowedProtectedParentKeys?: string[]; requiredOperation?: "inference" | "derivative"; requiredSourceId?: string; requiredGeneration?: string; allowStagedSource?: boolean; evalRuntime?: EvalRuntimeIdentity; limit?: number }) {
+export async function retrieveKnowledge(db: typeof database, input: { query: string; packageFeatures: string[]; allowedProtectedParentKeys?: string[]; requiredOperation?: "inference" | "derivative"; requiredModule?: string; requiredSourceId?: string; requiredGeneration?: string; allowStagedSource?: boolean; evalRuntime?: EvalRuntimeIdentity; limit?: number }) {
   const query = input.query.trim().slice(0, 500);
   if (!query) return [];
   if ((input.allowStagedSource || input.requiredGeneration) && !input.requiredSourceId) throw new Error("AI_STAGED_RETRIEVAL_REQUIRES_SOURCE_ID");
@@ -28,6 +28,7 @@ export async function retrieveKnowledge(db: typeof database, input: { query: str
     .from(aiKnowledgeChunks).innerJoin(aiKnowledgeSources, eq(aiKnowledgeChunks.sourceId, aiKnowledgeSources.id))
     .where(and(eq(aiKnowledgeSources.rightsStatus, "verified"), eq(aiKnowledgeSources.indexEligible, true), input.allowStagedSource ? undefined : eq(aiKnowledgeSources.published, true), sql`${aiKnowledgeSources.metadata}->'rightsAttestation'->'permittedOperations' @> ${JSON.stringify([requiredOperation])}::jsonb`,
       sql`coalesce(${aiKnowledgeChunks.metadata}->>'active', 'true') = 'true'`,
+      input.requiredModule ? eq(aiKnowledgeSources.module, input.requiredModule) : undefined,
       input.requiredSourceId ? eq(aiKnowledgeSources.id, input.requiredSourceId) : undefined,
       input.requiredGeneration ? sql`${aiKnowledgeChunks.metadata}->>'generation' = ${input.requiredGeneration}` : undefined,
       input.evalRuntime ? evaluatedForRuntime(input.evalRuntime) : undefined,

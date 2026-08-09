@@ -6,6 +6,7 @@ import { trpc } from "@/lib/trpc/client";
 type Citation = { chunkId: string; rank: number; quotedSpan?: string; sourceTitle?: string; sourceHref?: string | null; page?: number | null; timestampSeconds?: number | null };
 type ChatLine = { role: "user" | "assistant"; text: string; messageId?: string; citations?: Citation[] };
 type ChatState = "idle" | "loading" | "timeout" | "rate_limit" | "token_limit" | "provider_unavailable" | "feature_disabled" | "content_not_eligible" | "error";
+type KnowledgeModule = "theory" | "jlpt_practice" | "jlpt_mock" | "kaigo" | "mogi" | "flashcard" | "video" | "kokushi";
 
 function errorState(status: number, code?: string): ChatState {
   if (code === "quota_exceeded") return "token_limit";
@@ -16,7 +17,7 @@ function errorState(status: number, code?: string): ChatState {
   return "error";
 }
 
-export function AiChatPanel({ feature = "tutor", context }: { feature?: "tutor" | "ask_question"; context?: { module: string; sourceId?: string; attemptType?: string; attemptId?: string; questionId?: string } }) {
+export function AiChatPanel({ feature = "tutor", context }: { feature?: "tutor" | "ask_question"; context?: { module: KnowledgeModule; sourceId?: string; attemptType?: string; attemptId?: string; questionId?: string } }) {
   const capabilities = trpc.ai.getCapabilities.useQuery();
   const feedback = trpc.ai.submitFeedback.useMutation();
   const [message, setMessage] = useState("");
@@ -55,6 +56,7 @@ export function AiChatPanel({ feature = "tutor", context }: { feature?: "tutor" 
   }
 
   if (capabilities.isLoading) return <div className="rounded-2xl border border-slate-200 bg-white p-6 text-sm text-slate-500">Memuat Tutor AI…</div>;
+  if (capabilities.error) return <div className="rounded-2xl border border-rose-200 bg-rose-50 p-6 text-sm text-rose-700">Status Tutor AI gagal dimuat. <button type="button" className="font-black underline" onClick={() => capabilities.refetch()}>Coba lagi</button></div>;
   if (!enabled) return <div className="rounded-2xl border border-amber-200 bg-amber-50 p-6"><p className="font-bold text-amber-950">Tutor AI belum tersedia</p><p className="mt-1 text-sm text-amber-800">Fitur, paket, provider, atau sumber materi masih menunggu aktivasi admin.</p></div>;
 
   return <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">

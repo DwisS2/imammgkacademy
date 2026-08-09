@@ -7,7 +7,8 @@ export const groundedAnswerSchema = z.object({ answer: z.string().min(1).max(12_
     if (!citation.quotedSpan) context.addIssue({ code: "custom", path: ["citations", index, "quotedSpan"], message: "Grounded citations require a quoted span" });
   });
 });
-export const chatRequestSchema = z.object({ conversationId: z.string().uuid().optional(), feature: z.enum(["tutor", "ask_question"]), message: z.string().trim().min(1).max(4_000), context: z.object({ module: z.string().max(50), sourceId: z.string().max(200).optional(), attemptType: z.string().max(50).optional(), attemptId: z.string().max(200).optional(), questionId: z.string().max(200).optional() }).optional() });
+export const knowledgeModuleSchema = z.enum(["theory", "jlpt_practice", "jlpt_mock", "kaigo", "mogi", "flashcard", "video", "kokushi"]);
+export const chatRequestSchema = z.object({ conversationId: z.string().uuid().optional(), feature: z.enum(["tutor", "ask_question"]), message: z.string().trim().min(1).max(4_000), context: z.object({ module: knowledgeModuleSchema, sourceId: z.string().max(200).optional(), attemptType: z.string().max(50).optional(), attemptId: z.string().max(200).optional(), questionId: z.string().max(200).optional() }).optional() });
 export type GroundedAnswer = z.infer<typeof groundedAnswerSchema>;
 export const generatedExerciseSchema = z.object({
   title: z.string().min(1).max(200),

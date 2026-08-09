@@ -9,7 +9,7 @@ import { canExposeKnowledgeChunk, citationsMatchChunks, knowledgeSourceHref } fr
 import { evaluateRelease } from "../../lib/ai/evaluation";
 import { publicMogiOptions } from "../../lib/ai/knowledge/source-adapters";
 import { assertProviderReadyForActivation, assertSafeProviderConfig } from "../../lib/ai/provider/security";
-import { groundedAnswerSchema } from "../../lib/ai/contracts";
+import { chatRequestSchema, groundedAnswerSchema } from "../../lib/ai/contracts";
 import { assertRightsReadyForIndexing, rightsPermitOperation } from "../../lib/ai/rights";
 import { selectAdaptiveQuestions } from "../../lib/ai/learning/adaptive";
 import { evaluateOnlineReadiness } from "../../lib/ai/online-readiness";
@@ -159,4 +159,10 @@ test("online release readiness fails closed until pilot volume and every thresho
 test("generated AI attempts are not an official learning-evidence adapter", () => {
   assert.deepEqual(OFFICIAL_LEARNING_EVIDENCE_SOURCES, ["jlpt_practice", "jlpt_mock", "kaigo", "mogi", "theory", "flashcard"]);
   assert.equal(OFFICIAL_LEARNING_EVIDENCE_SOURCES.some((source) => String(source).includes("generated")), false);
+});
+
+test("context-aware Tutor accepts only known knowledge modules", () => {
+  const request = { feature: "tutor", message: "Jelaskan materi", context: { module: "theory" } };
+  assert.equal(chatRequestSchema.safeParse(request).success, true);
+  assert.equal(chatRequestSchema.safeParse({ ...request, context: { module: "external-web" } }).success, false);
 });

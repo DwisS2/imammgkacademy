@@ -54,7 +54,7 @@ export async function POST(request: Request) {
   const knowledgeFeatures = await resolveKnowledgeFeatureKeys(db, userId);
   const protectedPrefix = input.context?.attemptType === "jlpt_practice" ? "jlpt-practice" : input.context?.attemptType === "jlpt_mock_practice" ? "jlpt-mock" : null;
   const allowedProtectedParentKeys = input.feature === "ask_question" && answerLocked && protectedPrefix && input.context?.questionId ? [`${protectedPrefix}:${input.context.questionId}`] : [];
-  const lexicalChunks = await retrieveKnowledge(db, { query: input.message, packageFeatures: knowledgeFeatures, allowedProtectedParentKeys, evalRuntime, limit: 5 });
+  const lexicalChunks = await retrieveKnowledge(db, { query: input.message, packageFeatures: knowledgeFeatures, allowedProtectedParentKeys, requiredModule: input.context?.module, evalRuntime, limit: 5 });
   const directChunks = allowedProtectedParentKeys[0] ? await retrieveDirectQuestionContext(db, { parentKey: allowedProtectedParentKeys[0], packageFeatures: knowledgeFeatures, evalRuntime }) : [];
   const chunks = [...new Map([...directChunks, ...lexicalChunks].map((chunk) => [chunk.id, chunk])).values()].slice(0, 7);
   if (!chunks.length) {
