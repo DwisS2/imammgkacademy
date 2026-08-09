@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { trpc } from "@/lib/trpc/client";
 
-const levels = ["N5", "N4", "N3", "N2", "N1"];
+const levels = ["N5", "N4", "N3", "N2", "N1"] as const;
 const weekdayOptions = [
   { value: 1, label: "Sen" }, { value: 2, label: "Sel" }, { value: 3, label: "Rab" },
   { value: 4, label: "Kam" }, { value: 5, label: "Jum" }, { value: 6, label: "Sab" }, { value: 0, label: "Min" },
@@ -46,7 +46,7 @@ export function AiLearningDashboard() {
   const profile = trpc.ai.getLearningProfile.useQuery();
   const recommendations = trpc.ai.listRecommendations.useQuery();
   const conversations = trpc.ai.listConversations.useQuery();
-  const [level, setLevel] = useState("N3");
+  const [level, setLevel] = useState<(typeof levels)[number]>("N3");
   const [targetDate, setTargetDate] = useState(() => new Date(Date.now() + 90 * 86_400_000).toISOString().slice(0, 10));
   const [weekdays, setWeekdays] = useState([1, 3, 6]);
   const [minutes, setMinutes] = useState(30);
@@ -79,7 +79,7 @@ export function AiLearningDashboard() {
     <section className="grid gap-5 lg:grid-cols-2">
       <article className="rounded-3xl border border-slate-200 bg-white p-6">
         <p className="text-xs font-black uppercase tracking-[0.18em] text-violet-600">Latihan adaptif resmi</p><h2 className="mt-2 text-2xl font-black text-slate-950">Buat sesi dari weakness aktual</h2><p className="mt-2 text-sm leading-6 text-slate-500">Memakai soal resmi verified, tidak mengulang soal 14 hari terakhir, dan dapat direproduksi dari input yang sama.</p>
-        <label className="mt-5 block text-xs font-black uppercase text-slate-500">Level<select value={level} onChange={(event) => setLevel(event.target.value)} className="mt-2 block w-full rounded-xl border border-slate-200 bg-white p-3 text-sm text-slate-900">{levels.map((item) => <option key={item}>{item}</option>)}</select></label>
+        <label className="mt-5 block text-xs font-black uppercase text-slate-500">Level<select value={level} onChange={(event) => setLevel(event.target.value as (typeof levels)[number])} className="mt-2 block w-full rounded-xl border border-slate-200 bg-white p-3 text-sm text-slate-900">{levels.map((item) => <option key={item}>{item}</option>)}</select></label>
         <button type="button" disabled={!capability("generated_practice")?.enabled || adaptive.isPending || profile.data?.confidence === "insufficient_data" || !weaknessCategories.some((category) => category.startsWith("jlpt:"))} onClick={() => adaptive.mutate({ level, limit: 10 })} className="mt-4 w-full rounded-xl bg-violet-600 px-4 py-3 text-sm font-black text-white disabled:opacity-40">{adaptive.isPending ? "Menyeleksi soal…" : "Buat Sesi Adaptif"}</button>
         {adaptive.data ? <Link href={adaptive.data.href} className="mt-4 block rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm font-black text-emerald-800">Sesi siap · {adaptive.data.questionCount} soal — Mulai sekarang →</Link> : null}
         {mutationMessage(adaptive.error) ? <p className="mt-3 text-sm text-rose-700">{mutationMessage(adaptive.error)}</p> : null}
@@ -88,7 +88,7 @@ export function AiLearningDashboard() {
 
       <article className="rounded-3xl border border-slate-200 bg-white p-6">
         <p className="text-xs font-black uppercase tracking-[0.18em] text-emerald-600">Planner deterministik</p><h2 className="mt-2 text-2xl font-black text-slate-950">Jadwal menuju target ujian</h2>
-        <div className="mt-5 grid grid-cols-2 gap-3"><label className="text-xs font-black uppercase text-slate-500">Target level<select value={level} onChange={(event) => setLevel(event.target.value)} className="mt-2 block w-full rounded-xl border border-slate-200 p-3 text-sm">{levels.map((item) => <option key={item}>{item}</option>)}</select></label><label className="text-xs font-black uppercase text-slate-500">Tanggal target<input type="date" min={today} value={targetDate} onChange={(event) => setTargetDate(event.target.value)} className="mt-2 block w-full rounded-xl border border-slate-200 p-3 text-sm" /></label></div>
+        <div className="mt-5 grid grid-cols-2 gap-3"><label className="text-xs font-black uppercase text-slate-500">Target level<select value={level} onChange={(event) => setLevel(event.target.value as (typeof levels)[number])} className="mt-2 block w-full rounded-xl border border-slate-200 p-3 text-sm">{levels.map((item) => <option key={item}>{item}</option>)}</select></label><label className="text-xs font-black uppercase text-slate-500">Tanggal target<input type="date" min={today} value={targetDate} onChange={(event) => setTargetDate(event.target.value)} className="mt-2 block w-full rounded-xl border border-slate-200 p-3 text-sm" /></label></div>
         <div className="mt-4 flex flex-wrap gap-2">{weekdayOptions.map((day) => <button type="button" key={day.value} onClick={() => setWeekdays((current) => current.includes(day.value) ? current.filter((value) => value !== day.value) : [...current, day.value])} className={`rounded-full px-3 py-2 text-xs font-black ${weekdays.includes(day.value) ? "bg-emerald-600 text-white" : "bg-slate-100 text-slate-600"}`}>{day.label}</button>)}</div>
         <label className="mt-4 block text-xs font-black uppercase text-slate-500">Menit per sesi<input type="number" min={10} max={240} value={minutes} onChange={(event) => setMinutes(Number(event.target.value))} className="mt-2 block w-full rounded-xl border border-slate-200 p-3 text-sm" /></label>
         <button type="button" disabled={!capability("planner")?.enabled || planner.isPending || !weekdays.length || targetDate < today} onClick={() => planner.mutate({ targetLevel: level, targetDate, startDate: today, availableWeekdays: weekdays, minutesPerSession: minutes })} className="mt-4 w-full rounded-xl bg-emerald-600 px-4 py-3 text-sm font-black text-white disabled:opacity-40">{planner.isPending ? "Menyusun jadwal…" : "Buat Study Plan"}</button>

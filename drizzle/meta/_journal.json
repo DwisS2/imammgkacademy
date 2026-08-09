@@ -281,6 +281,13 @@
       "when": 1786292612826,
       "tag": "0039_gray_stryfe",
       "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "7",
+      "when": 1786303752456,
+      "tag": "0040_lazy_spiral",
+      "breakpoints": true
     }
   ]
 }

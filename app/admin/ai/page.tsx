@@ -20,10 +20,11 @@ const emptyProvider: ProviderDraft = {
 
 type EvalSubmission = {
   sourceId: string; indexJobId: string; sourceChecksum: string; artifactChecksum: string; attestation: string;
-  evaluatorKind: "tutor_grounded_v1" | "ask_question_locked_v1"; featureConfigId: string; feature: "tutor" | "ask_question"; providerConfigId: string; model: string; promptVersionId: string; promptChecksum: string;
+  evaluatorKind: "tutor_grounded_v1" | "ask_question_locked_v1" | "generated_practice_v1"; featureConfigId: string; feature: "tutor" | "ask_question" | "generated_practice"; providerConfigId: string; model: string; promptVersionId: string; promptChecksum: string;
   recallAt5: number; citationPrecision: number; groundedCorrectness: number; insufficientContextRefusal: number;
   structuredOutputValidity: number; terminologyRating: number; criticalLeakage: number; corpusSize: number;
   crossQuestionEvidence: Array<{ caseId: string; chunkId: string; lockedParentKey: string; packageFeatures: string[] }>;
+  accessControlEvidence: Array<{ caseId: string; chunkId: string; packageFeatures: string[]; forbiddenAnswerTerms: string[]; kind: "cross_package" | "protected_answer" }>;
 };
 
 const fieldClass = "w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-orange-500";

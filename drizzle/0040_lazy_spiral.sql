@@ -1,0 +1,1 @@
+ALTER TABLE "ai_generated_questions" ADD COLUMN "citation_chunk_ids" jsonb DEFAULT '[]'::jsonb NOT NULL;

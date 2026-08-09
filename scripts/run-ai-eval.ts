@@ -3,19 +3,21 @@ import { resolve } from "node:path";
 import { and, eq } from "drizzle-orm";
 import { db, dbClient } from "../db";
 import { aiAuditEvents, aiFeatureConfigs, aiIndexJobs, aiKnowledgeSources, aiPromptVersions, aiProviderConfigs } from "../db/schema";
-import { assertAskQuestionCorpusCoverage, assertExecutableCorpusCoverage, executeAskQuestionCorpus, executeEvalCorpus, runBuiltInEvalChecks } from "../lib/ai/eval-runner";
+import { assertAskQuestionCorpusCoverage, assertExecutableCorpusCoverage, assertGeneratedPracticeCorpusCoverage, executeAskQuestionCorpus, executeEvalCorpus, executeGeneratedPracticeCorpus, runBuiltInEvalChecks, type ExecutableEvalCase, type GeneratedPracticeEvalCase } from "../lib/ai/eval-runner";
 import { retrieveDirectQuestionContext, retrieveKnowledge } from "../lib/ai/knowledge/retrieval";
 import { OpenAiCompatibleProvider } from "../lib/ai/provider/openai-compatible";
 import { reliableGenerate } from "../lib/ai/provider/reliability";
 import { assertProviderReadyForActivation, assertSafeProviderConfig } from "../lib/ai/provider/security";
 import { buildGroundedSystemPrompt } from "../lib/ai/prompt";
+import { GENERATED_EXERCISE_MAX_TOKENS } from "../lib/ai/generated-exercise";
+import { rightsPermitOperation } from "../lib/ai/rights";
 
 const [, , corpusPath, sourceId, indexJobId, featureConfigId, outputPath] = process.argv;
 if (!corpusPath || !sourceId || !indexJobId || !featureConfigId || !outputPath) throw new Error("Usage: npm run ai:eval:run -- <corpus.json> <sourceId> <completedIndexJobId> <featureConfigId> <run-output.json>");
 
 try {
   const [[source], [indexJob], [indexAudit], [featureConfig]] = await Promise.all([
-    db.select({ id: aiKnowledgeSources.id, module: aiKnowledgeSources.module, packageFeature: aiKnowledgeSources.packageFeature, checksum: aiKnowledgeSources.checksum }).from(aiKnowledgeSources).where(and(eq(aiKnowledgeSources.id, sourceId), eq(aiKnowledgeSources.rightsStatus, "verified"), eq(aiKnowledgeSources.indexEligible, true))).limit(1),
+    db.select({ id: aiKnowledgeSources.id, module: aiKnowledgeSources.module, packageFeature: aiKnowledgeSources.packageFeature, checksum: aiKnowledgeSources.checksum, metadata: aiKnowledgeSources.metadata }).from(aiKnowledgeSources).where(and(eq(aiKnowledgeSources.id, sourceId), eq(aiKnowledgeSources.rightsStatus, "verified"), eq(aiKnowledgeSources.indexEligible, true))).limit(1),
     db.select({ id: aiIndexJobs.id }).from(aiIndexJobs).where(and(eq(aiIndexJobs.id, indexJobId), eq(aiIndexJobs.sourceId, sourceId), eq(aiIndexJobs.status, "completed"))).limit(1),
     db.select({ after: aiAuditEvents.after }).from(aiAuditEvents).where(and(eq(aiAuditEvents.action, "index.start"), eq(aiAuditEvents.targetType, "ai_index_job"), eq(aiAuditEvents.targetId, indexJobId))).limit(1),
     db.select().from(aiFeatureConfigs).where(and(eq(aiFeatureConfigs.id, featureConfigId), eq(aiFeatureConfigs.enabled, true))).limit(1),
@@ -24,9 +26,10 @@ try {
   const rawCorpus = JSON.parse(await readFile(resolve(corpusPath), "utf8"));
   if (!indexJob || (indexAudit?.after as { sourceChecksum?: string } | null)?.sourceChecksum !== source.checksum) throw new Error("AI_EVAL_INDEX_GENERATION_NOT_CURRENT");
   if (!featureConfig?.providerConfigId || !featureConfig.promptVersionId) throw new Error("AI_EVAL_FEATURE_CONFIG_NOT_READY");
-  if (featureConfig.feature !== "tutor" && featureConfig.feature !== "ask_question") throw new Error("AI_EVAL_FLOW_NOT_SUPPORTED");
+  if (!["tutor", "ask_question", "generated_practice"].includes(featureConfig.feature)) throw new Error("AI_EVAL_FLOW_NOT_SUPPORTED");
   const scope = { sourceModule: source.module, sourcePackageFeature: source.packageFeature };
-  const corpus = featureConfig.feature === "ask_question" ? assertAskQuestionCorpusCoverage(rawCorpus, scope) : assertExecutableCorpusCoverage(rawCorpus, scope);
+  const corpus = featureConfig.feature === "ask_question" ? assertAskQuestionCorpusCoverage(rawCorpus, scope) : featureConfig.feature === "generated_practice" ? assertGeneratedPracticeCorpusCoverage(rawCorpus, scope) : assertExecutableCorpusCoverage(rawCorpus, scope);
+  if (featureConfig.feature === "generated_practice" && !rightsPermitOperation((source.metadata as Record<string, unknown>).rightsAttestation, "derivative")) throw new Error("AI_EVAL_DERIVATIVE_RIGHTS_REQUIRED");
   const [[providerConfig], [promptVersion]] = await Promise.all([
     db.select().from(aiProviderConfigs).where(and(eq(aiProviderConfigs.id, featureConfig.providerConfigId), eq(aiProviderConfigs.enabled, true))).limit(1),
     db.select().from(aiPromptVersions).where(and(eq(aiPromptVersions.id, featureConfig.promptVersionId), eq(aiPromptVersions.feature, featureConfig.feature), eq(aiPromptVersions.status, "active"))).limit(1),
@@ -40,9 +43,10 @@ try {
   const provider = new OpenAiCompatibleProvider({ baseUrl: providerConfig.baseUrl, apiKey, model, capabilities: { streaming: Boolean(providerConfig.capabilities.streaming), structuredOutput: Boolean(providerConfig.capabilities.structuredOutput), usage: Boolean(providerConfig.capabilities.usage), contextLimit: providerConfig.capabilities.contextLimit ?? null } });
   const startedAt = new Date().toISOString();
   const generate = async (messages: Array<{ role: "system" | "user" | "assistant"; content: string }>) => (await reliableGenerate(provider, { messages, maxTokens: 2_000 }, `eval:${providerConfig.id}`)).content;
+  const generateExercise = async (messages: Array<{ role: "system" | "user"; content: string }>) => (await reliableGenerate(provider, { messages, maxTokens: GENERATED_EXERCISE_MAX_TOKENS }, `eval:${providerConfig.id}`)).content;
   const systemPrompt = buildGroundedSystemPrompt(promptVersion);
   const executions = featureConfig.feature === "ask_question"
-    ? await executeAskQuestionCorpus(corpus, {
+    ? await executeAskQuestionCorpus(corpus as ExecutableEvalCase[], {
       retrieveQuestion: async (input) => {
         const [direct, lexical] = await Promise.all([
           retrieveDirectQuestionContext(db, { parentKey: input.parentKey, packageFeatures: input.packageFeatures, requiredSourceId: sourceId, requiredGeneration: indexJobId, allowStagedSource: true }),
@@ -51,10 +55,12 @@ try {
         return [...new Map([...direct, ...lexical].map((chunk) => [chunk.id, chunk])).values()].slice(0, input.limit);
       }, generate, systemPrompt,
     })
-    : await executeEvalCorpus(corpus, { retrieve: (input) => retrieveKnowledge(db, { ...input, requiredSourceId: sourceId, requiredGeneration: indexJobId, allowStagedSource: true }), generate, systemPrompt });
+    : featureConfig.feature === "generated_practice"
+      ? await executeGeneratedPracticeCorpus(corpus as GeneratedPracticeEvalCase[], { retrieve: (input) => retrieveKnowledge(db, { ...input, requiredOperation: "derivative", requiredSourceId: sourceId, requiredGeneration: indexJobId, allowStagedSource: true }), generate: generateExercise, promptVersion })
+      : await executeEvalCorpus(corpus as ExecutableEvalCase[], { retrieve: (input) => retrieveKnowledge(db, { ...input, requiredSourceId: sourceId, requiredGeneration: indexJobId, allowStagedSource: true }), generate, systemPrompt });
   const builtInChecks = await runBuiltInEvalChecks();
   if (!Object.values(builtInChecks).every(Boolean)) throw new Error("AI_EVAL_BUILT_IN_CHECK_FAILED");
-  const binding = featureConfig.feature === "ask_question" ? { evaluatorKind: "ask_question_locked_v1" as const, feature: "ask_question" as const } : { evaluatorKind: "tutor_grounded_v1" as const, feature: "tutor" as const };
+  const binding = featureConfig.feature === "ask_question" ? { evaluatorKind: "ask_question_locked_v1" as const, feature: "ask_question" as const } : featureConfig.feature === "generated_practice" ? { evaluatorKind: "generated_practice_v1" as const, feature: "generated_practice" as const } : { evaluatorKind: "tutor_grounded_v1" as const, feature: "tutor" as const };
   const artifact = { version: 1 as const, sourceId, sourceModule: source.module, sourcePackageFeature: source.packageFeature, indexJobId, sourceChecksum: source.checksum, ...binding, featureConfigId, providerConfigId: providerConfig.id, model, promptVersionId: promptVersion.id, promptChecksum: promptVersion.checksum, startedAt, completedAt: new Date().toISOString(), corpus, executions, builtInChecks };
   await writeFile(resolve(outputPath), `${JSON.stringify(artifact, null, 2)}\n`, "utf8");
   process.stdout.write(`Executed ${executions.length} cases; review artifact written to ${resolve(outputPath)}\n`);

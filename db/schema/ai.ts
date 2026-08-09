@@ -93,6 +93,7 @@ export const aiGeneratedExercises = pgTable("ai_generated_exercises", {
 });
 export const aiGeneratedQuestions = pgTable("ai_generated_questions", {
   id: uuid("id").defaultRandom().primaryKey(), exerciseId: uuid("exercise_id").references(() => aiGeneratedExercises.id, { onDelete: "cascade" }).notNull(), orderIndex: integer("order_index").notNull(), prompt: text("prompt").notNull(), options: jsonb("options").$type<string[]>().notNull(), correctAnswer: text("correct_answer").notNull(), explanation: text("explanation").notNull(),
+  citationChunkIds: jsonb("citation_chunk_ids").$type<string[]>().default([]).notNull(),
 });
 export const aiGeneratedAttempts = pgTable("ai_generated_attempts", {
   id: uuid("id").defaultRandom().primaryKey(), exerciseId: uuid("exercise_id").references(() => aiGeneratedExercises.id, { onDelete: "cascade" }).notNull(), userId: uuid("user_id").references(() => users.id, { onDelete: "cascade" }).notNull(), answers: jsonb("answers").$type<Record<string, unknown>>().notNull(), score: integer("score").notNull(), createdAt: timestamp("created_at").defaultNow().notNull(),
