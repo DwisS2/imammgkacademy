@@ -78,6 +78,12 @@ export default function AdminAiPage() {
 
   const selectedFeature = config.data?.features.find((item) => item.id === featureId);
   const operationError = [killSwitch, updateFeature, updateProvider, createPrompt, activatePrompt, updateSource, startIndex, retryIndex, updateFeedback, createPackage, setPackageFeatureMutation, assignPackage, runEval].find((mutation) => mutation.error)?.error;
+  const auxiliaryLoading = [config, operations, sources, feedback, usage, retrieval, evalRuns].some((query) => query.isLoading);
+  const auxiliaryError = [config, operations, sources, feedback, usage, retrieval, evalRuns].find((query) => query.error)?.error;
+
+  function retryAuxiliaryQueries() {
+    void Promise.all([config.refetch(), operations.refetch(), sources.refetch(), feedback.refetch(), usage.refetch(), retrieval.refetch(), evalRuns.refetch()]);
+  }
 
   function submitProvider(event: FormEvent) {
     event.preventDefault(); setLocalError(null);
@@ -106,6 +112,19 @@ export default function AdminAiPage() {
 
   return <main className="space-y-8 p-5 sm:p-8">
     <header><p className="text-xs font-black uppercase tracking-[0.18em] text-orange-600">Governance & observability</p><h1 className="mt-1 text-3xl font-black text-slate-950">AI Operations</h1><p className="mt-2 text-sm text-slate-500">Prompt dan respons mentah tidak ditampilkan. Semua perubahan administratif masuk audit log.</p></header>
+
+    {auxiliaryLoading ? <div role="status" className="rounded-2xl border border-slate-200 bg-white p-4 text-sm text-slate-500">Memuat konfigurasi, source, usage, feedback, dan audit AI…</div> : null}
+    {auxiliaryError ? <div role="alert" className="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700">Sebagian data operasi gagal dimuat: {auxiliaryError.message}. <button type="button" onClick={retryAuxiliaryQueries} className="font-black underline">Coba lagi semua panel</button></div> : null}
+    {!auxiliaryLoading && !auxiliaryError ? <div className="grid gap-2 text-xs text-slate-500 sm:grid-cols-2 xl:grid-cols-4">
+      {config.data?.providers.length === 0 ? <p className="rounded-xl bg-slate-100 p-3">Belum ada provider AI.</p> : null}
+      {config.data?.features.filter((item) => item.feature !== "__global__").length === 0 ? <p className="rounded-xl bg-slate-100 p-3">Belum ada feature config.</p> : null}
+      {operations.data?.prompts.length === 0 ? <p className="rounded-xl bg-slate-100 p-3">Belum ada prompt version.</p> : null}
+      {sources.data?.length === 0 ? <p className="rounded-xl bg-slate-100 p-3">Belum ada knowledge source.</p> : null}
+      {operations.data?.jobs.length === 0 ? <p className="rounded-xl bg-slate-100 p-3">Belum ada index job.</p> : null}
+      {evalRuns.data?.length === 0 ? <p className="rounded-xl bg-slate-100 p-3">Belum ada release eval.</p> : null}
+      {usage.data?.length === 0 ? <p className="rounded-xl bg-slate-100 p-3">Belum ada usage event.</p> : null}
+      {operations.data?.audit.length === 0 ? <p className="rounded-xl bg-slate-100 p-3">Belum ada audit event.</p> : null}
+    </div> : null}
 
     <div className={`rounded-2xl border p-4 ${data.globalEnabled ? "border-emerald-200 bg-emerald-50" : "border-amber-200 bg-amber-50"}`}><div className="flex flex-wrap items-center justify-between gap-3"><div><p className="font-black">Global AI: {data.globalEnabled ? "AKTIF" : "NONAKTIF"}</p><p className="mt-1 text-sm">Environment gate: {data.environmentEnabled ? "ready" : "off"}.</p></div><button type="button" disabled={killSwitch.isPending || (!data.environmentEnabled && !data.globalEnabled)} onClick={() => killSwitch.mutate({ enabled: !data.globalEnabled })} className={buttonClass}>{data.globalEnabled ? "Matikan AI" : "Aktifkan AI"}</button></div>{localError || operationError ? <p className="mt-2 text-sm font-semibold text-rose-700">{localError ?? operationError?.message}</p> : null}</div>
 
