@@ -1,5 +1,7 @@
 # AI Operations Runbook
 
+Current repository/deployment readiness is tracked in `RELEASE_STATUS.md`.
+
 ## Enablement
 
 Apply migration only through the normal reviewed deployment process. Before rollout, run `npm run test:ai:release`; it checks the Drizzle history, TypeScript, targeted AI lint, the complete unit suite, the production build, and the AI HTTP security E2E suite. This command proves repository verification only and does not replace rights, provider, eval-corpus, or pilot evidence. Create a disabled provider referencing an `AI_PROVIDER_*` environment-variable name, never a secret value. Register sources as `unverified` and add approved rights evidence. Rights approval permits staging/indexing while `published=false`. A separate runner must produce a real >=200-case eval artifact and HMAC attestation using `AI_EVAL_ATTESTATION_SECRET`; manually entered metrics are rejected. Only an attested per-source pass permits publication/retrieval. Then load an active prompt version, enable feature/package flags, and finally the global switch.
