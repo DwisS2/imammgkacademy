@@ -28,3 +28,16 @@ test("generated exercise explanations require one valid answer per question", ()
   assert.equal(validateGeneratedAttemptAnswers(questions, { 0: "A", 1: "D", 2: "extra" }), false);
   assert.equal(validateGeneratedAttemptAnswers(questions, { 0: "A", 1: "D" }), true);
 });
+
+test("deterministic adaptive and planner mutations enforce active config with atomic quota reservation", () => {
+  const router = readFileSync("lib/trpc/routers/ai.ts", "utf8");
+  const adaptive = router.slice(router.indexOf("generateAdaptiveSession:"), router.indexOf("generateSupplementaryExercise:"));
+  const planner = router.slice(router.indexOf("generateStudyPlan:"), router.indexOf("submitFeedback:"));
+
+  for (const procedure of [adaptive, planner]) {
+    assert.match(procedure, /resolveAiFeatureConfig/);
+    assert.match(procedure, /reserveAiUsage/);
+    assert.match(procedure, /status: "success"/);
+    assert.match(procedure, /status: "error"/);
+  }
+});

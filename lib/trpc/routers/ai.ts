@@ -23,6 +23,12 @@ import { GENERATED_EXERCISE_MAX_TOKENS, validateGeneratedAttemptAnswers, validat
 import { buildGeneratedExerciseMessages } from "@/lib/ai/prompt";
 import { feedbackDisclosure } from "@/lib/ai/feedback";
 
+function throwUsageLimit(reason: string): never {
+  if (reason === "global_budget_exceeded") throw new TRPCError({ code: "SERVICE_UNAVAILABLE", message: "Anggaran AI global tercapai" });
+  if (reason === "token_limit") throw new TRPCError({ code: "TOO_MANY_REQUESTS", message: "Batas token harian tercapai" });
+  throw new TRPCError({ code: "TOO_MANY_REQUESTS", message: reason === "concurrency_limit" ? "Masih ada permintaan AI yang diproses" : "Batas permintaan AI harian tercapai" });
+}
+
 export const aiRouter = router({
   getCapabilities: activeProcedure.query(async ({ ctx }) => {
     const globalEnabled = await isAiGloballyEnabled(ctx.db);
@@ -30,7 +36,7 @@ export const aiRouter = router({
     const features = await Promise.all(["tutor", "ask_question", "planner", "generated_practice"].map(async (feature) => {
       const entitlement = await resolveAiEntitlement(ctx.db, ctx.user.id, feature);
       const featureConfig = await resolveAiFeatureConfig(ctx.db, feature, entitlement.packageId);
-      const quota = entitlement.entitled ? await checkDailyQuota(ctx.db, { userId: ctx.user.id, feature }) : null;
+      const quota = entitlement.entitled && featureConfig ? await checkDailyQuota(ctx.db, { userId: ctx.user.id, feature, overrides: { requests: featureConfig.dailyLimit, inputTokens: featureConfig.inputTokenLimit, outputTokens: featureConfig.outputTokenLimit } }) : null;
       return { feature, enabled: !activeExam && globalEnabled && entitlement.entitled && Boolean(featureConfig), entitlementSource: entitlement.source, quota };
     }));
     return { globalEnabled, activeExam, retentionDays: 30, features };
@@ -41,7 +47,8 @@ export const aiRouter = router({
   createConversation: activeProcedure.input(z.object({ feature: z.enum(["tutor", "ask_question"]), title: z.string().trim().max(100).optional(), context: z.record(z.string(), z.unknown()).default({}) })).mutation(async ({ ctx, input }) => {
     if (await hasActiveExam(ctx.db, ctx.user.id)) throw new TRPCError({ code: "FORBIDDEN", message: "AI tidak tersedia selama ujian aktif" });
     const entitlement = await resolveAiEntitlement(ctx.db, ctx.user.id, input.feature);
-    if (!await isAiGloballyEnabled(ctx.db) || !entitlement.entitled) throw new TRPCError({ code: "FORBIDDEN", message: "Fitur AI belum tersedia" });
+    const featureConfig = await resolveAiFeatureConfig(ctx.db, input.feature, entitlement.packageId);
+    if (!await isAiGloballyEnabled(ctx.db) || !entitlement.entitled || !featureConfig) throw new TRPCError({ code: "FORBIDDEN", message: "Fitur AI belum tersedia" });
     const [conversation] = await ctx.db.insert(aiConversations).values({ userId: ctx.user.id, feature: input.feature, title: input.title, context: input.context, expiresAt: new Date(Date.now() + 30 * 86_400_000) }).returning();
     return conversation;
   }),
@@ -110,25 +117,33 @@ export const aiRouter = router({
   generateAdaptiveSession: activeProcedure.input(z.object({ level: z.enum(["N1", "N2", "N3", "N4", "N5"]), limit: z.number().int().min(1).max(20).default(10) })).mutation(async ({ ctx, input }) => {
     if (await hasActiveExam(ctx.db, ctx.user.id)) throw new TRPCError({ code: "FORBIDDEN", message: "AI tidak tersedia selama ujian aktif" });
     const entitlement = await resolveAiEntitlement(ctx.db, ctx.user.id, "generated_practice");
-    if (!await isAiGloballyEnabled(ctx.db) || !entitlement.entitled) throw new TRPCError({ code: "FORBIDDEN", message: "Latihan adaptif belum tersedia" });
-    const adaptiveQuota = await checkDailyQuota(ctx.db, { userId: ctx.user.id, feature: "generated_practice" });
-    if (!adaptiveQuota.allowed) throw new TRPCError({ code: "TOO_MANY_REQUESTS", message: "Batas latihan adaptif tercapai" });
+    const feature = await resolveAiFeatureConfig(ctx.db, "generated_practice", entitlement.packageId);
+    if (!await isAiGloballyEnabled(ctx.db) || !entitlement.entitled || !feature) throw new TRPCError({ code: "FORBIDDEN", message: "Latihan adaptif belum tersedia" });
     const sourceFeatures = await resolveKnowledgeFeatureKeys(ctx.db, ctx.user.id);
     const evidence = await loadLearningEvidence(ctx.db, ctx.user.id);
     const profile = calculateLearningProfile(evidence);
     const categories = profile.weaknesses.filter((item) => item.category.startsWith("jlpt:")).map((item) => item.category.slice("jlpt:".length));
     if (profile.confidence === "insufficient_data" || !categories.length) throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Evidence JLPT belum cukup untuk membuat latihan adaptif" });
-    const eligibleSources = await ctx.db.select({ sourceKey: aiKnowledgeSources.sourceKey }).from(aiKnowledgeSources).where(and(eq(aiKnowledgeSources.module, "jlpt_practice"), eq(aiKnowledgeSources.rightsStatus, "verified"), eq(aiKnowledgeSources.indexEligible, true), eq(aiKnowledgeSources.published, true), sql`${aiKnowledgeSources.metadata}->'rightsAttestation'->'permittedOperations' @> '["inference"]'::jsonb`, sql`${aiKnowledgeSources.metadata}->'rightsAttestation'->>'effectiveDate' <= current_date::text`, sql`${aiKnowledgeSources.metadata}->'rightsAttestation'->>'reviewDate' > current_date::text`, sql`${aiKnowledgeSources.packageFeature} is null or ${aiKnowledgeSources.packageFeature} = any(${sourceFeatures})`));
+    const eligibleSources = await ctx.db.select({ id: aiKnowledgeSources.id, sourceKey: aiKnowledgeSources.sourceKey }).from(aiKnowledgeSources).where(and(eq(aiKnowledgeSources.module, "jlpt_practice"), eq(aiKnowledgeSources.rightsStatus, "verified"), eq(aiKnowledgeSources.indexEligible, true), eq(aiKnowledgeSources.published, true), sql`${aiKnowledgeSources.metadata}->'rightsAttestation'->'permittedOperations' @> '["inference"]'::jsonb`, sql`${aiKnowledgeSources.metadata}->'rightsAttestation'->>'effectiveDate' <= current_date::text`, sql`${aiKnowledgeSources.metadata}->'rightsAttestation'->>'reviewDate' > current_date::text`, sql`${aiKnowledgeSources.packageFeature} is null or ${aiKnowledgeSources.packageFeature} = any(${sourceFeatures})`));
     if (!eligibleSources.length) throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Belum ada bank soal yang lolos eligibility gate" });
     const questions = await ctx.db.select({ id: jlptQuestions.id, section: jlptQuestions.section, level: jlptQuestions.level }).from(jlptQuestions).where(and(eq(jlptQuestions.status, "published"), eq(jlptQuestions.level, input.level), inArray(jlptQuestions.dataSource, eligibleSources.map((source) => source.sourceKey)), sql`not exists (select 1 from jlpt_user_answers recent where recent.user_id = ${ctx.user.id} and recent.question_id = ${jlptQuestions.id} and recent.answered_at > now() - interval '14 days')`)).orderBy(sql`md5(${jlptQuestions.id} || ${ctx.user.id})`).limit(input.limit * 3);
     const ranked = selectAdaptiveQuestions(questions, categories, input.limit);
     if (!ranked.length) throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Tidak ada soal eligible yang belum dikerjakan baru-baru ini" });
+    const started = Date.now();
+    const requestId = randomUUID();
+    const reservation = await reserveAiUsage(ctx.db, { requestId, userId: ctx.user.id, feature: "generated_practice", provider: "deterministic", model: "selector-v1", estimatedInputTokens: 0, reservedOutputTokens: 0, dailyLimits: { requests: feature.dailyLimit, inputTokens: feature.inputTokenLimit, outputTokens: feature.outputTokenLimit } });
+    if (!reservation.allowed) throwUsageLimit(reservation.reason);
     const sessionId = randomUUID();
-    await ctx.db.transaction(async (tx) => {
-      await tx.insert(jlptPracticeSessions).values({ id: sessionId, userId: ctx.user.id, level: input.level, sections: [...new Set(ranked.map((question) => question.section))], totalQuestions: ranked.length, status: "active", answered: 0, correct: 0, skipped: 0, scorePercent: 0, timeSpentSeconds: 0 });
-      await tx.insert(jlptSessionQuestions).values(ranked.map((question, orderIndex) => ({ sessionId, questionId: question.id, orderIndex })));
-      await tx.insert(aiUsageEvents).values({ userId: ctx.user.id, requestId: randomUUID(), feature: "generated_practice", provider: "deterministic", model: "selector-v1", latencyMs: 0, status: "success", usageKind: "verified", sourceIds: [] });
-    });
+    try {
+      await ctx.db.transaction(async (tx) => {
+        await tx.insert(jlptPracticeSessions).values({ id: sessionId, userId: ctx.user.id, level: input.level, sections: [...new Set(ranked.map((question) => question.section))], totalQuestions: ranked.length, status: "active", answered: 0, correct: 0, skipped: 0, scorePercent: 0, timeSpentSeconds: 0 });
+        await tx.insert(jlptSessionQuestions).values(ranked.map((question, orderIndex) => ({ sessionId, questionId: question.id, orderIndex })));
+        await tx.update(aiUsageEvents).set({ latencyMs: Date.now() - started, status: "success", usageKind: "verified", sourceIds: eligibleSources.map((source) => source.id) }).where(eq(aiUsageEvents.requestId, requestId));
+      });
+    } catch (error) {
+      await ctx.db.update(aiUsageEvents).set({ latencyMs: Date.now() - started, status: "error", errorClass: "AI_ADAPTIVE_SESSION_PERSIST_FAILED" }).where(eq(aiUsageEvents.requestId, requestId)).catch(() => undefined);
+      throw error;
+    }
     return { sessionId, href: `/practice-test/quiz?sessionId=${sessionId}`, source: "official_verified", questionCount: ranked.length, deterministicInputs: { level: input.level, categories: [...categories].sort(), profileSampleSize: profile.sampleSize } };
   }),
 
@@ -192,9 +207,8 @@ export const aiRouter = router({
   generateStudyPlan: activeProcedure.input(z.object({ targetLevel: z.enum(["N1", "N2", "N3", "N4", "N5"]), targetDate: z.string().date(), startDate: z.string().date(), availableWeekdays: z.array(z.number().int().min(0).max(6)).min(1), minutesPerSession: z.number().int().min(10).max(240) }).refine((value) => value.targetDate >= value.startDate, { path: ["targetDate"], message: "Target date must not precede start date" })).mutation(async ({ ctx, input }) => {
     if (await hasActiveExam(ctx.db, ctx.user.id)) throw new TRPCError({ code: "FORBIDDEN", message: "AI tidak tersedia selama ujian aktif" });
     const entitlement = await resolveAiEntitlement(ctx.db, ctx.user.id, "planner");
-    if (!await isAiGloballyEnabled(ctx.db) || !entitlement.entitled) throw new TRPCError({ code: "FORBIDDEN", message: "Planner AI belum tersedia" });
-    const plannerQuota = await checkDailyQuota(ctx.db, { userId: ctx.user.id, feature: "planner" });
-    if (!plannerQuota.allowed) throw new TRPCError({ code: "TOO_MANY_REQUESTS", message: "Batas planner tercapai" });
+    const feature = await resolveAiFeatureConfig(ctx.db, "planner", entitlement.packageId);
+    if (!await isAiGloballyEnabled(ctx.db) || !entitlement.entitled || !feature) throw new TRPCError({ code: "FORBIDDEN", message: "Planner AI belum tersedia" });
     const evidence = await loadLearningEvidence(ctx.db, ctx.user.id);
     const profile = calculateLearningProfile(evidence);
     if (profile.confidence === "insufficient_data" || !profile.weaknesses.length) throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Data belajar belum cukup untuk membuat planner personal" });
@@ -208,9 +222,20 @@ export const aiRouter = router({
     }).filter((item): item is NonNullable<typeof item> => Boolean(item));
     if (!recommendations.length) throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Belum ada materi berizin yang relevan dengan weakness Anda" });
     const plan = buildStudyPlan({ ...input, recommendations });
-    const [saved] = await ctx.db.insert(aiStudyPlans).values({ userId: ctx.user.id, targetLevel: input.targetLevel, targetDate: input.targetDate, availability: { availableWeekdays: input.availableWeekdays, minutesPerSession: input.minutesPerSession }, schedule: plan }).returning();
-    await ctx.db.insert(aiUsageEvents).values({ userId: ctx.user.id, requestId: randomUUID(), feature: "planner", provider: "deterministic", model: "scheduler-v1", latencyMs: 0, status: "success", usageKind: "verified", sourceIds: sources.map((source) => source.sourceId) });
-    return saved;
+    const started = Date.now();
+    const requestId = randomUUID();
+    const reservation = await reserveAiUsage(ctx.db, { requestId, userId: ctx.user.id, feature: "planner", provider: "deterministic", model: "scheduler-v1", estimatedInputTokens: 0, reservedOutputTokens: 0, dailyLimits: { requests: feature.dailyLimit, inputTokens: feature.inputTokenLimit, outputTokens: feature.outputTokenLimit } });
+    if (!reservation.allowed) throwUsageLimit(reservation.reason);
+    try {
+      return await ctx.db.transaction(async (tx) => {
+        const [saved] = await tx.insert(aiStudyPlans).values({ userId: ctx.user.id, targetLevel: input.targetLevel, targetDate: input.targetDate, availability: { availableWeekdays: input.availableWeekdays, minutesPerSession: input.minutesPerSession }, schedule: plan }).returning();
+        await tx.update(aiUsageEvents).set({ latencyMs: Date.now() - started, status: "success", usageKind: "verified", sourceIds: sources.map((source) => source.sourceId) }).where(eq(aiUsageEvents.requestId, requestId));
+        return saved;
+      });
+    } catch (error) {
+      await ctx.db.update(aiUsageEvents).set({ latencyMs: Date.now() - started, status: "error", errorClass: "AI_STUDY_PLAN_PERSIST_FAILED" }).where(eq(aiUsageEvents.requestId, requestId)).catch(() => undefined);
+      throw error;
+    }
   }),
 
   submitFeedback: activeProcedure.input(z.object({ messageId: z.string().uuid(), rating: z.number().int().min(1).max(5), reason: z.string().trim().max(500).optional(), consentToShare: z.boolean().default(false) })).mutation(async ({ ctx, input }) => {
