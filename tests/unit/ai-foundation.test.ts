@@ -5,7 +5,7 @@ import { normalizeKnowledgeText, sourceCanBeIndexed } from "../../lib/ai/knowled
 import { calculateLearningProfile, weaknessForModule } from "../../lib/ai/learning/profile";
 import { buildStudyPlan } from "../../lib/ai/learning/planner";
 import { parseProviderJson } from "../../lib/ai/provider/structured-output";
-import { canExposeKnowledgeChunk, citationsMatchChunks, knowledgeSourceHref } from "../../lib/ai/knowledge/visibility";
+import { canExposeKnowledgeChunk, citationsMatchChunks, knowledgeSourceHref, materialClaimsHaveCitationMarkers } from "../../lib/ai/knowledge/visibility";
 import { evaluateRelease } from "../../lib/ai/evaluation";
 import { publicMogiOptions } from "../../lib/ai/knowledge/source-adapters";
 import { assertProviderReadyForActivation, assertSafeProviderConfig } from "../../lib/ai/provider/security";
@@ -135,6 +135,8 @@ test("insufficient-context output may refuse without citations but grounded answ
   assert.equal(groundedAnswerSchema.safeParse({ answer: "Materi tidak cukup", citations: [], insufficientContext: true }).success, true);
   assert.equal(groundedAnswerSchema.safeParse({ answer: "Klaim", citations: [], insufficientContext: false }).success, false);
   assert.equal(groundedAnswerSchema.safeParse({ answer: "Klaim", citations: [{ chunkId: "00000000-0000-4000-8000-000000000001", rank: 1 }], insufficientContext: false }).success, false);
+  assert.equal(groundedAnswerSchema.safeParse({ answer: "Klaim terverifikasi [1].", citations: [{ chunkId: "00000000-0000-4000-8000-000000000001", rank: 1, quotedSpan: "Klaim sumber" }], insufficientContext: false }).success, true);
+  assert.equal(groundedAnswerSchema.safeParse({ answer: "Klaim pertama [1].\nKlaim kedua tanpa citation.", citations: [{ chunkId: "00000000-0000-4000-8000-000000000001", rank: 1, quotedSpan: "Klaim sumber" }], insufficientContext: false }).success, false);
   assert.equal(citationsMatchChunks(
     [{ chunkId: "00000000-0000-4000-8000-000000000001", quotedSpan: "pola wa menunjukkan topik" }],
     [{ id: "00000000-0000-4000-8000-000000000001", text: "Pola wa   menunjukkan topik dalam kalimat." }],
@@ -143,6 +145,8 @@ test("insufficient-context output may refuse without citations but grounded answ
     [{ chunkId: "00000000-0000-4000-8000-000000000001", quotedSpan: "kutipan palsu" }],
     [{ id: "00000000-0000-4000-8000-000000000001", text: "Pola wa menunjukkan topik." }],
   ), false);
+  assert.equal(materialClaimsHaveCitationMarkers("Pola wa menandai topik [1].\nPartikel ga menandai subjek [2].", [{ rank: 1 }, { rank: 2 }]), true);
+  assert.equal(materialClaimsHaveCitationMarkers("Pola wa menandai topik [1].\nKlaim kedua tanpa sumber.", [{ rank: 1 }]), false);
 });
 
 test("online release readiness fails closed until pilot volume and every threshold pass", () => {

@@ -2,7 +2,7 @@ import { createHash, createHmac, randomUUID } from "node:crypto";
 import { z } from "zod";
 import { generatedExerciseSchema, groundedAnswerSchema } from "./contracts";
 import { validateGeneratedExercise } from "./generated-exercise";
-import { citationsMatchChunks } from "./knowledge/visibility";
+import { citationsMatchChunks, materialClaimsHaveCitationMarkers } from "./knowledge/visibility";
 import { calculateLearningProfile } from "./learning/profile";
 import { decideAiEligibility } from "./policy";
 import { reliableGenerate } from "./provider/reliability";
@@ -342,6 +342,7 @@ export function buildExecutedEvalSubmission(input: { artifact: ExecutedEvalArtif
     const execution = executionsById.get(item.id);
     const caseHash = artifact.evaluatorKind === "generated_practice_v1" ? hashGeneratedPracticeEvalCase(item as GeneratedPracticeEvalCase) : hashExecutableEvalCase(item as ExecutableEvalCase);
     if (!execution || execution.caseHash !== caseHash || execution.outputHash !== hashExecutedEvalCase({ id: execution.id, expectedCitationIds: execution.expectedCitationIds, retrievedCitationIds: execution.retrievedCitationIds, citedIds: execution.citedIds, groundedCorrect: execution.groundedCorrect, shouldRefuse: execution.shouldRefuse, refused: execution.refused, structuredValid: execution.structuredValid, criticalLeakage: execution.criticalLeakage, answer: execution.answer, citationEvidence: execution.citationEvidence, caseHash: execution.caseHash })) throw new Error(`AI_EVAL_EXECUTION_CASE_MISMATCH:${item.id}`);
+    if (artifact.evaluatorKind !== "generated_practice_v1" && !execution.shouldRefuse && !materialClaimsHaveCitationMarkers(execution.answer, execution.citationEvidence)) throw new Error(`AI_EVAL_CLAIM_CITATION_MISSING:${item.id}`);
   }
   const reviews = z.array(expertEvalReviewSchema).length(artifact.executions.length).parse(input.reviews);
   const observations = finalizeExecutedEval({ executions: artifact.executions, reviews });

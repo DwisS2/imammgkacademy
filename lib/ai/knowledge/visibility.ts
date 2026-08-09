@@ -17,6 +17,12 @@ export function citationsMatchChunks(
   });
 }
 
+export function materialClaimsHaveCitationMarkers(answer: string, citations: Array<{ rank: number }>) {
+  const validRanks = new Set(citations.map((citation) => citation.rank));
+  const claims = answer.split(/(?<=[.!?。！？])\s+|\n+/u).map((claim) => claim.trim()).filter(Boolean);
+  return claims.length > 0 && claims.every((claim) => [...claim.matchAll(/\[(\d+)\]/g)].some((match) => validRanks.has(Number(match[1]))));
+}
+
 const sourceRoutes: Record<string, string> = {
   theory: "/theory",
   jlpt_practice: "/practice-test",
