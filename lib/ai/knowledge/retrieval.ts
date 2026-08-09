@@ -17,7 +17,7 @@ export const evaluatedForRuntime = (runtime: EvalRuntimeIdentity) => sql`exists 
     and eval.after->>'promptChecksum' = ${runtime.promptChecksum}
 )`;
 
-export async function retrieveKnowledge(db: typeof database, input: { query: string; packageFeatures: string[]; allowedProtectedParentKeys?: string[]; requiredOperation?: "inference" | "derivative"; requiredModule?: string; requiredSourceId?: string; requiredGeneration?: string; allowStagedSource?: boolean; evalRuntime?: EvalRuntimeIdentity; limit?: number }) {
+export async function retrieveKnowledge(db: Pick<typeof database, "select">, input: { query: string; packageFeatures: string[]; allowedProtectedParentKeys?: string[]; requiredOperation?: "inference" | "derivative"; requiredModule?: string; requiredSourceId?: string; requiredGeneration?: string; allowStagedSource?: boolean; evalRuntime?: EvalRuntimeIdentity; limit?: number }) {
   const query = input.query.trim().slice(0, 500);
   if (!query) return [];
   if ((input.allowStagedSource || input.requiredGeneration) && !input.requiredSourceId) throw new Error("AI_STAGED_RETRIEVAL_REQUIRES_SOURCE_ID");
@@ -42,7 +42,7 @@ export async function retrieveKnowledge(db: typeof database, input: { query: str
     .orderBy(desc(score)).limit(input.limit ?? 5);
 }
 
-export async function retrieveDirectQuestionContext(db: typeof database, input: { parentKey: string; packageFeatures: string[]; evalRuntime?: EvalRuntimeIdentity; requiredSourceId?: string; requiredGeneration?: string; allowStagedSource?: boolean }) {
+export async function retrieveDirectQuestionContext(db: Pick<typeof database, "select">, input: { parentKey: string; packageFeatures: string[]; evalRuntime?: EvalRuntimeIdentity; requiredSourceId?: string; requiredGeneration?: string; allowStagedSource?: boolean }) {
   if (input.allowStagedSource && (!input.requiredSourceId || !input.requiredGeneration)) throw new Error("AI_STAGED_DIRECT_RETRIEVAL_REQUIRES_SOURCE_AND_GENERATION");
   if (!input.allowStagedSource && !input.evalRuntime) throw new Error("AI_PUBLISHED_DIRECT_RETRIEVAL_REQUIRES_EVAL_RUNTIME");
   return db.select({ id: aiKnowledgeChunks.id, sourceId: aiKnowledgeSources.id, sourceTitle: aiKnowledgeSources.title, sourceModule: aiKnowledgeSources.module, text: aiKnowledgeChunks.text, pageFrom: aiKnowledgeChunks.pageFrom, timestampFrom: aiKnowledgeChunks.timestampFrom, score: sql<number>`1` })

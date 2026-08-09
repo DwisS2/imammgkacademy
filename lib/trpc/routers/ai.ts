@@ -65,22 +65,25 @@ export const aiRouter = router({
     const evalRuntime = { evaluatorKind: "ask_question_locked_v1", featureConfigId: featureConfig.id, feature: "ask_question", providerConfigId: providerConfig.id, model: featureConfig.modelOverride ?? providerConfig.model, promptVersionId: promptVersion.id, promptChecksum: promptVersion.checksum };
     const parentKey = `${input.attemptType === "jlpt_practice" ? "jlpt-practice" : "jlpt-mock"}:${input.questionId}`;
     const knowledgeFeatures = await resolveKnowledgeFeatureKeys(ctx.db, ctx.user.id);
-    const directContext = await retrieveDirectQuestionContext(ctx.db, { parentKey, packageFeatures: knowledgeFeatures, evalRuntime });
-    if (!directContext.length) throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Materi soal ini belum eligible untuk Tanya AI" });
     return ctx.db.transaction(async (tx) => {
-    if (input.attemptType === "jlpt_practice") await tx.execute(sql`select id from ${jlptPracticeSessions} where ${jlptPracticeSessions.id} = ${input.attemptId} and ${jlptPracticeSessions.userId} = ${ctx.user.id} for update`);
-    else await tx.execute(sql`select id from ${jlptMockExamAttempts} where ${jlptMockExamAttempts.id}::text = ${input.attemptId} and ${jlptMockExamAttempts.userId} = ${ctx.user.id} for update`);
-    let valid = false;
-    if (input.attemptType === "jlpt_practice") {
-      const [row] = await tx.select({ id: jlptUserAnswers.id }).from(jlptUserAnswers).innerJoin(jlptPracticeSessions, eq(jlptUserAnswers.sessionId, jlptPracticeSessions.id)).where(and(eq(jlptUserAnswers.userId, ctx.user.id), eq(jlptUserAnswers.sessionId, input.attemptId), eq(jlptUserAnswers.questionId, input.questionId), eq(jlptPracticeSessions.userId, ctx.user.id), eq(jlptPracticeSessions.status, "active"))).limit(1);
-      valid = Boolean(row);
-    } else {
-      const [row] = await tx.select({ id: jlptMockExamAnswers.id }).from(jlptMockExamAnswers).innerJoin(jlptMockExamAttempts, eq(jlptMockExamAnswers.attemptId, jlptMockExamAttempts.id)).innerJoin(jlptMockExamAttemptQuestions, eq(jlptMockExamAnswers.attemptQuestionId, jlptMockExamAttemptQuestions.id)).where(and(eq(jlptMockExamAttempts.userId, ctx.user.id), eq(jlptMockExamAttempts.id, input.attemptId), eq(jlptMockExamAttempts.mode, "practice"), eq(jlptMockExamAttempts.status, "active"), eq(jlptMockExamAttemptQuestions.sourceQuestionId, input.questionId))).limit(1);
-      valid = Boolean(row);
-    }
-    if (!valid) throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Jawaban harus dikunci sebelum bertanya kepada AI" });
-    const [lock] = await tx.insert(aiQuestionLocks).values({ userId: ctx.user.id, ...input }).onConflictDoNothing().returning();
-    return lock ?? { userId: ctx.user.id, ...input, reason: "ask_ai" };
+      if (input.attemptType === "jlpt_practice") await tx.execute(sql`select id from ${jlptPracticeSessions} where ${jlptPracticeSessions.id} = ${input.attemptId} and ${jlptPracticeSessions.userId} = ${ctx.user.id} for update`);
+      else await tx.execute(sql`select id from ${jlptMockExamAttempts} where ${jlptMockExamAttempts.id}::text = ${input.attemptId} and ${jlptMockExamAttempts.userId} = ${ctx.user.id} for update`);
+      let valid = false;
+      if (input.attemptType === "jlpt_practice") {
+        const [row] = await tx.select({ id: jlptUserAnswers.id }).from(jlptUserAnswers)
+          .innerJoin(jlptPracticeSessions, eq(jlptUserAnswers.sessionId, jlptPracticeSessions.id))
+          .innerJoin(jlptSessionQuestions, and(eq(jlptSessionQuestions.sessionId, jlptUserAnswers.sessionId), eq(jlptSessionQuestions.questionId, jlptUserAnswers.questionId)))
+          .where(and(eq(jlptUserAnswers.userId, ctx.user.id), eq(jlptUserAnswers.sessionId, input.attemptId), eq(jlptUserAnswers.questionId, input.questionId), eq(jlptPracticeSessions.userId, ctx.user.id), eq(jlptPracticeSessions.status, "active"))).limit(1);
+        valid = Boolean(row);
+      } else {
+        const [row] = await tx.select({ id: jlptMockExamAnswers.id }).from(jlptMockExamAnswers).innerJoin(jlptMockExamAttempts, eq(jlptMockExamAnswers.attemptId, jlptMockExamAttempts.id)).innerJoin(jlptMockExamAttemptQuestions, eq(jlptMockExamAnswers.attemptQuestionId, jlptMockExamAttemptQuestions.id)).where(and(eq(jlptMockExamAttempts.userId, ctx.user.id), eq(jlptMockExamAttempts.id, input.attemptId), eq(jlptMockExamAttempts.mode, "practice"), eq(jlptMockExamAttempts.status, "active"), eq(jlptMockExamAttemptQuestions.sourceQuestionId, input.questionId))).limit(1);
+        valid = Boolean(row);
+      }
+      if (!valid) throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Jawaban harus dikunci sebelum bertanya kepada AI" });
+      const directContext = await retrieveDirectQuestionContext(tx, { parentKey, packageFeatures: knowledgeFeatures, evalRuntime });
+      if (!directContext.length) throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Materi soal ini belum eligible untuk Tanya AI" });
+      const [lock] = await tx.insert(aiQuestionLocks).values({ userId: ctx.user.id, ...input }).onConflictDoNothing().returning();
+      return lock ?? { userId: ctx.user.id, ...input, reason: "ask_ai" };
     });
   }),
 
