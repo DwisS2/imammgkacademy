@@ -9,7 +9,7 @@ export function assertSafeProviderConfig(input: { baseUrl: string; secretEnvKey:
 }
 
 export function assertProviderReadyForActivation(capabilities: Record<string, unknown>) {
-  const requiredTrue = ["privacyApproved", "retentionPolicyRecorded", "trainingPolicyRecorded", "slaRecorded", "streaming", "structuredOutput", "usage"];
+  const requiredTrue = ["privacyApproved", "retentionPolicyRecorded", "trainingPolicyRecorded", "slaRecorded", "pricingStatusRecorded", "streaming", "structuredOutput", "usage"];
   if (requiredTrue.some((key) => capabilities[key] !== true) || typeof capabilities.contextLimit !== "number" || capabilities.contextLimit <= 0) {
     throw new Error("AI_PROVIDER_GOVERNANCE_INCOMPLETE");
   }

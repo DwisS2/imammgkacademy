@@ -1,4 +1,4 @@
-import { and, eq, gt, isNull, lte, or } from "drizzle-orm";
+import { and, desc, eq, gt, isNull, lte, or } from "drizzle-orm";
 import type { db as database } from "@/db";
 import { coursePackages, packageFeatures, userPackageAssignments, users } from "@/db/schema";
 
@@ -13,7 +13,8 @@ export async function resolveAiEntitlement(db: typeof database, userId: string, 
   const now = new Date();
   const assignments = await db.select({ packageId: userPackageAssignments.packageId, feature: packageFeatures.feature, enabled: packageFeatures.enabled, dailyLimit: packageFeatures.dailyLimit, inputTokenLimit: packageFeatures.inputTokenLimit, outputTokenLimit: packageFeatures.outputTokenLimit })
     .from(userPackageAssignments).innerJoin(coursePackages, eq(userPackageAssignments.packageId, coursePackages.id)).innerJoin(packageFeatures, eq(userPackageAssignments.packageId, packageFeatures.packageId))
-    .where(and(eq(userPackageAssignments.userId, userId), lte(userPackageAssignments.startsAt, now), or(isNull(userPackageAssignments.expiresAt), gt(userPackageAssignments.expiresAt, now)), eq(coursePackages.isActive, true), eq(packageFeatures.feature, feature), eq(packageFeatures.enabled, true))).limit(1);
+    .where(and(eq(userPackageAssignments.userId, userId), lte(userPackageAssignments.startsAt, now), or(isNull(userPackageAssignments.expiresAt), gt(userPackageAssignments.expiresAt, now)), eq(coursePackages.isActive, true), eq(packageFeatures.feature, feature), eq(packageFeatures.enabled, true)))
+    .orderBy(desc(userPackageAssignments.startsAt), desc(userPackageAssignments.createdAt), desc(userPackageAssignments.id)).limit(1);
   if (assignments[0]) return { entitled: true, source: "package" as const, ...assignments[0] };
   const [user] = await db.select({ allowedMenus: users.allowedMenus, role: users.role }).from(users).where(eq(users.id, userId)).limit(1);
   const entitled = user?.role === "admin" || (legacyFeatureMenus[feature] ?? []).some((menu) => user?.allowedMenus?.includes(menu));

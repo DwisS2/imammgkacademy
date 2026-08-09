@@ -94,11 +94,13 @@ test("provider configuration cannot reference arbitrary environment secrets or h
 
 test("provider cannot be enabled before governance and capability questions are approved", () => {
   assert.throws(() => assertProviderReadyForActivation({ streaming: true }));
+  assert.throws(() => assertProviderReadyForActivation({ privacyApproved: true, retentionPolicyRecorded: true, trainingPolicyRecorded: true, slaRecorded: true, contextLimit: 100_000, streaming: true, structuredOutput: true, usage: true }));
   assert.doesNotThrow(() => assertProviderReadyForActivation({
     privacyApproved: true,
     retentionPolicyRecorded: true,
     trainingPolicyRecorded: true,
     slaRecorded: true,
+    pricingStatusRecorded: true,
     contextLimit: 100_000,
     streaming: true,
     structuredOutput: true,

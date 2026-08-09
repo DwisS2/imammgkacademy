@@ -1,9 +1,9 @@
 import { TRPCError } from "@trpc/server";
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
-import { and, count, desc, eq, inArray, sql } from "drizzle-orm";
+import { and, count, desc, eq, inArray, or, sql } from "drizzle-orm";
 import { z } from "zod";
 import { router, adminProcedure } from "../trpc";
-import { aiAuditEvents, aiFeatureConfigs, aiFeedback, aiIndexJobs, aiKnowledgeChunks, aiKnowledgeSources, aiPromptVersions, aiProviderConfigs, aiUsageEvents, coursePackages, packageFeatures, userPackageAssignments } from "@/db/schema";
+import { aiAuditEvents, aiFeatureConfigs, aiFeedback, aiIndexJobs, aiKnowledgeChunks, aiKnowledgeSources, aiPromptVersions, aiProviderConfigs, aiUsageEvents, coursePackages, packageFeatures, userPackageAssignments, users } from "@/db/schema";
 import { evaluateRelease } from "@/lib/ai/evaluation";
 import { isAiGloballyEnabled } from "@/lib/ai/config";
 import { assertProviderReadyForActivation, assertSafeProviderConfig } from "@/lib/ai/provider/security";
@@ -16,32 +16,50 @@ export const adminAiRouter = router({
       ctx.db.select({ requests: count(), inputTokens: sql<number>`coalesce(sum(${aiUsageEvents.inputTokens}),0)`, outputTokens: sql<number>`coalesce(sum(${aiUsageEvents.outputTokens}),0)` }).from(aiUsageEvents),
       ctx.db.select({ count: count() }).from(aiFeedback).where(eq(aiFeedback.status, "new")), ctx.db.select({ count: count() }).from(aiIndexJobs).where(eq(aiIndexJobs.status, "failed")),
     ]);
-    return { globalEnabled: await isAiGloballyEnabled(ctx.db), environmentEnabled: process.env.AI_GLOBAL_ENABLED === "true", sources: Number(sources.count), chunks: Number(chunks.count), requests: Number(usage.requests), inputTokens: Number(usage.inputTokens), outputTokens: Number(usage.outputTokens), openFeedback: Number(feedback.count), failedJobs: Number(jobs.count), costAvailable: false };
+    const [pricedProvider] = await ctx.db.select({ id: aiProviderConfigs.id }).from(aiProviderConfigs).where(sql`${aiProviderConfigs.priceCardVersion} is not null`).limit(1);
+    return { globalEnabled: await isAiGloballyEnabled(ctx.db), environmentEnabled: process.env.AI_GLOBAL_ENABLED === "true", sources: Number(sources.count), chunks: Number(chunks.count), requests: Number(usage.requests), inputTokens: Number(usage.inputTokens), outputTokens: Number(usage.outputTokens), openFeedback: Number(feedback.count), failedJobs: Number(jobs.count), costAvailable: Boolean(pricedProvider) };
   }),
   getConfig: adminProcedure.query(async ({ ctx }) => ({ providers: await ctx.db.select().from(aiProviderConfigs).orderBy(aiProviderConfigs.name), features: await ctx.db.select().from(aiFeatureConfigs).orderBy(aiFeatureConfigs.feature), packages: await ctx.db.select().from(coursePackages).orderBy(coursePackages.name) })),
-  updateProvider: adminProcedure.input(z.object({ id: z.string().uuid().optional(), name: z.string().min(1), baseUrl: z.string().url(), model: z.string().min(1), secretEnvKey: z.string().regex(/^AI_PROVIDER_[A-Z0-9_]+$/), enabled: z.boolean(), isDefault: z.boolean(), capabilities: z.object({ streaming: z.boolean().optional(), structuredOutput: z.boolean().optional(), usage: z.boolean().optional(), contextLimit: z.number().int().positive().optional(), privacyApproved: z.boolean().optional(), retentionPolicyRecorded: z.boolean().optional(), trainingPolicyRecorded: z.boolean().optional(), slaRecorded: z.boolean().optional() }) })).mutation(async ({ ctx, input }) => {
+  getOperations: adminProcedure.query(async ({ ctx }) => {
+    const [prompts, jobs, features, assignments, eligibleUsers, audit] = await Promise.all([
+      ctx.db.select().from(aiPromptVersions).orderBy(desc(aiPromptVersions.createdAt)).limit(100),
+      ctx.db.select({ id: aiIndexJobs.id, sourceId: aiIndexJobs.sourceId, sourceTitle: aiKnowledgeSources.title, status: aiIndexJobs.status, attempts: aiIndexJobs.attempts, errorSummary: aiIndexJobs.errorSummary, createdAt: aiIndexJobs.createdAt, completedAt: aiIndexJobs.completedAt }).from(aiIndexJobs).leftJoin(aiKnowledgeSources, eq(aiIndexJobs.sourceId, aiKnowledgeSources.id)).orderBy(desc(aiIndexJobs.createdAt)).limit(100),
+      ctx.db.select().from(packageFeatures).orderBy(packageFeatures.feature),
+      ctx.db.select({ id: userPackageAssignments.id, userId: userPackageAssignments.userId, userEmail: users.email, packageId: userPackageAssignments.packageId, packageName: coursePackages.name, startsAt: userPackageAssignments.startsAt, expiresAt: userPackageAssignments.expiresAt }).from(userPackageAssignments).leftJoin(users, eq(userPackageAssignments.userId, users.id)).leftJoin(coursePackages, eq(userPackageAssignments.packageId, coursePackages.id)).orderBy(desc(userPackageAssignments.createdAt)).limit(100),
+      ctx.db.select({ id: users.id, email: users.email, name: users.name }).from(users).orderBy(users.email).limit(500),
+      ctx.db.select({ id: aiAuditEvents.id, actorId: aiAuditEvents.actorId, action: aiAuditEvents.action, targetType: aiAuditEvents.targetType, targetId: aiAuditEvents.targetId, before: aiAuditEvents.before, after: aiAuditEvents.after, createdAt: aiAuditEvents.createdAt }).from(aiAuditEvents).orderBy(desc(aiAuditEvents.createdAt)).limit(100),
+    ]);
+    return { prompts, jobs, packageFeatures: features, assignments, eligibleUsers, audit };
+  }),
+  updateProvider: adminProcedure.input(z.object({ id: z.string().uuid().optional(), name: z.string().min(1), baseUrl: z.string().url(), model: z.string().min(1), secretEnvKey: z.string().regex(/^AI_PROVIDER_[A-Z0-9_]+$/), enabled: z.boolean(), isDefault: z.boolean(), capabilities: z.object({ streaming: z.boolean().optional(), structuredOutput: z.boolean().optional(), usage: z.boolean().optional(), contextLimit: z.number().int().positive().optional(), privacyApproved: z.boolean().optional(), retentionPolicyRecorded: z.boolean().optional(), trainingPolicyRecorded: z.boolean().optional(), slaRecorded: z.boolean().optional(), pricingStatusRecorded: z.boolean().optional() }), priceCard: z.object({ inputPerMillion: z.number().nonnegative(), outputPerMillion: z.number().nonnegative(), currency: z.string().min(3).max(3) }).nullable(), priceCardVersion: z.string().trim().min(1).nullable() })).mutation(async ({ ctx, input }) => {
     try { assertSafeProviderConfig(input); } catch { throw new TRPCError({ code: "BAD_REQUEST", message: "Host provider atau referensi secret tidak diizinkan" }); }
     if (input.enabled) try { assertProviderReadyForActivation(input.capabilities); } catch { throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Provider belum lolos privacy, retention/training, SLA, context, streaming, structured-output, dan usage gate" }); }
-    const before = input.id ? (await ctx.db.select().from(aiProviderConfigs).where(eq(aiProviderConfigs.id, input.id)).limit(1))[0] : null;
-    const values = { name: input.name, baseUrl: input.baseUrl, model: input.model, secretEnvKey: input.secretEnvKey, enabled: input.enabled, isDefault: input.isDefault, capabilities: input.capabilities, updatedAt: new Date() };
-    const [saved] = input.id ? await ctx.db.update(aiProviderConfigs).set(values).where(eq(aiProviderConfigs.id, input.id)).returning() : await ctx.db.insert(aiProviderConfigs).values(values).returning();
-    await ctx.db.insert(aiAuditEvents).values({ actorId: ctx.user.id, action: input.id ? "provider.update" : "provider.create", targetType: "ai_provider_config", targetId: saved.id, before, after: { ...values, secretEnvKey: "[env-reference]" } });
-    return saved;
+    if ((input.priceCard === null) !== (input.priceCardVersion === null)) throw new TRPCError({ code: "BAD_REQUEST", message: "Price card dan versinya harus diisi atau dikosongkan bersama" });
+    const values = { name: input.name, baseUrl: input.baseUrl, model: input.model, secretEnvKey: input.secretEnvKey, enabled: input.enabled, isDefault: input.isDefault, capabilities: input.capabilities, priceCard: input.priceCard, priceCardVersion: input.priceCardVersion, updatedAt: new Date() };
+    return ctx.db.transaction(async (tx) => {
+      const before = input.id ? (await tx.select().from(aiProviderConfigs).where(eq(aiProviderConfigs.id, input.id)).limit(1))[0] : null;
+      if (input.id && !before) throw new TRPCError({ code: "NOT_FOUND", message: "Provider tidak ditemukan" });
+      const clearedDefaults = input.isDefault ? await tx.select({ id: aiProviderConfigs.id }).from(aiProviderConfigs).where(eq(aiProviderConfigs.isDefault, true)) : [];
+      if (input.isDefault) await tx.update(aiProviderConfigs).set({ isDefault: false, updatedAt: new Date() });
+      const [row] = input.id ? await tx.update(aiProviderConfigs).set(values).where(eq(aiProviderConfigs.id, input.id)).returning() : await tx.insert(aiProviderConfigs).values(values).returning();
+      await tx.insert(aiAuditEvents).values({ actorId: ctx.user.id, action: input.id ? "provider.update" : "provider.create", targetType: "ai_provider_config", targetId: row.id, before, after: { ...values, secretEnvKey: "[env-reference]", clearedDefaultProviderIds: clearedDefaults.map((item) => item.id) } });
+      return row;
+    });
   }),
-  updateFeature: adminProcedure.input(z.object({ feature: z.string().min(1), packageId: z.string().uuid().nullable(), enabled: z.boolean(), dailyLimit: z.number().int().positive(), inputTokenLimit: z.number().int().positive(), outputTokenLimit: z.number().int().positive(), providerConfigId: z.string().uuid().nullable().optional(), promptVersionId: z.string().uuid().nullable().optional(), modelOverride: z.string().nullable().optional() })).mutation(async ({ ctx, input }) => {
-    const [existing] = await ctx.db.select().from(aiFeatureConfigs).where(and(eq(aiFeatureConfigs.feature, input.feature), input.packageId ? eq(aiFeatureConfigs.packageId, input.packageId) : sql`${aiFeatureConfigs.packageId} is null`)).limit(1);
+  updateFeature: adminProcedure.input(z.object({ feature: z.string().min(1), packageId: z.string().uuid().nullable(), enabled: z.boolean(), dailyLimit: z.number().int().positive(), inputTokenLimit: z.number().int().positive(), outputTokenLimit: z.number().int().positive(), providerConfigId: z.string().uuid().nullable().optional(), promptVersionId: z.string().uuid().nullable().optional(), modelOverride: z.string().nullable().optional() })).mutation(async ({ ctx, input }) => ctx.db.transaction(async (tx) => {
+    const [existing] = await tx.select().from(aiFeatureConfigs).where(and(eq(aiFeatureConfigs.feature, input.feature), input.packageId ? eq(aiFeatureConfigs.packageId, input.packageId) : sql`${aiFeatureConfigs.packageId} is null`)).limit(1);
     const effectiveProviderId = input.providerConfigId ?? existing?.providerConfigId;
     const effectivePromptId = input.promptVersionId ?? existing?.promptVersionId;
     if (input.enabled && input.feature !== "__global__") {
       const [[provider], [prompt]] = await Promise.all([
-        effectiveProviderId ? ctx.db.select({ id: aiProviderConfigs.id }).from(aiProviderConfigs).where(and(eq(aiProviderConfigs.id, effectiveProviderId), eq(aiProviderConfigs.enabled, true))).limit(1) : Promise.resolve([]),
-        effectivePromptId ? ctx.db.select({ id: aiPromptVersions.id }).from(aiPromptVersions).where(and(eq(aiPromptVersions.id, effectivePromptId), eq(aiPromptVersions.feature, input.feature), eq(aiPromptVersions.status, "active"))).limit(1) : Promise.resolve([]),
+        effectiveProviderId ? tx.select({ id: aiProviderConfigs.id }).from(aiProviderConfigs).where(and(eq(aiProviderConfigs.id, effectiveProviderId), eq(aiProviderConfigs.enabled, true))).limit(1) : Promise.resolve([]),
+        effectivePromptId ? tx.select({ id: aiPromptVersions.id }).from(aiPromptVersions).where(and(eq(aiPromptVersions.id, effectivePromptId), eq(aiPromptVersions.feature, input.feature), eq(aiPromptVersions.status, "active"))).limit(1) : Promise.resolve([]),
       ]);
       if (!provider || !prompt) throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Provider enabled dan prompt aktif wajib sebelum feature diaktifkan" });
     }
-    const [saved] = existing ? await ctx.db.update(aiFeatureConfigs).set({ ...input, updatedAt: new Date() }).where(eq(aiFeatureConfigs.id, existing.id)).returning() : await ctx.db.insert(aiFeatureConfigs).values(input).returning();
-    await ctx.db.insert(aiAuditEvents).values({ actorId: ctx.user.id, action: "feature.update", targetType: "ai_feature_config", targetId: saved.id, before: existing, after: saved }); return saved;
-  }),
+    const [saved] = existing ? await tx.update(aiFeatureConfigs).set({ ...input, updatedAt: new Date() }).where(eq(aiFeatureConfigs.id, existing.id)).returning() : await tx.insert(aiFeatureConfigs).values(input).returning();
+    await tx.insert(aiAuditEvents).values({ actorId: ctx.user.id, action: "feature.update", targetType: "ai_feature_config", targetId: saved.id, before: existing, after: saved }); return saved;
+  })),
   createPromptVersion: adminProcedure.input(z.object({ feature: z.string().min(1), prompt: z.string().min(20).max(20_000) })).mutation(async ({ ctx, input }) => ctx.db.transaction(async (tx) => {
     const [latest] = await tx.select({ version: sql<number>`coalesce(max(${aiPromptVersions.version}), 0)` }).from(aiPromptVersions).where(eq(aiPromptVersions.feature, input.feature));
     const checksum = createHash("sha256").update(input.prompt).digest("hex");
@@ -50,20 +68,24 @@ export const adminAiRouter = router({
   })),
   activatePromptVersion: adminProcedure.input(z.object({ id: z.string().uuid() })).mutation(async ({ ctx, input }) => ctx.db.transaction(async (tx) => {
     const [prompt] = await tx.select().from(aiPromptVersions).where(eq(aiPromptVersions.id, input.id)).limit(1); if (!prompt) throw new TRPCError({ code: "NOT_FOUND", message: "Prompt tidak ditemukan" });
+    const priorActive = await tx.select({ id: aiPromptVersions.id }).from(aiPromptVersions).where(and(eq(aiPromptVersions.feature, prompt.feature), eq(aiPromptVersions.status, "active")));
     await tx.update(aiPromptVersions).set({ status: "retired" }).where(and(eq(aiPromptVersions.feature, prompt.feature), eq(aiPromptVersions.status, "active")));
     const [saved] = await tx.update(aiPromptVersions).set({ status: "active" }).where(eq(aiPromptVersions.id, prompt.id)).returning();
-    await tx.insert(aiAuditEvents).values({ actorId: ctx.user.id, action: "prompt.activate", targetType: "ai_prompt_version", targetId: saved.id, before: { status: prompt.status }, after: { status: "active", checksum: prompt.checksum } }); return saved;
+    const rebound = priorActive.length ? await tx.update(aiFeatureConfigs).set({ promptVersionId: saved.id, updatedAt: new Date() }).where(inArray(aiFeatureConfigs.promptVersionId, priorActive.map((item) => item.id))).returning({ id: aiFeatureConfigs.id }) : [];
+    await tx.insert(aiAuditEvents).values({ actorId: ctx.user.id, action: "prompt.activate", targetType: "ai_prompt_version", targetId: saved.id, before: { status: prompt.status, priorActiveIds: priorActive.map((item) => item.id) }, after: { status: "active", checksum: prompt.checksum, reboundFeatureConfigIds: rebound.map((item) => item.id) } }); return saved;
   })),
   updateGlobalKillSwitch: adminProcedure.input(z.object({ enabled: z.boolean() })).mutation(async ({ ctx, input }) => {
-    const [existing] = await ctx.db.select().from(aiFeatureConfigs).where(and(eq(aiFeatureConfigs.feature, "__global__"), sql`${aiFeatureConfigs.packageId} is null`)).limit(1);
     const values = { feature: "__global__", packageId: null, enabled: input.enabled, dailyLimit: 1, inputTokenLimit: 1, outputTokenLimit: 1, updatedAt: new Date() };
-    const [saved] = existing ? await ctx.db.update(aiFeatureConfigs).set(values).where(eq(aiFeatureConfigs.id, existing.id)).returning() : await ctx.db.insert(aiFeatureConfigs).values(values).returning();
-    await ctx.db.insert(aiAuditEvents).values({ actorId: ctx.user.id, action: "kill_switch.update", targetType: "ai_global", targetId: saved.id, before: existing, after: { enabled: input.enabled } });
+    const saved = await ctx.db.transaction(async (tx) => {
+      const [existing] = await tx.select().from(aiFeatureConfigs).where(and(eq(aiFeatureConfigs.feature, "__global__"), sql`${aiFeatureConfigs.packageId} is null`)).limit(1);
+      const [row] = existing ? await tx.update(aiFeatureConfigs).set(values).where(eq(aiFeatureConfigs.id, existing.id)).returning() : await tx.insert(aiFeatureConfigs).values(values).returning();
+      await tx.insert(aiAuditEvents).values({ actorId: ctx.user.id, action: "kill_switch.update", targetType: "ai_global", targetId: row.id, before: existing, after: { enabled: input.enabled } }); return row;
+    });
     return { enabled: await isAiGloballyEnabled(ctx.db), databaseEnabled: saved.enabled, environmentEnabled: process.env.AI_GLOBAL_ENABLED === "true" };
   }),
   listSources: adminProcedure.query(({ ctx }) => ctx.db.select().from(aiKnowledgeSources).orderBy(aiKnowledgeSources.module, aiKnowledgeSources.title)),
-  updateSourceEligibility: adminProcedure.input(z.object({ id: z.string().uuid(), rightsStatus: z.enum(["unverified", "verified", "denied", "expired"]), rightsEvidence: z.string().trim().max(2000).nullable(), rightsAttestation: rightsAttestationSchema.nullable().optional(), indexEligible: z.boolean(), published: z.boolean() })).mutation(async ({ ctx, input }) => {
-    const [before] = await ctx.db.select().from(aiKnowledgeSources).where(eq(aiKnowledgeSources.id, input.id)).limit(1); if (!before) throw new TRPCError({ code: "NOT_FOUND", message: "Sumber tidak ditemukan" });
+  updateSourceEligibility: adminProcedure.input(z.object({ id: z.string().uuid(), rightsStatus: z.enum(["unverified", "verified", "denied", "expired"]), rightsEvidence: z.string().trim().max(2000).nullable(), rightsAttestation: rightsAttestationSchema.nullable().optional(), indexEligible: z.boolean(), published: z.boolean() })).mutation(async ({ ctx, input }) => ctx.db.transaction(async (tx) => {
+    const [before] = await tx.select().from(aiKnowledgeSources).where(eq(aiKnowledgeSources.id, input.id)).limit(1); if (!before) throw new TRPCError({ code: "NOT_FOUND", message: "Sumber tidak ditemukan" });
     const priorAttestation = typeof before.metadata === "object" && before.metadata ? (before.metadata as Record<string, unknown>).rightsAttestation : undefined;
     const effectiveRightsAttestation = input.rightsAttestation ?? priorAttestation;
     if (input.indexEligible) {
@@ -72,16 +94,16 @@ export const adminAiRouter = router({
     }
     if (input.published) {
       const [[latestEval], [latestJob]] = await Promise.all([
-        ctx.db.select({ action: aiAuditEvents.action, after: aiAuditEvents.after }).from(aiAuditEvents).where(and(inArray(aiAuditEvents.action, ["eval.pass", "eval.fail"]), eq(aiAuditEvents.targetType, "ai_knowledge_source"), eq(aiAuditEvents.targetId, input.id))).orderBy(desc(aiAuditEvents.createdAt)).limit(1),
-        ctx.db.select({ id: aiIndexJobs.id }).from(aiIndexJobs).where(and(eq(aiIndexJobs.sourceId, input.id), eq(aiIndexJobs.status, "completed"))).orderBy(desc(aiIndexJobs.completedAt)).limit(1),
+        tx.select({ action: aiAuditEvents.action, after: aiAuditEvents.after }).from(aiAuditEvents).where(and(inArray(aiAuditEvents.action, ["eval.pass", "eval.fail"]), eq(aiAuditEvents.targetType, "ai_knowledge_source"), eq(aiAuditEvents.targetId, input.id))).orderBy(desc(aiAuditEvents.createdAt)).limit(1),
+        tx.select({ id: aiIndexJobs.id }).from(aiIndexJobs).where(and(eq(aiIndexJobs.sourceId, input.id), eq(aiIndexJobs.status, "completed"))).orderBy(desc(aiIndexJobs.completedAt)).limit(1),
       ]);
       const attestation = latestEval?.after as { indexJobId?: string; sourceChecksum?: string } | null;
       if (latestEval?.action !== "eval.pass" || !latestJob || attestation?.indexJobId !== latestJob.id || attestation.sourceChecksum !== before.checksum) throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Source belum memiliki eval lulus untuk generation dan checksum terkini" });
     }
     const metadata = effectiveRightsAttestation ? { ...before.metadata, rightsAttestation: effectiveRightsAttestation } : before.metadata;
-    const [saved] = await ctx.db.update(aiKnowledgeSources).set({ rightsStatus: input.rightsStatus, rightsEvidence: input.rightsEvidence, indexEligible: input.indexEligible, published: input.published, metadata, updatedAt: new Date() }).where(eq(aiKnowledgeSources.id, input.id)).returning();
-    await ctx.db.insert(aiAuditEvents).values({ actorId: ctx.user.id, action: "source.eligibility.update", targetType: "ai_knowledge_source", targetId: input.id, before, after: saved }); return saved;
-  }),
+    const [saved] = await tx.update(aiKnowledgeSources).set({ rightsStatus: input.rightsStatus, rightsEvidence: input.rightsEvidence, indexEligible: input.indexEligible, published: input.published, metadata, updatedAt: new Date() }).where(eq(aiKnowledgeSources.id, input.id)).returning();
+    await tx.insert(aiAuditEvents).values({ actorId: ctx.user.id, action: "source.eligibility.update", targetType: "ai_knowledge_source", targetId: input.id, before, after: saved }); return saved;
+  })),
   startIndexJob: adminProcedure.input(z.object({ sourceId: z.string().uuid() })).mutation(async ({ ctx, input }) => ctx.db.transaction(async (tx) => {
     const [source] = await tx.select().from(aiKnowledgeSources).where(eq(aiKnowledgeSources.id, input.sourceId)).limit(1);
     if (!source || source.rightsStatus !== "verified" || !source.indexEligible) throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Sumber belum lolos rights dan indexing gate" });
@@ -92,9 +114,11 @@ export const adminAiRouter = router({
     const [job] = await tx.insert(aiIndexJobs).values({ sourceId: input.sourceId }).returning();
     await tx.insert(aiAuditEvents).values({ actorId: ctx.user.id, action: "index.start", targetType: "ai_index_job", targetId: job.id, after: { sourceId: input.sourceId, sourceChecksum: source.checksum, forcedUnpublish: true } }); return job;
   })),
-  retryIndexJob: adminProcedure.input(z.object({ id: z.string().uuid() })).mutation(async ({ ctx, input }) => {
-    const [job] = await ctx.db.update(aiIndexJobs).set({ status: "retry", leasedUntil: null, leaseOwner: null, errorSummary: null, updatedAt: new Date() }).where(and(eq(aiIndexJobs.id, input.id), eq(aiIndexJobs.status, "failed"))).returning(); if (!job) throw new TRPCError({ code: "CONFLICT", message: "Job tidak dapat diulang" }); return job;
-  }),
+  retryIndexJob: adminProcedure.input(z.object({ id: z.string().uuid() })).mutation(async ({ ctx, input }) => ctx.db.transaction(async (tx) => {
+    const [before] = await tx.select().from(aiIndexJobs).where(eq(aiIndexJobs.id, input.id)).limit(1);
+    const [job] = await tx.update(aiIndexJobs).set({ status: "retry", leasedUntil: null, leaseOwner: null, errorSummary: null, updatedAt: new Date() }).where(and(eq(aiIndexJobs.id, input.id), eq(aiIndexJobs.status, "failed"))).returning(); if (!job) throw new TRPCError({ code: "CONFLICT", message: "Job tidak dapat diulang" });
+    await tx.insert(aiAuditEvents).values({ actorId: ctx.user.id, action: "index.retry", targetType: "ai_index_job", targetId: job.id, before, after: job }); return job;
+  })),
   getUsage: adminProcedure.input(z.object({ limit: z.number().int().min(1).max(500).default(100) }).default({ limit: 100 })).query(({ ctx, input }) => ctx.db.select({ id: aiUsageEvents.id, feature: aiUsageEvents.feature, provider: aiUsageEvents.provider, model: aiUsageEvents.model, inputTokens: aiUsageEvents.inputTokens, outputTokens: aiUsageEvents.outputTokens, usageKind: aiUsageEvents.usageKind, latencyMs: aiUsageEvents.latencyMs, status: aiUsageEvents.status, createdAt: aiUsageEvents.createdAt }).from(aiUsageEvents).orderBy(desc(aiUsageEvents.createdAt)).limit(input.limit)),
   getRetrievalMetrics: adminProcedure.query(async ({ ctx }) => {
     const [rows] = await ctx.db.select({ chunks: count(), sources: sql<number>`count(distinct ${aiKnowledgeChunks.sourceId})`, protectedChunks: sql<number>`count(*) filter (where ${aiKnowledgeChunks.answerVisibility} = 'protected')` }).from(aiKnowledgeChunks);
@@ -118,8 +142,25 @@ export const adminAiRouter = router({
     return { ...result, corpusSize: input.corpusSize, artifactChecksum: input.artifactChecksum, indexJobId: input.indexJobId, sourceChecksum: input.sourceChecksum };
   }),
   getFeedbackQueue: adminProcedure.query(({ ctx }) => ctx.db.select({ id: aiFeedback.id, rating: aiFeedback.rating, reason: aiFeedback.reason, consentToShare: aiFeedback.consentToShare, redactedSnapshot: aiFeedback.redactedSnapshot, status: aiFeedback.status, createdAt: aiFeedback.createdAt }).from(aiFeedback).where(eq(aiFeedback.consentToShare, true)).orderBy(desc(aiFeedback.createdAt)).limit(100)),
-  updateFeedbackStatus: adminProcedure.input(z.object({ id: z.string().uuid(), status: z.enum(["new", "reviewing", "resolved", "dismissed"]) })).mutation(async ({ ctx, input }) => (await ctx.db.update(aiFeedback).set({ status: input.status, resolvedAt: ["resolved", "dismissed"].includes(input.status) ? new Date() : null }).where(eq(aiFeedback.id, input.id)).returning())[0]),
-  createPackage: adminProcedure.input(z.object({ code: z.string().regex(/^[a-z0-9-]+$/), name: z.string().min(1), description: z.string().optional() })).mutation(async ({ ctx, input }) => (await ctx.db.insert(coursePackages).values(input).returning())[0]),
-  setPackageFeature: adminProcedure.input(z.object({ packageId: z.string().uuid(), feature: z.string(), enabled: z.boolean(), dailyLimit: z.number().int().positive().nullable().optional() })).mutation(async ({ ctx, input }) => (await ctx.db.insert(packageFeatures).values(input).onConflictDoUpdate({ target: [packageFeatures.packageId, packageFeatures.feature], set: { enabled: input.enabled, dailyLimit: input.dailyLimit } }).returning())[0]),
-  assignPackage: adminProcedure.input(z.object({ userId: z.string().uuid(), packageId: z.string().uuid(), expiresAt: z.coerce.date().nullable().optional() })).mutation(async ({ ctx, input }) => (await ctx.db.insert(userPackageAssignments).values(input).returning())[0]),
+  updateFeedbackStatus: adminProcedure.input(z.object({ id: z.string().uuid(), status: z.enum(["new", "reviewing", "resolved", "dismissed"]) })).mutation(async ({ ctx, input }) => ctx.db.transaction(async (tx) => {
+    const [before] = await tx.select().from(aiFeedback).where(eq(aiFeedback.id, input.id)).limit(1);
+    const [saved] = await tx.update(aiFeedback).set({ status: input.status, resolvedAt: ["resolved", "dismissed"].includes(input.status) ? new Date() : null }).where(eq(aiFeedback.id, input.id)).returning();
+    if (!saved) throw new TRPCError({ code: "NOT_FOUND", message: "Feedback tidak ditemukan" });
+    await tx.insert(aiAuditEvents).values({ actorId: ctx.user.id, action: "feedback.status.update", targetType: "ai_feedback", targetId: saved.id, before, after: { status: saved.status, resolvedAt: saved.resolvedAt } }); return saved;
+  })),
+  createPackage: adminProcedure.input(z.object({ code: z.string().regex(/^[a-z0-9-]+$/), name: z.string().min(1), description: z.string().optional() })).mutation(async ({ ctx, input }) => ctx.db.transaction(async (tx) => {
+    const [saved] = await tx.insert(coursePackages).values(input).returning();
+    await tx.insert(aiAuditEvents).values({ actorId: ctx.user.id, action: "package.create", targetType: "course_package", targetId: saved.id, after: saved }); return saved;
+  })),
+  setPackageFeature: adminProcedure.input(z.object({ packageId: z.string().uuid(), feature: z.string().min(1), enabled: z.boolean(), dailyLimit: z.number().int().positive().nullable().optional(), inputTokenLimit: z.number().int().positive().nullable().optional(), outputTokenLimit: z.number().int().positive().nullable().optional() })).mutation(async ({ ctx, input }) => ctx.db.transaction(async (tx) => {
+    const [before] = await tx.select().from(packageFeatures).where(and(eq(packageFeatures.packageId, input.packageId), eq(packageFeatures.feature, input.feature))).limit(1);
+    const [saved] = await tx.insert(packageFeatures).values(input).onConflictDoUpdate({ target: [packageFeatures.packageId, packageFeatures.feature], set: { enabled: input.enabled, dailyLimit: input.dailyLimit, inputTokenLimit: input.inputTokenLimit, outputTokenLimit: input.outputTokenLimit } }).returning();
+    await tx.insert(aiAuditEvents).values({ actorId: ctx.user.id, action: "package.feature.update", targetType: "package_feature", targetId: saved.id, before, after: saved }); return saved;
+  })),
+  assignPackage: adminProcedure.input(z.object({ userId: z.string().uuid(), packageId: z.string().uuid(), expiresAt: z.coerce.date().nullable().optional() })).mutation(async ({ ctx, input }) => ctx.db.transaction(async (tx) => {
+    const now = new Date();
+    const superseded = await tx.update(userPackageAssignments).set({ expiresAt: now }).where(and(eq(userPackageAssignments.userId, input.userId), eq(userPackageAssignments.packageId, input.packageId), or(sql`${userPackageAssignments.expiresAt} is null`, sql`${userPackageAssignments.expiresAt} > ${now}`))).returning({ id: userPackageAssignments.id });
+    const [saved] = await tx.insert(userPackageAssignments).values({ ...input, startsAt: now }).returning();
+    await tx.insert(aiAuditEvents).values({ actorId: ctx.user.id, action: "package.assign", targetType: "user_package_assignment", targetId: saved.id, after: { ...saved, supersededAssignmentIds: superseded.map((item) => item.id) } }); return saved;
+  })),
 });

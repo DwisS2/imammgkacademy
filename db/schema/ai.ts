@@ -5,7 +5,7 @@ import { coursePackages } from "./course_packages";
 export const aiProviderConfigs = pgTable("ai_provider_configs", {
   id: uuid("id").defaultRandom().primaryKey(), name: text("name").notNull(), baseUrl: text("base_url").notNull(), model: text("model").notNull(),
   secretEnvKey: text("secret_env_key").notNull(), enabled: boolean("enabled").default(false).notNull(), isDefault: boolean("is_default").default(false).notNull(),
-  capabilities: jsonb("capabilities").$type<{ streaming?: boolean; structuredOutput?: boolean; usage?: boolean; contextLimit?: number }>().default({}).notNull(), priceCard: jsonb("price_card").$type<Record<string, unknown> | null>(),
+  capabilities: jsonb("capabilities").$type<{ streaming?: boolean; structuredOutput?: boolean; usage?: boolean; contextLimit?: number; privacyApproved?: boolean; retentionPolicyRecorded?: boolean; trainingPolicyRecorded?: boolean; slaRecorded?: boolean; pricingStatusRecorded?: boolean }>().default({}).notNull(), priceCard: jsonb("price_card").$type<Record<string, unknown> | null>(),
   priceCardVersion: text("price_card_version"), createdAt: timestamp("created_at").defaultNow().notNull(), updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });
 
