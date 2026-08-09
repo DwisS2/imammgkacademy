@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { validateGeneratedAttemptAnswers } from "../../lib/ai/generated-exercise";
 
 test("Ask AI verifies answer membership before protected-context retrieval and lock insertion", () => {
   const router = readFileSync("lib/trpc/routers/ai.ts", "utf8");
@@ -9,4 +10,21 @@ test("Ask AI verifies answer membership before protected-context retrieval and l
   assert.match(procedure, /innerJoin\(jlptSessionQuestions/);
   assert.ok(procedure.indexOf("if (!valid)") < procedure.indexOf("retrieveDirectQuestionContext(tx"));
   assert.ok(procedure.indexOf("retrieveDirectQuestionContext(tx") < procedure.indexOf("insert(aiQuestionLocks)"));
+});
+
+test("generated exercise answers cannot be revealed during an active exam", () => {
+  const router = readFileSync("lib/trpc/routers/ai.ts", "utf8");
+  const procedure = router.slice(router.indexOf("submitGeneratedAttempt:"), router.indexOf("generateStudyPlan:"));
+
+  assert.match(procedure, /hasActiveExam\(ctx\.db, ctx\.user\.id\)/);
+  assert.ok(procedure.indexOf("hasActiveExam") < procedure.indexOf("correctAnswer: aiGeneratedQuestions.correctAnswer"));
+});
+
+test("generated exercise explanations require one valid answer per question", () => {
+  const questions = [{ orderIndex: 0, options: ["A", "B"] }, { orderIndex: 1, options: ["C", "D"] }];
+  assert.equal(validateGeneratedAttemptAnswers(questions, {}), false);
+  assert.equal(validateGeneratedAttemptAnswers(questions, { 0: "A" }), false);
+  assert.equal(validateGeneratedAttemptAnswers(questions, { 0: "A", 1: "X" }), false);
+  assert.equal(validateGeneratedAttemptAnswers(questions, { 0: "A", 1: "D", 2: "extra" }), false);
+  assert.equal(validateGeneratedAttemptAnswers(questions, { 0: "A", 1: "D" }), true);
 });

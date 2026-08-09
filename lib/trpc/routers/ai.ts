@@ -19,7 +19,7 @@ import { hasActiveExam } from "@/lib/ai/active-exam";
 import { assertProviderReadyForActivation, assertSafeProviderConfig } from "@/lib/ai/provider/security";
 import { selectAdaptiveQuestions } from "@/lib/ai/learning/adaptive";
 import { knowledgeSourceHref } from "@/lib/ai/knowledge/visibility";
-import { GENERATED_EXERCISE_MAX_TOKENS, validateGeneratedExercise } from "@/lib/ai/generated-exercise";
+import { GENERATED_EXERCISE_MAX_TOKENS, validateGeneratedAttemptAnswers, validateGeneratedExercise } from "@/lib/ai/generated-exercise";
 import { buildGeneratedExerciseMessages } from "@/lib/ai/prompt";
 import { feedbackDisclosure } from "@/lib/ai/feedback";
 
@@ -178,9 +178,11 @@ export const aiRouter = router({
   }),
 
   submitGeneratedAttempt: activeProcedure.input(z.object({ exerciseId: z.string().uuid(), answers: z.record(z.string(), z.string()) })).mutation(async ({ ctx, input }) => {
+    if (await hasActiveExam(ctx.db, ctx.user.id)) throw new TRPCError({ code: "FORBIDDEN", message: "AI tidak tersedia selama ujian aktif" });
     const [exercise] = await ctx.db.select({ id: aiGeneratedExercises.id }).from(aiGeneratedExercises).where(and(eq(aiGeneratedExercises.id, input.exerciseId), eq(aiGeneratedExercises.userId, ctx.user.id), eq(aiGeneratedExercises.validationStatus, "validated"))).limit(1);
     if (!exercise) throw new TRPCError({ code: "NOT_FOUND", message: "Latihan tidak ditemukan" });
-    const questions = await ctx.db.select({ id: aiGeneratedQuestions.id, orderIndex: aiGeneratedQuestions.orderIndex, correctAnswer: aiGeneratedQuestions.correctAnswer, explanation: aiGeneratedQuestions.explanation }).from(aiGeneratedQuestions).where(eq(aiGeneratedQuestions.exerciseId, input.exerciseId)).orderBy(aiGeneratedQuestions.orderIndex);
+    const questions = await ctx.db.select({ id: aiGeneratedQuestions.id, orderIndex: aiGeneratedQuestions.orderIndex, options: aiGeneratedQuestions.options, correctAnswer: aiGeneratedQuestions.correctAnswer, explanation: aiGeneratedQuestions.explanation }).from(aiGeneratedQuestions).where(eq(aiGeneratedQuestions.exerciseId, input.exerciseId)).orderBy(aiGeneratedQuestions.orderIndex);
+    if (!validateGeneratedAttemptAnswers(questions, input.answers)) throw new TRPCError({ code: "BAD_REQUEST", message: "Semua soal harus dijawab dengan opsi yang tersedia sebelum pembahasan dibuka" });
     const correct = questions.reduce((sum, question) => sum + (input.answers[String(question.orderIndex)] === question.correctAnswer ? 1 : 0), 0);
     const score = questions.length ? Math.round((correct / questions.length) * 100) : 0;
     const [attempt] = await ctx.db.insert(aiGeneratedAttempts).values({ exerciseId: input.exerciseId, userId: ctx.user.id, answers: input.answers, score }).returning();
