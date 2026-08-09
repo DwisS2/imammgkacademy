@@ -13,6 +13,7 @@ import { groundedAnswerSchema } from "../../lib/ai/contracts";
 import { assertRightsReadyForIndexing, rightsPermitOperation } from "../../lib/ai/rights";
 import { selectAdaptiveQuestions } from "../../lib/ai/learning/adaptive";
 import { evaluateOnlineReadiness } from "../../lib/ai/online-readiness";
+import { OFFICIAL_LEARNING_EVIDENCE_SOURCES } from "../../lib/ai/learning/evidence-repository";
 
 test("AI is denied for active exams and disabled sources", () => {
   assert.equal(decideAiEligibility({ globalEnabled: true, featureEnabled: true, entitled: true, sourceEligible: true, attemptMode: "exam", attemptStatus: "active", answerLocked: false }).code, "active_exam");
@@ -153,4 +154,9 @@ test("online release readiness fails closed until pilot volume and every thresho
   assert.equal(evaluateOnlineReadiness({ ...passing, badAnswerRate: 0.05 }).checks.badAnswerRate, false);
   assert.equal(evaluateOnlineReadiness({ ...passing, providerErrorRate: 0.02 }).checks.providerErrorRate, false);
   assert.equal(evaluateOnlineReadiness({ ...passing, ttftP95Ms: null }).checks.ttftP95, false);
+});
+
+test("generated AI attempts are not an official learning-evidence adapter", () => {
+  assert.deepEqual(OFFICIAL_LEARNING_EVIDENCE_SOURCES, ["jlpt_practice", "jlpt_mock", "kaigo", "mogi", "theory", "flashcard"]);
+  assert.equal(OFFICIAL_LEARNING_EVIDENCE_SOURCES.some((source) => String(source).includes("generated")), false);
 });
