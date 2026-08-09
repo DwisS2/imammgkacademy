@@ -21,3 +21,9 @@ test("package lifecycle supports audited edit, deactivation, full limits, and as
   for (const action of ["package.update", "package.assignment.revoke"]) assert.match(router, new RegExp(action.replace(".", "\\.")));
   for (const control of ["Nonaktifkan", "Input token limit", "Output token limit", "Revoke"]) assert.match(page, new RegExp(control));
 });
+
+test("source rights lifecycle supports verification renewal, review dates, and blocking statuses", () => {
+  for (const control of ["Verify rights", "Renew rights", "Set status", "reviewDate", "expired", "denied", "unverified"]) assert.match(page, new RegExp(control));
+  assert.match(page, /indexEligible: false, published: false/);
+  assert.match(page, /rightsAttestation/);
+});
