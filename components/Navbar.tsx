@@ -5,10 +5,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSession, signOut } from "next-auth/react";
+import { ContextualTutorLauncher } from "@/components/ai/ContextualTutorLauncher";
 
 interface NavbarProps {
   transparentOnTop?: boolean;
 }
+
+type NavbarSessionUser = { email?: string | null; role?: string | null; accessExpirationDate?: string | Date | null };
 
 export default function Navbar({ transparentOnTop = false }: NavbarProps) {
   const pathname = usePathname();
@@ -23,12 +26,10 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
   const kaigoRef = useRef<HTMLDivElement>(null);
 
   const isLoggedIn = status === "authenticated";
-  const userEmail = session?.user?.email || "";
-  const userRole = (session?.user as any)?.role;
-  const allowedMenus: string[] = (session?.user as any)?.allowedMenus ?? [];
-  const hasKokushiNavi = userRole === "admin" || allowedMenus.includes("kokushi-navi");
-
-  const accessExpirationDate = (session?.user as any)?.accessExpirationDate;
+  const sessionUser = session?.user as NavbarSessionUser | undefined;
+  const userEmail = sessionUser?.email || "";
+  const userRole = sessionUser?.role;
+  const accessExpirationDate = sessionUser?.accessExpirationDate ? String(sessionUser.accessExpirationDate) : null;
   const isExpired = accessExpirationDate ? new Date() > new Date(accessExpirationDate) : false;
 
   const getRemainingDays = (dateString: string) => {
@@ -56,11 +57,11 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
   };
 
   useEffect(() => {
-    if (!transparentOnTop) { setIsScrolled(true); return; }
+    if (!transparentOnTop) return;
     const handleScroll = () => setIsScrolled(window.scrollY > 50);
     window.addEventListener("scroll", handleScroll);
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
+    const frame = window.requestAnimationFrame(handleScroll);
+    return () => { window.cancelAnimationFrame(frame); window.removeEventListener("scroll", handleScroll); };
   }, [transparentOnTop]);
 
   useEffect(() => {
@@ -94,7 +95,7 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
     { label: "模擬試験", href: "/kaigofukushi-tryout/mogi" },
   ];
 
-  return (
+  return <>
     <header
       className={`fixed left-0 top-0 z-50 w-full transition-all duration-300 ${solid
         ? "border-b border-orange-100/20 bg-[#fffaf5]/95 shadow-[0_10px_35px_rgba(15,23,42,0.06)] backdrop-blur-xl"
@@ -402,5 +403,6 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
         </div>
       )}
     </header>
-  );
+    {isLoggedIn ? <ContextualTutorLauncher pathname={pathname} /> : null}
+  </>;
 }
