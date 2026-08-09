@@ -2,9 +2,10 @@
 
 import { useState } from "react";
 import { trpc } from "@/lib/trpc/client";
+import { consumeValidatedAnswerStream } from "@/lib/ai/stream-protocol";
 
 type Citation = { chunkId: string; rank: number; quotedSpan?: string; sourceTitle?: string; sourceHref?: string | null; page?: number | null; timestampSeconds?: number | null };
-type ChatLine = { role: "user" | "assistant"; text: string; messageId?: string; citations?: Citation[] };
+type ChatLine = { id?: string; role: "user" | "assistant"; text: string; messageId?: string; citations?: Citation[] };
 type ChatState = "idle" | "loading" | "timeout" | "rate_limit" | "token_limit" | "provider_unavailable" | "feature_disabled" | "content_not_eligible" | "error";
 type KnowledgeModule = "theory" | "jlpt_practice" | "jlpt_mock" | "kaigo" | "mogi" | "flashcard" | "video" | "kokushi";
 
@@ -38,15 +39,28 @@ export function AiChatPanel({ feature = "tutor", context }: { feature?: "tutor" 
     const timeout = window.setTimeout(() => controller.abort(), 20_000);
     try {
       const response = await fetch("/api/ai/chat", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ conversationId, feature, message: question, context }), signal: controller.signal });
-      const payload = await response.text();
       if (!response.ok) {
+        const payload = await response.text();
         const parsed = JSON.parse(payload) as { error?: string };
         setState(errorState(response.status, parsed.error));
         return;
       }
-      const event = JSON.parse(payload.trim().split("\n").at(-1)!) as { answer: string; messageId?: string; citations?: Citation[]; conversationId?: string };
-      setConversationId(event.conversationId);
-      setLines((current) => [...current, { role: "assistant", text: event.answer, messageId: event.messageId, citations: event.citations }]);
+      if (response.headers.get("content-type")?.includes("application/json")) {
+        const event = await response.json() as { answer: string; messageId?: string; citations?: Citation[]; conversationId?: string };
+        setConversationId(event.conversationId);
+        setLines((current) => [...current, { role: "assistant", text: event.answer, messageId: event.messageId, citations: event.citations }]);
+      } else {
+        if (!response.body) throw new Error("AI_STREAM_BODY_MISSING");
+        const lineId = crypto.randomUUID();
+        let streamedText = "";
+        setLines((current) => [...current, { id: lineId, role: "assistant", text: "" }]);
+        const event = await consumeValidatedAnswerStream(response.body, (delta) => {
+          streamedText += delta;
+          setLines((current) => current.map((line) => line.id === lineId ? { ...line, text: streamedText } : line));
+        });
+        setConversationId(event.conversationId);
+        setLines((current) => current.map((line) => line.id === lineId ? { ...line, messageId: event.messageId, citations: event.citations } : line));
+      }
       setState("idle");
     } catch (error) {
       setState(error instanceof DOMException && error.name === "AbortError" ? "timeout" : "error");
@@ -62,7 +76,7 @@ export function AiChatPanel({ feature = "tutor", context }: { feature?: "tutor" 
   return <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
     <header className="border-b border-slate-100 px-6 py-5"><p className="text-xs font-black uppercase tracking-[0.18em] text-orange-600">Tutor berbasis materi</p><h2 className="mt-1 text-xl font-black text-slate-950">Tanya dalam bahasa Indonesia atau Jepang</h2><p className="mt-1 text-sm text-slate-500">Jawaban AI adalah pelengkap. Pembahasan resmi tetap sumber utama.</p></header>
     <div aria-live="polite" className="min-h-72 space-y-4 bg-slate-50/60 p-6">
-      {!lines.length ? <p className="text-sm text-slate-500">Belum ada percakapan. Jawaban hanya akan memakai materi yang berizin dan menampilkan sumber.</p> : lines.map((line, index) => <div key={index} className={`max-w-[88%] rounded-2xl px-4 py-3 text-sm leading-6 ${line.role === "user" ? "ml-auto bg-slate-950 text-white" : "bg-white text-slate-800 ring-1 ring-slate-200"}`}>
+      {!lines.length ? <p className="text-sm text-slate-500">Belum ada percakapan. Jawaban hanya akan memakai materi yang berizin dan menampilkan sumber.</p> : lines.map((line, index) => <div key={line.id ?? index} className={`max-w-[88%] rounded-2xl px-4 py-3 text-sm leading-6 ${line.role === "user" ? "ml-auto bg-slate-950 text-white" : "bg-white text-slate-800 ring-1 ring-slate-200"}`}>
         <p className="whitespace-pre-wrap">{line.text}</p>
         {line.citations?.length ? <div className="mt-3 space-y-2 border-t border-slate-100 pt-2 text-xs text-slate-500">{line.citations.map((citation) => <div key={`${citation.rank}-${citation.chunkId}`}><span>[{citation.rank}] {citation.quotedSpan}</span>{citation.sourceHref ? <a href={citation.sourceHref} className="ml-2 font-black text-orange-700 underline">Buka {citation.sourceTitle ?? "sumber"}</a> : <span className="ml-2 font-semibold">{citation.sourceTitle}</span>}{citation.page ? <span> · halaman {citation.page}</span> : null}{citation.timestampSeconds != null ? <span> · detik {citation.timestampSeconds}</span> : null}</div>)}</div> : null}
         {line.role === "assistant" && line.messageId ? <div className="mt-3 flex flex-wrap gap-2 border-t border-slate-100 pt-3"><button type="button" disabled={feedback.isPending} onClick={() => feedback.mutate({ messageId: line.messageId!, rating: 5, consentToShare: false })} className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-black text-emerald-700">Membantu</button><button type="button" disabled={feedback.isPending} onClick={() => feedback.mutate({ messageId: line.messageId!, rating: 1, reason: "Dilaporkan dari percakapan", consentToShare: true })} className="rounded-full bg-rose-50 px-3 py-1 text-xs font-black text-rose-700">Laporkan ke admin</button></div> : null}

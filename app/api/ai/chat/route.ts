@@ -16,6 +16,7 @@ import { reliableGenerate } from "@/lib/ai/provider/reliability";
 import { hasActiveExam } from "@/lib/ai/active-exam";
 import { assertProviderReadyForActivation, assertSafeProviderConfig } from "@/lib/ai/provider/security";
 import { citationsMatchChunks, knowledgeSourceHref } from "@/lib/ai/knowledge/visibility";
+import { createValidatedAnswerStream, validatedAnswerEvents } from "@/lib/ai/stream-protocol";
 
 export const runtime = "nodejs";
 const json = (body: unknown, status: number) => Response.json(body, { status, headers: { "Cache-Control": "private, no-store" } });
@@ -109,9 +110,12 @@ export async function POST(request: Request) {
     const [assistantMessage] = await db.insert(aiMessages).values({ conversationId: conversation.id, role: "assistant", content: answer.answer, providerConfigId: providerConfig.id, promptVersionId: featureConfig.promptVersionId, expiresAt }).returning();
     if (validatedCitations.length) await db.insert(aiCitations).values(validatedCitations.map((citation) => ({ messageId: assistantMessage.id, chunkId: citation.chunkId, rank: citation.rank, quotedSpan: citation.quotedSpan })));
     const validatedTtftMs = Date.now() - started;
-    await db.update(aiUsageEvents).set({ model: result.model, inputTokens: hadUnmeasuredRetry ? reservedInputTokens : consumedInputTokens, outputTokens: hadUnmeasuredRetry ? reservedOutputTokens : consumedOutputTokens, usageKind: hadUnmeasuredRetry ? "estimated" : usageKind, latencyMs: validatedTtftMs, ttftLatencyMs: validatedTtftMs, status: "success", sourceIds: [...new Set(chunks.map((chunk) => chunk.sourceId))] }).where(eq(aiUsageEvents.requestId, requestId));
-    const encoder = new TextEncoder();
-    const stream = new ReadableStream({ start(controller) { controller.enqueue(encoder.encode(`${JSON.stringify({ type: "answer", ...answer, citations: publicCitations, messageId: assistantMessage.id, conversationId: conversation.id, requestId })}\n`)); controller.close(); } });
+    await db.update(aiUsageEvents).set({ model: result.model, inputTokens: hadUnmeasuredRetry ? reservedInputTokens : consumedInputTokens, outputTokens: hadUnmeasuredRetry ? reservedOutputTokens : consumedOutputTokens, usageKind: hadUnmeasuredRetry ? "estimated" : usageKind, latencyMs: validatedTtftMs, ttftLatencyMs: validatedTtftMs, status: "streaming", sourceIds: [...new Set(chunks.map((chunk) => chunk.sourceId))] }).where(eq(aiUsageEvents.requestId, requestId));
+    const events = validatedAnswerEvents({ answer: answer.answer, citations: publicCitations, insufficientContext: answer.insufficientContext, messageId: assistantMessage.id, conversationId: conversation.id, requestId });
+    const stream = createValidatedAnswerStream(events, {
+      onDone: async () => { await db.update(aiUsageEvents).set({ latencyMs: Date.now() - started, status: "success" }).where(eq(aiUsageEvents.requestId, requestId)).catch(() => undefined); },
+      onCancel: async () => { await db.update(aiUsageEvents).set({ latencyMs: Date.now() - started, status: "client_aborted", errorClass: "AI_STREAM_CLIENT_ABORTED" }).where(eq(aiUsageEvents.requestId, requestId)).catch(() => undefined); },
+    });
     return new Response(stream, { headers: { "Content-Type": "application/x-ndjson; charset=utf-8", "Cache-Control": "private, no-store", "X-Accel-Buffering": "no" } });
   } catch (error) {
     await db.update(aiUsageEvents).set({ inputTokens: hadUnmeasuredRetry || consumedInputTokens === 0 ? reservedInputTokens : consumedInputTokens, outputTokens: hadUnmeasuredRetry || consumedOutputTokens === 0 ? reservedOutputTokens : consumedOutputTokens, usageKind: hadUnmeasuredRetry || consumedInputTokens === 0 ? "estimated" : usageKind, latencyMs: Date.now() - started, status: "error", errorClass: error instanceof Error ? error.message.slice(0, 100) : "unknown", sourceIds: [...new Set(chunks.map((chunk) => chunk.sourceId))] }).where(eq(aiUsageEvents.requestId, requestId)).catch(() => undefined);
