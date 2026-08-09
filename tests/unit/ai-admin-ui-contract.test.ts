@@ -15,3 +15,9 @@ test("package reassignment serializes concurrent writes before superseding the a
   assert.match(router, /pg_advisory_xact_lock\(hashtext/);
   assert.ok(router.indexOf("pg_advisory_xact_lock") < router.indexOf("const superseded = await tx.update(userPackageAssignments)"));
 });
+
+test("package lifecycle supports audited edit, deactivation, full limits, and assignment revoke", () => {
+  for (const mutation of ["updatePackage:", "revokePackageAssignment:"]) assert.match(router, new RegExp(mutation));
+  for (const action of ["package.update", "package.assignment.revoke"]) assert.match(router, new RegExp(action.replace(".", "\\.")));
+  for (const control of ["Nonaktifkan", "Input token limit", "Output token limit", "Revoke"]) assert.match(page, new RegExp(control));
+});

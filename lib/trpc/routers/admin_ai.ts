@@ -1,6 +1,6 @@
 import { TRPCError } from "@trpc/server";
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
-import { and, count, desc, eq, gte, inArray, or, sql } from "drizzle-orm";
+import { and, count, desc, eq, gt, gte, inArray, or, sql } from "drizzle-orm";
 import { z } from "zod";
 import { router, adminProcedure } from "../trpc";
 import { aiAuditEvents, aiFeatureConfigs, aiFeedback, aiIndexJobs, aiKnowledgeChunks, aiKnowledgeSources, aiPromptVersions, aiProviderConfigs, aiUsageEvents, coursePackages, packageFeatures, userPackageAssignments, users } from "@/db/schema";
@@ -223,6 +223,13 @@ export const adminAiRouter = router({
     const [saved] = await tx.insert(coursePackages).values(input).returning();
     await tx.insert(aiAuditEvents).values({ actorId: ctx.user.id, action: "package.create", targetType: "course_package", targetId: saved.id, after: saved }); return saved;
   })),
+  updatePackage: adminProcedure.input(z.object({ id: z.string().uuid(), name: z.string().trim().min(1).max(200), description: z.string().trim().max(2_000).nullable(), isActive: z.boolean() })).mutation(async ({ ctx, input }) => ctx.db.transaction(async (tx) => {
+    const [before] = await tx.select().from(coursePackages).where(eq(coursePackages.id, input.id)).limit(1);
+    if (!before) throw new TRPCError({ code: "NOT_FOUND", message: "Package tidak ditemukan" });
+    const [saved] = await tx.update(coursePackages).set({ name: input.name, description: input.description, isActive: input.isActive, updatedAt: new Date() }).where(eq(coursePackages.id, input.id)).returning();
+    await tx.insert(aiAuditEvents).values({ actorId: ctx.user.id, action: "package.update", targetType: "course_package", targetId: saved.id, before, after: saved });
+    return saved;
+  })),
   setPackageFeature: adminProcedure.input(z.object({ packageId: z.string().uuid(), feature: z.string().min(1), enabled: z.boolean(), dailyLimit: z.number().int().positive().nullable().optional(), inputTokenLimit: z.number().int().positive().nullable().optional(), outputTokenLimit: z.number().int().positive().nullable().optional() })).mutation(async ({ ctx, input }) => ctx.db.transaction(async (tx) => {
     const [before] = await tx.select().from(packageFeatures).where(and(eq(packageFeatures.packageId, input.packageId), eq(packageFeatures.feature, input.feature))).limit(1);
     const [saved] = await tx.insert(packageFeatures).values(input).onConflictDoUpdate({ target: [packageFeatures.packageId, packageFeatures.feature], set: { enabled: input.enabled, dailyLimit: input.dailyLimit, inputTokenLimit: input.inputTokenLimit, outputTokenLimit: input.outputTokenLimit } }).returning();
@@ -234,5 +241,14 @@ export const adminAiRouter = router({
     const superseded = await tx.update(userPackageAssignments).set({ expiresAt: now }).where(and(eq(userPackageAssignments.userId, input.userId), eq(userPackageAssignments.packageId, input.packageId), or(sql`${userPackageAssignments.expiresAt} is null`, sql`${userPackageAssignments.expiresAt} > ${now}`))).returning({ id: userPackageAssignments.id });
     const [saved] = await tx.insert(userPackageAssignments).values({ ...input, startsAt: now }).returning();
     await tx.insert(aiAuditEvents).values({ actorId: ctx.user.id, action: "package.assign", targetType: "user_package_assignment", targetId: saved.id, after: { ...saved, supersededAssignmentIds: superseded.map((item) => item.id) } }); return saved;
+  })),
+  revokePackageAssignment: adminProcedure.input(z.object({ id: z.string().uuid() })).mutation(async ({ ctx, input }) => ctx.db.transaction(async (tx) => {
+    const now = new Date();
+    const [before] = await tx.select().from(userPackageAssignments).where(eq(userPackageAssignments.id, input.id)).limit(1);
+    if (!before) throw new TRPCError({ code: "NOT_FOUND", message: "Assignment tidak ditemukan" });
+    const [saved] = await tx.update(userPackageAssignments).set({ expiresAt: now }).where(and(eq(userPackageAssignments.id, input.id), or(sql`${userPackageAssignments.expiresAt} is null`, gt(userPackageAssignments.expiresAt, now)))).returning();
+    if (!saved) throw new TRPCError({ code: "CONFLICT", message: "Assignment sudah tidak aktif" });
+    await tx.insert(aiAuditEvents).values({ actorId: ctx.user.id, action: "package.assignment.revoke", targetType: "user_package_assignment", targetId: saved.id, before, after: saved });
+    return saved;
   })),
 });
