@@ -8,7 +8,7 @@ Last reviewed: 2026-08-10. Repository implementation is complete for the approve
 
 - Drizzle migration-history validation.
 - TypeScript and targeted AI lint.
-- The complete unit suite (178 passing tests at this checkpoint), including retention, rights-window, evaluator, citation, entitlement, and official-score isolation contracts.
+- The complete unit suite (186 passing tests at this checkpoint), including retention, rights lifecycle/windows, evaluator, citation, entitlement/quota, atomic generated-exercise persistence, and official-score isolation contracts.
 - Next.js production build.
 - Three Chromium security E2E cases for guest denial, active-exam denial before parsing/retrieval, and authenticated request validation.
 
