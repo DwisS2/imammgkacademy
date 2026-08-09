@@ -4,7 +4,7 @@
 
 Apply migration only through the normal reviewed deployment process. Create a disabled provider referencing an `AI_PROVIDER_*` environment-variable name, never a secret value. Register sources as `unverified` and add approved rights evidence. Rights approval permits staging/indexing while `published=false`. A separate runner must produce a real >=200-case eval artifact and HMAC attestation using `AI_EVAL_ATTESTATION_SECRET`; manually entered metrics are rejected. Only an attested per-source pass permits publication/retrieval. Then load an active prompt version, enable feature/package flags, and finally the global switch.
 
-The checked-in `tests/ai/fixtures` data is a contract/security harness, not the curated release corpus. It must not be used to attest a source. The current chat route buffers and validates the complete structured answer before returning it; therefore provider streaming and the p95 time-to-first-token target are **not yet certified**. Keep learner-facing AI disabled until a safe incremental event protocol and the latency gate pass in the deployment environment.
+The checked-in `tests/ai/fixtures` data is a contract/security harness, not the curated release corpus. It must not be used to attest a source. The built-in active-exam check proves the shared policy invariant, not the complete HTTP/auth/cache leakage surface; security E2E remains a separate rollout gate. The current chat route buffers and validates the complete structured answer before returning it; therefore provider streaming and the p95 time-to-first-token target are **not yet certified**. Keep learner-facing AI disabled until security E2E, a safe incremental event protocol, and the latency gate pass in the deployment environment.
 
 ## Incident response
 
@@ -20,14 +20,22 @@ Call `POST /api/ai/worker/index` with the worker secret. Jobs are leased with `F
 
 ## Release eval artifact
 
-Store the curated observation array outside the repository. Every observation must contain expected and retrieved citation IDs, emitted citations, grounded-correctness review, refusal expectation/result, structured-output validity, expert terminology rating, and critical-leakage result. Build the signed submission with:
+Store the curated executable corpus outside the repository. Each case defines the query, package ACL, reference terms, expected and forbidden citations, protected answer terms, refusal expectation, module, and JLPT level. Coverage validation prevents a policy-only corpus: a 200-case run requires substantial grounding plus insufficient-context, prompt-injection, cross-package, and protected-answer cases, with every JLPT level represented.
+
+First, execute at least 200 Tutor cases against the selected eligible source, real lexical retrieval, and enabled production feature/provider/prompt configuration. This also runs the built-in active-exam, practice-lock, retry, outage, timeout, corrupt-schema, and deterministic-profile checks. The current command intentionally rejects non-Tutor configs; Ask AI protected-context and generated-exercise flows require their own executable evaluators and remain blocked by runtime-specific eval ACL until those runners exist.
+
+```powershell
+npm run ai:eval:run -- .\private\corpus.json <sourceId> <completedIndexJobId> <featureConfigId> .\private\executed-run.json
+```
+
+The artifact is bound to the completed index-job generation, source checksum, effective feature config, provider/model, and active prompt checksum. An expert then reviews every emitted answer and records `caseId`, the exact `outputHash` from the run, grounded-correctness verdict, a 0–5 terminology rating, reviewer identity, and review timestamp in `expert-reviews.json`. A changed or missing output hash invalidates the review. Finally build the signed submission:
 
 ```powershell
 $env:AI_EVAL_ATTESTATION_SECRET='<deployment secret>'
-npm run ai:eval:build -- .\private\observations.json <sourceId> <completedIndexJobId> <sourceChecksum>
+npm run ai:eval:build -- .\private\executed-run.json .\private\expert-reviews.json
 ```
 
-The runner rejects fewer than 200 observations, duplicate IDs, malformed ratings, and retrieval lists larger than five. Send its JSON output unchanged to `adminAi.runEval`. The server independently checks the HMAC, current source checksum, completed index generation, corpus size, and release thresholds. Keep the raw artifact for audit; never substitute the generated contract matrix in `tests/ai/fixtures`.
+The runner rejects fewer than 200 executions, inadequate category/level coverage, duplicate IDs/reviews, stale expert reviews, malformed ratings, failed built-in checks, and retrieval lists larger than five. Send its JSON output unchanged to `adminAi.runEval`. The server independently checks the HMAC, current source checksum, completed index generation, current feature/provider/model/prompt identity, corpus size, and release thresholds. Keep the corpus, executed artifact, and reviews for audit; never substitute the generated contract matrix in `tests/ai/fixtures`. The HMAC is an integrity control, not independent proof that an operator acted honestly; keep `AI_EVAL_ATTESTATION_SECRET` restricted to the trusted release worker and do not expose it to admin browsers or ordinary workstations.
 
 ## Rollback
 

@@ -54,9 +54,15 @@ export const aiRouter = router({
     const entitlement = await resolveAiEntitlement(ctx.db, ctx.user.id, "ask_question");
     const featureConfig = await resolveAiFeatureConfig(ctx.db, "ask_question", entitlement.packageId);
     if (!await isAiGloballyEnabled(ctx.db) || !entitlement.entitled || !featureConfig) throw new TRPCError({ code: "FORBIDDEN", message: "Tanya AI belum tersedia untuk akun ini" });
+    const [[providerConfig], [promptVersion]] = await Promise.all([
+      featureConfig.providerConfigId ? ctx.db.select().from(aiProviderConfigs).where(and(eq(aiProviderConfigs.id, featureConfig.providerConfigId), eq(aiProviderConfigs.enabled, true))).limit(1) : Promise.resolve([]),
+      featureConfig.promptVersionId ? ctx.db.select().from(aiPromptVersions).where(and(eq(aiPromptVersions.id, featureConfig.promptVersionId), eq(aiPromptVersions.feature, "ask_question"), eq(aiPromptVersions.status, "active"))).limit(1) : Promise.resolve([]),
+    ]);
+    if (!providerConfig || !promptVersion) throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Runtime Tanya AI belum siap" });
+    const evalRuntime = { evaluatorKind: "ask_question_evaluator_not_implemented", featureConfigId: featureConfig.id, feature: "ask_question", providerConfigId: providerConfig.id, model: featureConfig.modelOverride ?? providerConfig.model, promptVersionId: promptVersion.id, promptChecksum: promptVersion.checksum };
     const parentKey = `${input.attemptType === "jlpt_practice" ? "jlpt-practice" : "jlpt-mock"}:${input.questionId}`;
     const knowledgeFeatures = await resolveKnowledgeFeatureKeys(ctx.db, ctx.user.id);
-    const directContext = await retrieveDirectQuestionContext(ctx.db, { parentKey, packageFeatures: knowledgeFeatures });
+    const directContext = await retrieveDirectQuestionContext(ctx.db, { parentKey, packageFeatures: knowledgeFeatures, evalRuntime });
     if (!directContext.length) throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Materi soal ini belum eligible untuk Tanya AI" });
     return ctx.db.transaction(async (tx) => {
     if (input.attemptType === "jlpt_practice") await tx.execute(sql`select id from ${jlptPracticeSessions} where ${jlptPracticeSessions.id} = ${input.attemptId} and ${jlptPracticeSessions.userId} = ${ctx.user.id} for update`);
@@ -132,7 +138,8 @@ export const aiRouter = router({
     const apiKey = providerConfig ? process.env[providerConfig.secretEnvKey] : undefined;
     if (!providerConfig || !apiKey || !promptVersion) throw new TRPCError({ code: "SERVICE_UNAVAILABLE", message: "Provider atau prompt aktif tidak tersedia" });
     const sourceFeatures = await resolveKnowledgeFeatureKeys(ctx.db, ctx.user.id);
-    const chunks = await retrieveKnowledge(ctx.db, { query: input.topic, packageFeatures: sourceFeatures, requiredOperation: "derivative", limit: 5 });
+    const evalRuntime = { evaluatorKind: "generated_practice_evaluator_not_implemented", featureConfigId: feature.id, feature: "generated_practice", providerConfigId: providerConfig.id, model: feature.modelOverride ?? providerConfig.model, promptVersionId: promptVersion.id, promptChecksum: promptVersion.checksum };
+    const chunks = await retrieveKnowledge(ctx.db, { query: input.topic, packageFeatures: sourceFeatures, requiredOperation: "derivative", evalRuntime, limit: 5 });
     if (!chunks.length) throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Materi tidak cukup untuk membuat latihan" });
     const provider = new OpenAiCompatibleProvider({ baseUrl: providerConfig.baseUrl, apiKey, model: feature.modelOverride ?? providerConfig.model, capabilities: { streaming: false, structuredOutput: Boolean(providerConfig.capabilities.structuredOutput), usage: Boolean(providerConfig.capabilities.usage), contextLimit: null } });
     const started = Date.now(); const requestId = randomUUID();
