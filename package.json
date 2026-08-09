@@ -52,6 +52,7 @@
     "start": "next start",
     "lint": "eslint",
     "test": "tsx --test tests/unit/**/*.test.ts",
+    "test:ai:release": "npx drizzle-kit check && npx tsc --noEmit && npx eslint \"app/api/ai/**/*.ts\" \"app/admin/ai/**/*.tsx\" \"components/ai/**/*.{ts,tsx}\" \"lib/ai/**/*.ts\" \"lib/trpc/routers/ai.ts\" \"lib/trpc/routers/admin_ai.ts\" \"scripts/*ai*.ts\" \"tests/unit/ai-*.test.ts\" \"tests/e2e/ai/**/*.ts\" && npm test && npm run build && npm run test:e2e:ai-security",
     "test:unit:video": "tsx --test tests/unit/video-monitoring-rules.test.ts tests/unit/video-student-ui.test.ts",
     "test:unit:pdf": "tsx --test tests/unit/kokushi-pdf-monitoring-rules.test.ts tests/unit/kokushi-student-ui.test.ts tests/unit/kokushi-viewer-window.test.ts tests/unit/admin-sidebar-routes.test.ts",
     "test:unit:kokushi": "npm run test:unit:pdf",

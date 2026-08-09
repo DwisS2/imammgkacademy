@@ -21,6 +21,7 @@ import { selectAdaptiveQuestions } from "@/lib/ai/learning/adaptive";
 import { knowledgeSourceHref } from "@/lib/ai/knowledge/visibility";
 import { GENERATED_EXERCISE_MAX_TOKENS, validateGeneratedExercise } from "@/lib/ai/generated-exercise";
 import { buildGeneratedExerciseMessages } from "@/lib/ai/prompt";
+import { feedbackDisclosure } from "@/lib/ai/feedback";
 
 export const aiRouter = router({
   getCapabilities: activeProcedure.query(async ({ ctx }) => {
@@ -210,7 +211,7 @@ export const aiRouter = router({
   submitFeedback: activeProcedure.input(z.object({ messageId: z.string().uuid(), rating: z.number().int().min(1).max(5), reason: z.string().trim().max(500).optional(), consentToShare: z.boolean().default(false) })).mutation(async ({ ctx, input }) => {
     const [message] = await ctx.db.select({ id: aiMessages.id }).from(aiMessages).innerJoin(aiConversations, eq(aiMessages.conversationId, aiConversations.id)).where(and(eq(aiMessages.id, input.messageId), eq(aiConversations.userId, ctx.user.id))).limit(1);
     if (!message) throw new TRPCError({ code: "NOT_FOUND", message: "Pesan tidak ditemukan" });
-    const values = { userId: ctx.user.id, ...input, redactedSnapshot: input.consentToShare ? { messageId: input.messageId } : null, status: "new", resolvedAt: null };
+    const values = { userId: ctx.user.id, messageId: input.messageId, rating: input.rating, consentToShare: input.consentToShare, ...feedbackDisclosure(input), status: "new", resolvedAt: null };
     const [feedback] = await ctx.db.insert(aiFeedback).values(values).onConflictDoUpdate({ target: aiFeedback.messageId, set: values }).returning();
     return feedback;
   }),
