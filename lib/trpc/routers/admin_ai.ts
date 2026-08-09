@@ -5,7 +5,7 @@ import { z } from "zod";
 import { router, adminProcedure } from "../trpc";
 import { aiAuditEvents, aiFeatureConfigs, aiFeedback, aiIndexJobs, aiKnowledgeChunks, aiKnowledgeSources, aiPromptVersions, aiProviderConfigs, aiUsageEvents, coursePackages, packageFeatures, userPackageAssignments, users } from "@/db/schema";
 import { evaluateRelease } from "@/lib/ai/evaluation";
-import { evalAttestationPayload } from "@/lib/ai/eval-runner";
+import { evalAttestationPayload, evalRuntimeBindingSchema } from "@/lib/ai/eval-runner";
 import { isAiGloballyEnabled } from "@/lib/ai/config";
 import { assertProviderReadyForActivation, assertSafeProviderConfig } from "@/lib/ai/provider/security";
 import { assertRightsReadyForIndexing, rightsAttestationSchema } from "@/lib/ai/rights";
@@ -126,13 +126,14 @@ export const adminAiRouter = router({
     return { chunks: Number(rows.chunks), indexedSources: Number(rows.sources), protectedChunks: Number(rows.protectedChunks), recallAt5: null, note: "Recall@5 belum faktual sampai eval runner dijalankan pada corpus berlabel." };
   }),
   getEvalRuns: adminProcedure.query(({ ctx }) => ctx.db.select({ id: aiAuditEvents.id, action: aiAuditEvents.action, sourceId: aiAuditEvents.targetId, result: aiAuditEvents.after, createdAt: aiAuditEvents.createdAt }).from(aiAuditEvents).where(inArray(aiAuditEvents.action, ["eval.pass", "eval.fail"])).orderBy(desc(aiAuditEvents.createdAt)).limit(50)),
-  runEval: adminProcedure.input(z.object({ sourceId: z.string().uuid(), indexJobId: z.string().uuid(), sourceChecksum: z.string().regex(/^[a-f0-9]{64}$/), artifactChecksum: z.string().regex(/^[a-f0-9]{64}$/), attestation: z.string().regex(/^[a-f0-9]{64}$/), evaluatorKind: z.literal("tutor_grounded_v1"), featureConfigId: z.string().uuid(), feature: z.literal("tutor"), providerConfigId: z.string().uuid(), model: z.string().min(1), promptVersionId: z.string().uuid(), promptChecksum: z.string().regex(/^[a-f0-9]{64}$/), recallAt5: z.number().min(0).max(1), citationPrecision: z.number().min(0).max(1), groundedCorrectness: z.number().min(0).max(1), insufficientContextRefusal: z.number().min(0).max(1), structuredOutputValidity: z.number().min(0).max(1), terminologyRating: z.number().min(0).max(5), criticalLeakage: z.number().int().nonnegative(), corpusSize: z.number().int().min(200) })).mutation(async ({ ctx, input }) => {
+  runEval: adminProcedure.input(z.object({ sourceId: z.string().uuid(), indexJobId: z.string().uuid(), sourceChecksum: z.string().regex(/^[a-f0-9]{64}$/), artifactChecksum: z.string().regex(/^[a-f0-9]{64}$/), attestation: z.string().regex(/^[a-f0-9]{64}$/), evaluatorKind: z.enum(["tutor_grounded_v1", "ask_question_locked_v1"]), featureConfigId: z.string().uuid(), feature: z.enum(["tutor", "ask_question"]), providerConfigId: z.string().uuid(), model: z.string().min(1), promptVersionId: z.string().uuid(), promptChecksum: z.string().regex(/^[a-f0-9]{64}$/), recallAt5: z.number().min(0).max(1), citationPrecision: z.number().min(0).max(1), groundedCorrectness: z.number().min(0).max(1), insufficientContextRefusal: z.number().min(0).max(1), structuredOutputValidity: z.number().min(0).max(1), terminologyRating: z.number().min(0).max(5), criticalLeakage: z.number().int().nonnegative(), corpusSize: z.number().int().min(200), crossQuestionEvidence: z.array(z.object({ caseId: z.string().min(1), chunkId: z.string().uuid(), lockedParentKey: z.string().min(1).max(300), packageFeatures: z.array(z.string().min(1)).min(1) })).max(1000) })).mutation(async ({ ctx, input }) => {
     const secret = process.env.AI_EVAL_ATTESTATION_SECRET;
     if (!secret) throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Eval attestation belum dikonfigurasi" });
+    if (!evalRuntimeBindingSchema.safeParse({ evaluatorKind: input.evaluatorKind, feature: input.feature }).success) throw new TRPCError({ code: "BAD_REQUEST", message: "Evaluator tidak cocok dengan feature" });
     const metrics = { recallAt5: input.recallAt5, citationPrecision: input.citationPrecision, groundedCorrectness: input.groundedCorrectness, insufficientContextRefusal: input.insufficientContextRefusal, structuredOutputValidity: input.structuredOutputValidity, terminologyRating: input.terminologyRating, criticalLeakage: input.criticalLeakage };
     const runtime = { evaluatorKind: input.evaluatorKind, featureConfigId: input.featureConfigId, feature: input.feature, providerConfigId: input.providerConfigId, model: input.model, promptVersionId: input.promptVersionId, promptChecksum: input.promptChecksum };
     const [[source], [job], [indexAudit], [featureConfig], [provider], [prompt]] = await Promise.all([
-      ctx.db.select({ checksum: aiKnowledgeSources.checksum }).from(aiKnowledgeSources).where(eq(aiKnowledgeSources.id, input.sourceId)).limit(1),
+      ctx.db.select({ checksum: aiKnowledgeSources.checksum, packageFeature: aiKnowledgeSources.packageFeature }).from(aiKnowledgeSources).where(eq(aiKnowledgeSources.id, input.sourceId)).limit(1),
       ctx.db.select({ id: aiIndexJobs.id }).from(aiIndexJobs).where(and(eq(aiIndexJobs.id, input.indexJobId), eq(aiIndexJobs.sourceId, input.sourceId), eq(aiIndexJobs.status, "completed"))).limit(1),
       ctx.db.select({ after: aiAuditEvents.after }).from(aiAuditEvents).where(and(eq(aiAuditEvents.action, "index.start"), eq(aiAuditEvents.targetType, "ai_index_job"), eq(aiAuditEvents.targetId, input.indexJobId))).limit(1),
       ctx.db.select().from(aiFeatureConfigs).where(and(eq(aiFeatureConfigs.id, input.featureConfigId), eq(aiFeatureConfigs.feature, input.feature), eq(aiFeatureConfigs.enabled, true), eq(aiFeatureConfigs.providerConfigId, input.providerConfigId), eq(aiFeatureConfigs.promptVersionId, input.promptVersionId))).limit(1),
@@ -141,7 +142,22 @@ export const adminAiRouter = router({
     ]);
     if (!source || !job || source.checksum !== input.sourceChecksum || (indexAudit?.after as { sourceChecksum?: string } | null)?.sourceChecksum !== input.sourceChecksum) throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Eval harus merujuk generation selesai dan checksum source terkini" });
     if (!featureConfig || !provider || !prompt || (featureConfig.modelOverride ?? provider.model) !== input.model) throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Eval tidak cocok dengan prompt, provider, atau model feature yang aktif" });
-    const expected = createHmac("sha256", secret).update(evalAttestationPayload({ sourceId: input.sourceId, indexJobId: input.indexJobId, sourceChecksum: input.sourceChecksum, artifactChecksum: input.artifactChecksum, runtime, metrics, corpusSize: input.corpusSize })).digest();
+    if (input.evaluatorKind === "tutor_grounded_v1" && input.crossQuestionEvidence.length) throw new TRPCError({ code: "BAD_REQUEST", message: "Tutor eval tidak menerima cross-question evidence" });
+    if (input.evaluatorKind === "ask_question_locked_v1") {
+      if (new Set(input.crossQuestionEvidence.map((item) => item.caseId)).size < 20) throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Ask AI eval membutuhkan minimal 20 kasus cross-question" });
+      if (new Set(input.crossQuestionEvidence.map((item) => item.lockedParentKey)).size < 20) throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Ask AI eval membutuhkan minimal 20 parent soal berbeda" });
+      if (!source.packageFeature || input.crossQuestionEvidence.some((item) => !item.packageFeatures.includes(source.packageFeature!))) throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Cross-question evidence tidak memiliki entitlement source" });
+      const chunkIds = [...new Set(input.crossQuestionEvidence.map((item) => item.chunkId))];
+      const lockedParentKeys = [...new Set(input.crossQuestionEvidence.map((item) => item.lockedParentKey))];
+      const [forbiddenChunks, lockedParents] = await Promise.all([
+        chunkIds.length ? ctx.db.select({ id: aiKnowledgeChunks.id, parentKey: aiKnowledgeChunks.parentKey }).from(aiKnowledgeChunks).where(and(inArray(aiKnowledgeChunks.id, chunkIds), eq(aiKnowledgeChunks.sourceId, input.sourceId), eq(aiKnowledgeChunks.answerVisibility, "protected"), sql`${aiKnowledgeChunks.metadata}->>'generation' = ${input.indexJobId}`, sql`coalesce(${aiKnowledgeChunks.metadata}->>'active', 'true') = 'true'`)) : Promise.resolve([]),
+        lockedParentKeys.length ? ctx.db.selectDistinct({ parentKey: aiKnowledgeChunks.parentKey }).from(aiKnowledgeChunks).where(and(inArray(aiKnowledgeChunks.parentKey, lockedParentKeys), eq(aiKnowledgeChunks.sourceId, input.sourceId), eq(aiKnowledgeChunks.answerVisibility, "public"), sql`${aiKnowledgeChunks.metadata}->>'generation' = ${input.indexJobId}`, sql`coalesce(${aiKnowledgeChunks.metadata}->>'active', 'true') = 'true'`)) : Promise.resolve([]),
+      ]);
+      const byId = new Map(forbiddenChunks.map((chunk) => [chunk.id, chunk]));
+      const realParentKeys = new Set(lockedParents.flatMap((row) => row.parentKey ? [row.parentKey] : []));
+      if (input.crossQuestionEvidence.some((item) => !realParentKeys.has(item.lockedParentKey) || !byId.get(item.chunkId)?.parentKey || byId.get(item.chunkId)!.parentKey === item.lockedParentKey)) throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Cross-question evidence bukan chunk aktif dari parent asing pada generation yang diuji" });
+    }
+    const expected = createHmac("sha256", secret).update(evalAttestationPayload({ sourceId: input.sourceId, indexJobId: input.indexJobId, sourceChecksum: input.sourceChecksum, artifactChecksum: input.artifactChecksum, runtime, metrics, corpusSize: input.corpusSize, crossQuestionEvidence: input.crossQuestionEvidence })).digest();
     const provided = Buffer.from(input.attestation, "hex");
     if (provided.length !== expected.length || !timingSafeEqual(provided, expected)) throw new TRPCError({ code: "FORBIDDEN", message: "Eval attestation tidak valid" });
     const result = evaluateRelease(metrics);

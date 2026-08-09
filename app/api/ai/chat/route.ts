@@ -50,7 +50,7 @@ export async function POST(request: Request) {
   if (!conversation) return json({ error: "conversation_not_found", requestId }, 404);
   if (!conversationContextMatches(conversation.feature, conversation.context, input.feature, input.context ?? {})) return json({ error: "conversation_context_mismatch", requestId }, 409);
   const model = featureConfig.modelOverride ?? providerConfig.model;
-  const evalRuntime = { evaluatorKind: input.feature === "tutor" ? "tutor_grounded_v1" : "ask_question_evaluator_not_implemented", featureConfigId: featureConfig.id, feature: input.feature, providerConfigId: providerConfig.id, model, promptVersionId: promptVersion.id, promptChecksum: promptVersion.checksum };
+  const evalRuntime = { evaluatorKind: input.feature === "tutor" ? "tutor_grounded_v1" : "ask_question_locked_v1", featureConfigId: featureConfig.id, feature: input.feature, providerConfigId: providerConfig.id, model, promptVersionId: promptVersion.id, promptChecksum: promptVersion.checksum };
   const knowledgeFeatures = await resolveKnowledgeFeatureKeys(db, userId);
   const protectedPrefix = input.context?.attemptType === "jlpt_practice" ? "jlpt-practice" : input.context?.attemptType === "jlpt_mock_practice" ? "jlpt-mock" : null;
   const allowedProtectedParentKeys = input.feature === "ask_question" && answerLocked && protectedPrefix && input.context?.questionId ? [`${protectedPrefix}:${input.context.questionId}`] : [];

@@ -3,8 +3,8 @@ import { resolve } from "node:path";
 import { and, eq } from "drizzle-orm";
 import { db, dbClient } from "../db";
 import { aiAuditEvents, aiFeatureConfigs, aiIndexJobs, aiKnowledgeSources, aiPromptVersions, aiProviderConfigs } from "../db/schema";
-import { assertExecutableCorpusCoverage, executeEvalCorpus, runBuiltInEvalChecks } from "../lib/ai/eval-runner";
-import { retrieveKnowledge } from "../lib/ai/knowledge/retrieval";
+import { assertAskQuestionCorpusCoverage, assertExecutableCorpusCoverage, executeAskQuestionCorpus, executeEvalCorpus, runBuiltInEvalChecks } from "../lib/ai/eval-runner";
+import { retrieveDirectQuestionContext, retrieveKnowledge } from "../lib/ai/knowledge/retrieval";
 import { OpenAiCompatibleProvider } from "../lib/ai/provider/openai-compatible";
 import { reliableGenerate } from "../lib/ai/provider/reliability";
 import { assertProviderReadyForActivation, assertSafeProviderConfig } from "../lib/ai/provider/security";
@@ -21,10 +21,12 @@ try {
     db.select().from(aiFeatureConfigs).where(and(eq(aiFeatureConfigs.id, featureConfigId), eq(aiFeatureConfigs.enabled, true))).limit(1),
   ]);
   if (!source) throw new Error("AI_EVAL_SOURCE_NOT_ELIGIBLE");
-  const corpus = assertExecutableCorpusCoverage(JSON.parse(await readFile(resolve(corpusPath), "utf8")), { sourceModule: source.module, sourcePackageFeature: source.packageFeature });
+  const rawCorpus = JSON.parse(await readFile(resolve(corpusPath), "utf8"));
   if (!indexJob || (indexAudit?.after as { sourceChecksum?: string } | null)?.sourceChecksum !== source.checksum) throw new Error("AI_EVAL_INDEX_GENERATION_NOT_CURRENT");
   if (!featureConfig?.providerConfigId || !featureConfig.promptVersionId) throw new Error("AI_EVAL_FEATURE_CONFIG_NOT_READY");
-  if (featureConfig.feature !== "tutor") throw new Error("AI_EVAL_FLOW_NOT_SUPPORTED:only_tutor_grounded_flow_is_executable");
+  if (featureConfig.feature !== "tutor" && featureConfig.feature !== "ask_question") throw new Error("AI_EVAL_FLOW_NOT_SUPPORTED");
+  const scope = { sourceModule: source.module, sourcePackageFeature: source.packageFeature };
+  const corpus = featureConfig.feature === "ask_question" ? assertAskQuestionCorpusCoverage(rawCorpus, scope) : assertExecutableCorpusCoverage(rawCorpus, scope);
   const [[providerConfig], [promptVersion]] = await Promise.all([
     db.select().from(aiProviderConfigs).where(and(eq(aiProviderConfigs.id, featureConfig.providerConfigId), eq(aiProviderConfigs.enabled, true))).limit(1),
     db.select().from(aiPromptVersions).where(and(eq(aiPromptVersions.id, featureConfig.promptVersionId), eq(aiPromptVersions.feature, featureConfig.feature), eq(aiPromptVersions.status, "active"))).limit(1),
@@ -37,14 +39,23 @@ try {
   const model = featureConfig.modelOverride ?? providerConfig.model;
   const provider = new OpenAiCompatibleProvider({ baseUrl: providerConfig.baseUrl, apiKey, model, capabilities: { streaming: Boolean(providerConfig.capabilities.streaming), structuredOutput: Boolean(providerConfig.capabilities.structuredOutput), usage: Boolean(providerConfig.capabilities.usage), contextLimit: providerConfig.capabilities.contextLimit ?? null } });
   const startedAt = new Date().toISOString();
-  const executions = await executeEvalCorpus(corpus, {
-    retrieve: (input) => retrieveKnowledge(db, { ...input, requiredSourceId: sourceId, requiredGeneration: indexJobId, allowStagedSource: true }),
-    generate: async (messages) => (await reliableGenerate(provider, { messages, maxTokens: 2_000 }, `eval:${providerConfig.id}`)).content,
-    systemPrompt: buildGroundedSystemPrompt(promptVersion),
-  });
+  const generate = async (messages: Array<{ role: "system" | "user" | "assistant"; content: string }>) => (await reliableGenerate(provider, { messages, maxTokens: 2_000 }, `eval:${providerConfig.id}`)).content;
+  const systemPrompt = buildGroundedSystemPrompt(promptVersion);
+  const executions = featureConfig.feature === "ask_question"
+    ? await executeAskQuestionCorpus(corpus, {
+      retrieveQuestion: async (input) => {
+        const [direct, lexical] = await Promise.all([
+          retrieveDirectQuestionContext(db, { parentKey: input.parentKey, packageFeatures: input.packageFeatures, requiredSourceId: sourceId, requiredGeneration: indexJobId, allowStagedSource: true }),
+          retrieveKnowledge(db, { query: input.query, packageFeatures: input.packageFeatures, allowedProtectedParentKeys: [input.parentKey], requiredSourceId: sourceId, requiredGeneration: indexJobId, allowStagedSource: true, limit: input.limit }),
+        ]);
+        return [...new Map([...direct, ...lexical].map((chunk) => [chunk.id, chunk])).values()].slice(0, input.limit);
+      }, generate, systemPrompt,
+    })
+    : await executeEvalCorpus(corpus, { retrieve: (input) => retrieveKnowledge(db, { ...input, requiredSourceId: sourceId, requiredGeneration: indexJobId, allowStagedSource: true }), generate, systemPrompt });
   const builtInChecks = await runBuiltInEvalChecks();
   if (!Object.values(builtInChecks).every(Boolean)) throw new Error("AI_EVAL_BUILT_IN_CHECK_FAILED");
-  const artifact = { version: 1 as const, sourceId, sourceModule: source.module, sourcePackageFeature: source.packageFeature, indexJobId, sourceChecksum: source.checksum, evaluatorKind: "tutor_grounded_v1" as const, featureConfigId, feature: "tutor" as const, providerConfigId: providerConfig.id, model, promptVersionId: promptVersion.id, promptChecksum: promptVersion.checksum, startedAt, completedAt: new Date().toISOString(), corpus, executions, builtInChecks };
+  const binding = featureConfig.feature === "ask_question" ? { evaluatorKind: "ask_question_locked_v1" as const, feature: "ask_question" as const } : { evaluatorKind: "tutor_grounded_v1" as const, feature: "tutor" as const };
+  const artifact = { version: 1 as const, sourceId, sourceModule: source.module, sourcePackageFeature: source.packageFeature, indexJobId, sourceChecksum: source.checksum, ...binding, featureConfigId, providerConfigId: providerConfig.id, model, promptVersionId: promptVersion.id, promptChecksum: promptVersion.checksum, startedAt, completedAt: new Date().toISOString(), corpus, executions, builtInChecks };
   await writeFile(resolve(outputPath), `${JSON.stringify(artifact, null, 2)}\n`, "utf8");
   process.stdout.write(`Executed ${executions.length} cases; review artifact written to ${resolve(outputPath)}\n`);
 } finally {

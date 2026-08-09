@@ -59,7 +59,7 @@ export const aiRouter = router({
       featureConfig.promptVersionId ? ctx.db.select().from(aiPromptVersions).where(and(eq(aiPromptVersions.id, featureConfig.promptVersionId), eq(aiPromptVersions.feature, "ask_question"), eq(aiPromptVersions.status, "active"))).limit(1) : Promise.resolve([]),
     ]);
     if (!providerConfig || !promptVersion) throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Runtime Tanya AI belum siap" });
-    const evalRuntime = { evaluatorKind: "ask_question_evaluator_not_implemented", featureConfigId: featureConfig.id, feature: "ask_question", providerConfigId: providerConfig.id, model: featureConfig.modelOverride ?? providerConfig.model, promptVersionId: promptVersion.id, promptChecksum: promptVersion.checksum };
+    const evalRuntime = { evaluatorKind: "ask_question_locked_v1", featureConfigId: featureConfig.id, feature: "ask_question", providerConfigId: providerConfig.id, model: featureConfig.modelOverride ?? providerConfig.model, promptVersionId: promptVersion.id, promptChecksum: promptVersion.checksum };
     const parentKey = `${input.attemptType === "jlpt_practice" ? "jlpt-practice" : "jlpt-mock"}:${input.questionId}`;
     const knowledgeFeatures = await resolveKnowledgeFeatureKeys(ctx.db, ctx.user.id);
     const directContext = await retrieveDirectQuestionContext(ctx.db, { parentKey, packageFeatures: knowledgeFeatures, evalRuntime });

@@ -39,9 +39,11 @@ export async function retrieveKnowledge(db: typeof database, input: { query: str
     .orderBy(desc(score)).limit(input.limit ?? 5);
 }
 
-export async function retrieveDirectQuestionContext(db: typeof database, input: { parentKey: string; packageFeatures: string[]; evalRuntime: EvalRuntimeIdentity }) {
+export async function retrieveDirectQuestionContext(db: typeof database, input: { parentKey: string; packageFeatures: string[]; evalRuntime?: EvalRuntimeIdentity; requiredSourceId?: string; requiredGeneration?: string; allowStagedSource?: boolean }) {
+  if (input.allowStagedSource && (!input.requiredSourceId || !input.requiredGeneration)) throw new Error("AI_STAGED_DIRECT_RETRIEVAL_REQUIRES_SOURCE_AND_GENERATION");
+  if (!input.allowStagedSource && !input.evalRuntime) throw new Error("AI_PUBLISHED_DIRECT_RETRIEVAL_REQUIRES_EVAL_RUNTIME");
   return db.select({ id: aiKnowledgeChunks.id, sourceId: aiKnowledgeSources.id, sourceTitle: aiKnowledgeSources.title, sourceModule: aiKnowledgeSources.module, text: aiKnowledgeChunks.text, pageFrom: aiKnowledgeChunks.pageFrom, timestampFrom: aiKnowledgeChunks.timestampFrom, score: sql<number>`1` })
     .from(aiKnowledgeChunks).innerJoin(aiKnowledgeSources, eq(aiKnowledgeChunks.sourceId, aiKnowledgeSources.id))
-    .where(and(eq(aiKnowledgeChunks.parentKey, input.parentKey), eq(aiKnowledgeSources.rightsStatus, "verified"), eq(aiKnowledgeSources.indexEligible, true), eq(aiKnowledgeSources.published, true), evaluatedForRuntime(input.evalRuntime), sql`${aiKnowledgeSources.metadata}->'rightsAttestation'->'permittedOperations' @> '["inference"]'::jsonb`, sql`coalesce(${aiKnowledgeChunks.metadata}->>'active', 'true') = 'true'`, or(sql`${aiKnowledgeSources.packageFeature} is null`, sql`${aiKnowledgeSources.packageFeature} = any(${input.packageFeatures})`)))
+    .where(and(eq(aiKnowledgeChunks.parentKey, input.parentKey), eq(aiKnowledgeSources.rightsStatus, "verified"), eq(aiKnowledgeSources.indexEligible, true), input.allowStagedSource ? undefined : eq(aiKnowledgeSources.published, true), input.requiredSourceId ? eq(aiKnowledgeSources.id, input.requiredSourceId) : undefined, input.requiredGeneration ? sql`${aiKnowledgeChunks.metadata}->>'generation' = ${input.requiredGeneration}` : undefined, input.evalRuntime ? evaluatedForRuntime(input.evalRuntime) : undefined, sql`${aiKnowledgeSources.metadata}->'rightsAttestation'->'permittedOperations' @> '["inference"]'::jsonb`, sql`coalesce(${aiKnowledgeChunks.metadata}->>'active', 'true') = 'true'`, or(sql`${aiKnowledgeSources.packageFeature} is null`, sql`${aiKnowledgeSources.packageFeature} = any(${input.packageFeatures})`)))
     .orderBy(aiKnowledgeChunks.answerVisibility).limit(4);
 }
