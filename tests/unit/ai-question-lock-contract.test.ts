@@ -43,6 +43,17 @@ test("deterministic adaptive and planner mutations enforce active config with at
   }
 });
 
+test("generated exercise persistence closes the usage reservation atomically or records an error", () => {
+  const router = readFileSync("lib/trpc/routers/ai.ts", "utf8");
+  const procedure = router.slice(router.indexOf("generateSupplementaryExercise:"), router.indexOf("submitGeneratedAttempt:"));
+  const persistence = procedure.slice(procedure.indexOf("let saved"));
+
+  assert.match(persistence, /transaction\(async \(tx\)/);
+  assert.ok(persistence.indexOf("insert(aiGeneratedExercises)") < persistence.indexOf('status: "success"'));
+  assert.match(persistence, /AI_GENERATED_EXERCISE_PERSIST_FAILED/);
+  assert.match(persistence, /status: "error"/);
+});
+
 test("package limits override feature defaults independently", () => {
   const feature = { dailyLimit: 30, inputTokenLimit: 100_000, outputTokenLimit: 20_000 };
   assert.deepEqual(effectiveAiLimits(feature, { dailyLimit: 5, inputTokenLimit: null, outputTokenLimit: 2_000 }), { requests: 5, inputTokens: 100_000, outputTokens: 2_000 });

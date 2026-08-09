@@ -186,12 +186,18 @@ export const aiRouter = router({
     catch { await ctx.db.update(aiUsageEvents).set({ inputTokens: result.attempts > 1 ? reservedInputTokens : result.inputTokens, outputTokens: result.attempts > 1 ? reservedOutputTokens : result.outputTokens, usageKind: result.attempts > 1 ? "estimated" : result.usageKind, latencyMs: Date.now() - started, status: "error", errorClass: "AI_STRUCTURED_OUTPUT_INVALID" }).where(eq(aiUsageEvents.requestId, requestId)); throw new TRPCError({ code: "BAD_GATEWAY", message: "Latihan gagal melewati validasi output" }); }
     const valid = validateGeneratedExercise(generated, chunks.map((chunk) => chunk.id), input.count);
     if (!valid) { await ctx.db.update(aiUsageEvents).set({ inputTokens: result.attempts > 1 ? reservedInputTokens : result.inputTokens, outputTokens: result.attempts > 1 ? reservedOutputTokens : result.outputTokens, usageKind: result.attempts > 1 ? "estimated" : result.usageKind, latencyMs: Date.now() - started, status: "error", errorClass: "AI_EXERCISE_VALIDATION_FAILED" }).where(eq(aiUsageEvents.requestId, requestId)); throw new TRPCError({ code: "BAD_GATEWAY", message: "Latihan gagal melewati validator" }); }
-    const saved = await ctx.db.transaction(async (tx) => {
-      const [exercise] = await tx.insert(aiGeneratedExercises).values({ userId: ctx.user.id, validationStatus: "validated", sourceCitations: generated.sourceCitations }).returning();
-      await tx.insert(aiGeneratedQuestions).values(generated.questions.map((question, orderIndex) => ({ exerciseId: exercise.id, orderIndex, prompt: question.prompt, options: question.options, correctAnswer: question.correctAnswer, explanation: question.explanation, citationChunkIds: question.citationChunkIds })));
-      return exercise;
-    });
-    await ctx.db.update(aiUsageEvents).set({ model: result.model, inputTokens: result.attempts > 1 ? reservedInputTokens : result.inputTokens, outputTokens: result.attempts > 1 ? reservedOutputTokens : result.outputTokens, usageKind: result.attempts > 1 ? "estimated" : result.usageKind, latencyMs: Date.now() - started, status: "success", sourceIds: [...new Set(chunks.map((chunk) => chunk.sourceId))] }).where(eq(aiUsageEvents.requestId, requestId));
+    let saved;
+    try {
+      saved = await ctx.db.transaction(async (tx) => {
+        const [exercise] = await tx.insert(aiGeneratedExercises).values({ userId: ctx.user.id, validationStatus: "validated", sourceCitations: generated.sourceCitations }).returning();
+        await tx.insert(aiGeneratedQuestions).values(generated.questions.map((question, orderIndex) => ({ exerciseId: exercise.id, orderIndex, prompt: question.prompt, options: question.options, correctAnswer: question.correctAnswer, explanation: question.explanation, citationChunkIds: question.citationChunkIds })));
+        await tx.update(aiUsageEvents).set({ model: result.model, inputTokens: result.attempts > 1 ? reservedInputTokens : result.inputTokens, outputTokens: result.attempts > 1 ? reservedOutputTokens : result.outputTokens, usageKind: result.attempts > 1 ? "estimated" : result.usageKind, latencyMs: Date.now() - started, status: "success", sourceIds: [...new Set(chunks.map((chunk) => chunk.sourceId))] }).where(eq(aiUsageEvents.requestId, requestId));
+        return exercise;
+      });
+    } catch (error) {
+      await ctx.db.update(aiUsageEvents).set({ inputTokens: result.attempts > 1 ? reservedInputTokens : result.inputTokens, outputTokens: result.attempts > 1 ? reservedOutputTokens : result.outputTokens, usageKind: result.attempts > 1 ? "estimated" : result.usageKind, latencyMs: Date.now() - started, status: "error", errorClass: "AI_GENERATED_EXERCISE_PERSIST_FAILED" }).where(eq(aiUsageEvents.requestId, requestId)).catch(() => undefined);
+      throw error;
+    }
     const citationByChunk = new Map(chunks.map((chunk) => [chunk.id, { chunkId: chunk.id, sourceTitle: chunk.sourceTitle, sourceHref: knowledgeSourceHref(chunk.sourceModule), page: chunk.pageFrom, timestampSeconds: chunk.timestampFrom }]));
     return { id: saved.id, label: saved.label, title: generated.title, sourceCitations: generated.sourceCitations.map((id) => citationByChunk.get(id)!), questions: generated.questions.map((question, index) => ({ id: index, prompt: question.prompt, options: question.options, citations: question.citationChunkIds.map((id) => citationByChunk.get(id)!) })) };
   }),
