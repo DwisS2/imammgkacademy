@@ -72,7 +72,7 @@ export const aiUsageBuckets = pgTable("ai_usage_buckets", {
 export const aiFeedback = pgTable("ai_feedback", {
   id: uuid("id").defaultRandom().primaryKey(), userId: uuid("user_id").references(() => users.id, { onDelete: "set null" }), messageId: uuid("message_id").references(() => aiMessages.id, { onDelete: "set null" }), rating: integer("rating").notNull(), reason: text("reason"),
   consentToShare: boolean("consent_to_share").default(false).notNull(), redactedSnapshot: jsonb("redacted_snapshot").$type<Record<string, unknown> | null>(), status: text("status").default("new").notNull(), createdAt: timestamp("created_at").defaultNow().notNull(), resolvedAt: timestamp("resolved_at"),
-});
+}, (table) => ({ messageUnique: unique("unq_ai_feedback_message").on(table.messageId) }));
 
 export const aiLearningProfiles = pgTable("ai_learning_profiles", {
   id: uuid("id").defaultRandom().primaryKey(), userId: uuid("user_id").references(() => users.id, { onDelete: "cascade" }).notNull(), version: integer("version").notNull(), confidence: text("confidence").notNull(), evidenceFrom: timestamp("evidence_from"), evidenceTo: timestamp("evidence_to"),

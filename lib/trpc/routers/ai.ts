@@ -103,7 +103,7 @@ export const aiRouter = router({
     return ranked.map((item, rank) => ({ ...item.source, rank: rank + 1, evidenceKind: "calculation" as const, weakness: item.weakness.category, evidenceWindow: evidence.length ? { from: evidence.at(-1)!.occurredAt, to: evidence[0].occurredAt } : null, reason: `${item.weakness.category}: akurasi ${item.weakness.accuracy}% dari ${item.weakness.attempts} attempt` }));
   }),
 
-  generateAdaptiveSession: activeProcedure.input(z.object({ level: z.string(), limit: z.number().int().min(1).max(20).default(10) })).mutation(async ({ ctx, input }) => {
+  generateAdaptiveSession: activeProcedure.input(z.object({ level: z.enum(["N1", "N2", "N3", "N4", "N5"]), limit: z.number().int().min(1).max(20).default(10) })).mutation(async ({ ctx, input }) => {
     if (await hasActiveExam(ctx.db, ctx.user.id)) throw new TRPCError({ code: "FORBIDDEN", message: "AI tidak tersedia selama ujian aktif" });
     const entitlement = await resolveAiEntitlement(ctx.db, ctx.user.id, "generated_practice");
     if (!await isAiGloballyEnabled(ctx.db) || !entitlement.entitled) throw new TRPCError({ code: "FORBIDDEN", message: "Latihan adaptif belum tersedia" });
@@ -179,7 +179,7 @@ export const aiRouter = router({
     return { attemptId: attempt.id, score, officialScore: false, results: questions.map((question) => ({ orderIndex: question.orderIndex, correct: input.answers[String(question.orderIndex)] === question.correctAnswer, correctAnswer: question.correctAnswer, explanation: question.explanation })) };
   }),
 
-  generateStudyPlan: activeProcedure.input(z.object({ targetLevel: z.string(), targetDate: z.string().date(), startDate: z.string().date(), availableWeekdays: z.array(z.number().int().min(0).max(6)).min(1), minutesPerSession: z.number().int().min(10).max(240) })).mutation(async ({ ctx, input }) => {
+  generateStudyPlan: activeProcedure.input(z.object({ targetLevel: z.enum(["N1", "N2", "N3", "N4", "N5"]), targetDate: z.string().date(), startDate: z.string().date(), availableWeekdays: z.array(z.number().int().min(0).max(6)).min(1), minutesPerSession: z.number().int().min(10).max(240) }).refine((value) => value.targetDate >= value.startDate, { path: ["targetDate"], message: "Target date must not precede start date" })).mutation(async ({ ctx, input }) => {
     if (await hasActiveExam(ctx.db, ctx.user.id)) throw new TRPCError({ code: "FORBIDDEN", message: "AI tidak tersedia selama ujian aktif" });
     const entitlement = await resolveAiEntitlement(ctx.db, ctx.user.id, "planner");
     if (!await isAiGloballyEnabled(ctx.db) || !entitlement.entitled) throw new TRPCError({ code: "FORBIDDEN", message: "Planner AI belum tersedia" });
@@ -206,7 +206,8 @@ export const aiRouter = router({
   submitFeedback: activeProcedure.input(z.object({ messageId: z.string().uuid(), rating: z.number().int().min(1).max(5), reason: z.string().trim().max(500).optional(), consentToShare: z.boolean().default(false) })).mutation(async ({ ctx, input }) => {
     const [message] = await ctx.db.select({ id: aiMessages.id }).from(aiMessages).innerJoin(aiConversations, eq(aiMessages.conversationId, aiConversations.id)).where(and(eq(aiMessages.id, input.messageId), eq(aiConversations.userId, ctx.user.id))).limit(1);
     if (!message) throw new TRPCError({ code: "NOT_FOUND", message: "Pesan tidak ditemukan" });
-    const [feedback] = await ctx.db.insert(aiFeedback).values({ userId: ctx.user.id, ...input, redactedSnapshot: input.consentToShare ? { messageId: input.messageId } : null }).returning();
+    const values = { userId: ctx.user.id, ...input, redactedSnapshot: input.consentToShare ? { messageId: input.messageId } : null, status: "new", resolvedAt: null };
+    const [feedback] = await ctx.db.insert(aiFeedback).values(values).onConflictDoUpdate({ target: aiFeedback.messageId, set: values }).returning();
     return feedback;
   }),
 });

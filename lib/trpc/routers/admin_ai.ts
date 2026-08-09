@@ -228,6 +228,7 @@ export const adminAiRouter = router({
   })),
   assignPackage: adminProcedure.input(z.object({ userId: z.string().uuid(), packageId: z.string().uuid(), expiresAt: z.coerce.date().nullable().optional() })).mutation(async ({ ctx, input }) => ctx.db.transaction(async (tx) => {
     const now = new Date();
+    await tx.execute(sql`select pg_advisory_xact_lock(hashtext(${`ai-package:${input.userId}:${input.packageId}`}))`);
     const superseded = await tx.update(userPackageAssignments).set({ expiresAt: now }).where(and(eq(userPackageAssignments.userId, input.userId), eq(userPackageAssignments.packageId, input.packageId), or(sql`${userPackageAssignments.expiresAt} is null`, sql`${userPackageAssignments.expiresAt} > ${now}`))).returning({ id: userPackageAssignments.id });
     const [saved] = await tx.insert(userPackageAssignments).values({ ...input, startsAt: now }).returning();
     await tx.insert(aiAuditEvents).values({ actorId: ctx.user.id, action: "package.assign", targetType: "user_package_assignment", targetId: saved.id, after: { ...saved, supersededAssignmentIds: superseded.map((item) => item.id) } }); return saved;
