@@ -61,7 +61,7 @@ export const aiCitations = pgTable("ai_citations", {
 
 export const aiUsageEvents = pgTable("ai_usage_events", {
   id: uuid("id").defaultRandom().primaryKey(), userId: uuid("user_id").references(() => users.id, { onDelete: "set null" }), requestId: uuid("request_id").notNull(), feature: text("feature").notNull(), provider: text("provider").notNull(), model: text("model").notNull(),
-  inputTokens: integer("input_tokens").default(0).notNull(), outputTokens: integer("output_tokens").default(0).notNull(), usageKind: text("usage_kind").default("estimated").notNull(), latencyMs: integer("latency_ms").notNull(), status: text("status").notNull(), errorClass: text("error_class"),
+  inputTokens: integer("input_tokens").default(0).notNull(), outputTokens: integer("output_tokens").default(0).notNull(), usageKind: text("usage_kind").default("estimated").notNull(), latencyMs: integer("latency_ms").notNull(), ttftLatencyMs: integer("ttft_latency_ms"), status: text("status").notNull(), errorClass: text("error_class"),
   sourceIds: jsonb("source_ids").$type<string[]>().default([]).notNull(), createdAt: timestamp("created_at").defaultNow().notNull(),
 }, (table) => ({ quotaIndex: index("idx_ai_usage_quota").on(table.userId, table.feature, table.createdAt), requestUnique: unique().on(table.requestId) }));
 

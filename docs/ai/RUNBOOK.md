@@ -6,6 +6,10 @@ Apply migration only through the normal reviewed deployment process. Create a di
 
 The checked-in `tests/ai/fixtures` data is a contract/security harness, not the curated release corpus. It must not be used to attest a source. The built-in active-exam check proves the shared policy invariant, not the complete HTTP/auth/cache leakage surface; security E2E remains a separate rollout gate. The current chat route buffers and validates the complete structured answer before returning it; therefore provider streaming and the p95 time-to-first-token target are **not yet certified**. Keep learner-facing AI disabled until security E2E, a safe incremental event protocol, and the latency gate pass in the deployment environment.
 
+## Pilot online gate
+
+The admin AI page computes a rolling 30-day online readiness result from prompt-free usage events and aggregate feedback. It fails closed until there are at least 100 finalized provider requests, 100 successful validated-TTFT samples, 100 successful completion samples, and 20 ratings. The gate then requires validated p95 TTFT <=2.5 seconds, p95 completion <=15 seconds, helpful feedback >=75%, bad-answer feedback <5%, and provider errors <2%. A missing metric never passes. `ttft_latency_ms` records when a complete answer first becomes safe to expose after schema and citation validation; it is intentionally not the provider's earlier unvalidated delta time.
+
 ## Incident response
 
 For leakage, unauthorized retrieval, unsafe output, abnormal spend, or provider privacy concerns: set `AI_GLOBAL_ENABLED=false`; disable affected feature/source/provider; preserve prompt-free usage and audit events; do not copy raw user conversations into tickets; rotate provider credentials if exposure is suspected; run the relevant security/eval suite before reactivation.

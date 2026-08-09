@@ -288,6 +288,13 @@
       "when": 1786303752456,
       "tag": "0040_lazy_spiral",
       "breakpoints": true
+    },
+    {
+      "idx": 41,
+      "version": "7",
+      "when": 1786304321314,
+      "tag": "0041_crazy_ma_gnuci",
+      "breakpoints": true
     }
   ]
 }

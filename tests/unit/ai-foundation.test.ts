@@ -12,6 +12,7 @@ import { assertProviderReadyForActivation, assertSafeProviderConfig } from "../.
 import { groundedAnswerSchema } from "../../lib/ai/contracts";
 import { assertRightsReadyForIndexing, rightsPermitOperation } from "../../lib/ai/rights";
 import { selectAdaptiveQuestions } from "../../lib/ai/learning/adaptive";
+import { evaluateOnlineReadiness } from "../../lib/ai/online-readiness";
 
 test("AI is denied for active exams and disabled sources", () => {
   assert.equal(decideAiEligibility({ globalEnabled: true, featureEnabled: true, entitled: true, sourceEligible: true, attemptMode: "exam", attemptStatus: "active", answerLocked: false }).code, "active_exam");
@@ -141,4 +142,15 @@ test("insufficient-context output may refuse without citations but grounded answ
     [{ chunkId: "00000000-0000-4000-8000-000000000001", quotedSpan: "kutipan palsu" }],
     [{ id: "00000000-0000-4000-8000-000000000001", text: "Pola wa menunjukkan topik." }],
   ), false);
+});
+
+test("online release readiness fails closed until pilot volume and every threshold pass", () => {
+  const passing = { completedRequests: 100, ttftSamples: 100, completionSamples: 100, ratedFeedback: 20, ttftP95Ms: 2_500, completionP95Ms: 15_000, helpfulRate: 0.75, badAnswerRate: 0.049, providerErrorRate: 0.019 };
+  assert.equal(evaluateOnlineReadiness(passing).passed, true);
+  assert.equal(evaluateOnlineReadiness({ ...passing, completedRequests: 99 }).passed, false);
+  assert.equal(evaluateOnlineReadiness({ ...passing, ratedFeedback: 19 }).passed, false);
+  assert.equal(evaluateOnlineReadiness({ ...passing, ttftSamples: 99 }).checks.ttftP95, false);
+  assert.equal(evaluateOnlineReadiness({ ...passing, badAnswerRate: 0.05 }).checks.badAnswerRate, false);
+  assert.equal(evaluateOnlineReadiness({ ...passing, providerErrorRate: 0.02 }).checks.providerErrorRate, false);
+  assert.equal(evaluateOnlineReadiness({ ...passing, ttftP95Ms: null }).checks.ttftP95, false);
 });

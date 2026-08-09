@@ -1,6 +1,6 @@
 import { TRPCError } from "@trpc/server";
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
-import { and, count, desc, eq, inArray, or, sql } from "drizzle-orm";
+import { and, count, desc, eq, gte, inArray, or, sql } from "drizzle-orm";
 import { z } from "zod";
 import { router, adminProcedure } from "../trpc";
 import { aiAuditEvents, aiFeatureConfigs, aiFeedback, aiIndexJobs, aiKnowledgeChunks, aiKnowledgeSources, aiPromptVersions, aiProviderConfigs, aiUsageEvents, coursePackages, packageFeatures, userPackageAssignments, users } from "@/db/schema";
@@ -9,6 +9,7 @@ import { evalAttestationPayload, evalRuntimeBindingSchema } from "@/lib/ai/eval-
 import { isAiGloballyEnabled } from "@/lib/ai/config";
 import { assertProviderReadyForActivation, assertSafeProviderConfig } from "@/lib/ai/provider/security";
 import { assertRightsReadyForIndexing, rightsAttestationSchema, rightsPermitOperation } from "@/lib/ai/rights";
+import { evaluateOnlineReadiness } from "@/lib/ai/online-readiness";
 
 export const adminAiRouter = router({
   getDashboard: adminProcedure.query(async ({ ctx }) => {
@@ -120,7 +121,38 @@ export const adminAiRouter = router({
     const [job] = await tx.update(aiIndexJobs).set({ status: "retry", leasedUntil: null, leaseOwner: null, errorSummary: null, updatedAt: new Date() }).where(and(eq(aiIndexJobs.id, input.id), eq(aiIndexJobs.status, "failed"))).returning(); if (!job) throw new TRPCError({ code: "CONFLICT", message: "Job tidak dapat diulang" });
     await tx.insert(aiAuditEvents).values({ actorId: ctx.user.id, action: "index.retry", targetType: "ai_index_job", targetId: job.id, before, after: job }); return job;
   })),
-  getUsage: adminProcedure.input(z.object({ limit: z.number().int().min(1).max(500).default(100) }).default({ limit: 100 })).query(({ ctx, input }) => ctx.db.select({ id: aiUsageEvents.id, feature: aiUsageEvents.feature, provider: aiUsageEvents.provider, model: aiUsageEvents.model, inputTokens: aiUsageEvents.inputTokens, outputTokens: aiUsageEvents.outputTokens, usageKind: aiUsageEvents.usageKind, latencyMs: aiUsageEvents.latencyMs, status: aiUsageEvents.status, createdAt: aiUsageEvents.createdAt }).from(aiUsageEvents).orderBy(desc(aiUsageEvents.createdAt)).limit(input.limit)),
+  getUsage: adminProcedure.input(z.object({ limit: z.number().int().min(1).max(500).default(100) }).default({ limit: 100 })).query(({ ctx, input }) => ctx.db.select({ id: aiUsageEvents.id, feature: aiUsageEvents.feature, provider: aiUsageEvents.provider, model: aiUsageEvents.model, inputTokens: aiUsageEvents.inputTokens, outputTokens: aiUsageEvents.outputTokens, usageKind: aiUsageEvents.usageKind, latencyMs: aiUsageEvents.latencyMs, ttftLatencyMs: aiUsageEvents.ttftLatencyMs, status: aiUsageEvents.status, createdAt: aiUsageEvents.createdAt }).from(aiUsageEvents).orderBy(desc(aiUsageEvents.createdAt)).limit(input.limit)),
+  getOnlineReadiness: adminProcedure.query(async ({ ctx }) => {
+    const windowStart = new Date(Date.now() - 30 * 86_400_000);
+    const [[usage], [feedback]] = await Promise.all([
+      ctx.db.select({
+        completedRequests: sql<number>`count(*) filter (where ${aiUsageEvents.provider} not in ('retrieval', 'deterministic') and ${aiUsageEvents.status} in ('success', 'error'))`,
+        ttftSamples: sql<number>`count(${aiUsageEvents.ttftLatencyMs}) filter (where ${aiUsageEvents.status} = 'success')`,
+        completionSamples: sql<number>`count(*) filter (where ${aiUsageEvents.provider} not in ('retrieval', 'deterministic') and ${aiUsageEvents.status} = 'success')`,
+        providerErrors: sql<number>`count(*) filter (where ${aiUsageEvents.provider} not in ('retrieval', 'deterministic') and ${aiUsageEvents.status} = 'error')`,
+        ttftP95Ms: sql<number | null>`percentile_cont(0.95) within group (order by ${aiUsageEvents.ttftLatencyMs}) filter (where ${aiUsageEvents.status} = 'success' and ${aiUsageEvents.ttftLatencyMs} is not null)`,
+        completionP95Ms: sql<number | null>`percentile_cont(0.95) within group (order by ${aiUsageEvents.latencyMs}) filter (where ${aiUsageEvents.provider} not in ('retrieval', 'deterministic') and ${aiUsageEvents.status} = 'success')`,
+      }).from(aiUsageEvents).where(gte(aiUsageEvents.createdAt, windowStart)),
+      ctx.db.select({
+        ratedFeedback: count(),
+        helpful: sql<number>`count(*) filter (where ${aiFeedback.rating} >= 4)`,
+        badAnswers: sql<number>`count(*) filter (where ${aiFeedback.rating} <= 2)`,
+      }).from(aiFeedback).where(gte(aiFeedback.createdAt, windowStart)),
+    ]);
+    const completedRequests = Number(usage.completedRequests);
+    const ratedFeedback = Number(feedback.ratedFeedback);
+    return evaluateOnlineReadiness({
+      completedRequests,
+      ttftSamples: Number(usage.ttftSamples),
+      completionSamples: Number(usage.completionSamples),
+      ratedFeedback,
+      ttftP95Ms: usage.ttftP95Ms === null ? null : Number(usage.ttftP95Ms),
+      completionP95Ms: usage.completionP95Ms === null ? null : Number(usage.completionP95Ms),
+      helpfulRate: ratedFeedback ? Number(feedback.helpful) / ratedFeedback : null,
+      badAnswerRate: ratedFeedback ? Number(feedback.badAnswers) / ratedFeedback : null,
+      providerErrorRate: completedRequests ? Number(usage.providerErrors) / completedRequests : null,
+    });
+  }),
   getRetrievalMetrics: adminProcedure.query(async ({ ctx }) => {
     const [rows] = await ctx.db.select({ chunks: count(), sources: sql<number>`count(distinct ${aiKnowledgeChunks.sourceId})`, protectedChunks: sql<number>`count(*) filter (where ${aiKnowledgeChunks.answerVisibility} = 'protected')` }).from(aiKnowledgeChunks);
     return { chunks: Number(rows.chunks), indexedSources: Number(rows.sources), protectedChunks: Number(rows.protectedChunks), recallAt5: null, note: "Recall@5 belum faktual sampai eval runner dijalankan pada corpus berlabel." };

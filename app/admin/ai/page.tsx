@@ -40,6 +40,7 @@ export default function AdminAiPage() {
   const usage = trpc.adminAi.getUsage.useQuery({ limit: 20 });
   const retrieval = trpc.adminAi.getRetrievalMetrics.useQuery();
   const evalRuns = trpc.adminAi.getEvalRuns.useQuery();
+  const onlineReadiness = trpc.adminAi.getOnlineReadiness.useQuery();
   const [provider, setProvider] = useState<ProviderDraft>(emptyProvider);
   const [featureId, setFeatureId] = useState("");
   const [promptFeature, setPromptFeature] = useState("tutor");
@@ -57,7 +58,7 @@ export default function AdminAiPage() {
   const refresh = () => {
     void Promise.all([
       utils.adminAi.getDashboard.invalidate(), utils.adminAi.getConfig.invalidate(), utils.adminAi.getOperations.invalidate(),
-      utils.adminAi.listSources.invalidate(), utils.adminAi.getFeedbackQueue.invalidate(), utils.adminAi.getEvalRuns.invalidate(),
+      utils.adminAi.listSources.invalidate(), utils.adminAi.getFeedbackQueue.invalidate(), utils.adminAi.getEvalRuns.invalidate(), utils.adminAi.getOnlineReadiness.invalidate(),
     ]);
   };
   const mutationOptions = { onSuccess: refresh };
@@ -123,5 +124,21 @@ export default function AdminAiPage() {
     <section className="rounded-2xl border border-slate-200 bg-white p-5"><h2 className="text-lg font-black">Release eval evidence</h2><p className="mt-1 text-sm text-slate-500">Jalankan corpus nyata dengan <code>npm run ai:eval:run</code>, review output yang terikat hash, lalu bangun payload dengan <code>npm run ai:eval:build</code>. Server memverifikasi HMAC, checksum source, dan completed index generation.</p><textarea className={`${fieldClass} mt-3 min-h-40 font-mono text-xs`} value={evalPayload} onChange={(event) => setEvalPayload(event.target.value)} placeholder='{"sourceId":"…","indexJobId":"…"}'/><button className={`${buttonClass} mt-2`} disabled={!evalPayload || runEval.isPending} onClick={() => { try { setLocalError(null); runEval.mutate(JSON.parse(evalPayload) as EvalSubmission); } catch { setLocalError("Payload eval bukan JSON valid."); } }}>Verifikasi & catat eval</button><div className="mt-4 space-y-2">{evalRuns.data?.map((run) => <div key={run.id} className={`rounded-xl p-3 text-sm ${run.action === "eval.pass" ? "bg-emerald-50 text-emerald-900" : "bg-rose-50 text-rose-900"}`}><strong>{run.action === "eval.pass" ? "PASS" : "FAIL"}</strong> · source {run.sourceId} · {new Date(run.createdAt).toLocaleString("id-ID")}</div>)}</div></section>
 
     <section className="grid gap-5 lg:grid-cols-2"><div className="rounded-2xl border border-slate-200 bg-white p-5"><h2 className="text-lg font-black">Retrieval & usage</h2><p className="mt-3 text-sm text-slate-600">{retrieval.data ? `${retrieval.data.chunks} chunks · ${retrieval.data.indexedSources} sources · ${retrieval.data.protectedChunks} protected` : "Memuat metric…"}</p>{usage.data?.slice(0, 8).map((item) => <p key={item.id} className="mt-2 text-xs text-slate-600">{item.feature} · {item.model} · {item.inputTokens}/{item.outputTokens} token · {item.status}</p>)}</div><div className="rounded-2xl border border-slate-200 bg-white p-5"><h2 className="text-lg font-black">Audit log</h2>{operations.data?.audit.slice(0, 20).map((item) => <details key={item.id} className="mt-2 rounded-lg bg-slate-50 p-3 text-xs"><summary className="cursor-pointer font-bold">{item.action} · {item.targetType} · {new Date(item.createdAt).toLocaleString("id-ID")}</summary><pre className="mt-2 overflow-auto whitespace-pre-wrap">{JSON.stringify({ targetId: item.targetId, before: item.before, after: item.after }, null, 2)}</pre></details>)}</div></section>
+    <section className="rounded-2xl border border-slate-200 bg-white p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3"><div><h2 className="text-lg font-black">Pilot online readiness · 30 hari</h2><p className="mt-1 text-sm text-slate-500">Fail-closed sampai volume pilot, latency, feedback, dan provider reliability memenuhi release threshold.</p></div>{onlineReadiness.data ? <span className={`rounded-full px-3 py-1 text-xs font-black ${onlineReadiness.data.passed ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-900"}`}>{onlineReadiness.data.passed ? "PASS" : "BELUM SIAP"}</span> : null}</div>
+      {onlineReadiness.isLoading ? <p className="mt-4 text-sm text-slate-500">Menghitung metrik pilot…</p> : null}
+      {onlineReadiness.error ? <p className="mt-4 text-sm text-rose-700">Metrik online gagal dimuat. <button type="button" className="font-black underline" onClick={() => onlineReadiness.refetch()}>Coba lagi</button></p> : null}
+      {onlineReadiness.data ? <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">{[
+        { label: "Sample provider", value: `${onlineReadiness.data.metrics.completedRequests}/${onlineReadiness.data.thresholds.minimumCompletedRequests}`, pass: onlineReadiness.data.checks.minimumCompletedRequests },
+        { label: "Sample TTFT", value: `${onlineReadiness.data.metrics.ttftSamples}/${onlineReadiness.data.thresholds.minimumCompletedRequests}`, pass: onlineReadiness.data.checks.minimumTtftSamples },
+        { label: "Sample completion", value: `${onlineReadiness.data.metrics.completionSamples}/${onlineReadiness.data.thresholds.minimumCompletedRequests}`, pass: onlineReadiness.data.checks.minimumCompletionSamples },
+        { label: "Sample feedback", value: `${onlineReadiness.data.metrics.ratedFeedback}/${onlineReadiness.data.thresholds.minimumRatedFeedback}`, pass: onlineReadiness.data.checks.minimumRatedFeedback },
+        { label: "p95 TTFT tervalidasi", value: onlineReadiness.data.metrics.ttftP95Ms === null ? "Belum ada" : `${Math.round(onlineReadiness.data.metrics.ttftP95Ms)} ms`, pass: onlineReadiness.data.checks.ttftP95 },
+        { label: "p95 completion", value: onlineReadiness.data.metrics.completionP95Ms === null ? "Belum ada" : `${Math.round(onlineReadiness.data.metrics.completionP95Ms)} ms`, pass: onlineReadiness.data.checks.completionP95 },
+        { label: "Helpful", value: onlineReadiness.data.metrics.helpfulRate === null ? "Belum ada" : `${Math.round(onlineReadiness.data.metrics.helpfulRate * 1000) / 10}%`, pass: onlineReadiness.data.checks.helpfulRate },
+        { label: "Bad answer", value: onlineReadiness.data.metrics.badAnswerRate === null ? "Belum ada" : `${Math.round(onlineReadiness.data.metrics.badAnswerRate * 1000) / 10}%`, pass: onlineReadiness.data.checks.badAnswerRate },
+        { label: "Provider error", value: onlineReadiness.data.metrics.providerErrorRate === null ? "Belum ada" : `${Math.round(onlineReadiness.data.metrics.providerErrorRate * 1000) / 10}%`, pass: onlineReadiness.data.checks.providerErrorRate },
+      ].map((item) => <article key={item.label} className={`rounded-xl p-3 ${item.pass ? "bg-emerald-50 text-emerald-900" : "bg-amber-50 text-amber-950"}`}><p className="text-xs font-bold uppercase tracking-wide opacity-70">{item.label}</p><p className="mt-1 text-lg font-black">{item.value}</p></article>)}</div> : null}
+    </section>
   </main>;
 }
