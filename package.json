@@ -46,6 +46,7 @@
     "db:seed-theory": "node scripts/seed-theory.mjs",
     "db:studio": "drizzle-kit studio",
     "ai:register-sources": "tsx scripts/register-ai-sources.ts",
+    "ai:eval:build": "tsx scripts/build-ai-eval-submission.ts",
     "db:generate": "drizzle-kit generate",
     "start": "next start",
     "lint": "eslint",

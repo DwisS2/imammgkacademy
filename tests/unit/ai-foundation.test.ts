@@ -1,16 +1,17 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { decideAiEligibility } from "../../lib/ai/policy";
+import { conversationContextMatches, decideAiEligibility } from "../../lib/ai/policy";
 import { normalizeKnowledgeText, sourceCanBeIndexed } from "../../lib/ai/knowledge/normalize";
-import { calculateLearningProfile } from "../../lib/ai/learning/profile";
+import { calculateLearningProfile, weaknessForModule } from "../../lib/ai/learning/profile";
 import { buildStudyPlan } from "../../lib/ai/learning/planner";
 import { parseProviderJson } from "../../lib/ai/provider/structured-output";
-import { canExposeKnowledgeChunk, citationsMatchChunks } from "../../lib/ai/knowledge/visibility";
+import { canExposeKnowledgeChunk, citationsMatchChunks, knowledgeSourceHref } from "../../lib/ai/knowledge/visibility";
 import { evaluateRelease } from "../../lib/ai/evaluation";
 import { publicMogiOptions } from "../../lib/ai/knowledge/source-adapters";
 import { assertProviderReadyForActivation, assertSafeProviderConfig } from "../../lib/ai/provider/security";
 import { groundedAnswerSchema } from "../../lib/ai/contracts";
 import { assertRightsReadyForIndexing, rightsPermitOperation } from "../../lib/ai/rights";
+import { selectAdaptiveQuestions } from "../../lib/ai/learning/adaptive";
 
 test("AI is denied for active exams and disabled sources", () => {
   assert.equal(decideAiEligibility({ globalEnabled: true, featureEnabled: true, entitled: true, sourceEligible: true, attemptMode: "exam", attemptStatus: "active", answerLocked: false }).code, "active_exam");
@@ -19,6 +20,13 @@ test("AI is denied for active exams and disabled sources", () => {
 
 test("practice question requires a locked answer", () => {
   assert.equal(decideAiEligibility({ globalEnabled: true, featureEnabled: true, entitled: true, sourceEligible: true, attemptMode: "practice", attemptStatus: "active", answerLocked: false }).code, "answer_not_locked");
+});
+
+test("conversation history cannot be reused across AI features or question contexts", () => {
+  const stored = { module: "jlpt_mock", attemptType: "jlpt_mock_practice", attemptId: "a1", questionId: "q1" };
+  assert.equal(conversationContextMatches("ask_question", stored, "ask_question", { ...stored }), true);
+  assert.equal(conversationContextMatches("ask_question", stored, "tutor", stored), false);
+  assert.equal(conversationContextMatches("ask_question", stored, "ask_question", { ...stored, questionId: "q2" }), false);
 });
 
 test("knowledge normalization parses nested theory JSON and strips executable markup", () => {
@@ -43,6 +51,12 @@ test("learning profile and planner are deterministic", () => {
   assert.deepEqual(buildStudyPlan(input), buildStudyPlan(input));
 });
 
+test("recommendations only use weaknesses belonging to the source module", () => {
+  const weaknesses = [{ category: "jlpt:grammar", accuracy: 40, attempts: 5 }, { category: "kaigo:care", accuracy: 30, attempts: 5 }];
+  assert.equal(weaknessForModule(weaknesses, "jlpt_practice")?.category, "jlpt:grammar");
+  assert.equal(weaknessForModule(weaknesses, "mogi"), undefined);
+});
+
 test("provider structured output accepts fenced JSON and rejects invalid output", () => {
   const schema = { parse: (value: unknown) => value as { answer: string } };
   assert.deepEqual(parseProviderJson("```json\n{\"answer\":\"はい\"}\n```", schema), { answer: "はい" });
@@ -53,6 +67,12 @@ test("a question lock exposes only that question's protected chunks", () => {
   assert.equal(canExposeKnowledgeChunk({ answerVisibility: "protected", parentKey: "jlpt-practice:q1", allowedProtectedParentKeys: ["jlpt-practice:q1"] }), true);
   assert.equal(canExposeKnowledgeChunk({ answerVisibility: "protected", parentKey: "jlpt-practice:q2", allowedProtectedParentKeys: ["jlpt-practice:q1"] }), false);
   assert.equal(canExposeKnowledgeChunk({ answerVisibility: "public", parentKey: null, allowedProtectedParentKeys: [] }), true);
+});
+
+test("knowledge citations resolve to a safe first-party module route", () => {
+  assert.equal(knowledgeSourceHref("theory"), "/theory");
+  assert.equal(knowledgeSourceHref("jlpt_mock"), "/jlpt-exam");
+  assert.equal(knowledgeSourceHref("unknown_external"), null);
 });
 
 test("release evaluation fails closed on any missed threshold", () => {
@@ -92,6 +112,19 @@ test("rights attestation separates indexing/inference from derivative generation
   assert.equal(rightsPermitOperation(attestation, "inference"), true);
   assert.equal(rightsPermitOperation(attestation, "derivative"), false);
   assert.throws(() => assertRightsReadyForIndexing({ permittedOperations: ["inference"] }));
+});
+
+test("adaptive selector is deterministic and prioritizes requested weakness categories", () => {
+  const candidates = [
+    { id: "q3", section: "reading" },
+    { id: "q1", section: "grammar" },
+    { id: "q2", section: "vocabulary" },
+    { id: "q4", section: "grammar" },
+  ];
+  const first = selectAdaptiveQuestions(candidates, ["grammar"], 3);
+  const second = selectAdaptiveQuestions([...candidates].reverse(), ["grammar"], 3);
+  assert.deepEqual(first, second);
+  assert.deepEqual(first.map((question) => question.id), ["q1", "q4", "q2"]);
 });
 
 test("insufficient-context output may refuse without citations but grounded answers may not", () => {

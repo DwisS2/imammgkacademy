@@ -10,6 +10,7 @@ export default function AdminAiPage() {
   const feedback = trpc.adminAi.getFeedbackQueue.useQuery();
   const usage = trpc.adminAi.getUsage.useQuery({ limit: 20 });
   const retrieval = trpc.adminAi.getRetrievalMetrics.useQuery();
+  const evalRuns = trpc.adminAi.getEvalRuns.useQuery();
   const refresh = () => {
     utils.adminAi.getDashboard.invalidate();
     utils.adminAi.getConfig.invalidate();
@@ -80,5 +81,6 @@ export default function AdminAiPage() {
     </section>
 
     <section className="rounded-2xl border border-slate-200 bg-white p-5"><h2 className="text-lg font-black">Feedback dengan consent</h2>{feedback.data?.length ? feedback.data.map((item) => <p key={item.id} className="mt-3 rounded-xl bg-slate-50 p-3 text-sm">Rating {item.rating}/5 · {item.reason ?? "Tanpa alasan"} · {item.status}</p>) : <p className="mt-3 text-sm text-slate-500">Tidak ada feedback yang diizinkan untuk ditinjau admin.</p>}</section>
+    <section className="rounded-2xl border border-slate-200 bg-white p-5"><h2 className="text-lg font-black">Release eval evidence</h2><p className="mt-1 text-sm text-slate-500">Bangun submission dari minimal 200 observation-level cases dengan <code>npm run ai:eval:build</code>, lalu kirim payload melalui <code>adminAi.runEval</code>. Angka agregat manual tidak diterima tanpa HMAC artifact.</p>{evalRuns.isLoading ? <p className="mt-4 text-sm text-slate-500">Memuat riwayat eval…</p> : evalRuns.error ? <p className="mt-4 text-sm text-rose-700">Riwayat eval gagal dimuat.</p> : evalRuns.data?.length ? <div className="mt-4 space-y-2">{evalRuns.data.map((run) => <div key={run.id} className={`rounded-xl p-3 text-sm ${run.action === "eval.pass" ? "bg-emerald-50 text-emerald-900" : "bg-rose-50 text-rose-900"}`}><strong>{run.action === "eval.pass" ? "PASS" : "FAIL"}</strong> · source {run.sourceId} · {new Date(run.createdAt).toLocaleString("id-ID")}</div>)}</div> : <p className="mt-4 text-sm text-slate-500">Belum ada eval terattestasi. Source tidak dapat dipublikasikan.</p>}</section>
   </main>;
 }

@@ -5,6 +5,7 @@ import { useParams, useRouter } from "next/navigation";
 import { trpc } from "@/lib/trpc/client";
 import { JlptExplanation } from "@/components/jlpt/JlptExplanation";
 import { ExamAudio, QuestionTools } from "./AttemptTools";
+import { AskAiQuestionButton } from "@/components/ai/AskAiQuestionButton";
 
 type Notice = { type: "error" | "success"; message: string };
 
@@ -181,6 +182,7 @@ export default function JlptExamAttemptPage() {
               })}</div>
               {completed ? <ExplanationBox explanation={current.explanation} sectionName={current.sectionName} /> : null}
               {toolsVisible && current.sourceQuestionId ? <QuestionTools key={current.sourceQuestionId} attemptId={attemptId} questionId={current.sourceQuestionId} initialNote={data.data.notes[current.sourceQuestionId] ?? ""} bookmarked={bookmarked} /> : null}
+              {!completed && attempt.mode === "practice" && current.sourceQuestionId && currentAnswer?.chosenAnswer && !save.isPending ? <div className="mt-4"><AskAiQuestionButton attemptType="jlpt_mock_practice" attemptId={attemptId} questionId={current.sourceQuestionId} module="jlpt_mock" /></div> : null}
               <div className="mt-8 flex items-center justify-between gap-3"><button disabled={safeIndex === 0} onClick={(event) => { questionEnteredAt.current = event.timeStamp; setIndex((value) => Math.max(0, value - 1)); }} className="rounded-xl border border-slate-200 px-5 py-3 text-sm font-black disabled:opacity-30">Sebelumnya</button><button disabled={safeIndex >= visibleQuestions.length - 1} onClick={(event) => { questionEnteredAt.current = event.timeStamp; setIndex((value) => Math.min(visibleQuestions.length - 1, value + 1)); }} className="rounded-xl bg-slate-950 px-5 py-3 text-sm font-black text-white disabled:opacity-30">Berikutnya</button></div>
             </div>
           ) : <p className="p-8 text-center font-bold text-slate-500">Tidak ada soal pada filter ini.</p>}

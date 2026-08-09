@@ -6,7 +6,7 @@ import { and, desc, eq, gt } from "drizzle-orm";
 import { chatRequestSchema, groundedAnswerSchema } from "@/lib/ai/contracts";
 import { resolveAiEntitlement, resolveKnowledgeFeatureKeys } from "@/lib/ai/entitlements";
 import { retrieveDirectQuestionContext, retrieveKnowledge } from "@/lib/ai/knowledge/retrieval";
-import { decideAiEligibility } from "@/lib/ai/policy";
+import { conversationContextMatches, decideAiEligibility } from "@/lib/ai/policy";
 import { OpenAiCompatibleProvider } from "@/lib/ai/provider/openai-compatible";
 import { parseProviderJson } from "@/lib/ai/provider/structured-output";
 import { reserveAiUsage } from "@/lib/ai/quotas";
@@ -14,7 +14,7 @@ import { isAiGloballyEnabled, resolveAiFeatureConfig } from "@/lib/ai/config";
 import { reliableGenerate } from "@/lib/ai/provider/reliability";
 import { hasActiveExam } from "@/lib/ai/active-exam";
 import { assertProviderReadyForActivation, assertSafeProviderConfig } from "@/lib/ai/provider/security";
-import { citationsMatchChunks } from "@/lib/ai/knowledge/visibility";
+import { citationsMatchChunks, knowledgeSourceHref } from "@/lib/ai/knowledge/visibility";
 
 export const runtime = "nodejs";
 const json = (body: unknown, status: number) => Response.json(body, { status, headers: { "Cache-Control": "private, no-store" } });
@@ -47,6 +47,7 @@ export async function POST(request: Request) {
   if (!providerConfig || !apiKey || !promptVersion) return json({ error: "provider_unavailable", requestId }, 503);
   const [conversation] = input.conversationId ? await db.select().from(aiConversations).where(and(eq(aiConversations.id, input.conversationId), eq(aiConversations.userId, userId), gt(aiConversations.expiresAt, new Date()))).limit(1) : await db.insert(aiConversations).values({ userId, feature: input.feature, title: input.message.slice(0, 80), context: input.context ?? {}, expiresAt: new Date(Date.now() + 30 * 86_400_000) }).returning();
   if (!conversation) return json({ error: "conversation_not_found", requestId }, 404);
+  if (!conversationContextMatches(conversation.feature, conversation.context, input.feature, input.context ?? {})) return json({ error: "conversation_context_mismatch", requestId }, 409);
   const model = featureConfig.modelOverride ?? providerConfig.model;
   const knowledgeFeatures = await resolveKnowledgeFeatureKeys(db, userId);
   const protectedPrefix = input.context?.attemptType === "jlpt_practice" ? "jlpt-practice" : input.context?.attemptType === "jlpt_mock_practice" ? "jlpt-mock" : null;
@@ -95,14 +96,19 @@ export async function POST(request: Request) {
       answer = parseProviderJson(result.content, groundedAnswerSchema);
     }
     if (!answer.insufficientContext && !citationsMatchChunks(answer.citations, chunks)) throw new Error("AI_CITATION_INVALID");
+    const validatedCitations = answer.insufficientContext ? [] : answer.citations;
+    const publicCitations = validatedCitations.map((citation) => {
+      const chunk = chunks.find((item) => item.id === citation.chunkId)!;
+      return { ...citation, sourceTitle: chunk.sourceTitle, sourceHref: knowledgeSourceHref(chunk.sourceModule), page: chunk.pageFrom, timestampSeconds: chunk.timestampFrom };
+    });
     const expiresAt = new Date(Date.now() + 30 * 86_400_000);
     await db.update(aiConversations).set({ expiresAt, updatedAt: new Date() }).where(and(eq(aiConversations.id, conversation.id), eq(aiConversations.userId, userId)));
     await db.insert(aiMessages).values({ conversationId: conversation.id, role: "user", content: input.message, expiresAt });
     const [assistantMessage] = await db.insert(aiMessages).values({ conversationId: conversation.id, role: "assistant", content: answer.answer, providerConfigId: providerConfig.id, promptVersionId: featureConfig.promptVersionId, expiresAt }).returning();
-    if (answer.citations.length) await db.insert(aiCitations).values(answer.citations.map((citation) => ({ messageId: assistantMessage.id, chunkId: citation.chunkId, rank: citation.rank, quotedSpan: citation.quotedSpan })));
+    if (validatedCitations.length) await db.insert(aiCitations).values(validatedCitations.map((citation) => ({ messageId: assistantMessage.id, chunkId: citation.chunkId, rank: citation.rank, quotedSpan: citation.quotedSpan })));
     await db.update(aiUsageEvents).set({ model: result.model, inputTokens: hadUnmeasuredRetry ? reservedInputTokens : consumedInputTokens, outputTokens: hadUnmeasuredRetry ? reservedOutputTokens : consumedOutputTokens, usageKind: hadUnmeasuredRetry ? "estimated" : usageKind, latencyMs: Date.now() - started, status: "success", sourceIds: [...new Set(chunks.map((chunk) => chunk.sourceId))] }).where(eq(aiUsageEvents.requestId, requestId));
     const encoder = new TextEncoder();
-    const stream = new ReadableStream({ start(controller) { controller.enqueue(encoder.encode(`${JSON.stringify({ type: "answer", ...answer, messageId: assistantMessage.id, conversationId: conversation.id, requestId })}\n`)); controller.close(); } });
+    const stream = new ReadableStream({ start(controller) { controller.enqueue(encoder.encode(`${JSON.stringify({ type: "answer", ...answer, citations: publicCitations, messageId: assistantMessage.id, conversationId: conversation.id, requestId })}\n`)); controller.close(); } });
     return new Response(stream, { headers: { "Content-Type": "application/x-ndjson; charset=utf-8", "Cache-Control": "private, no-store", "X-Accel-Buffering": "no" } });
   } catch (error) {
     await db.update(aiUsageEvents).set({ inputTokens: hadUnmeasuredRetry || consumedInputTokens === 0 ? reservedInputTokens : consumedInputTokens, outputTokens: hadUnmeasuredRetry || consumedOutputTokens === 0 ? reservedOutputTokens : consumedOutputTokens, usageKind: hadUnmeasuredRetry || consumedInputTokens === 0 ? "estimated" : usageKind, latencyMs: Date.now() - started, status: "error", errorClass: error instanceof Error ? error.message.slice(0, 100) : "unknown", sourceIds: [...new Set(chunks.map((chunk) => chunk.sourceId))] }).where(eq(aiUsageEvents.requestId, requestId)).catch(() => undefined);

@@ -16,3 +16,18 @@ export function citationsMatchChunks(
     return Boolean(chunkText && quote && chunkText.includes(quote));
   });
 }
+
+const sourceRoutes: Record<string, string> = {
+  theory: "/theory",
+  jlpt_practice: "/practice-test",
+  jlpt_mock: "/jlpt-exam",
+  kaigo: "/kaigofukushi-tryout",
+  mogi: "/kaigofukushi-tryout/mogi",
+  flashcard: "/flashcards",
+  video: "/video",
+  kokushi_pdf: "/kokushi-navi",
+};
+
+export function knowledgeSourceHref(module: string) {
+  return sourceRoutes[module] ?? null;
+}

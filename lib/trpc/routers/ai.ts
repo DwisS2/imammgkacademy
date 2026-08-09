@@ -3,10 +3,10 @@ import { TRPCError } from "@trpc/server";
 import { and, desc, eq, gt, inArray, sql } from "drizzle-orm";
 import { z } from "zod";
 import { router, activeProcedure } from "../trpc";
-import { aiConversations, aiFeedback, aiGeneratedAttempts, aiGeneratedExercises, aiGeneratedQuestions, aiKnowledgeSources, aiMessages, aiPromptVersions, aiProviderConfigs, aiQuestionLocks, aiStudyPlans, aiUsageEvents, jlptMockExamAnswers, jlptMockExamAttemptQuestions, jlptMockExamAttempts, jlptPracticeSessions, jlptQuestions, jlptUserAnswers } from "@/db/schema";
+import { aiConversations, aiFeedback, aiGeneratedAttempts, aiGeneratedExercises, aiGeneratedQuestions, aiKnowledgeSources, aiMessages, aiPromptVersions, aiProviderConfigs, aiQuestionLocks, aiStudyPlans, aiUsageEvents, jlptMockExamAnswers, jlptMockExamAttemptQuestions, jlptMockExamAttempts, jlptPracticeSessions, jlptQuestions, jlptSessionQuestions, jlptUserAnswers } from "@/db/schema";
 import { resolveAiEntitlement, resolveKnowledgeFeatureKeys } from "@/lib/ai/entitlements";
 import { checkDailyQuota, reserveAiUsage } from "@/lib/ai/quotas";
-import { calculateLearningProfile } from "@/lib/ai/learning/profile";
+import { calculateLearningProfile, weaknessForModule } from "@/lib/ai/learning/profile";
 import { buildStudyPlan } from "@/lib/ai/learning/planner";
 import { retrieveDirectQuestionContext, retrieveKnowledge } from "@/lib/ai/knowledge/retrieval";
 import { OpenAiCompatibleProvider } from "@/lib/ai/provider/openai-compatible";
@@ -17,6 +17,8 @@ import { isAiGloballyEnabled, resolveAiFeatureConfig } from "@/lib/ai/config";
 import { reliableGenerate } from "@/lib/ai/provider/reliability";
 import { hasActiveExam } from "@/lib/ai/active-exam";
 import { assertProviderReadyForActivation, assertSafeProviderConfig } from "@/lib/ai/provider/security";
+import { selectAdaptiveQuestions } from "@/lib/ai/learning/adaptive";
+import { knowledgeSourceHref } from "@/lib/ai/knowledge/visibility";
 
 export const aiRouter = router({
   getCapabilities: activeProcedure.query(async ({ ctx }) => {
@@ -86,24 +88,36 @@ export const aiRouter = router({
     const featureKeys = await resolveKnowledgeFeatureKeys(ctx.db, ctx.user.id);
     const sources = await ctx.db.select({ id: aiKnowledgeSources.id, title: aiKnowledgeSources.title, module: aiKnowledgeSources.module, jlptLevel: aiKnowledgeSources.metadata }).from(aiKnowledgeSources).where(and(eq(aiKnowledgeSources.rightsStatus, "verified"), eq(aiKnowledgeSources.indexEligible, true), eq(aiKnowledgeSources.published, true), sql`${aiKnowledgeSources.metadata}->'rightsAttestation'->'permittedOperations' @> '["inference"]'::jsonb`, sql`${aiKnowledgeSources.packageFeature} is null or ${aiKnowledgeSources.packageFeature} = any(${featureKeys})`)).limit(20);
     const ranked = sources.map((source) => {
-      const weakness = profile.weaknesses.find((item) => item.category.startsWith(source.module)) ?? profile.weaknesses[0];
+      const weakness = weaknessForModule(profile.weaknesses, source.module);
+      if (!weakness) return null;
       return { source, weakness, score: (100 - weakness.accuracy) * weakness.attempts };
-    }).sort((a, b) => b.score - a.score || a.source.id.localeCompare(b.source.id));
+    }).filter((item): item is NonNullable<typeof item> => Boolean(item)).sort((a, b) => b.score - a.score || a.source.id.localeCompare(b.source.id));
     return ranked.map((item, rank) => ({ ...item.source, rank: rank + 1, evidenceKind: "calculation" as const, weakness: item.weakness.category, evidenceWindow: evidence.length ? { from: evidence.at(-1)!.occurredAt, to: evidence[0].occurredAt } : null, reason: `${item.weakness.category}: akurasi ${item.weakness.accuracy}% dari ${item.weakness.attempts} attempt` }));
   }),
 
-  generateAdaptiveSession: activeProcedure.input(z.object({ level: z.string(), categories: z.array(z.string()).max(10).default([]), limit: z.number().int().min(1).max(20).default(10) })).mutation(async ({ ctx, input }) => {
+  generateAdaptiveSession: activeProcedure.input(z.object({ level: z.string(), limit: z.number().int().min(1).max(20).default(10) })).mutation(async ({ ctx, input }) => {
     if (await hasActiveExam(ctx.db, ctx.user.id)) throw new TRPCError({ code: "FORBIDDEN", message: "AI tidak tersedia selama ujian aktif" });
     const entitlement = await resolveAiEntitlement(ctx.db, ctx.user.id, "generated_practice");
     if (!await isAiGloballyEnabled(ctx.db) || !entitlement.entitled) throw new TRPCError({ code: "FORBIDDEN", message: "Latihan adaptif belum tersedia" });
     const adaptiveQuota = await checkDailyQuota(ctx.db, { userId: ctx.user.id, feature: "generated_practice" });
     if (!adaptiveQuota.allowed) throw new TRPCError({ code: "TOO_MANY_REQUESTS", message: "Batas latihan adaptif tercapai" });
-    const eligibleSources = await ctx.db.select({ sourceKey: aiKnowledgeSources.sourceKey }).from(aiKnowledgeSources).where(and(eq(aiKnowledgeSources.module, "jlpt_practice"), eq(aiKnowledgeSources.rightsStatus, "verified"), eq(aiKnowledgeSources.indexEligible, true), eq(aiKnowledgeSources.published, true), sql`${aiKnowledgeSources.metadata}->'rightsAttestation'->'permittedOperations' @> '["inference"]'::jsonb`));
+    const sourceFeatures = await resolveKnowledgeFeatureKeys(ctx.db, ctx.user.id);
+    const evidence = await loadLearningEvidence(ctx.db, ctx.user.id);
+    const profile = calculateLearningProfile(evidence);
+    const categories = profile.weaknesses.filter((item) => item.category.startsWith("jlpt:")).map((item) => item.category.slice("jlpt:".length));
+    if (profile.confidence === "insufficient_data" || !categories.length) throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Evidence JLPT belum cukup untuk membuat latihan adaptif" });
+    const eligibleSources = await ctx.db.select({ sourceKey: aiKnowledgeSources.sourceKey }).from(aiKnowledgeSources).where(and(eq(aiKnowledgeSources.module, "jlpt_practice"), eq(aiKnowledgeSources.rightsStatus, "verified"), eq(aiKnowledgeSources.indexEligible, true), eq(aiKnowledgeSources.published, true), sql`${aiKnowledgeSources.metadata}->'rightsAttestation'->'permittedOperations' @> '["inference"]'::jsonb`, sql`${aiKnowledgeSources.packageFeature} is null or ${aiKnowledgeSources.packageFeature} = any(${sourceFeatures})`));
     if (!eligibleSources.length) throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Belum ada bank soal yang lolos eligibility gate" });
     const questions = await ctx.db.select({ id: jlptQuestions.id, section: jlptQuestions.section, level: jlptQuestions.level }).from(jlptQuestions).where(and(eq(jlptQuestions.status, "published"), eq(jlptQuestions.level, input.level), inArray(jlptQuestions.dataSource, eligibleSources.map((source) => source.sourceKey)), sql`not exists (select 1 from jlpt_user_answers recent where recent.user_id = ${ctx.user.id} and recent.question_id = ${jlptQuestions.id} and recent.answered_at > now() - interval '14 days')`)).orderBy(sql`md5(${jlptQuestions.id} || ${ctx.user.id})`).limit(input.limit * 3);
-    const ranked = questions.sort((a, b) => Number(!input.categories.includes(a.section)) - Number(!input.categories.includes(b.section)) || a.id.localeCompare(b.id)).slice(0, input.limit);
-    await ctx.db.insert(aiUsageEvents).values({ userId: ctx.user.id, requestId: randomUUID(), feature: "generated_practice", provider: "deterministic", model: "selector-v1", latencyMs: 0, status: "success", usageKind: "verified", sourceIds: [] });
-    return { sessionKey: randomUUID(), source: "official_verified_candidates", questions: ranked, deterministicInputs: { level: input.level, categories: [...input.categories].sort() } };
+    const ranked = selectAdaptiveQuestions(questions, categories, input.limit);
+    if (!ranked.length) throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Tidak ada soal eligible yang belum dikerjakan baru-baru ini" });
+    const sessionId = randomUUID();
+    await ctx.db.transaction(async (tx) => {
+      await tx.insert(jlptPracticeSessions).values({ id: sessionId, userId: ctx.user.id, level: input.level, sections: [...new Set(ranked.map((question) => question.section))], totalQuestions: ranked.length, status: "active", answered: 0, correct: 0, skipped: 0, scorePercent: 0, timeSpentSeconds: 0 });
+      await tx.insert(jlptSessionQuestions).values(ranked.map((question, orderIndex) => ({ sessionId, questionId: question.id, orderIndex })));
+      await tx.insert(aiUsageEvents).values({ userId: ctx.user.id, requestId: randomUUID(), feature: "generated_practice", provider: "deterministic", model: "selector-v1", latencyMs: 0, status: "success", usageKind: "verified", sourceIds: [] });
+    });
+    return { sessionId, href: `/practice-test/quiz?sessionId=${sessionId}`, source: "official_verified", questionCount: ranked.length, deterministicInputs: { level: input.level, categories: [...categories].sort(), profileSampleSize: profile.sampleSize } };
   }),
 
   generateSupplementaryExercise: activeProcedure.input(z.object({ topic: z.string().trim().min(1).max(200), level: z.string().max(20), count: z.number().int().min(1).max(10).default(5) })).mutation(async ({ ctx, input }) => {
@@ -143,7 +157,8 @@ export const aiRouter = router({
       return exercise;
     });
     await ctx.db.update(aiUsageEvents).set({ model: result.model, inputTokens: result.attempts > 1 ? reservedInputTokens : result.inputTokens, outputTokens: result.attempts > 1 ? reservedOutputTokens : result.outputTokens, usageKind: result.attempts > 1 ? "estimated" : result.usageKind, latencyMs: Date.now() - started, status: "success", sourceIds: [...new Set(chunks.map((chunk) => chunk.sourceId))] }).where(eq(aiUsageEvents.requestId, requestId));
-    return { id: saved.id, label: saved.label, title: generated.title, questions: generated.questions.map((question, index) => ({ id: index, prompt: question.prompt, options: question.options, citationChunkIds: question.citationChunkIds })) };
+    const citationByChunk = new Map(chunks.map((chunk) => [chunk.id, { chunkId: chunk.id, sourceTitle: chunk.sourceTitle, sourceHref: knowledgeSourceHref(chunk.sourceModule), page: chunk.pageFrom, timestampSeconds: chunk.timestampFrom }]));
+    return { id: saved.id, label: saved.label, title: generated.title, sourceCitations: generated.sourceCitations.map((id) => citationByChunk.get(id)!), questions: generated.questions.map((question, index) => ({ id: index, prompt: question.prompt, options: question.options, citations: question.citationChunkIds.map((id) => citationByChunk.get(id)!) })) };
   }),
 
   submitGeneratedAttempt: activeProcedure.input(z.object({ exerciseId: z.string().uuid(), answers: z.record(z.string(), z.string()) })).mutation(async ({ ctx, input }) => {
@@ -169,9 +184,11 @@ export const aiRouter = router({
     const sources = await ctx.db.select({ sourceId: aiKnowledgeSources.id, title: aiKnowledgeSources.title, module: aiKnowledgeSources.module }).from(aiKnowledgeSources).where(and(eq(aiKnowledgeSources.rightsStatus, "verified"), eq(aiKnowledgeSources.indexEligible, true), eq(aiKnowledgeSources.published, true), sql`${aiKnowledgeSources.metadata}->'rightsAttestation'->'permittedOperations' @> '["inference"]'::jsonb`, sql`${aiKnowledgeSources.packageFeature} is null or ${aiKnowledgeSources.packageFeature} = any(${featureKeys})`, sql`exists (select 1 from ai_knowledge_chunks c where c.source_id = ${aiKnowledgeSources.id} and (c.jlpt_level is null or lower(c.jlpt_level) = lower(${input.targetLevel})))`)).limit(30);
     if (!sources.length) throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Tidak ada materi berizin untuk target level ini" });
     const recommendations = sources.map((source) => {
-      const weakness = profile.weaknesses.find((item) => item.category.startsWith(source.module)) ?? profile.weaknesses[0];
+      const weakness = weaknessForModule(profile.weaknesses, source.module);
+      if (!weakness) return null;
       return { sourceId: source.sourceId, title: source.title, priority: (100 - weakness.accuracy) * weakness.attempts };
-    });
+    }).filter((item): item is NonNullable<typeof item> => Boolean(item));
+    if (!recommendations.length) throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Belum ada materi berizin yang relevan dengan weakness Anda" });
     const plan = buildStudyPlan({ ...input, recommendations });
     const [saved] = await ctx.db.insert(aiStudyPlans).values({ userId: ctx.user.id, targetLevel: input.targetLevel, targetDate: input.targetDate, availability: { availableWeekdays: input.availableWeekdays, minutesPerSession: input.minutesPerSession }, schedule: plan }).returning();
     await ctx.db.insert(aiUsageEvents).values({ userId: ctx.user.id, requestId: randomUUID(), feature: "planner", provider: "deterministic", model: "scheduler-v1", latencyMs: 0, status: "success", usageKind: "verified", sourceIds: sources.map((source) => source.sourceId) });

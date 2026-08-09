@@ -23,3 +23,11 @@ export function decideAiEligibility(input: {
   else if (input.attemptMode === "practice" && !input.answerLocked) code = "answer_not_locked";
   return { allowed: code === "allowed", code };
 }
+
+export function conversationContextMatches(storedFeature: string, storedContext: unknown, requestedFeature: string, requestedContext: unknown) {
+  if (storedFeature !== requestedFeature) return false;
+  const keys = ["module", "sourceId", "attemptType", "attemptId", "questionId"] as const;
+  const stored = storedContext && typeof storedContext === "object" ? storedContext as Record<string, unknown> : {};
+  const requested = requestedContext && typeof requestedContext === "object" ? requestedContext as Record<string, unknown> : {};
+  return keys.every((key) => (stored[key] ?? null) === (requested[key] ?? null));
+}

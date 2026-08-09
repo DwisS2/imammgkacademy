@@ -7,7 +7,7 @@ export async function retrieveKnowledge(db: typeof database, input: { query: str
   if (!query) return [];
   const score = sql<number>`greatest(similarity(${aiKnowledgeChunks.text}, ${query}), case when ${aiKnowledgeChunks.text} ilike ${`%${query}%`} then 1 else 0 end)`;
   const requiredOperation = input.requiredOperation ?? "inference";
-  return db.select({ id: aiKnowledgeChunks.id, sourceId: aiKnowledgeSources.id, sourceTitle: aiKnowledgeSources.title, text: aiKnowledgeChunks.text, pageFrom: aiKnowledgeChunks.pageFrom, timestampFrom: aiKnowledgeChunks.timestampFrom, score })
+  return db.select({ id: aiKnowledgeChunks.id, sourceId: aiKnowledgeSources.id, sourceTitle: aiKnowledgeSources.title, sourceModule: aiKnowledgeSources.module, text: aiKnowledgeChunks.text, pageFrom: aiKnowledgeChunks.pageFrom, timestampFrom: aiKnowledgeChunks.timestampFrom, score })
     .from(aiKnowledgeChunks).innerJoin(aiKnowledgeSources, eq(aiKnowledgeChunks.sourceId, aiKnowledgeSources.id))
     .where(and(eq(aiKnowledgeSources.rightsStatus, "verified"), eq(aiKnowledgeSources.indexEligible, true), eq(aiKnowledgeSources.published, true), sql`${aiKnowledgeSources.metadata}->'rightsAttestation'->'permittedOperations' @> ${JSON.stringify([requiredOperation])}::jsonb`,
       sql`coalesce(${aiKnowledgeChunks.metadata}->>'active', 'true') = 'true'`,
@@ -20,7 +20,7 @@ export async function retrieveKnowledge(db: typeof database, input: { query: str
 }
 
 export async function retrieveDirectQuestionContext(db: typeof database, input: { parentKey: string; packageFeatures: string[] }) {
-  return db.select({ id: aiKnowledgeChunks.id, sourceId: aiKnowledgeSources.id, sourceTitle: aiKnowledgeSources.title, text: aiKnowledgeChunks.text, pageFrom: aiKnowledgeChunks.pageFrom, timestampFrom: aiKnowledgeChunks.timestampFrom, score: sql<number>`1` })
+  return db.select({ id: aiKnowledgeChunks.id, sourceId: aiKnowledgeSources.id, sourceTitle: aiKnowledgeSources.title, sourceModule: aiKnowledgeSources.module, text: aiKnowledgeChunks.text, pageFrom: aiKnowledgeChunks.pageFrom, timestampFrom: aiKnowledgeChunks.timestampFrom, score: sql<number>`1` })
     .from(aiKnowledgeChunks).innerJoin(aiKnowledgeSources, eq(aiKnowledgeChunks.sourceId, aiKnowledgeSources.id))
     .where(and(eq(aiKnowledgeChunks.parentKey, input.parentKey), eq(aiKnowledgeSources.rightsStatus, "verified"), eq(aiKnowledgeSources.indexEligible, true), eq(aiKnowledgeSources.published, true), sql`${aiKnowledgeSources.metadata}->'rightsAttestation'->'permittedOperations' @> '["inference"]'::jsonb`, sql`coalesce(${aiKnowledgeChunks.metadata}->>'active', 'true') = 'true'`, or(sql`${aiKnowledgeSources.packageFeature} is null`, sql`${aiKnowledgeSources.packageFeature} = any(${input.packageFeatures})`)))
     .orderBy(aiKnowledgeChunks.answerVisibility).limit(4);

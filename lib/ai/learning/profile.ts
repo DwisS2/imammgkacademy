@@ -20,3 +20,12 @@ export function calculateLearningProfile(evidence: LearningEvidence[]) {
   const confidence: Confidence = sorted.length >= 30 ? "high" : sorted.length >= 15 ? "medium" : "low";
   return { confidence, sampleSize: sorted.length, accuracy: Math.round((totalCorrect / sorted.length) * 100), weaknesses };
 }
+
+const moduleEvidencePrefixes: Record<string, string> = {
+  jlpt_practice: "jlpt:", jlpt_mock: "jlpt_mock:", kaigo: "kaigo:", mogi: "mogi:", theory: "theory:", flashcard: "flashcard",
+};
+
+export function weaknessForModule<T extends { category: string }>(weaknesses: T[], module: string) {
+  const prefix = moduleEvidencePrefixes[module];
+  return prefix ? weaknesses.find((item) => item.category === prefix || item.category.startsWith(prefix)) : undefined;
+}

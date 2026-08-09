@@ -18,6 +18,17 @@ Call `POST /api/ai/retention` with `Authorization: Bearer $AI_WORKER_SECRET` at 
 
 Call `POST /api/ai/worker/index` with the worker secret. Jobs are leased with `FOR UPDATE SKIP LOCKED`. Missing adapters fail explicitly and can be retried; rights eligibility is rechecked when chunks are written. Empty normalized chunks are skipped.
 
+## Release eval artifact
+
+Store the curated observation array outside the repository. Every observation must contain expected and retrieved citation IDs, emitted citations, grounded-correctness review, refusal expectation/result, structured-output validity, expert terminology rating, and critical-leakage result. Build the signed submission with:
+
+```powershell
+$env:AI_EVAL_ATTESTATION_SECRET='<deployment secret>'
+npm run ai:eval:build -- .\private\observations.json <sourceId> <completedIndexJobId> <sourceChecksum>
+```
+
+The runner rejects fewer than 200 observations, duplicate IDs, malformed ratings, and retrieval lists larger than five. Send its JSON output unchanged to `adminAi.runEval`. The server independently checks the HMAC, current source checksum, completed index generation, corpus size, and release thresholds. Keep the raw artifact for audit; never substitute the generated contract matrix in `tests/ai/fixtures`.
+
 ## Rollback
 
 Prefer flags over data deletion. Disabling global, feature, source, package, or provider access is immediate for new requests. Existing official progress and scores are independent of AI tables.
