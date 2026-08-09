@@ -95,6 +95,7 @@ export const adminAiRouter = router({
       try { assertRightsReadyForIndexing(effectiveRightsAttestation); } catch { throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Attestation hak inference/indexing, cakupan, tanggal, approver, dan deletion duties belum lengkap" }); }
     }
     if (input.published) {
+      if (!input.indexEligible || input.rightsStatus !== "verified") throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Source published wajib tetap verified dan index-eligible" });
       const [[latestEval], [latestJob]] = await Promise.all([
         tx.select({ action: aiAuditEvents.action, after: aiAuditEvents.after }).from(aiAuditEvents).where(and(inArray(aiAuditEvents.action, ["eval.pass", "eval.fail"]), eq(aiAuditEvents.targetType, "ai_knowledge_source"), eq(aiAuditEvents.targetId, input.id))).orderBy(desc(aiAuditEvents.createdAt)).limit(1),
         tx.select({ id: aiIndexJobs.id }).from(aiIndexJobs).where(and(eq(aiIndexJobs.sourceId, input.id), eq(aiIndexJobs.status, "completed"))).orderBy(desc(aiIndexJobs.completedAt)).limit(1),
@@ -173,6 +174,7 @@ export const adminAiRouter = router({
       ctx.db.select().from(aiPromptVersions).where(and(eq(aiPromptVersions.id, input.promptVersionId), eq(aiPromptVersions.feature, input.feature), eq(aiPromptVersions.status, "active"), eq(aiPromptVersions.checksum, input.promptChecksum))).limit(1),
     ]);
     if (!source || !job || source.checksum !== input.sourceChecksum || (indexAudit?.after as { sourceChecksum?: string } | null)?.sourceChecksum !== input.sourceChecksum) throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Eval harus merujuk generation selesai dan checksum source terkini" });
+    try { assertRightsReadyForIndexing((source.metadata as Record<string, unknown>).rightsAttestation); } catch { throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Hak source belum efektif atau sudah masuk tanggal review" }); }
     if (!featureConfig || !provider || !prompt || (featureConfig.modelOverride ?? provider.model) !== input.model) throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Eval tidak cocok dengan prompt, provider, atau model feature yang aktif" });
     if (input.evaluatorKind !== "ask_question_locked_v1" && input.crossQuestionEvidence.length) throw new TRPCError({ code: "BAD_REQUEST", message: "Hanya Ask AI eval yang menerima cross-question evidence" });
     if (input.evaluatorKind === "generated_practice_v1" && !rightsPermitOperation((source.metadata as Record<string, unknown>).rightsAttestation, "derivative")) throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Source tidak memiliki hak derivative generation" });

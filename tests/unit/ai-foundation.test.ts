@@ -112,10 +112,13 @@ test("provider cannot be enabled before governance and capability questions are 
 
 test("rights attestation separates indexing/inference from derivative generation", () => {
   const attestation = { permittedOperations: ["inference", "indexing"], territoryAudience: "Indonesia / enrolled learners", effectiveDate: "2026-08-01", reviewDate: "2027-08-01", approver: "Content owner", deletionDuties: "Delete chunks when permission expires" };
-  assert.doesNotThrow(() => assertRightsReadyForIndexing(attestation));
+  const now = new Date("2026-08-10T00:00:00Z");
+  assert.doesNotThrow(() => assertRightsReadyForIndexing(attestation, now));
   assert.equal(rightsPermitOperation(attestation, "inference"), true);
   assert.equal(rightsPermitOperation(attestation, "derivative"), false);
   assert.throws(() => assertRightsReadyForIndexing({ permittedOperations: ["inference"] }));
+  assert.throws(() => assertRightsReadyForIndexing({ ...attestation, effectiveDate: "2027-08-01", reviewDate: "2028-08-01" }, now), /NOT_YET_EFFECTIVE/);
+  assert.throws(() => assertRightsReadyForIndexing({ ...attestation, effectiveDate: "2025-08-01", reviewDate: "2026-08-10" }, now), /REVIEW_DUE/);
 });
 
 test("adaptive selector is deterministic and prioritizes requested weakness categories", () => {

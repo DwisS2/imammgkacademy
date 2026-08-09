@@ -3,6 +3,7 @@ import { and, eq, sql } from "drizzle-orm";
 import type { db as database } from "@/db";
 import { aiIndexJobs, aiKnowledgeChunks, aiKnowledgeSources } from "@/db/schema";
 import { normalizeKnowledgeText, sourceCanBeIndexed } from "./normalize";
+import { assertRightsReadyForIndexing } from "@/lib/ai/rights";
 
 export type IndexChunkInput = { chunkKey: string; parentKey?: string; text: unknown; language?: string; jlptLevel?: string; category?: string; answerVisibility?: "public" | "protected"; pageFrom?: number; pageTo?: number; timestampFrom?: number; timestampTo?: number; metadata?: Record<string, unknown> };
 const checksum = (text: string) => createHash("sha256").update(text).digest("hex");
@@ -10,6 +11,7 @@ const checksum = (text: string) => createHash("sha256").update(text).digest("hex
 export async function indexSourceChunks(db: typeof database, sourceId: string, chunks: IndexChunkInput[], generation = "manual") {
   const [source] = await db.select().from(aiKnowledgeSources).where(eq(aiKnowledgeSources.id, sourceId)).limit(1);
   if (!source || !sourceCanBeIndexed(source)) throw new Error("AI_SOURCE_NOT_ELIGIBLE");
+  try { assertRightsReadyForIndexing((source.metadata as Record<string, unknown>).rightsAttestation); } catch { throw new Error("AI_SOURCE_RIGHTS_NOT_CURRENT"); }
   let indexed = 0;
   for (const chunk of chunks) {
     const text = normalizeKnowledgeText(chunk.text);
