@@ -13,9 +13,19 @@ const definitions = [
   { module: "kokushi_pdf", sourceType: "pdf_text", sourceKey: "platform", title: "Kokushi PDF Text", packageFeature: "kokushi-navi" },
 ];
 
-for (const source of definitions) {
-  const checksum = createHash("sha256").update(JSON.stringify(source)).digest("hex");
-  await db.insert(aiKnowledgeSources).values({ ...source, rightsStatus: "unverified", indexEligible: false, published: false, contentVersion: "registry-v1", checksum }).onConflictDoUpdate({ target: [aiKnowledgeSources.module, aiKnowledgeSources.sourceType, aiKnowledgeSources.sourceKey], set: { title: source.title, packageFeature: source.packageFeature, checksum, updatedAt: new Date() } });
+async function main() {
+  try {
+    for (const source of definitions) {
+      const checksum = createHash("sha256").update(JSON.stringify(source)).digest("hex");
+      await db.insert(aiKnowledgeSources).values({ ...source, rightsStatus: "unverified", indexEligible: false, published: false, contentVersion: "registry-v1", checksum }).onConflictDoUpdate({ target: [aiKnowledgeSources.module, aiKnowledgeSources.sourceType, aiKnowledgeSources.sourceKey], set: { title: source.title, packageFeature: source.packageFeature, checksum, updatedAt: new Date() } });
+    }
+    console.log(`Registered ${definitions.length} AI sources as unverified and disabled.`);
+  } finally {
+    await dbClient.end();
+  }
 }
-console.log(`Registered ${definitions.length} AI sources as unverified and disabled.`);
-await dbClient.end();
+
+void main().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});
