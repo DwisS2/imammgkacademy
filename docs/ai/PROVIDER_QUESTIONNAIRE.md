@@ -1,6 +1,7 @@
 # AI Provider Approval Questionnaire
 
-Provider configuration remains disabled until an owner records answers and approval.
+Provider approval recorded for the initial pilot runtime below. Any endpoint, model,
+or material policy change requires a new review before activation.
 
 - Legal entity, service owner, escalation contact, status page, and SLA.
 - Base URL, authentication, model identifiers, context/output limits, rate limits, and region.
@@ -12,4 +13,22 @@ Provider configuration remains disabled until an owner records answers and appro
 - Security controls, encryption, incident notification, audit evidence, and tenant isolation.
 - Availability of zero-retention mode and contract precedence over dashboard defaults.
 
-Pilot facts currently known: OpenAI-compatible `/v1/chat/completions`, bearer token, `messages`, `temperature`, `max_tokens`, and `choices[].message.content`. Streaming, schema constraints, usage, price, retention, training, SLA, and limits remain unverified.
+## Approved pilot runtime
+
+- Provider/gateway: owner-operated 9Router gateway at `https://ai.bikinpage.com`.
+- Model: `tokenrouter/deepseek/deepseek-v4-flash`.
+- Secret reference: `AI_PROVIDER_INTERNAL_KEY`; the secret itself is not stored in the database or this document.
+- Approver: `os`.
+- Effective date: 2026-08-10.
+- Review/expiry date: 2029-08-10. Re-approval is required after this date.
+- Privacy, retention/training policy, operational SLA, and pricing status: reviewed and accepted by the owner for this three-year pilot window. No price card is recorded, so cost reporting remains unavailable.
+- Authentication and API: bearer token; OpenAI-compatible `/v1/chat/completions`.
+- Verified by a live contract probe on 2026-08-10: model discovery, non-stream completion, SSE streaming with `[DONE]`, `usage.prompt_tokens`, `usage.completion_tokens`, and instruction-constrained JSON output.
+- Advertised model limits returned by the gateway model registry on 2026-08-10: 1,000,000-token context and 384,000-token maximum output. Application feature limits remain substantially lower.
+- The gateway/model approval does not publish knowledge sources or enable the global AI kill switch. Those remain subject to indexing, signed executable evaluation, and rollout gates.
+
+## Revalidation triggers
+
+Re-run the provider contract probe and owner review when the gateway host, model ID,
+authentication, model limits, data-handling policy, upstream routing, or commercial
+terms change. Disable the provider if the 2029-08-10 review is not completed.
