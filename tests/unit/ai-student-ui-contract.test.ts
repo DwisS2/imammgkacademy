@@ -23,9 +23,13 @@ test("student AI surfaces distinguish timeout, provider outage, invalid output, 
 test("active-exam state explains the cross-page lock and provides a recovery action", () => {
   for (const marker of [
     "Tutor sedang dijeda",
-    "Ada ujian yang belum selesai",
-    "Selesaikan atau batalkan ujian",
+    "Ada ujian yang masih berlangsung",
+    "Tutor AI dinonaktifkan selama ujian aktif",
+    "Progress",
+    "Sisa waktu",
     "Lanjutkan ujian",
+    "Batalkan ujian",
+    "Ya, batalkan ujian",
     "activeExamInfo",
   ])
     assert.match(`${chat}\n${tutorContext}\n${router}`, new RegExp(marker));

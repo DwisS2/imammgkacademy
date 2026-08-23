@@ -123,6 +123,32 @@ function japaneseFallbackAudioUrl(text: string) {
   return `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ja&q=${encodeURIComponent(text.slice(0, 200))}`;
 }
 
+function formatExamStart(value?: string | Date | null) {
+  if (!value) return "—";
+  return new Intl.DateTimeFormat("id-ID", {
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(new Date(value));
+}
+
+function formatExamProgress(answered?: number | null, total?: number | null) {
+  if (typeof answered !== "number" || typeof total !== "number") return "—";
+  return `${answered} / ${total} soal`;
+}
+
+function formatExamRemaining(exam: {
+  time_limit_seconds?: number | null;
+  time_spent_seconds?: number | null;
+}) {
+  if (!exam.time_limit_seconds) return "Tidak dibatasi";
+  const remaining = Math.max(
+    0,
+    exam.time_limit_seconds - (exam.time_spent_seconds ?? 0),
+  );
+  const minutes = Math.floor(remaining / 60);
+  return minutes > 0 ? `${minutes} menit` : `${remaining} detik`;
+}
+
 function JapaneseSpeechButton({
   text,
   rate,
@@ -567,6 +593,12 @@ export function AiChatPanel({
   initialMessage?: string;
 }) {
   const capabilities = trpc.ai.getCapabilities.useQuery();
+  const cancelActiveExam = trpc.ai.cancelActiveExam.useMutation({
+    onSuccess: () => {
+      setCancelConfirmOpen(false);
+      void capabilities.refetch();
+    },
+  });
   const feedback = trpc.ai.submitFeedback.useMutation();
   const [feedbackTarget, setFeedbackTarget] = useState<string | null>(null);
   const [feedbackIssue, setFeedbackIssue] = useState("");
@@ -613,6 +645,7 @@ export function AiChatPanel({
   }>({ scenario: "free", correction: "normal", ratio: "seimbang" });
   const [conversationFinished, setConversationFinished] = useState(false);
   const [contextDismissed, setContextDismissed] = useState(false);
+  const [cancelConfirmOpen, setCancelConfirmOpen] = useState(false);
   const [agentSuggestions, setAgentSuggestions] = useState<
     Array<{ id: string; label: string; description?: string; href?: string }>
   >([]);
@@ -1063,42 +1096,76 @@ export function AiChatPanel({
   if (!enabled && capabilities.data?.activeExam) {
     const exam = capabilities.data.activeExamInfo;
     return (
-      <section className="overflow-hidden rounded-3xl bg-white shadow-[0_24px_70px_-32px_rgba(15,23,42,0.45)] ring-1 ring-slate-200">
-        <div className="grid gap-6 p-6 sm:grid-cols-[auto_1fr] sm:p-8">
-          <div
-            className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-100 text-xl font-black text-amber-900"
-            aria-hidden="true"
-          >
-            !
-          </div>
-          <div>
-            <p className="text-xs font-black uppercase tracking-[0.16em] text-amber-700">
+      <section className="flex min-h-full w-full flex-col overflow-hidden bg-[#fffdf9] text-slate-950">
+        <div className="flex-1 p-3 sm:p-4">
+          <div className="flex items-start gap-3">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-lg font-black text-amber-900" aria-hidden="true">
+              !
+            </div>
+            <div>
+            <p className="text-[10px] font-black uppercase tracking-[0.16em] text-amber-700">
               Tutor sedang dijeda
             </p>
-            <h2 className="mt-2 text-balance text-2xl font-black tracking-tight text-slate-950">
-              Ada ujian yang belum selesai
+            <h2 className="mt-0.5 text-balance text-xl font-black leading-tight tracking-tight text-slate-950 sm:text-2xl">
+              Ada ujian yang masih berlangsung
             </h2>
-            <p className="mt-3 max-w-xl text-pretty text-sm leading-6 text-slate-600">
-              Anda masih mengerjakan{" "}
-              <strong className="text-slate-900">
-                {exam?.label ?? "ujian"}
-              </strong>
-              . Selesaikan atau batalkan ujian tersebut sebelum menggunakan
-              Tutor.
+            <p className="mt-1 max-w-xl text-pretty text-xs leading-5 text-slate-600 sm:text-sm">
+              Tutor AI dinonaktifkan selama ujian aktif agar tidak membantu menjawab soal.
             </p>
-            <div className="mt-5 flex flex-wrap items-center gap-3">
+            </div>
+          </div>
+          <div className="mt-3 rounded-2xl border border-orange-100 bg-[#fffaf4] p-3 sm:p-4">
+            <p className="text-[10px] font-black uppercase tracking-[0.16em] text-orange-700">
+              {exam?.label ?? "Ujian aktif"}
+            </p>
+            <h3 className="mt-1 text-base font-black leading-tight text-slate-950 sm:text-lg">
+              {exam?.title ?? "Ujian yang sedang dikerjakan"}
+            </h3>
+            <dl className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2 text-xs sm:grid-cols-3 sm:text-sm">
+              <div>
+                <dt className="text-xs font-semibold text-slate-500">Progress</dt>
+                <dd className="mt-0.5 font-black tabular-nums text-slate-900">{formatExamProgress(exam?.answered, exam?.total_questions)}</dd>
+              </div>
+              <div>
+                <dt className="text-xs font-semibold text-slate-500">Dimulai</dt>
+                <dd className="mt-0.5 font-black tabular-nums text-slate-900">{formatExamStart(exam?.started_at)}</dd>
+              </div>
+              <div>
+                <dt className="text-xs font-semibold text-slate-500">Sisa waktu</dt>
+                <dd className="mt-0.5 font-black tabular-nums text-slate-900">{formatExamRemaining(exam ?? {})}</dd>
+              </div>
+            </dl>
+            <div className="mt-3 flex items-center gap-2 border-t border-orange-100 pt-2.5 text-[11px] font-bold text-amber-800 sm:text-xs">
+              <span className="h-2 w-2 rounded-full bg-amber-500" aria-hidden="true" />
+              Status: Sedang berlangsung
+            </div>
+          </div>
+          <div className="mt-3 flex flex-col items-stretch gap-2 sm:flex-row sm:items-center">
               <a
                 href={exam?.href ?? "/"}
-                className="rounded-xl bg-slate-950 px-4 py-2.5 text-sm font-black text-white transition hover:bg-slate-800 active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2"
+                className="inline-flex items-center justify-center rounded-xl bg-slate-950 px-4 py-2.5 text-sm font-black text-white transition hover:bg-slate-800 active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2"
               >
                 Lanjutkan ujian
               </a>
-              <p className="text-xs font-semibold text-slate-500">
-                Tutor bisa dipakai lagi setelah ujian ditutup.
-              </p>
-            </div>
+              <button type="button" onClick={() => setCancelConfirmOpen(true)} className="text-left text-sm font-bold text-rose-700 underline decoration-rose-200 underline-offset-4 transition hover:text-rose-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-2 sm:px-2">
+                Batalkan ujian
+              </button>
           </div>
-        </div>
+          <p className="mt-3 text-[11px] font-semibold leading-4 text-slate-500 sm:text-xs">
+            Tutor AI akan aktif kembali setelah ujian diselesaikan atau dibatalkan.
+          </p>
+          {cancelConfirmOpen ? (
+            <div className="mt-3 rounded-2xl border border-rose-200 bg-rose-50 p-3" role="dialog" aria-label="Konfirmasi pembatalan ujian">
+              <h3 className="font-black text-rose-950">Batalkan ujian?</h3>
+              <p className="mt-1 text-sm leading-6 text-rose-800">Progress ujian ini akan dibuang dan tidak dihitung sebagai hasil tryout.</p>
+              {cancelActiveExam.error ? <p className="mt-2 text-xs font-bold text-rose-700" role="alert">Ujian gagal dibatalkan. Coba lagi.</p> : null}
+              <div className="mt-4 flex flex-wrap justify-end gap-2">
+                <button type="button" onClick={() => setCancelConfirmOpen(false)} className="rounded-lg border border-rose-200 bg-white px-3 py-2 text-xs font-black text-rose-900 transition hover:bg-rose-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-2">Kembali</button>
+                <button type="button" disabled={cancelActiveExam.isPending} onClick={() => cancelActiveExam.mutate()} className="rounded-lg bg-rose-700 px-3 py-2 text-xs font-black text-white transition hover:bg-rose-800 disabled:cursor-wait disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-2">{cancelActiveExam.isPending ? "Membatalkan…" : "Ya, batalkan ujian"}</button>
+              </div>
+            </div>
+          ) : null}
+          </div>
       </section>
     );
   }

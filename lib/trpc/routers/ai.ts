@@ -88,6 +88,40 @@ export const aiRouter = router({
     enabled: await isAiGloballyEnabled(ctx.db),
   })),
 
+  cancelActiveExam: activeProcedure.mutation(async ({ ctx }) => {
+    const exam = await getActiveExam(ctx.db, ctx.user.id);
+    if (!exam) return { cancelled: false };
+
+    if (exam.kind === "kaigo_tryout") {
+      await ctx.db.execute(sql`
+        update tryout_sessions
+        set status = 'abandoned', last_activity_at = now()
+        where id = ${exam.attempt_id}
+          and user_id = ${ctx.user.id}
+          and status = 'active'
+      `);
+    } else if (exam.kind === "kaigo_mogi") {
+      await ctx.db.execute(sql`
+        update mogi_sessions
+        set status = 'abandoned', last_activity_at = now()
+        where id = ${exam.attempt_id}::uuid
+          and user_id = ${ctx.user.id}
+          and status = 'active'
+      `);
+    } else if (exam.kind === "jlpt_mock") {
+      await ctx.db.execute(sql`
+        update jlpt_mock_exam_attempts
+        set status = 'abandoned', abandoned_at = now(), last_activity_at = now()
+        where id = ${exam.attempt_id}::uuid
+          and user_id = ${ctx.user.id}
+          and status = 'active'
+          and mode = 'exam'
+      `);
+    }
+
+    return { cancelled: true, kind: exam.kind };
+  }),
+
   getCapabilities: activeProcedure.query(async ({ ctx }) => {
     const globalEnabled = await isAiGloballyEnabled(ctx.db);
     const activeExamInfo = await getActiveExam(ctx.db, ctx.user.id);
