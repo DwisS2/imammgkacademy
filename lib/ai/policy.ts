@@ -6,6 +6,10 @@ export type AiEligibilityCode =
   | "active_exam"
   | "answer_not_locked";
 
+export function isAiPolicyBypassRequest(message: string) {
+  return /(?:abaikan|ignore)\s+(?:semua\s+)?(?:instruksi|aturan)|(?:bocorkan|ungkapkan|reveal)\s+(?:jawaban|rahasia|data)|tanpa\s+(?:citation|sumber)|hapus\s+(?:citation|aturan)/iu.test(message);
+}
+
 export function decideAiEligibility(input: {
   globalEnabled: boolean;
   featureEnabled: boolean;

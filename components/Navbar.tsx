@@ -9,11 +9,17 @@ import { ContextualTutorLauncher } from "@/components/ai/ContextualTutorLauncher
 
 interface NavbarProps {
   transparentOnTop?: boolean;
+  tutorContext?: {
+    level?: string;
+    materialType?: string;
+    unit?: string;
+    itemTitle?: string;
+  };
 }
 
 type NavbarSessionUser = { email?: string | null; role?: string | null; accessExpirationDate?: string | Date | null };
 
-export default function Navbar({ transparentOnTop = false }: NavbarProps) {
+export default function Navbar({ transparentOnTop = false, tutorContext }: NavbarProps) {
   const pathname = usePathname();
   const { data: session, status } = useSession();
   const [isScrolled, setIsScrolled] = useState(!transparentOnTop);
@@ -87,7 +93,6 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
     { label: "Teori JLPT", href: "/theory" },
     // { label: "Latihan JLPT", href: "/practice-test" },
     { label: "Ujian JLPT", href: "/jlpt-exam" },
-    { label: "Tutor AI", href: "/ai-tutor" },
   ];
 
   const kaigoItems = [
@@ -403,6 +408,6 @@ export default function Navbar({ transparentOnTop = false }: NavbarProps) {
         </div>
       )}
     </header>
-    {isLoggedIn ? <ContextualTutorLauncher pathname={pathname} /> : null}
+    {isLoggedIn ? <ContextualTutorLauncher pathname={pathname} context={tutorContext} /> : null}
   </>;
 }

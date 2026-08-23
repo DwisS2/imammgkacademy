@@ -7,6 +7,7 @@ import { useSession } from "next-auth/react";
 import { trpc } from "@/lib/trpc/client";
 import GuestLimitModal from "@/components/GuestLimitModal";
 import { AskAiQuestionButton } from "@/components/ai/AskAiQuestionButton";
+import { ContextualTutorLauncher } from "@/components/ai/ContextualTutorLauncher";
 
 interface Question {
   id: string;
@@ -482,6 +483,10 @@ export default function QuizPage() {
     "Pemahaman Membaca": "読解 (Pemahaman Membaca)",
   };
   const sectionTitle = sectionTitles[activeSection] || activeSection;
+  const activeTutorQuestion = currentQuestions[0];
+  const activeTutorQuestionNumber = activeTutorQuestion
+    ? questions.findIndex((question) => question.id === activeTutorQuestion.id) + 1
+    : undefined;
 
   // Confirm Submit click handler
   const handleSubmitStep = () => {
@@ -513,6 +518,24 @@ export default function QuizPage() {
 
   return (
     <div className="min-h-screen bg-[#fffaf5] flex flex-col font-sans select-none text-[#1C1C1C] relative">
+      <ContextualTutorLauncher
+        pathname="/practice-test/quiz"
+        context={activeTutorQuestion ? {
+          pageType: "quiz",
+          questionId: activeTutorQuestion.id,
+          questionNumber: activeTutorQuestionNumber,
+          level: activeTutorQuestion.level as "N5" | "N4" | "N3" | "N2" | "N1",
+          material: activeTutorQuestion.section ?? activeTutorQuestion.course ?? "JLPT",
+          lessonId: sessionId ?? "practice-test-quiz",
+          question: activeTutorQuestion.text,
+          userAnswer: selectedAnswers[activeTutorQuestion.id],
+          correctAnswer: activeTutorQuestion.correctAnswer,
+          explanation: activeTutorQuestion.explanation,
+          answerStatus: selectedAnswers[activeTutorQuestion.id]
+            ? selectedAnswers[activeTutorQuestion.id] === activeTutorQuestion.correctAnswer ? "correct" : "incorrect"
+            : "unanswered",
+        } : { pageType: "quiz", level: "N5", material: "JLPT", lessonId: sessionId ?? "practice-test-quiz" }}
+      />
       {showResumeNotification && (
         <div className="fixed top-20 right-4 z-50 bg-[#111827] text-white rounded-2xl px-4 py-3 shadow-xl flex items-center gap-3 text-xs font-semibold animate-alert-in max-w-sm border border-slate-800">
           <div className="w-5 h-5 rounded-full bg-orange-500 flex items-center justify-center shrink-0 text-white">
@@ -793,7 +816,7 @@ export default function QuizPage() {
                       {q.text}
                     </p>
                   </div>
-                  {!isGuest && <div className="flex flex-wrap items-center gap-2"><BookmarkButton questionId={q.id} />{sessionId && selectedAnswers[q.id] ? <AskAiQuestionButton attemptType="jlpt_practice" attemptId={sessionId} questionId={q.id} module="jlpt_practice" /> : null}</div>}
+                  {!isGuest && <div className="flex flex-wrap items-center gap-2"><BookmarkButton questionId={q.id} />{sessionId && selectedAnswers[q.id] ? <AskAiQuestionButton attemptType="jlpt_practice" attemptId={sessionId} questionId={q.id} module="jlpt_practice" tutorContext={{ pageType: "quiz", questionNumber: idx + 1, level: q.level as "N5" | "N4" | "N3" | "N2" | "N1", material: q.course ?? q.section ?? "JLPT", lessonId: sessionId, question: q.text, userAnswer: selectedAnswers[q.id], correctAnswer: q.correctAnswer, explanation: q.explanation, answerStatus: selectedAnswers[q.id] === q.correctAnswer ? "correct" : "incorrect" }} /> : null}</div>}
                 </div>
 
                 {(q.audioUrl || (q.imageUrls && q.imageUrls.length > 0)) && (

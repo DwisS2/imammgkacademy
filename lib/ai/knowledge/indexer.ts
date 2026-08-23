@@ -8,6 +8,14 @@ import { assertRightsReadyForIndexing } from "@/lib/ai/rights";
 export type IndexChunkInput = { chunkKey: string; parentKey?: string; text: unknown; language?: string; jlptLevel?: string; category?: string; answerVisibility?: "public" | "protected"; pageFrom?: number; pageTo?: number; timestampFrom?: number; timestampTo?: number; metadata?: Record<string, unknown> };
 const checksum = (text: string) => createHash("sha256").update(text).digest("hex");
 
+export function chunksOutsideGeneration(sourceId: string, generation: string) {
+  return and(eq(aiKnowledgeChunks.sourceId, sourceId), sql`coalesce(${aiKnowledgeChunks.metadata}->>'generation', '') <> ${generation}`)!;
+}
+
+export function chunksInGeneration(sourceId: string, generation: string) {
+  return and(eq(aiKnowledgeChunks.sourceId, sourceId), sql`${aiKnowledgeChunks.metadata}->>'generation' = ${generation}`)!;
+}
+
 export async function indexSourceChunks(db: typeof database, sourceId: string, chunks: IndexChunkInput[], generation = "manual") {
   const [source] = await db.select().from(aiKnowledgeSources).where(eq(aiKnowledgeSources.id, sourceId)).limit(1);
   if (!source || !sourceCanBeIndexed(source)) throw new Error("AI_SOURCE_NOT_ELIGIBLE");

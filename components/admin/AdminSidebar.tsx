@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { signOut, useSession } from "next-auth/react";
@@ -532,8 +533,15 @@ function Icon({ name, className = "h-4 w-4" }: { name: IconName; className?: str
 
 function AdminMark() {
   return (
-    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#0F172A] text-sm font-black text-[#F97316] shadow-sm">
-      KL
+    <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-xl bg-[#0F172A] shadow-sm">
+      <Image
+        src="/images/mascot/headrobot.png"
+        alt=""
+        fill
+        sizes="36px"
+        className="object-contain p-0.5"
+        aria-hidden="true"
+      />
     </div>
   );
 }

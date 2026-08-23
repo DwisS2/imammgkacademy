@@ -6,6 +6,7 @@ import { trpc } from "@/lib/trpc/client";
 import { JlptExplanation } from "@/components/jlpt/JlptExplanation";
 import { ExamAudio, QuestionTools } from "./AttemptTools";
 import { AskAiQuestionButton } from "@/components/ai/AskAiQuestionButton";
+import { ContextualTutorLauncher } from "@/components/ai/ContextualTutorLauncher";
 
 type Notice = { type: "error" | "success"; message: string };
 
@@ -86,6 +87,27 @@ export default function JlptExamAttemptPage() {
   const progress = visibleQuestions.length ? `${safeIndex + 1}/${visibleQuestions.length}` : "0/0";
   const mutationError = save.error || startSection.error || submitSection.error || skipBreak.error || complete.error;
   const sectionStats = completed ? buildSectionStats(data.data.questions, answers) : [];
+  const reviewAnswerStatus: "correct" | "incorrect" | "unanswered" = currentAnswer?.chosenAnswer
+    ? currentAnswer.isCorrect ? "correct" : "incorrect"
+    : "unanswered";
+  const reviewTutorContext = completed && current ? {
+    pageType: "jlpt_review" as const,
+    examId: attempt.examId,
+    attemptType: "jlpt_mock_review",
+    attemptId: attempt.id,
+    questionId: current.sourceQuestionId ?? undefined,
+    questionNumber: current.questionNumber ?? safeIndex + 1,
+    level: attempt.level as "N5" | "N4" | "N3" | "N2" | "N1",
+    section: current.sectionName,
+    material: current.sectionName,
+    lessonId: `/jlpt-exam/attempt/${attempt.id}`,
+    question: current.questionText,
+    options: current.options.map((text, optionIndex) => ({ id: String.fromCharCode(65 + optionIndex), text })),
+    userAnswer: currentAnswer?.chosenAnswer ?? undefined,
+    correctAnswer: current.correctAnswer,
+    explanation: current.explanation ?? undefined,
+    answerStatus: reviewAnswerStatus,
+  } : undefined;
   const canSubmitCurrentSection = attempt.mode === "exam"
     && attempt.status === "active"
     && Boolean(attempt.currentSection)
@@ -135,6 +157,7 @@ export default function JlptExamAttemptPage() {
 
   return (
     <div className="min-h-[100dvh] bg-[#fffaf5] text-slate-900">
+      {completed && reviewTutorContext ? <ContextualTutorLauncher pathname={`/jlpt-exam/attempt/${attempt.id}`} feature="ask_question" context={reviewTutorContext} /> : null}
       <header className="sticky top-0 z-40 border-b border-orange-200 bg-[#fffaf5]/95 backdrop-blur-xl">
         <div className="mx-auto flex h-18 max-w-[1500px] items-center justify-between gap-4 px-4">
           <button onClick={exitAttempt} className="text-sm font-black text-slate-600 hover:text-[#F97316]">← Keluar</button>
@@ -181,6 +204,16 @@ export default function JlptExamAttemptPage() {
                 return <button role="radio" aria-checked={selected} disabled={completed || save.isPending} key={`${letter}-${option}`} onClick={(event) => saveChoice(current.id, letter, event.timeStamp)} className={`flex items-start gap-4 rounded-xl border p-4 text-left transition active:scale-[0.995] disabled:cursor-wait disabled:opacity-70 ${correct ? "border-emerald-400 bg-emerald-50" : completed && selected ? "border-red-400 bg-red-50" : selected ? "border-[#F97316] bg-orange-50" : "border-slate-200 hover:border-orange-300"}`}><span className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg text-sm font-black ${selected || correct ? "bg-[#F97316] text-white" : "bg-slate-100 text-slate-600"}`}>{letter}</span>{current.optionsHtml?.[optionIndex] ? <span className="jlpt-rich-text pt-1 font-semibold leading-6" dangerouslySetInnerHTML={{ __html: current.optionsHtml[optionIndex] }} /> : <span className="whitespace-pre-wrap pt-1 font-semibold leading-6">{option}</span>}</button>;
               })}</div>
               {completed ? <ExplanationBox explanation={current.explanation} sectionName={current.sectionName} /> : null}
+              {completed && current.sourceQuestionId ? <AskAiQuestionButton
+                attemptType="jlpt_mock_review"
+                attemptId={attempt.id}
+                questionId={current.sourceQuestionId}
+                module="jlpt_mock"
+                reviewMode
+                initialMessage={reviewAnswerStatus === "incorrect" ? "Kenapa jawaban saya salah?" : reviewAnswerStatus === "unanswered" ? "Jelaskan soal yang saya kosongkan" : "Pelajari pola dari soal ini"}
+                label={reviewAnswerStatus === "incorrect" ? "Tanya kenapa jawaban saya salah" : reviewAnswerStatus === "unanswered" ? "Jelaskan soal yang saya kosongkan" : "Pelajari pola dari soal ini"}
+                tutorContext={reviewTutorContext}
+              /> : null}
               {toolsVisible && current.sourceQuestionId ? <QuestionTools key={current.sourceQuestionId} attemptId={attemptId} questionId={current.sourceQuestionId} initialNote={data.data.notes[current.sourceQuestionId] ?? ""} bookmarked={bookmarked} /> : null}
               {!completed && attempt.mode === "practice" && current.sourceQuestionId && currentAnswer?.chosenAnswer && !save.isPending ? <div className="mt-4"><AskAiQuestionButton attemptType="jlpt_mock_practice" attemptId={attemptId} questionId={current.sourceQuestionId} module="jlpt_mock" /></div> : null}
               <div className="mt-8 flex items-center justify-between gap-3"><button disabled={safeIndex === 0} onClick={(event) => { questionEnteredAt.current = event.timeStamp; setIndex((value) => Math.max(0, value - 1)); }} className="rounded-xl border border-slate-200 px-5 py-3 text-sm font-black disabled:opacity-30">Sebelumnya</button><button disabled={safeIndex >= visibleQuestions.length - 1} onClick={(event) => { questionEnteredAt.current = event.timeStamp; setIndex((value) => Math.min(visibleQuestions.length - 1, value + 1)); }} className="rounded-xl bg-slate-950 px-5 py-3 text-sm font-black text-white disabled:opacity-30">Berikutnya</button></div>

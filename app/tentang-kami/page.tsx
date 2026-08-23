@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
-import WhatsAppButton from "@/components/WhatsAppButton";
 import aboutPoster from "@/public/images/about.webp";
 
 export const metadata: Metadata = {
@@ -29,7 +28,6 @@ export default function AboutPage() {
         </div>
       </main>
 
-      <WhatsAppButton />
       <Footer />
     </div>
   );

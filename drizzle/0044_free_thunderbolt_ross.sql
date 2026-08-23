@@ -1,0 +1,1 @@
+ALTER TABLE "ai_pilot_runs" ADD COLUMN "completion_evidence" jsonb;

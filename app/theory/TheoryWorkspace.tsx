@@ -649,7 +649,14 @@ export default function TheoryWorkspace({
 
   return (
     <div className="min-h-screen bg-[#fffaf5] text-slate-950">
-      <Navbar />
+      <Navbar
+        tutorContext={{
+          level: currentLevel.label,
+          materialType: currentType,
+          unit: selectedItem ? String(selectedItem.unit) : undefined,
+          itemTitle: selectedItem?.title,
+        }}
+      />
       <main className="mx-auto grid w-full max-w-[1500px] gap-4 px-4 pb-10 pt-20 sm:gap-6 sm:px-6 sm:pb-12 sm:pt-24 lg:grid-cols-[280px_1fr] lg:px-8">
         <aside className="hidden lg:block">
           <div className="sticky top-24 space-y-4">

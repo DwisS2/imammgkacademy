@@ -2,7 +2,10 @@ import type { AiGenerateRequest, AiGenerateResult, AiProvider } from "./types";
 
 type Circuit = { failures: number[]; openedAt: number | null };
 const circuits = new Map<string, Circuit>();
-const transient = (error: unknown) => error instanceof Error && /^AI_PROVIDER_(429|5\d\d)$/.test(error.message);
+const transient = (error: unknown) =>
+  (error instanceof Error && /^AI_PROVIDER_(429|5\d\d)$/.test(error.message)) ||
+  (error instanceof Error && error.message === "AI_PROVIDER_TRUNCATED_OUTPUT") ||
+  classifyAiGenerationFailure(error) === "timeout";
 
 export type AiGenerationFailure = "timeout" | "provider_unavailable" | "generation_failed";
 
@@ -29,7 +32,7 @@ export async function reliableGenerate(provider: AiProvider, request: AiGenerate
     } catch (error) {
       circuit.failures.push(Date.now());
       if (circuit.failures.length >= 5) circuit.openedAt = Date.now();
-      if (attempt === 1 || !transient(error)) throw error;
+      if (attempt === 1 || request.signal?.aborted || !transient(error)) throw error;
       await new Promise((resolve) => setTimeout(resolve, 150 + Math.floor(Math.random() * 200)));
     }
   }

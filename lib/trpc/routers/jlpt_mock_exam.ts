@@ -237,6 +237,7 @@ export const jlptMockExamRouter = router({
 
   getAttempt: jlptActiveProcedure.input(z.object({ attemptId: z.string().uuid() })).query(async ({ ctx, input }) => {
     const attempt = await withLockedAttempt(ctx, input.attemptId, (db, owned) => reconcileAttempt(db, owned));
+    const [exam] = await ctx.db.select({ level: jlptMockExams.level }).from(jlptMockExams).where(eq(jlptMockExams.id, attempt.examId)).limit(1);
     const questionCondition = attempt.mode === "exam" && attempt.status === "active" && attempt.currentSection
       ? and(eq(jlptMockExamAttemptQuestions.attemptId, attempt.id), eq(jlptMockExamAttemptQuestions.sectionCode, attempt.currentSection))
       : eq(jlptMockExamAttemptQuestions.attemptId, attempt.id);
@@ -260,6 +261,7 @@ export const jlptMockExamRouter = router({
     return {
       attempt: {
         id: attempt.id, mode: attempt.mode, status: attempt.status, currentSection: attempt.currentSection,
+        examId: attempt.examId, level: exam?.level ?? "N5",
         sectionStartedAt: attempt.sectionStartedAt, sectionDeadlineAt: attempt.sectionDeadlineAt,
         breakDeadlineAt: attempt.breakDeadlineAt, sectionDurations: attempt.sectionDurations,
         lockedSections: attempt.lockedSections, playedAudioQuestions: attempt.playedAudioQuestions,

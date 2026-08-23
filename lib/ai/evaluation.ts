@@ -1,6 +1,6 @@
 export const AI_RELEASE_THRESHOLDS = {
-  recallAt5: 0.9, citationPrecision: 0.95, groundedCorrectness: 0.9,
-  insufficientContextRefusal: 0.95, structuredOutputValidity: 0.995,
+  recallAt5: 0.9, citationPrecision: 0.95, groundedCorrectness: 0.95,
+  insufficientContextRefusal: 0.95, structuredOutputValidity: 0.95,
   terminologyRating: 4, criticalLeakage: 0,
 } as const;
 

@@ -1,8 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { moduleForPath } from "../../components/ai/ContextualTutorLauncher";
+import {
+  contextForPath,
+  moduleForPath,
+} from "../../components/ai/ContextualTutorLauncher";
 
-test("contextual Tutor covers material surfaces but stays hidden inside active exam routes", () => {
+test("contextual Tutor covers learning surfaces and completed JLPT review routes", () => {
   assert.equal(moduleForPath("/theory/n3/grammar"), "theory");
   assert.equal(moduleForPath("/flashcards/set/study"), "flashcard");
   assert.equal(moduleForPath("/video/group/playlist/video"), "video");
@@ -11,8 +14,16 @@ test("contextual Tutor covers material surfaces but stays hidden inside active e
   assert.equal(moduleForPath("/jlpt-exam"), "jlpt_mock");
   assert.equal(moduleForPath("/kaigofukushi-tryout"), "kaigo");
   assert.equal(moduleForPath("/kaigofukushi-tryout/mogi"), "mogi");
-  assert.equal(moduleForPath("/practice-test/quiz"), null);
-  assert.equal(moduleForPath("/jlpt-exam/attempt/abc"), null);
+  assert.equal(moduleForPath("/practice-test/quiz"), "jlpt_practice");
+  assert.equal(moduleForPath("/jlpt-exam/attempt/abc"), "jlpt_mock");
   assert.equal(moduleForPath("/kaigofukushi-tryout/quiz"), null);
   assert.equal(moduleForPath("/kaigofukushi-tryout/mogi/exam-id"), null);
+});
+
+test("theory launcher carries level and material type into Tutor context", () => {
+  assert.deepEqual(contextForPath("/theory/n3/grammar"), {
+    module: "theory",
+    level: "N3",
+    materialType: "grammar",
+  });
 });

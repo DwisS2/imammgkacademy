@@ -10,7 +10,9 @@ The checked-in `tests/ai/fixtures` data is a contract/security harness, not the 
 
 ## Pilot online gate
 
-The admin AI page computes a rolling 30-day online readiness result from prompt-free usage events and aggregate feedback. It fails closed until there are at least 100 finalized provider requests, 100 successful validated-TTFT samples, 100 successful completion samples, and 20 ratings. The gate then requires validated p95 TTFT <=2.5 seconds, p95 completion <=15 seconds, helpful feedback >=75%, bad-answer feedback <5%, and provider errors <2%. A missing metric never passes. `ttft_latency_ms` records when a complete answer first becomes safe to expose after schema and citation validation; it is intentionally not the provider's earlier unvalidated delta time.
+Start the 30-day period from **Admin > AI Operations > Kesiapan Pilot**, then explicitly add the real student accounts included in the pilot. Only usage and feedback produced after each student's enrollment and before removal are counted. Admin traffic, executable-evaluation traffic, and users outside the cohort are excluded. Remove a participant if access must stop; cancel a pilot that should not be used as release evidence. The server permits completion only when every readiness check passes, then stores an immutable completion snapshot containing the metrics, checks, thresholds, cohort size, and capture time. The latest completed snapshot remains visible in the same panel.
+
+The admin AI page computes online readiness from prompt-free usage events and aggregate feedback inside that controlled window. It fails closed with no active pilot, an empty cohort, or until there are at least 100 finalized provider requests, 100 successful validated-TTFT samples, 100 successful completion samples, and 20 ratings. The gate then requires validated p95 TTFT <=2.5 seconds, p95 completion <=15 seconds, helpful feedback >=75%, bad-answer feedback <5%, and provider errors <2%. A missing metric never passes. `ttft_latency_ms` records when a complete answer first becomes safe to expose after schema and citation validation; it is intentionally not the provider's earlier unvalidated delta time.
 
 ## Incident response
 
@@ -33,6 +35,14 @@ First, execute at least 200 cases against the selected eligible source and enabl
 ```powershell
 npm run ai:eval:run -- .\private\corpus.json <sourceId> <completedIndexJobId> <featureConfigId> .\private\executed-run.json
 ```
+
+Tutor runs write `<run-output>.checkpoint.json` atomically after every case. Repeating
+the exact command resumes only when source generation, source checksum, feature,
+provider/model, prompt checksum, output budget, reasoning mode, and every completed
+case hash still match. Preserve failed checkpoints for diagnosis, but never merge
+executions from different runtime bindings. Provider timeouts/outages are recorded as
+failed observations so the corpus continues; they must not be deleted from a genuine
+deployment run.
 
 The artifact is bound to the completed index-job generation, source checksum, effective feature config, provider/model, and active prompt checksum. An expert then reviews every emitted answer and records `caseId`, the exact `outputHash` from the run, grounded-correctness verdict, a 0–5 terminology rating, reviewer identity, and review timestamp in `expert-reviews.json`. A changed or missing output hash invalidates the review. Finally build the signed submission:
 

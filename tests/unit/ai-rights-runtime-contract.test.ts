@@ -10,6 +10,9 @@ test("rights effective/review window is enforced on every learner and release pa
 
   assert.ok((retrieval.match(/reviewDate/g) ?? []).length >= 2, "lexical and direct retrieval must reject review-due rights");
   assert.ok((learnerRouter.match(/reviewDate/g) ?? []).length >= 3, "recommendations, adaptive practice, and planner must reject review-due rights");
-  assert.match(adminRouter, /assertRightsReadyForIndexing\(\(source\.metadata/);
+  assert.match(
+    adminRouter,
+    /assertRightsReadyForIndexing\(\s*\(source\.metadata/,
+  );
   assert.match(indexer, /AI_SOURCE_RIGHTS_NOT_CURRENT/);
 });

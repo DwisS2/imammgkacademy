@@ -33,6 +33,26 @@ yarn-error.log*
 /scripts/output/raw/
 /scripts/output/raw*.html
 
+# local AI/Playwright verification output
+/.playwright-mcp/
+/.codex-next-dev.log
+/.codex-next-dev.err.log
+/ai-qa-*.png
+/ai-fixed-*.png
+/ai-retest-*.png
+
+# generated AI evaluation and local server artifacts
+/artifacts/ai-*.log
+/artifacts/ai-*.json
+/artifacts/jlpt-mock-ask-*.json
+/artifacts/jlpt-mock-ask-*.log
+/artifacts/jlpt-mock-ask-*.log.err
+/artifacts/jlpt-review-*.png
+/artifacts/tutor-ai-*.png
+/artifacts/postgres-manual.log
+/artifacts/publish-next-dev.log
+/artifacts/publish-next-dev.err
+
 # env files (can opt-in for committing if needed)
 .env*
 

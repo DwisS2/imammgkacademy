@@ -3,6 +3,9 @@ import type { AiGenerateRequest, AiGenerateResult, AiProvider, AiStreamEvent, Pr
 type Config = { baseUrl: string; apiKey: string; model: string; capabilities: ProviderCapabilities; timeoutMs?: number };
 
 function estimateTokens(text: string) { return Math.max(1, Math.ceil(text.length / 4)); }
+function messageText(input: AiGenerateRequest) {
+  return input.messages.map((message) => typeof message.content === "string" ? message.content : message.content.map((part) => part.type === "text" ? part.text : `[image:${part.image_url.url.length}]`).join(" ")).join("\n");
+}
 
 export class OpenAiCompatibleProvider implements AiProvider {
   constructor(private readonly config: Config) {}
@@ -14,17 +17,19 @@ export class OpenAiCompatibleProvider implements AiProvider {
     return fetch(`${this.config.baseUrl.replace(/\/$/, "")}/v1/chat/completions`, {
       method: "POST", signal,
       headers: { authorization: `Bearer ${this.config.apiKey}`, "content-type": "application/json" },
-      body: JSON.stringify({ model: this.config.model, messages: input.messages, temperature: input.temperature ?? 0.2, max_tokens: input.maxTokens, stream }),
+      body: JSON.stringify({ model: this.config.model, messages: input.messages, temperature: input.temperature ?? 0.2, max_tokens: input.maxTokens, stream, ...(this.config.capabilities.structuredOutput ? { response_format: { type: "json_object" } } : {}), ...(input.reasoningMode === "disabled" ? { reasoning_effort: "none", thinking: { type: "disabled" } } : {}) }),
     });
   }
 
   async generate(input: AiGenerateRequest): Promise<AiGenerateResult> {
     const response = await this.request(input, false);
     if (!response.ok) throw new Error(`AI_PROVIDER_${response.status}`);
-    const body = await response.json() as { choices?: Array<{ message?: { content?: string } }>; usage?: { prompt_tokens?: number; completion_tokens?: number } };
-    const content = body.choices?.[0]?.message?.content;
+    const body = await response.json() as { choices?: Array<{ finish_reason?: string | null; message?: { content?: string } }>; usage?: { prompt_tokens?: number; completion_tokens?: number } };
+    const choice = body.choices?.[0];
+    if (choice?.finish_reason === "length") throw new Error("AI_PROVIDER_TRUNCATED_OUTPUT");
+    const content = choice?.message?.content;
     if (typeof content !== "string") throw new Error("AI_PROVIDER_INVALID_RESPONSE");
-    return { content, inputTokens: body.usage?.prompt_tokens ?? estimateTokens(input.messages.map((m) => m.content).join("\n")), outputTokens: body.usage?.completion_tokens ?? estimateTokens(content), usageKind: body.usage ? "verified" : "estimated", model: this.config.model };
+    return { content, inputTokens: body.usage?.prompt_tokens ?? estimateTokens(messageText(input)), outputTokens: body.usage?.completion_tokens ?? estimateTokens(content), usageKind: body.usage ? "verified" : "estimated", model: this.config.model };
   }
 
   async *stream(input: AiGenerateRequest): AsyncIterable<AiStreamEvent> {
@@ -55,7 +60,7 @@ export class OpenAiCompatibleProvider implements AiProvider {
         if (parsed.usage) yield { type: "usage", inputTokens: parsed.usage.prompt_tokens ?? 0, outputTokens: parsed.usage.completion_tokens ?? estimateTokens(output), usageKind: "verified" };
       }
     }
-    if (!this.config.capabilities.usage) yield { type: "usage", inputTokens: estimateTokens(input.messages.map((m) => m.content).join("\n")), outputTokens: estimateTokens(output), usageKind: "estimated" };
+    if (!this.config.capabilities.usage) yield { type: "usage", inputTokens: estimateTokens(messageText(input)), outputTokens: estimateTokens(output), usageKind: "estimated" };
     yield { type: "done" };
   }
 

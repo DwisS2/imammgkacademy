@@ -84863,9 +84863,9 @@
     "itemId": 484,
     "title": "～です / ～ではありません",
     "titleHtml": "<h1>～です / ～ではありません</h1>",
-    "meaning": "Adalah... / Bukan...",
+    "meaning": "Kopula sopan untuk pernyataan positif / negatif",
     "structureHtml": "<strong>Positif:</strong> Kata benda + <b style='color:#7C4DFF;'>です</b><br><strong>Negatif (Sopan):</strong> Kata benda + <b style='color:#7C4DFF;'>ではありません</b><br><strong>Negatif (Umum):</strong> Kata benda + <b style='color:#7C4DFF;'>じゃ ありません</b>",
-    "aboutHtml": "<p>Ini adalah pola kalimat paling dasar dalam bahasa Jepang yang digunakan untuk mendefinisikan atau memperkenalkan suatu benda, peristiwa, atau orang.</p><br><p><b>1. Bentuk Positif (N です):</b></p><br><ul><br>  <li>Digunakan untuk menegaskan \"Kata Benda 1 adalah Kata Benda 2\".</li><br>  <li><b style='color:#7C4DFF;'>です</b> diletakkan setelah kata benda untuk berfungsi sebagai predikat, mengekspresikan penilaian atau pernyataan, sekaligus menunjukkan sikap sopan pembicara terhadap pendengar.</li><br></ul><br><p><b>2. Bentuk Negatif (N じゃありません / N ではありません):</b></p><br><ul><br>  <li>Digunakan untuk meniadakan kata benda, yang berarti \"Bukan...\".</li><br>  <li><b style='color:#7C4DFF;'>じゃ ありません</b>: Sering digunakan dalam percakapan sehari-hari, lebih akrab.</li><br>  <li><b style='color:#7C4DFF;'>ではありません</b>: Sering digunakan dalam tulisan, pidato formal, atau saat ingin menekankan kesopanan.</li><br></ul>",
+    "aboutHtml": "<p>Ini adalah pola kalimat dasar bahasa Jepang untuk membuat pernyataan sopan tentang identitas, kategori, atau keadaan.</p><br><p><b>1. Bentuk Positif (N です):</b></p><br><ul><br>  <li><b style='color:#7C4DFF;'>です</b> adalah kopula sopan yang diletakkan setelah kata benda sebagai predikat.</li><br>  <li>Dalam bahasa Indonesia, artinya sering dapat disampaikan dengan \"adalah\", tetapi kata \"adalah\" tidak selalu perlu ditulis dalam terjemahan.</li><br></ul><br><p><b>2. Bentuk Negatif (N じゃありません / N ではありません):</b></p><br><ul><br>  <li>Digunakan untuk menyangkal identitas atau kategori dan biasanya diterjemahkan sebagai \"bukan\".</li><br>  <li><b style='color:#7C4DFF;'>じゃ ありません</b>: umum dalam percakapan sehari-hari.</li><br>  <li><b style='color:#7C4DFF;'>ではありません</b>: lebih formal dan lazim dalam tulisan atau situasi yang menekankan kesopanan.</li><br></ul>",
     "examples": [
       {
         "id": "6a43d91ff08a28e181715b0c",
@@ -84916,9 +84916,9 @@
     "typeLabel": "Tata Bahasa",
     "unit": 1,
     "itemId": 485,
-    "title": "～は (Topic Marker)",
-    "titleHtml": "<h1>～は (Topic Marker)</h1>",
-    "meaning": "Adapun..., adalah...",
+    "title": "～は (Penanda Topik)",
+    "titleHtml": "<h1>～は (Penanda Topik)</h1>",
+    "meaning": "Penanda topik; biasanya tidak diterjemahkan secara langsung",
     "structureHtml": "Kata benda + <b style='color:#7C4DFF;'>は</b> + Predikat",
     "aboutHtml": "<p>Partikel <b style='color:#7C4DFF;'>は</b> (Ha - tetapi diucapkan <b>Wa</b>) adalah salah satu partikel terpenting dalam bahasa Jepang, digunakan untuk menandai <b>topik</b> kalimat.</p><br><p><b>Karakteristik utama:</b></p><br><ul><br>  <li>Kata benda yang mendahului <b style='color:#7C4DFF;'>は</b> adalah topik yang ingin disebutkan oleh pembicara. Setelah itu, pembicara akan memberikan informasi, deskripsi, atau pernyataan tentang topik tersebut.</li><br>  <li>Dalam bahasa Indonesia, kita dapat memahami <b style='color:#7C4DFF;'>は</b> setara dengan \"adapun...\" atau terkadang tidak perlu diterjemahkan tetapi membantu memisahkan bagian topik dan bagian informasi predikat dengan jelas.</li><br>  <li><b>Catatan pengucapan:</b> Meskipun ditulis dalam Hiragana sebagai <b style='color:#7C4DFF;'>は</b> (ha), ketika memainkan peran sebagai partikel, ia selalu diucapkan sebagai <b>Wa</b>.</li><br></ul>",
     "examples": [
@@ -176052,9 +176052,9 @@
     "itemId": 370,
     "title": "意志動詞 / 無意志動詞",
     "titleHtml": "<h1>意志動詞 / 無意志動詞</h1>",
-    "meaning": "Kata Kerja Transitif dan Intransitif (Volisional dan Non-volisional)",
-    "structureHtml": "【Transitif】Kata benda + <strong style='color: #7C4DFF'>を</strong> + Kata kerja bentuk -masu<br>【Intransitif】Kata benda + <strong style='color: #7C4DFF'>が</strong> + Kata kerja bentuk -masu",
-    "aboutHtml": "<p>Dalam bahasa Jepang, membedakan antara Kata Kerja Volisional (biasanya transitif) dan Kata Kerja Non-volisional (biasanya intransitif) sangat penting untuk menggambarkan situasi secara akurat.</p> <p><strong style='color: #7C4DFF'>① Kata Kerja Volisional</strong> — Mengekspresikan tindakan manusia dengan tujuan, yang bekerja pada objek.</p> <ul><li><div><ruby>財布<rp>(</rp><rt>さいふ</rt><rp>)</rp></ruby> 를 <ruby>落<rp>(</rp><rt>お</rt><rp>)</rp></ruby>とす。</div><div>Menjatuhkan dompet (bisa disengaja atau karena kelalaian, tetapi merupakan tindakan yang dilakukan).</div></li><li><div><ruby>電気<rp>(</rp><rt>でんき</rt><rp>)</rp></ruby> を <ruby>付<rp>(</rp><rt>つ</rt><rp>)</rp></ruby>ける。</div><div>Menyalakan lampu (tindakan sengaja untuk menerangi ruangan).</div></li></ul> <p><strong style='color: #7C4DFF'>② Kata Kerja Non-volisional</strong> — Mengekspresikan keadaan, fenomena alam, atau hasil di luar kendali.</p> <ul><li><div><ruby>雨<rp>(</rp><rt>あめ</rt><rp>)</rp></ruby>になる。</div><div>Mulai hujan (fenomena alam).</div></li><li><div><ruby>木<rp>(</rp><rt>き</rt><rp>)</rp></ruby> が <ruby>倒<rp>(</rp><rt>たお</rt><rp>)</rp></ruby>れる。</div><div>Pohon tumbang (karena angin atau alam, bukan didorong oleh orang).</div></li></ul> <section><h4>Catatan</h4><p>Sebagian besar kata kerja transitif dan intransitif berpasangan: <span>開く-開ける</span>, <span>閉まる-閉める</span>. Menguasai pasangan ini membantu Anda berbicara bahasa Jepang dengan lebih akurat dan alami.</p></section>",
+    "meaning": "Kata Kerja Volisional dan Non-volisional",
+    "structureHtml": "【Volisional】tindakan yang dapat dilakukan dengan niat<br>【Non-volisional】keadaan atau kejadian yang tidak dikendalikan oleh niat",
+    "aboutHtml": "<p><strong style='color: #7C4DFF'>意志動詞 (kata kerja volisional)</strong> menyatakan tindakan yang dapat dilakukan dengan kehendak atau niat, misalnya <ruby>電気<rp>(</rp><rt>でんき</rt><rp>)</rp></ruby>を<ruby>付<rp>(</rp><rt>つ</rt><rp>)</rp></ruby>ける (menyalakan lampu).</p><p><strong style='color: #7C4DFF'>無意志動詞 (kata kerja non-volisional)</strong> menyatakan keadaan, kemampuan, persepsi, fenomena alam, atau kejadian yang tidak dikendalikan langsung oleh niat, misalnya <ruby>雨<rp>(</rp><rt>あめ</rt><rp>)</rp></ruby>になる (mulai hujan).</p><section><h4>Catatan penting</h4><p>Pembagian volisional/non-volisional berbeda dari pembagian transitif/intransitif. Kata kerja intransitif dapat bersifat volisional, misalnya 行く (pergi), sehingga keduanya tidak boleh disamakan.</p></section>",
     "examples": [
       {
         "id": "6a43d9b8f08a28e181715e44",

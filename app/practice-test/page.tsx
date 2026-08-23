@@ -126,13 +126,6 @@ export default function PracticeTestPage() {
     setUserEmail(localStorage.getItem("userEmail") || "user@domain.com");
   }, [router, session, status, isGuest]);
 
-  // Auto-select all sections when loaded
-  useEffect(() => {
-    if (prepLevel !== "Pilih Level" && sectionsList.length > 0 && prepSections.length === 0) {
-      setPrepSections(sectionsList.map(s => s.id));
-    }
-  }, [sectionsList, prepLevel]);
-
   if (status === "loading") {
     return (
       <div className="min-h-screen bg-[#fffaf5] flex items-center justify-center font-sans">

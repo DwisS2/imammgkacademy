@@ -1,6 +1,25 @@
-import { AiChatPanel } from "@/components/ai/AiChatPanel";
+import Link from "next/link";
 import { AiLearningDashboard } from "@/components/ai/AiLearningDashboard";
+import { AgentSessionNotice } from "@/components/ai/AgentSessionNotice";
 
 export default function AiTutorPage() {
-  return <main className="mx-auto min-h-screen max-w-6xl space-y-10 px-4 py-10 sm:px-6"><div><p className="text-sm font-black uppercase tracking-[0.2em] text-orange-600">AI Learning Lab</p><h1 className="mt-2 text-4xl font-black tracking-tight text-slate-950">Tutor Jepang yang bisa menunjukkan sumbernya.</h1><p className="mt-3 max-w-2xl text-slate-600">Gunakan untuk memahami materi, melihat weakness faktual, dan menyusun langkah belajar berikutnya. AI akan menolak bila context tidak cukup.</p></div><AiChatPanel /><AiLearningDashboard /></main>;
+  return (
+    <main className="min-h-screen bg-[radial-gradient(circle_at_top_right,rgba(251,146,60,0.12),transparent_34%),#fffaf3] px-4 py-8 sm:px-8 lg:px-12">
+      <div className="mx-auto max-w-6xl">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <Link href="/theory" className="text-sm font-black text-orange-700 hover:underline">← Kembali belajar</Link>
+            <h1 className="mt-3 text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">Kaigo AI Tutor</h1>
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">Tutor bahasa Jepang yang memahami materi, progress, dan pola kesalahan belajarmu.</p>
+          </div>
+          <div className="rounded-2xl bg-white px-4 py-3 text-right shadow-sm ring-1 ring-orange-100">
+            <p className="text-[10px] font-black uppercase tracking-[0.14em] text-orange-600">Hybrid Tutor</p>
+            <p className="mt-1 text-xs font-semibold text-slate-500">JLPT · Kaigo · Japanese umum</p>
+          </div>
+        </div>
+        <AgentSessionNotice />
+        <AiLearningDashboard />
+      </div>
+    </main>
+  );
 }

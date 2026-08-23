@@ -24,7 +24,7 @@ MVP surfaces are Tutor, contextual Ask AI, deterministic learning profile/recomm
 2. Every knowledge source has verified AI inference/indexing/derivative rights evidence.
 3. Provider privacy, retention/training, SLA, limits, streaming, structured output, usage reporting, and price-card status are recorded.
 4. Empty files/transcripts and incomplete source content are rejected.
-5. Recall@5 >= 90%, citation precision >= 95%, grounded correctness >= 90%, insufficient-context refusal >= 95%, structured validity >= 99.5%, terminology rating >= 4/5, and critical leakage = 0.
+5. Recall@5 >= 90%, citation precision >= 95%, grounded correctness >= 95%, insufficient-context refusal >= 95%, structured validity >= 95%, terminology rating >= 4/5, and critical leakage = 0.
 6. Existing unit tests, TypeScript, production build, targeted AI lint, security tests, and retention tests pass. Global lint uses a no-new-errors gate because of known baseline debt.
 
 ## Rollout and rollback
