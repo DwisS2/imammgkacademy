@@ -44,6 +44,7 @@ import {
 } from "@/lib/ai/agent/tools";
 import { buildDeterministicSuggestions } from "@/lib/ai/agent/suggestions";
 import { buildConversationTitle } from "@/lib/ai/conversation-title";
+import { isSameRequestOrigin } from "@/lib/security/request-origin";
 
 export const runtime = "nodejs";
 const response = (body: unknown, status = 200) =>
@@ -54,8 +55,7 @@ const response = (body: unknown, status = 200) =>
 
 export async function POST(request: Request) {
   const requestId = randomUUID();
-  const origin = request.headers.get("origin");
-  if (origin && origin !== new URL(request.url).origin)
+  if (!isSameRequestOrigin(request))
     return response({ error: "origin_not_allowed", requestId }, 403);
   const session = await auth();
   const userId = session?.user?.id;

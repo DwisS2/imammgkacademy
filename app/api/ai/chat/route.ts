@@ -32,6 +32,7 @@ import {
 } from "@/lib/ai/policy";
 import { buildGroundedSystemPrompt } from "@/lib/ai/prompt";
 import { buildConversationTitle } from "@/lib/ai/conversation-title";
+import { isSameRequestOrigin } from "@/lib/security/request-origin";
 import { OpenAiCompatibleProvider } from "@/lib/ai/provider/openai-compatible";
 import {
   localizeTutorAnswer,
@@ -96,8 +97,7 @@ async function loadTutorImages(attachmentIds: string[], userId: string) {
 
 export async function POST(request: Request) {
   const requestId = randomUUID();
-  const origin = request.headers.get("origin");
-  if (origin && origin !== new URL(request.url).origin)
+  if (!isSameRequestOrigin(request))
     return json({ error: "origin_not_allowed", requestId }, 403);
   const session = await auth();
   const userId = session?.user?.id;
