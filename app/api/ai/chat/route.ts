@@ -45,7 +45,7 @@ import {
   classifyAiGenerationFailure,
   reliableGenerate,
 } from "@/lib/ai/provider/reliability";
-import { hasActiveExam } from "@/lib/ai/active-exam";
+import { isMogiExamSurface } from "@/lib/ai/mogi-access";
 import {
   assertProviderReadyForActivation,
   assertSafeProviderConfig,
@@ -102,14 +102,14 @@ export async function POST(request: Request) {
   const session = await auth();
   const userId = session?.user?.id;
   if (!userId) return json({ error: "unauthorized", requestId }, 401);
-  if (await hasActiveExam(db, userId))
-    return json({ error: "active_exam", requestId }, 403);
   const parsed = chatRequestSchema.safeParse(
     await request.json().catch(() => null),
   );
   if (!parsed.success)
     return json({ error: "invalid_request", requestId }, 400);
   let input = parsed.data;
+  if (isMogiExamSurface({ module: input.context?.module }))
+    return json({ error: "active_exam", requestId }, 403);
   if (
     input.feature === "ask_question" &&
     input.context?.attemptType === "jlpt_mock_review" &&
@@ -207,7 +207,7 @@ export async function POST(request: Request) {
     featureEnabled: Boolean(featureConfig),
     entitled: entitlement.entitled,
     sourceEligible: true,
-    attemptMode: input.context?.attemptType?.includes("exam")
+    attemptMode: input.context?.module === "mogi"
       ? "exam"
       : input.context?.attemptId
         ? "practice"

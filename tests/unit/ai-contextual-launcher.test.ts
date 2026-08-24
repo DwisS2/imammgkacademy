@@ -17,7 +17,7 @@ test("contextual Tutor covers learning surfaces and completed JLPT review routes
   assert.equal(moduleForPath("/practice-test/quiz"), "jlpt_practice");
   assert.equal(moduleForPath("/jlpt-exam/attempt/abc"), "jlpt_mock");
   assert.equal(moduleForPath("/kaigofukushi-tryout/quiz"), null);
-  assert.equal(moduleForPath("/kaigofukushi-tryout/mogi/exam-id"), null);
+  assert.equal(moduleForPath("/kaigofukushi-tryout/mogi/exam-id"), "mogi");
 });
 
 test("theory launcher carries level and material type into Tutor context", () => {

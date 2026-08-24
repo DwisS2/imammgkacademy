@@ -117,6 +117,19 @@ function speechTextForJapaneseRun(
   return (reading ?? text).replace(/[（）()「」『』【】]/g, "").trim();
 }
 
+function speechTextForAnswer(text: string, speechSegments?: SpeechSegment[]) {
+  const structured = speechSegments
+    ?.map((segment) => segment.reading || segment.japanese)
+    .filter(Boolean)
+    .join("。 ");
+  if (structured) return structured;
+
+  return japaneseTextParts(normalizeTutorCitationDisplay(text))
+    .filter((part) => part.japanese)
+    .map((part) => part.text)
+    .join("。 ");
+}
+
 let stopActiveSpeech: (() => void) | undefined;
 
 function japaneseFallbackAudioUrl(text: string) {
@@ -267,28 +280,13 @@ function JapaneseSpeechButton({
   );
 }
 
-function JapaneseSpeechControls({ text }: { text: string }) {
-  return (
-    <span className="ml-1 inline-flex translate-y-0.5 items-center rounded-lg bg-orange-50/70 px-0.5 align-middle">
-      <JapaneseSpeechButton text={text} rate={1} label="Dengarkan" />
-      <JapaneseSpeechButton text={text} rate={0.75} label="Pelan" />
-    </span>
-  );
-}
-
-function renderJapaneseChildren(
-  children: ReactNode,
-  speechSegments?: SpeechSegment[],
-) {
+function renderJapaneseChildren(children: ReactNode) {
   return Children.toArray(children).flatMap((child, childIndex) => {
     if (typeof child !== "string") return child;
     return japaneseTextParts(child).map((part, partIndex) =>
       part.japanese ? (
         <span key={`${childIndex}-${partIndex}`} className="whitespace-nowrap">
           {part.text}
-          <JapaneseSpeechControls
-            text={speechTextForJapaneseRun(part.text, speechSegments)}
-          />
         </span>
       ) : (
         part.text
@@ -304,7 +302,9 @@ function TutorAnswerText({
   text: string;
   speechSegments?: SpeechSegment[];
 }) {
-  return normalizeTutorCitationDisplay(text)
+  const speechText = speechTextForAnswer(text, speechSegments);
+
+  const rendered = normalizeTutorCitationDisplay(text)
     .split(/(\[\d+\])/g)
     .map((part, index) => {
       const marker = /^\[(\d+)\]$/.exec(part);
@@ -321,24 +321,20 @@ function TutorAnswerText({
           key={`${part}-${index}`}
           remarkPlugins={[remarkGfm]}
           components={{
-            p: ({ children }) => (
-              <>{renderJapaneseChildren(children, speechSegments)}</>
-            ),
-            li: ({ children }) => (
-              <li>{renderJapaneseChildren(children, speechSegments)}</li>
-            ),
+            p: ({ children }) => <>{renderJapaneseChildren(children)}</>,
+            li: ({ children }) => <li>{renderJapaneseChildren(children)}</li>,
             blockquote: ({ children }) => (
               <blockquote>
-                {renderJapaneseChildren(children, speechSegments)}
+                {renderJapaneseChildren(children)}
               </blockquote>
             ),
             strong: ({ children }) => (
               <strong className="font-black text-slate-950">
-                {renderJapaneseChildren(children, speechSegments)}
+                {renderJapaneseChildren(children)}
               </strong>
             ),
             em: ({ children }) => (
-              <em>{renderJapaneseChildren(children, speechSegments)}</em>
+              <em>{renderJapaneseChildren(children)}</em>
             ),
           }}
         >
@@ -346,6 +342,20 @@ function TutorAnswerText({
         </ReactMarkdown>
       );
     });
+
+  return (
+    <>
+      {speechText ? (
+        <div className="mb-3 flex items-center justify-end gap-2 border-b border-orange-100 pb-2">
+          <span className="text-[10px] font-bold text-slate-400">
+            Dengarkan teks Jepang
+          </span>
+          <JapaneseSpeechButton text={speechText} rate={1} label="Dengarkan" />
+        </div>
+      ) : null}
+      {rendered}
+    </>
+  );
 }
 
 function TutorMascot() {

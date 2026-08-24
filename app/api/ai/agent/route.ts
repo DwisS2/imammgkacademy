@@ -12,7 +12,7 @@ import {
   aiUsageEvents,
 } from "@/db/schema";
 import { and, eq, gt } from "drizzle-orm";
-import { hasActiveExam } from "@/lib/ai/active-exam";
+import { isMogiExamSurface } from "@/lib/ai/mogi-access";
 import { resolveAiEntitlement } from "@/lib/ai/entitlements";
 import { isAiGloballyEnabled, resolveAiFeatureConfig } from "@/lib/ai/config";
 import { effectiveAiLimits } from "@/lib/ai/limits";
@@ -60,8 +60,6 @@ export async function POST(request: Request) {
   const session = await auth();
   const userId = session?.user?.id;
   if (!userId) return response({ error: "unauthorized", requestId }, 401);
-  if (await hasActiveExam(db, userId))
-    return response({ error: "active_exam", requestId }, 403);
   const body = await request.json().catch(() => null);
   const parsed = agentHttpRequestSchema.safeParse(body);
   if (!parsed.success)
@@ -69,6 +67,8 @@ export async function POST(request: Request) {
   const context = sanitizeAgentContext(
     parsed.data.context ?? { surface: "other", route: "/" },
   );
+  if (isMogiExamSurface({ route: context.route }))
+    return response({ error: "active_exam", requestId }, 403);
   const usageFeature =
     parsed.data.mode === "practice" ? "generated_practice" : parsed.data.mode;
   const entitlement = await resolveAiEntitlement(db, userId, "tutor");

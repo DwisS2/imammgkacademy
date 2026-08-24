@@ -22,18 +22,15 @@ test("Ask AI verifies answer membership before protected-context retrieval and l
   );
 });
 
-test("generated exercise answers cannot be revealed during an active exam", () => {
+test("generated exercise answers are not globally blocked by unrelated active exams", () => {
   const router = readFileSync("lib/trpc/routers/ai.ts", "utf8");
   const procedure = router.slice(
     router.indexOf("submitGeneratedAttempt:"),
     router.indexOf("generateStudyPlan:"),
   );
 
-  assert.match(procedure, /hasActiveExam\(ctx\.db, ctx\.user\.id\)/);
-  assert.ok(
-    procedure.indexOf("hasActiveExam") <
-      procedure.indexOf("correctAnswer: aiGeneratedQuestions.correctAnswer"),
-  );
+  assert.doesNotMatch(procedure, /hasActiveExam\(ctx\.db, ctx\.user\.id\)/);
+  assert.match(procedure, /correctAnswer: aiGeneratedQuestions\.correctAnswer/);
 });
 
 test("generated exercise explanations require one valid answer per question", () => {

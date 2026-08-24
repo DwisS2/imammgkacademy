@@ -47,7 +47,7 @@ import {
   classifyAiGenerationFailure,
   reliableGenerate,
 } from "@/lib/ai/provider/reliability";
-import { getActiveExam, hasActiveExam } from "@/lib/ai/active-exam";
+import { getActiveExam } from "@/lib/ai/active-exam";
 import {
   assertProviderReadyForActivation,
   assertSafeProviderConfig,
@@ -124,8 +124,11 @@ export const aiRouter = router({
 
   getCapabilities: activeProcedure.query(async ({ ctx }) => {
     const globalEnabled = await isAiGloballyEnabled(ctx.db);
-    const activeExamInfo = await getActiveExam(ctx.db, ctx.user.id);
-    const activeExam = Boolean(activeExamInfo);
+    // Active-exam blocking is scoped to the MOGI page at the request/UI layer.
+    // Keep the legacy response fields for existing clients without applying a
+    // user-wide lock to unrelated learning surfaces.
+    const activeExam = false as boolean;
+    const activeExamInfo = null as Awaited<ReturnType<typeof getActiveExam>>;
     const features = await Promise.all(
       ["tutor", "ask_question", "planner", "generated_practice"].map(
         async (feature) => {
@@ -153,7 +156,6 @@ export const aiRouter = router({
           return {
             feature,
             enabled:
-              !activeExam &&
               globalEnabled &&
               entitlement.entitled &&
               Boolean(featureConfig),
@@ -200,11 +202,6 @@ export const aiRouter = router({
       }),
     )
     .mutation(async ({ ctx, input }) => {
-      if (await hasActiveExam(ctx.db, ctx.user.id))
-        throw new TRPCError({
-          code: "FORBIDDEN",
-          message: "AI tidak tersedia selama ujian aktif",
-        });
       const entitlement = await resolveAiEntitlement(
         ctx.db,
         ctx.user.id,
@@ -266,11 +263,6 @@ export const aiRouter = router({
       }),
     )
     .mutation(async ({ ctx, input }) => {
-      if (await hasActiveExam(ctx.db, ctx.user.id))
-        throw new TRPCError({
-          code: "FORBIDDEN",
-          message: "AI tidak tersedia selama ujian aktif",
-        });
       const entitlement = await resolveAiEntitlement(
         ctx.db,
         ctx.user.id,
@@ -540,11 +532,6 @@ export const aiRouter = router({
       }),
     )
     .mutation(async ({ ctx, input }) => {
-      if (await hasActiveExam(ctx.db, ctx.user.id))
-        throw new TRPCError({
-          code: "FORBIDDEN",
-          message: "AI tidak tersedia selama ujian aktif",
-        });
       const entitlement = await resolveAiEntitlement(
         ctx.db,
         ctx.user.id,
@@ -719,11 +706,6 @@ export const aiRouter = router({
       }),
     )
     .mutation(async ({ ctx, input }) => {
-      if (await hasActiveExam(ctx.db, ctx.user.id))
-        throw new TRPCError({
-          code: "FORBIDDEN",
-          message: "AI tidak tersedia selama ujian aktif",
-        });
       const entitlement = await resolveAiEntitlement(
         ctx.db,
         ctx.user.id,
@@ -1036,11 +1018,6 @@ export const aiRouter = router({
       }),
     )
     .mutation(async ({ ctx, input }) => {
-      if (await hasActiveExam(ctx.db, ctx.user.id))
-        throw new TRPCError({
-          code: "FORBIDDEN",
-          message: "AI tidak tersedia selama ujian aktif",
-        });
       const [exercise] = await ctx.db
         .select({ id: aiGeneratedExercises.id })
         .from(aiGeneratedExercises)
@@ -1125,11 +1102,6 @@ export const aiRouter = router({
         }),
     )
     .mutation(async ({ ctx, input }) => {
-      if (await hasActiveExam(ctx.db, ctx.user.id))
-        throw new TRPCError({
-          code: "FORBIDDEN",
-          message: "AI tidak tersedia selama ujian aktif",
-        });
       const entitlement = await resolveAiEntitlement(
         ctx.db,
         ctx.user.id,

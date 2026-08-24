@@ -5,6 +5,7 @@ import Image from "next/image";
 import { SparklesIcon } from "@heroicons/react/24/outline";
 import { AiChatPanel } from "./AiChatPanel";
 import { trpc } from "@/lib/trpc/client";
+import { isMogiExamSurface } from "@/lib/ai/mogi-access";
 
 type KnowledgeModule = "theory" | "jlpt_practice" | "jlpt_mock" | "kaigo" | "mogi" | "flashcard" | "video" | "kokushi";
 type TutorPageContext = {
@@ -38,7 +39,7 @@ function moduleForPath(pathname: string): KnowledgeModule | null {
   if (pathname.startsWith("/practice-test")) return "jlpt_practice";
   if (pathname === "/jlpt-exam" || pathname.startsWith("/jlpt-exam/attempt/")) return "jlpt_mock";
   if (pathname === "/kaigofukushi-tryout") return "kaigo";
-  if (pathname === "/kaigofukushi-tryout/mogi") return "mogi";
+  if (pathname.startsWith("/kaigofukushi-tryout/mogi")) return "mogi";
   return null;
 }
 
@@ -69,7 +70,7 @@ export function ContextualTutorLauncher({ pathname, context, feature = "tutor" }
   }, [open, minimized]);
 
   // Keep the launcher fail-closed while the server-side feature flag is off or unavailable.
-  if (!globalStatus.data?.enabled) return null;
+  if (!globalStatus.data?.enabled || isMogiExamSurface({ route: pathname })) return null;
 
   const tutorContext = pageContext ? { ...pageContext, pageType: (pageContext.module === "jlpt_practice" || pageContext.module === "jlpt_mock" ? "quiz" : pageContext.module === "flashcard" ? "flashcard" : "lesson") as "quiz" | "flashcard" | "lesson", material: pageContext.material ?? pageContext.materialType ?? pageContext.module, lessonId: pathname, ...context } : undefined;
 
