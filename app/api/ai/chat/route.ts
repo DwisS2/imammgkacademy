@@ -17,6 +17,8 @@ import {
 import { and, desc, eq, gt } from "drizzle-orm";
 import { chatRequestSchema } from "@/lib/ai/contracts";
 import {
+  AI_ACCESS_REQUIRED,
+  resolveAiTutorAccess,
   resolveAiEntitlement,
   resolveKnowledgeFeatureKeys,
 } from "@/lib/ai/entitlements";
@@ -102,6 +104,7 @@ export async function POST(request: Request) {
   const session = await auth();
   const userId = session?.user?.id;
   if (!userId) return json({ error: "unauthorized", requestId }, 401);
+  if (!(await resolveAiTutorAccess(db, userId))) return json({ error: AI_ACCESS_REQUIRED, requestId }, 403);
   const parsed = chatRequestSchema.safeParse(
     await request.json().catch(() => null),
   );

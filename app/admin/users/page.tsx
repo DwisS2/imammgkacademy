@@ -14,6 +14,7 @@ type UserFormData = {
   password?: string;
   role: "user" | "admin";
   allowedMenus: string[];
+  studentPermissions: { aiTutor: boolean };
   accessExpirationDate: string;
 };
 
@@ -25,6 +26,7 @@ const defaultForm: UserFormData = {
   password: "",
   role: "user",
   allowedMenus: [], // Default is empty as requested
+  studentPermissions: { aiTutor: false },
   accessExpirationDate: "",
 };
 
@@ -132,6 +134,7 @@ export default function AdminUsersPage() {
       password: "", // Leave blank for edit unless they want to change it
       role: user.role,
       allowedMenus: user.allowedMenus || [],
+      studentPermissions: user.studentPermissions ?? { aiTutor: false },
       accessExpirationDate: formatDateForInput(user.accessExpirationDate),
     });
     setShowPassword(false);
@@ -188,6 +191,7 @@ export default function AdminUsersPage() {
         password: formData.password || null,
         role: formData.role,
         allowedMenus: formData.allowedMenus,
+        studentPermissions: formData.studentPermissions,
         accessExpirationDate,
       });
     } else {
@@ -203,6 +207,7 @@ export default function AdminUsersPage() {
         password: formData.password,
         role: formData.role,
         allowedMenus: formData.allowedMenus,
+        studentPermissions: formData.studentPermissions,
         accessExpirationDate,
       });
     }
@@ -215,6 +220,7 @@ export default function AdminUsersPage() {
     { key: "kaigofukushi-mogi", label: "模擬試験 (Tryout)", desc: "Akses ujian simulasi nasional kaigofukushishi dengan analisis lengkap." },
     { key: "video-learning", label: "動画 (Video Belajar)", desc: "Membuka akses ke video pembelajaran mandiri dari instruktur." },
     { key: "kokushi-navi", label: "Kokushi Navi", desc: "Membuka akses materi PDF Kokushi Navi untuk persiapan ujian nasional." },
+    { key: "ai-tutor", label: "✨ Tutor AI", desc: "Akses bantuan belajar AI, penjelasan jawaban, analisis gambar, dan konsultasi materi." },
   ];
 
   return (
@@ -646,12 +652,14 @@ export default function AdminUsersPage() {
                     
                     <div className="flex flex-col gap-2.5">
                       {availableMenus.map((menu) => {
-                        const active = formData.allowedMenus.includes(menu.key);
+                        const active = menu.key === "ai-tutor" ? formData.studentPermissions.aiTutor : formData.allowedMenus.includes(menu.key);
                         return (
                           <button
                             key={menu.key}
                             type="button"
-                            onClick={() => handleMenuToggle(menu.key)}
+                            onClick={() => menu.key === "ai-tutor"
+                              ? setFormData((prev) => ({ ...prev, studentPermissions: { ...prev.studentPermissions, aiTutor: !prev.studentPermissions.aiTutor } }))
+                              : handleMenuToggle(menu.key)}
                             className={`flex gap-4 items-center p-4 rounded-2xl border text-left cursor-pointer transition-all duration-300 ${active
                               ? "bg-[#fff8ef] border-orange-200/50 shadow-xs"
                               : "bg-slate-50/50 border-slate-100 hover:bg-slate-100/40 hover:border-slate-200"

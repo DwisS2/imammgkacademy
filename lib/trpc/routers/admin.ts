@@ -918,6 +918,7 @@ export const adminRouter = router({
         role: users.role,
         allowedMenus: users.allowedMenus,
         accessExpirationDate: users.accessExpirationDate,
+        studentPermissions: users.studentPermissions,
         createdAt: users.createdAt,
       })
       .from(users)
@@ -936,10 +937,11 @@ export const adminRouter = router({
         role: z.string().default("user"),
         allowedMenus: z.array(z.string()).default([]),
         accessExpirationDate: z.coerce.date().optional().nullable(),
+        studentPermissions: z.object({ aiTutor: z.boolean() }).default({ aiTutor: false }),
       })
     )
     .mutation(async ({ ctx, input }) => {
-      const { name, email, phone, gender, password, role, allowedMenus, accessExpirationDate } = input;
+      const { name, email, phone, gender, password, role, allowedMenus, accessExpirationDate, studentPermissions } = input;
 
       // Check if user already exists
       const existing = await ctx.db
@@ -966,6 +968,7 @@ export const adminRouter = router({
         role,
         allowedMenus,
         accessExpirationDate,
+        studentPermissions,
       });
 
       return { success: true };
@@ -983,10 +986,11 @@ export const adminRouter = router({
         role: z.string(),
         allowedMenus: z.array(z.string()),
         accessExpirationDate: z.coerce.date().optional().nullable(),
+        studentPermissions: z.object({ aiTutor: z.boolean() }).default({ aiTutor: false }),
       })
     )
     .mutation(async ({ ctx, input }) => {
-      const { id, name, email, phone, gender, password, role, allowedMenus, accessExpirationDate } = input;
+      const { id, name, email, phone, gender, password, role, allowedMenus, accessExpirationDate, studentPermissions } = input;
 
       // Check if email taken by someone else
       const existing = await ctx.db
@@ -1010,6 +1014,7 @@ export const adminRouter = router({
         role,
         allowedMenus,
         accessExpirationDate,
+        studentPermissions,
       };
 
       if (password && password.trim().length >= 6) {

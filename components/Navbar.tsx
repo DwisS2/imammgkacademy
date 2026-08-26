@@ -17,7 +17,7 @@ interface NavbarProps {
   };
 }
 
-type NavbarSessionUser = { email?: string | null; role?: string | null; accessExpirationDate?: string | Date | null };
+type NavbarSessionUser = { email?: string | null; role?: string | null; studentPermissions?: { aiTutor?: boolean }; accessExpirationDate?: string | Date | null };
 
 export default function Navbar({ transparentOnTop = false, tutorContext }: NavbarProps) {
   const pathname = usePathname();
@@ -35,6 +35,7 @@ export default function Navbar({ transparentOnTop = false, tutorContext }: Navba
   const sessionUser = session?.user as NavbarSessionUser | undefined;
   const userEmail = sessionUser?.email || "";
   const userRole = sessionUser?.role;
+  const hasAiTutorAccess = userRole === "admin" || sessionUser?.studentPermissions?.aiTutor === true;
   const accessExpirationDate = sessionUser?.accessExpirationDate ? String(sessionUser.accessExpirationDate) : null;
   const isExpired = accessExpirationDate ? new Date() > new Date(accessExpirationDate) : false;
 
@@ -248,6 +249,12 @@ export default function Navbar({ transparentOnTop = false, tutorContext }: Navba
             Flashcard
           </Link>
 
+          {hasAiTutorAccess && (
+            <Link href="/ai-tutor" className={`rounded-full px-4 py-2.5 transition-all duration-200 active:scale-95 ${pathname.startsWith("/ai-tutor") ? "bg-[#F97316] text-white" : solid ? "hover:bg-orange-50 hover:text-[#EA580C]" : "hover:bg-white/15 hover:text-white"}`}>
+              Tutor AI
+            </Link>
+          )}
+
           <Link
             href="/kokushi-navi"
             className={`rounded-full px-4 py-2.5 transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] ${pathname.startsWith("/kokushi-navi")
@@ -385,6 +392,11 @@ export default function Navbar({ transparentOnTop = false, tutorContext }: Navba
             <Link href="/flashcards" onClick={() => setMobileMenuOpen(false)} className={`rounded-2xl px-4 py-3 text-sm font-black uppercase tracking-[0.08em] transition-all active:scale-98 ${pathname.startsWith("/flashcards") ? "bg-[#F97316] text-white" : "bg-white text-slate-800 hover:bg-orange-50"}`}>
               Flashcard
             </Link>
+            {hasAiTutorAccess && (
+              <Link href="/ai-tutor" onClick={() => setMobileMenuOpen(false)} className={`rounded-2xl px-4 py-3 text-sm font-black uppercase tracking-[0.08em] transition-all active:scale-98 ${pathname.startsWith("/ai-tutor") ? "bg-[#F97316] text-white" : "bg-white text-slate-800 hover:bg-orange-50"}`}>
+                Tutor AI
+              </Link>
+            )}
             <Link href="/kokushi-navi" onClick={() => setMobileMenuOpen(false)} className={`rounded-2xl px-4 py-3 text-sm font-black uppercase tracking-[0.08em] transition-all active:scale-98 ${pathname.startsWith("/kokushi-navi") ? "bg-[#F97316] text-white" : "bg-white text-slate-800 hover:bg-orange-50"}`}>
               国試ナビ
             </Link>

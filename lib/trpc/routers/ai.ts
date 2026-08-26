@@ -2,7 +2,9 @@ import { randomUUID } from "node:crypto";
 import { TRPCError } from "@trpc/server";
 import { and, desc, eq, gt, inArray, isNull, or, sql } from "drizzle-orm";
 import { z } from "zod";
-import { router, activeProcedure } from "../trpc";
+import { router, aiTutorProcedure } from "../trpc";
+
+const activeProcedure = aiTutorProcedure;
 import {
   aiConversations,
   aiFeedback,

@@ -3,11 +3,16 @@ import { loadEnvConfig } from "@next/env";
 
 loadEnvConfig(process.cwd());
 
+const databaseUrl = process.env.DATABASE_URL;
+if (!databaseUrl) {
+  throw new Error("DATABASE_URL is required to run Drizzle migrations");
+}
+
 export default defineConfig({
   schema: "./db/schema/index.ts",
   out: "./drizzle",
   dialect: "postgresql",
   dbCredentials: {
-    url: process.env.DATABASE_URL || "postgresql://postgres:root@localhost:5432/kursus_jepang",
+    url: databaseUrl,
   },
 });

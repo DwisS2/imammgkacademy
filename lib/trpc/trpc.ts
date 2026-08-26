@@ -33,7 +33,7 @@ const isAdmin = middleware(async ({ next, ctx }) => {
     });
   }
 
-  const [user] = await ctx.db.select({ role: users.role, allowedMenus: users.allowedMenus }).from(users).where(eq(users.id, ctx.session.user.id)).limit(1);
+  const [user] = await ctx.db.select({ role: users.role, allowedMenus: users.allowedMenus, studentPermissions: users.studentPermissions }).from(users).where(eq(users.id, ctx.session.user.id)).limit(1);
   if (!user || user.role !== "admin") {
     throw new TRPCError({
       code: "FORBIDDEN",
@@ -44,7 +44,7 @@ const isAdmin = middleware(async ({ next, ctx }) => {
   return next({
     ctx: {
       session: ctx.session,
-      user: { ...ctx.session.user, role: user.role, allowedMenus: user.allowedMenus },
+      user: { ...ctx.session.user, role: user.role, allowedMenus: user.allowedMenus, studentPermissions: user.studentPermissions },
     },
   });
 });
@@ -59,7 +59,7 @@ const isActive = middleware(async ({ next, ctx }) => {
 
   const userId = ctx.session.user.id;
   const result = await ctx.db
-    .select({ role: users.role, allowedMenus: users.allowedMenus, accessExpirationDate: users.accessExpirationDate })
+    .select({ role: users.role, allowedMenus: users.allowedMenus, studentPermissions: users.studentPermissions, accessExpirationDate: users.accessExpirationDate })
     .from(users)
     .where(eq(users.id, userId))
     .limit(1);
@@ -82,7 +82,7 @@ const isActive = middleware(async ({ next, ctx }) => {
   return next({
     ctx: {
       session: ctx.session,
-      user: { ...ctx.session.user, role: user.role, allowedMenus: user.allowedMenus },
+      user: { ...ctx.session.user, role: user.role, allowedMenus: user.allowedMenus, studentPermissions: user.studentPermissions },
     },
   });
 });
@@ -95,7 +95,7 @@ function makeMenuMiddleware(menuKey: string) {
 
     const userId = ctx.session.user.id;
     const result = await ctx.db
-      .select({ role: users.role, accessExpirationDate: users.accessExpirationDate, allowedMenus: users.allowedMenus })
+      .select({ role: users.role, accessExpirationDate: users.accessExpirationDate, allowedMenus: users.allowedMenus, studentPermissions: users.studentPermissions })
       .from(users)
       .where(eq(users.id, userId))
       .limit(1);
@@ -105,7 +105,7 @@ function makeMenuMiddleware(menuKey: string) {
       throw new TRPCError({ code: "NOT_FOUND", message: "User tidak ditemukan" });
     }
 
-    if (user.role === "admin") return next({ ctx: { session: ctx.session, user: { ...ctx.session.user, role: user.role, allowedMenus: user.allowedMenus } } });
+    if (user.role === "admin") return next({ ctx: { session: ctx.session, user: { ...ctx.session.user, role: user.role, allowedMenus: user.allowedMenus, studentPermissions: user.studentPermissions } } });
 
     // Menu access is read from the database so an admin revocation takes
     // effect immediately instead of waiting for a stale JWT to expire.
@@ -120,7 +120,7 @@ function makeMenuMiddleware(menuKey: string) {
       });
     }
 
-    return next({ ctx: { session: ctx.session, user: { ...ctx.session.user, role: user.role, allowedMenus: user.allowedMenus } } });
+    return next({ ctx: { session: ctx.session, user: { ...ctx.session.user, role: user.role, allowedMenus: user.allowedMenus, studentPermissions: user.studentPermissions } } });
   });
 }
 
@@ -133,3 +133,11 @@ export const mogiActiveProcedure = t.procedure.use(makeMenuMiddleware("kaigofuku
 export const jlptActiveProcedure = t.procedure.use(makeMenuMiddleware("practice-test"));
 export const kokushiActiveProcedure = t.procedure.use(makeMenuMiddleware("kokushi-navi"));
 export const theoryActiveProcedure = t.procedure.use(makeMenuMiddleware("theory"));
+
+const aiTutorMiddleware = middleware(async ({ next, ctx }) => {
+  if (!ctx.session?.user) throw new TRPCError({ code: "UNAUTHORIZED", message: "Anda harus login terlebih dahulu" });
+  const [user] = await ctx.db.select({ role: users.role, studentPermissions: users.studentPermissions }).from(users).where(eq(users.id, ctx.session.user.id)).limit(1);
+  if (!user || (user.role !== "admin" && user.studentPermissions?.aiTutor !== true)) throw new TRPCError({ code: "FORBIDDEN", message: "AI_ACCESS_REQUIRED" });
+  return next({ ctx: { session: ctx.session, user: { ...ctx.session.user, role: user.role, studentPermissions: user.studentPermissions } } });
+});
+export const aiTutorProcedure = t.procedure.use(aiTutorMiddleware);

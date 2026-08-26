@@ -13,7 +13,7 @@ import {
 } from "@/db/schema";
 import { and, eq, gt } from "drizzle-orm";
 import { isMogiExamSurface } from "@/lib/ai/mogi-access";
-import { resolveAiEntitlement } from "@/lib/ai/entitlements";
+import { AI_ACCESS_REQUIRED, resolveAiEntitlement, resolveAiTutorAccess } from "@/lib/ai/entitlements";
 import { isAiGloballyEnabled, resolveAiFeatureConfig } from "@/lib/ai/config";
 import { effectiveAiLimits } from "@/lib/ai/limits";
 import { reserveAiUsage } from "@/lib/ai/quotas";
@@ -60,6 +60,7 @@ export async function POST(request: Request) {
   const session = await auth();
   const userId = session?.user?.id;
   if (!userId) return response({ error: "unauthorized", requestId }, 401);
+  if (!(await resolveAiTutorAccess(db, userId))) return response({ error: AI_ACCESS_REQUIRED, requestId }, 403);
   const body = await request.json().catch(() => null);
   const parsed = agentHttpRequestSchema.safeParse(body);
   if (!parsed.success)

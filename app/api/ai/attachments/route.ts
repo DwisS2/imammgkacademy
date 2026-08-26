@@ -2,7 +2,9 @@ import { randomUUID } from "node:crypto";
 import { PutObjectCommand } from "@aws-sdk/client-s3";
 import { NextResponse } from "next/server";
 import { auth } from "@/auth";
+import { db } from "@/db";
 import { r2 } from "@/lib/r2";
+import { AI_ACCESS_REQUIRED, resolveAiTutorAccess } from "@/lib/ai/entitlements";
 
 export const runtime = "nodejs";
 
@@ -13,6 +15,7 @@ export async function POST(request: Request) {
   const session = await auth();
   const userId = session?.user?.id;
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
+  if (!(await resolveAiTutorAccess(db, userId))) return NextResponse.json({ error: AI_ACCESS_REQUIRED }, { status: 403 });
 
   const form = await request.formData();
   const file = form.get("file");

@@ -36,6 +36,8 @@ export function AskAiQuestionButton({
     onSuccess: () => { setOpen(true); setMinimized(false); },
   });
 
+  if (capabilities.isError || (!capabilities.isLoading && !available)) return null;
+
   return (
     <div className="mt-4 rounded-2xl border border-orange-100 bg-orange-50/70 p-4">
       <p className="text-sm font-black text-slate-900">Masih penasaran kenapa salah?</p>

@@ -337,6 +337,13 @@
       "when": 1787750400000,
       "tag": "0047_gemini_36_flash",
       "breakpoints": true
+    },
+    {
+      "idx": 48,
+      "version": "7",
+      "when": 1787764352000,
+      "tag": "0048_student_ai_tutor_permission",
+      "breakpoints": true
     }
   ]
 }
