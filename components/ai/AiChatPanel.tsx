@@ -1618,7 +1618,9 @@ export function AiChatPanel({
               <div
                 className={`min-w-0 rounded-[1.35rem] px-4 py-4 text-[15px] leading-7 shadow-sm sm:px-5 ${line.role === "user" ? "rounded-tr-md bg-[#0b1b35] text-white" : "rounded-tl-md bg-white text-slate-700 ring-1 ring-orange-100"}`}
               >
-                <div className="whitespace-pre-wrap text-pretty">
+                <div
+                  className={`${line.role === "user" ? "whitespace-pre-wrap" : "whitespace-normal"} text-pretty`}
+                >
                   {line.role === "assistant" ? (
                     <TutorAnswerText
                       text={line.text}

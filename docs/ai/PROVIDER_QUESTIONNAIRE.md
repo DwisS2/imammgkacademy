@@ -16,7 +16,7 @@ or material policy change requires a new review before activation.
 ## Approved pilot runtime
 
 - Provider/gateway: owner-operated 9Router gateway at `https://ai.bikinpage.com`.
-- Model: `tokenrouter/deepseek/deepseek-v4-flash`.
+- Model: `gemini/gemini-3.6-flash`.
 - Secret reference: `AI_PROVIDER_INTERNAL_KEY`; the secret itself is not stored in the database or this document.
 - Approver: `os`.
 - Effective date: 2026-08-10.
