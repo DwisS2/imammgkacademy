@@ -19,6 +19,26 @@ export type VideoStudentProgressStatus =
   | "Selesai seluruh materi";
 
 export type VideoTrackingEvent = "start" | "play" | "pause" | "heartbeat" | "seek" | "ended";
+export type WatchedRange = [number, number];
+
+export function mergeWatchedRanges(ranges: WatchedRange[], durationSeconds = 0) {
+  const max = durationSeconds > 0 ? durationSeconds : VIDEO_PROGRESS_CONFIG.maxReasonableDurationSeconds;
+  const normalized = ranges
+    .map(([start, end]) => [Math.max(0, Math.min(start, max)), Math.max(0, Math.min(end, max))] as WatchedRange)
+    .filter(([start, end]) => end > start)
+    .sort((a, b) => a[0] - b[0]);
+  const merged: WatchedRange[] = [];
+  for (const range of normalized) {
+    const previous = merged[merged.length - 1];
+    if (previous && range[0] <= previous[1] + 1) previous[1] = Math.max(previous[1], range[1]);
+    else merged.push([...range]);
+  }
+  return merged;
+}
+
+export function watchedSecondsFromRanges(ranges: WatchedRange[]) {
+  return Math.floor(ranges.reduce((total, [start, end]) => total + Math.max(0, end - start), 0));
+}
 
 export function clampVideoSeconds(value: number, max = VIDEO_PROGRESS_CONFIG.maxReasonableDurationSeconds) {
   if (!Number.isFinite(value) || value < 0) return 0;
@@ -106,6 +126,7 @@ export function shouldCompleteVideo(input: {
   positionSeconds: number;
   watchedSeconds: number;
   durationSeconds: number;
+  watchedRanges?: WatchedRange[];
 }) {
   if (input.durationSeconds <= 0) return false;
 

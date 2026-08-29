@@ -6,6 +6,11 @@ import { SparklesIcon } from "@heroicons/react/24/outline";
 import { AiChatPanel } from "./AiChatPanel";
 import { trpc } from "@/lib/trpc/client";
 import { isMogiExamSurface } from "@/lib/ai/mogi-access";
+import {
+  nextTutorPanelMode,
+  toggleTutorPanelMode,
+  type TutorPanelMode,
+} from "@/lib/ai/tutor-panel";
 
 type KnowledgeModule = "theory" | "jlpt_practice" | "jlpt_mock" | "kaigo" | "mogi" | "flashcard" | "video" | "kokushi";
 type TutorPageContext = {
@@ -53,21 +58,63 @@ function contextForPath(pathname: string): TutorPageContext | null {
 export function ContextualTutorLauncher({ pathname, context, feature = "tutor" }: { pathname: string; context?: Omit<TutorPageContext, "module">; feature?: "tutor" | "ask_question" }) {
   const [open, setOpen] = useState(false);
   const [minimized, setMinimized] = useState(false);
+  const [panelMode, setPanelMode] = useState<TutorPanelMode>("compact");
+  const [lastDesktopMode, setLastDesktopMode] = useState<"compact" | "expanded">(() => {
+    if (typeof window === "undefined") return "compact";
+    const saved = window.localStorage.getItem("kaigolearn:tutor-panel-size");
+    return saved === "expanded" ? "expanded" : "compact";
+  });
+  const [isMobile, setIsMobile] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
   const globalStatus = trpc.ai.getGlobalStatus.useQuery(undefined, { retry: false, staleTime: 60_000 });
   const pageContext = contextForPath(pathname);
-  const prepareReviewLock = trpc.ai.prepareQuestionLock.useMutation({ onSuccess: () => { setOpen(true); setMinimized(false); } });
+  const prepareReviewLock = trpc.ai.prepareQuestionLock.useMutation({ onSuccess: () => { setOpen(true); setMinimized(false); setPanelMode(isMobile ? "bottom-sheet" : lastDesktopMode); } });
 
   useEffect(() => {
+    const media = window.matchMedia("(max-width: 767px)");
+    const syncMobile = () => setIsMobile(media.matches);
+    syncMobile();
+    media.addEventListener("change", syncMobile);
+    return () => media.removeEventListener("change", syncMobile);
+  }, []);
+
+  useEffect(() => {
+    if (panelMode === "compact" || panelMode === "expanded") {
+      window.localStorage.setItem("kaigolearn:tutor-panel-size", panelMode);
+    }
+  }, [panelMode]);
+
+  useEffect(() => {
+    if (minimized) return;
     if (!open) { triggerRef.current?.focus(); return; }
     const previousPadding = document.body.style.paddingRight;
-    const syncLayout = () => { document.body.style.paddingRight = open && !minimized && window.matchMedia("(min-width: 1024px)").matches ? "480px" : ""; };
-    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === "Escape") setOpen(false); };
-    syncLayout();
-    window.addEventListener("resize", syncLayout);
+    const previousOverflow = document.body.style.overflow;
+    const overlay = !minimized && (panelMode !== "compact" || isMobile);
+    document.body.style.overflow = overlay ? "hidden" : previousOverflow;
+    document.body.style.paddingRight = overlay && !isMobile ? "var(--tutor-panel-scrollbar, 0px)" : "";
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        const next = nextTutorPanelMode(panelMode, isMobile);
+        if (next === "closed") { setOpen(false); setMinimized(false); }
+        else setPanelMode(next);
+      }
+      if (event.key === "Tab" && panelRef.current) {
+        const focusable = panelRef.current.querySelectorAll<HTMLElement>("button:not([disabled]), textarea, select, input, a[href]");
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      }
+    };
     window.addEventListener("keydown", closeOnEscape);
-    return () => { document.body.style.paddingRight = previousPadding; window.removeEventListener("resize", syncLayout); window.removeEventListener("keydown", closeOnEscape); };
-  }, [open, minimized]);
+    return () => { document.body.style.overflow = previousOverflow; document.body.style.paddingRight = previousPadding; window.removeEventListener("keydown", closeOnEscape); };
+  }, [open, minimized, panelMode, isMobile]);
+
+  useEffect(() => {
+    if (open && !minimized) panelRef.current?.querySelector<HTMLElement>("button, textarea, select, input")?.focus();
+  }, [open, minimized, panelMode]);
 
   // Keep the launcher fail-closed while the server-side feature flag is off or unavailable.
   if (!globalStatus.data?.enabled || isMogiExamSurface({ route: pathname })) return null;
@@ -76,18 +123,39 @@ export function ContextualTutorLauncher({ pathname, context, feature = "tutor" }
 
   return (
     <>
-      <button ref={triggerRef} type="button" disabled={prepareReviewLock.isPending} onClick={() => { if (minimized) { setMinimized(false); return; } if (feature === "ask_question" && tutorContext?.attemptType === "jlpt_mock_review" && tutorContext.attemptId && tutorContext.questionId) prepareReviewLock.mutate({ attemptType: "jlpt_mock_review", attemptId: tutorContext.attemptId, questionId: tutorContext.questionId }); else { setOpen(true); setMinimized(false); } }} aria-label={minimized ? "Lanjutkan Tutor AI" : "Buka Tutor AI"} className="group fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full border border-orange-100 bg-white py-2 pl-2 pr-3 text-xs font-black text-slate-900 shadow-[0_12px_32px_-14px_rgba(234,88,12,0.45)] transition hover:-translate-y-0.5 hover:border-orange-200 hover:bg-[#fffaf4] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2 disabled:opacity-60">
+      <button ref={triggerRef} type="button" disabled={prepareReviewLock.isPending} onClick={() => { if (minimized) { setMinimized(false); return; } if (feature === "ask_question" && tutorContext?.attemptType === "jlpt_mock_review" && tutorContext.attemptId && tutorContext.questionId) prepareReviewLock.mutate({ attemptType: "jlpt_mock_review", attemptId: tutorContext.attemptId, questionId: tutorContext.questionId }); else { setOpen(true); setMinimized(false); setPanelMode(isMobile ? "bottom-sheet" : lastDesktopMode); } }} aria-label={minimized ? "Lanjutkan Tutor AI" : "Buka Tutor AI"} className="group fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full border border-orange-100 bg-white py-2 pl-2 pr-3 text-xs font-black text-slate-900 shadow-[0_12px_32px_-14px_rgba(234,88,12,0.45)] transition hover:-translate-y-0.5 hover:border-orange-200 hover:bg-[#fffaf4] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2 disabled:opacity-60">
         <span className="relative flex h-8 w-8 items-center justify-center overflow-hidden rounded-[0.7rem] bg-orange-500" aria-hidden="true"><Image src="/images/mascot/headrobot.png" alt="" fill sizes="32px" className="object-contain" /></span>
         Tutor AI
         <SparklesIcon className="h-4 w-4 text-orange-500" aria-hidden="true" />
       </button>
       {open ? (
-        <div role="dialog" aria-modal="false" aria-hidden={minimized} aria-label="Tutor AI kontekstual" className={`${minimized ? "hidden" : ""} fixed inset-y-0 right-0 z-[80] w-[480px] border-l border-slate-200/80 bg-[#fffdf9] shadow-[-24px_0_70px_-30px_rgba(15,23,42,0.55)] max-lg:inset-0 max-lg:flex max-lg:items-end max-lg:w-full max-lg:border-0 max-lg:bg-slate-950/45 max-lg:backdrop-blur-sm`}>
-          <div className="flex h-full w-full min-h-0 flex-col overflow-hidden max-lg:h-[calc(100dvh-8px)] max-lg:max-h-[100dvh] max-lg:rounded-t-[28px]">
-            <div className="mx-auto mt-2 hidden h-1 w-10 rounded-full bg-slate-300 max-lg:block" aria-hidden="true" />
-            <AiChatPanel feature={feature} context={tutorContext} onClose={() => { setOpen(false); setMinimized(false); }} onMinimize={() => setMinimized(true)} />
+        <>
+          {panelMode !== "compact" && !minimized ? <div className="tutor-panel-backdrop fixed inset-0 z-[90]" aria-hidden="true" /> : null}
+          <div
+            ref={panelRef}
+            role="dialog"
+            aria-modal={panelMode !== "compact" || isMobile}
+            aria-hidden={minimized}
+            aria-label="Tutor AI kontekstual"
+            className={`${minimized ? "hidden" : ""} tutor-panel-shell fixed right-0 top-0 z-[100] flex flex-col border-l border-orange-100/80 bg-[#fffdf9] shadow-[-24px_0_70px_-30px_rgba(15,23,42,0.55)] ${panelMode === "expanded" ? "tutor-panel-expanded" : ""} ${panelMode === "fullscreen" ? "tutor-panel-fullscreen" : ""} ${isMobile ? "tutor-panel-mobile" : ""}`}
+          >
+            <div className={`${isMobile && panelMode !== "fullscreen" ? "tutor-panel-bottom-sheet" : ""} flex h-full w-full min-h-0 flex-col overflow-hidden`}>
+              {isMobile && panelMode !== "fullscreen" ? <div className="mx-auto mt-2 h-1 w-10 shrink-0 rounded-full bg-slate-300" aria-hidden="true" /> : null}
+              <AiChatPanel
+                feature={feature}
+                context={tutorContext}
+                panelMode={panelMode}
+                isMobile={isMobile}
+                onClose={() => { setOpen(false); setMinimized(false); }}
+                onToggleSize={() => {
+                  const next = toggleTutorPanelMode(panelMode, isMobile);
+                  setPanelMode(next);
+                  if (next === "compact" || next === "expanded") setLastDesktopMode(next);
+                }}
+              />
+            </div>
           </div>
-        </div>
+        </>
       ) : null}
     </>
   );

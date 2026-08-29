@@ -15,6 +15,8 @@ import {
   progressPercent,
   shouldCompleteVideo,
   VIDEO_PROGRESS_CONFIG,
+  mergeWatchedRanges,
+  watchedSecondsFromRanges,
 } from "@/lib/video/monitoring";
 
 const trackingEventSchema = z.enum(["start", "play", "pause", "heartbeat", "seek", "ended"]);
@@ -486,6 +488,7 @@ export const videoRouter = router({
       positionSeconds: z.number().min(0).max(VIDEO_PROGRESS_CONFIG.maxReasonableDurationSeconds),
       durationSeconds: z.number().min(0).max(VIDEO_PROGRESS_CONFIG.maxReasonableDurationSeconds),
       isVisible: z.boolean().default(true),
+      watchedRanges: z.array(z.tuple([z.number(), z.number()])).optional(),
     }))
     .mutation(async ({ ctx, input }) => {
       const userId = ctx.user.id;
@@ -543,15 +546,22 @@ export const videoRouter = router({
         previousHighestPositionSeconds: existing?.highestPositionSeconds ?? existing?.lastPositionSeconds ?? 0,
         previousWatchedSeconds: previousWatched,
       });
-      const watchedSeconds = credit.watchedSeconds;
+      const incomingRanges = (input.watchedRanges ?? []) as Array<[number, number]>;
+      const mergedRanges = mergeWatchedRanges([
+        ...((existing?.watchedRanges as Array<[number, number]> | null | undefined) ?? []),
+        ...incomingRanges,
+      ], effectiveDuration);
+      const rangedWatchedSeconds = watchedSecondsFromRanges(mergedRanges);
+      const watchedSeconds = Math.max(credit.watchedSeconds, rangedWatchedSeconds);
       const resumePosition = Math.max(existing?.lastPositionSeconds ?? 0, position);
-      const percent = progressPercent(resumePosition, watchedSeconds, effectiveDuration);
+      const percent = progressPercent(0, watchedSeconds, effectiveDuration);
       const completed = Boolean(
         existing?.isCompleted ||
         shouldCompleteVideo({
           eventType: input.eventType,
           positionSeconds: position,
           watchedSeconds,
+          watchedRanges: mergedRanges,
           durationSeconds: effectiveDuration,
         }),
       );
@@ -590,6 +600,7 @@ export const videoRouter = router({
             completedAt: completed ? sql`coalesce(${videoProgress.completedAt}, excluded.completed_at)` : sql`${videoProgress.completedAt}`,
             lastPositionSeconds: sql`greatest(${videoProgress.lastPositionSeconds}, ${resumePosition})`,
             watchedSeconds: sql`greatest(${videoProgress.watchedSeconds}, ${watchedSeconds})`,
+            watchedRanges: sql`case when jsonb_array_length(excluded.watched_ranges) > 0 then excluded.watched_ranges else ${videoProgress.watchedRanges} end`,
             highestPositionSeconds: sql`greatest(${videoProgress.highestPositionSeconds}, ${credit.highestPositionSeconds})`,
             durationSeconds: sql`greatest(${videoProgress.durationSeconds}, ${effectiveDuration})`,
             progressPercent: completed ? 100 : sql`greatest(${videoProgress.progressPercent}, ${percent})`,

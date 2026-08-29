@@ -1,5 +1,349 @@
 @import "tailwindcss";
 
+@layer components {
+  .tutor-panel-shell {
+    width: min(480px, 100vw);
+    height: 100dvh;
+    transition: width 240ms ease, transform 240ms ease, opacity 200ms ease;
+  }
+
+  .tutor-panel-backdrop {
+    background: rgb(15 23 42 / 0.28);
+    backdrop-filter: blur(4px);
+    animation: tutor-backdrop-in 200ms ease both;
+  }
+
+  .tutor-panel-expanded {
+    width: min(48vw, 800px);
+  }
+
+  /* Expanded is a reading mode: keep the useful content above the fold. */
+  .tutor-panel-expanded .tutor-toolbar {
+    padding-block: 0.55rem !important;
+  }
+
+  .tutor-panel-expanded .tutor-empty-state {
+    padding-block: 0.25rem;
+  }
+
+  .tutor-panel-expanded .tutor-empty-intro {
+    gap: 0.75rem;
+  }
+
+  .tutor-panel-expanded .tutor-empty-intro > div:first-child {
+    width: 112px;
+  }
+
+  .tutor-panel-expanded .tutor-empty-intro .relative {
+    height: 9rem !important;
+    width: 11rem !important;
+  }
+
+  .tutor-panel-expanded .tutor-empty-state .mt-4 {
+    margin-top: 0.65rem;
+  }
+
+  .tutor-panel-expanded .tutor-empty-state .group {
+    padding-block: 0.65rem;
+  }
+
+  .tutor-panel-fullscreen {
+    left: 0;
+    right: 0;
+    width: auto !important;
+    height: 100dvh !important;
+    border-left: 0;
+  }
+
+  .tutor-panel-fullscreen .tutor-toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 280px);
+    column-gap: 24px;
+    align-items: center;
+    padding: 0.9rem 1.25rem !important;
+    width: 100%;
+    max-width: 1100px;
+    margin-inline: auto;
+  }
+
+  .tutor-panel-fullscreen .tutor-toolbar > .flex:first-child {
+    grid-column: 1;
+  }
+
+  .tutor-panel-fullscreen .tutor-toolbar > .tutor-toolbar-context {
+    grid-column: 1;
+  }
+
+  .tutor-panel-fullscreen .tutor-toolbar > .tutor-toolbar-mode {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+
+  .tutor-panel-fullscreen .tutor-conversation > * {
+    width: min(100%, 900px);
+    margin-inline: auto;
+  }
+
+  .tutor-panel-fullscreen .tutor-conversation:has(.tutor-empty-state) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .tutor-panel-fullscreen .tutor-empty-state {
+    width: min(100%, 900px);
+    padding-block: 0.5rem;
+  }
+
+  .tutor-panel-fullscreen .tutor-message-bubble {
+    line-height: 1.62;
+  }
+
+  .tutor-panel-fullscreen .tutor-message-bubble :where(h1, h2, h3) {
+    font-size: 1.375rem;
+    line-height: 1.25;
+  }
+
+  .tutor-panel-fullscreen .tutor-empty-state .group {
+    font-size: 1rem;
+  }
+
+  .tutor-panel-fullscreen .tutor-chat-header {
+    min-height: 64px;
+    padding-block: 0.5rem;
+  }
+
+  .tutor-panel-fullscreen .tutor-chat-header button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .tutor-panel-fullscreen .tutor-chat-header .tutor-text-size-control {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    line-height: 1;
+  }
+
+  .tutor-panel-fullscreen .tutor-composer-inner {
+    width: 100%;
+    max-width: 960px;
+    margin-inline: auto;
+  }
+
+  .tutor-panel-fullscreen .tutor-composer p {
+    white-space: normal;
+  }
+
+  .tutor-conversation {
+    scrollbar-gutter: stable;
+  }
+
+  .tutor-conversation pre,
+  .tutor-conversation table {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .tutor-conversation :where(p, li, blockquote, td, th) {
+    overflow-wrap: anywhere;
+  }
+
+  .tutor-toolbar[data-context-collapsed="true"] .tutor-toolbar-details {
+    display: none;
+  }
+
+  .tutor-toolbar-collapsed-summary { display: flex; }
+
+  .tutor-empty-state {
+    width: min(100%, 860px);
+    margin-inline: auto;
+    padding-block: clamp(0.5rem, 2vh, 1.5rem);
+  }
+
+  @media (min-width: 768px) {
+    .tutor-toolbar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(180px, 240px);
+      column-gap: 12px;
+      align-items: center;
+    }
+
+    .tutor-toolbar > .flex:first-child {
+      grid-column: 1 / -1;
+    }
+
+    .tutor-toolbar > .tutor-toolbar-context {
+      grid-column: 1;
+      min-width: 0;
+    }
+
+    .tutor-toolbar > .tutor-toolbar-mode {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      align-self: center;
+      border-bottom: 0;
+      padding-top: 0;
+      padding-bottom: 0;
+    }
+
+    .tutor-toolbar > .tutor-toolbar-details:nth-child(3) > label {
+      display: none;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .tutor-panel-shell {
+      width: 100vw;
+      border-left: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .tutor-panel-mobile {
+      background: transparent;
+    }
+
+    .tutor-panel-backdrop { background: rgb(15 23 42 / 0.46); backdrop-filter: blur(8px); }
+
+    .tutor-panel-bottom-sheet {
+      height: 100dvh !important;
+      max-height: 100dvh;
+      border-radius: 28px 28px 0 0;
+      background: #fffdf9;
+    }
+
+    .tutor-panel-fullscreen .tutor-panel-bottom-sheet {
+      height: 100dvh !important;
+      border-radius: 0;
+    }
+
+    .tutor-panel-mobile .tutor-chat-header {
+      min-height: 64px;
+      padding: calc(0.5rem + env(safe-area-inset-top)) 0.75rem 0.5rem;
+    }
+
+    .tutor-panel-mobile .tutor-chat-header > div {
+      gap: 0.5rem;
+    }
+
+    .tutor-panel-mobile .tutor-chat-header .ml-auto {
+      gap: 0;
+    }
+
+    .tutor-panel-mobile .tutor-chat-header button {
+      min-width: 40px;
+      min-height: 40px;
+      padding: 0.5rem;
+    }
+
+    .tutor-panel-mobile .tutor-chat-header .tutor-text-size-control {
+      min-width: 40px;
+      min-height: 40px;
+      padding: 0;
+      line-height: 1;
+    }
+
+    .tutor-panel-mobile .tutor-toolbar,
+    .tutor-panel-mobile.tutor-panel-fullscreen .tutor-toolbar {
+      display: flex;
+      width: 100%;
+      max-width: none;
+      margin-inline: 0;
+      flex-direction: column;
+      gap: 0.5rem;
+      padding: 0.6rem 0.75rem 0.7rem !important;
+    }
+
+    .tutor-panel-mobile .tutor-toolbar > .flex:first-child,
+    .tutor-panel-mobile .tutor-toolbar-context,
+    .tutor-panel-mobile .tutor-toolbar-mode {
+      width: 100%;
+      min-width: 0;
+    }
+
+    .tutor-panel-mobile .tutor-toolbar-context,
+    .tutor-panel-mobile .tutor-toolbar-mode {
+      border-bottom: 0;
+      padding: 0;
+    }
+
+    .tutor-panel-mobile .tutor-toolbar-mode {
+      gap: 0.5rem;
+    }
+
+    .tutor-panel-mobile .tutor-toolbar-mode select {
+      height: 44px;
+      border-radius: 1rem;
+    }
+
+    .tutor-panel-mobile .tutor-toolbar-collapsed-summary {
+      margin-top: 0;
+      padding-block: 0.55rem;
+    }
+
+    .tutor-panel-mobile .tutor-conversation {
+      min-width: 0;
+      padding: 0.75rem 0.75rem 1rem;
+    }
+
+    .tutor-panel-mobile .tutor-empty-state {
+      width: 100%;
+      padding-block: 0.25rem;
+    }
+
+    .tutor-panel-mobile .tutor-empty-intro > div:first-child {
+      width: 100%;
+      height: 7.25rem;
+    }
+
+    .tutor-panel-mobile .tutor-empty-intro .relative {
+      height: 7rem !important;
+      width: 9rem !important;
+    }
+
+    .tutor-panel-mobile .tutor-empty-state h3 {
+      margin-top: 0 !important;
+      font-size: 1.2rem;
+      line-height: 1.25;
+    }
+
+    .tutor-panel-mobile .tutor-empty-state .mt-4 {
+      margin-top: 0.7rem;
+    }
+
+    .tutor-panel-mobile .tutor-composer {
+      padding: 0.5rem 0.75rem calc(0.5rem + env(safe-area-inset-bottom));
+    }
+
+    .tutor-panel-mobile .tutor-composer-inner {
+      width: 100%;
+      max-width: none;
+    }
+
+    .tutor-panel-mobile .tutor-composer p {
+      margin-top: 0.35rem;
+      font-size: 9px;
+      line-height: 1.25;
+    }
+
+    .tutor-panel-mobile:not(.tutor-panel-fullscreen) .tutor-conversation:has(.tutor-empty-state) {
+      justify-content: flex-start;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tutor-panel-shell, .tutor-panel-backdrop { animation: none; transition: none; }
+  }
+
+  @keyframes tutor-backdrop-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
+
 :root {
   --background: #FFFFFF;
   --foreground: #1C1C1C;

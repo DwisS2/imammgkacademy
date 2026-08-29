@@ -152,6 +152,7 @@ test("wrong-answer CTA locks the question, fills the prompt, and explains the an
   await expect(cta).toBeEnabled();
   await cta.click();
   await expect(page.getByRole("dialog", { name: "Tanya Tutor tentang soal" })).toBeVisible();
+  await expect(page.getByRole("dialog", { name: "Tanya Tutor tentang soal" }).getByRole("button", { name: "Perluas Tutor AI" })).toHaveCount(0);
   const composer = page.locator('textarea[aria-label="Pertanyaan untuk Tutor"]');
   await expect(composer).toHaveValue("Kenapa jawaban saya salah?");
   const responsePromise = page.waitForResponse((response) => response.url().endsWith("/api/ai/chat"));
@@ -217,6 +218,57 @@ test("desktop has no backdrop and mobile uses a bottom sheet", async ({ page }) 
   expect(metrics.backdrop).toBe("none");
 });
 
+test("desktop panel cycles size, preserves the previous state on Escape, and restores launcher focus", async ({ page }) => {
+  await openQuiz(page);
+  await openTutor(page);
+  const dialog = page.locator('[role="dialog"]');
+  const resize = page.getByRole("button", { name: "Perluas Tutor AI" });
+  await page.screenshot({ path: "artifacts/tutor-desktop-compact.png", fullPage: true });
+
+  await resize.click();
+  await expect(page.getByText("Mode diperluas")).toBeVisible();
+  await page.screenshot({ path: "artifacts/tutor-desktop-expanded.png", fullPage: true });
+  expect(await dialog.boundingBox()).toMatchObject({ width: expect.any(Number) });
+  await resize.click();
+  await expect(page.getByRole("button", { name: "Kembali ke ukuran sebelumnya" })).toBeVisible();
+  const viewportWidth = page.viewportSize()?.width ?? 1280;
+  await expect.poll(async () => (await dialog.boundingBox())?.width ?? 0).toBeGreaterThan(0.9 * viewportWidth);
+  await expect.poll(async () => (await dialog.locator(".tutor-toolbar").boundingBox())?.width ?? 0).toBeLessThanOrEqual(1100);
+  await expect.poll(async () => (await dialog.locator(".tutor-composer-inner").boundingBox())?.width ?? 0).toBeLessThanOrEqual(960);
+  await page.screenshot({ path: "artifacts/tutor-desktop-fullscreen.png", fullPage: true });
+  await page.keyboard.press("Escape");
+  await expect(page.getByText("Mode diperluas")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("button", { name: "Perluas Tutor AI" })).toBeVisible();
+  await page.getByRole("button", { name: "Tutup Tutor AI" }).click();
+  await expect(page.getByRole("button", { name: "Buka Tutor AI" })).toBeFocused();
+});
+
+test("desktop fullscreen restore button returns to expanded mode", async ({ page }) => {
+  await openQuiz(page);
+  await openTutor(page);
+  await page.getByRole("button", { name: "Perluas Tutor AI" }).click();
+  await page.getByRole("button", { name: "Perluas Tutor AI" }).click();
+  const restore = page.getByRole("button", { name: "Kembali ke ukuran sebelumnya" });
+  await expect(restore).toBeVisible();
+
+  await restore.click();
+
+  await expect(page.getByText("Mode diperluas")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Kembali ke ukuran sebelumnya" })).toHaveCount(0);
+});
+
+test("text controls stay disabled before chat and context collapse keeps the active mode summary", async ({ page }) => {
+  await openQuiz(page);
+  await openTutor(page);
+  await expect(page.getByRole("button", { name: "Perbesar teks percakapan" })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Perkecil teks percakapan" })).toBeDisabled();
+
+  await page.getByRole("button", { name: "Ciutkan konteks dan mode" }).click();
+  await expect(page.getByRole("button", { name: "Tampilkan konteks dan mode" })).toBeVisible();
+  await expect(page.locator(".tutor-toolbar-collapsed-summary").getByText("Tutor Mode")).toBeVisible();
+});
+
 test.describe("mobile Tutor sheet", () => {
   test.use({ viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true });
   test("uses bottom-sheet geometry and backdrop", async ({ page }) => {
@@ -225,11 +277,32 @@ test.describe("mobile Tutor sheet", () => {
     const dialog = page.locator('[role="dialog"]');
     const metrics = await dialog.evaluate((element) => ({
       width: element.getBoundingClientRect().width,
-      filter: getComputedStyle(element).backdropFilter,
     }));
+    const backdropFilter = await page.locator(".tutor-panel-backdrop").evaluate((element) => getComputedStyle(element).backdropFilter);
     const sheet = await dialog.locator(":scope > div").first().boundingBox();
     expect(metrics.width).toBe(375);
-    expect(sheet?.height ?? 0).toBeLessThanOrEqual(0.92 * 812 + 1);
-    expect(metrics.filter).toContain("blur");
+    expect(sheet?.height ?? 0).toBeGreaterThanOrEqual(0.98 * 812);
+    expect(backdropFilter).toContain("blur");
+  });
+
+  test("opens fullscreen and Escape returns to the bottom sheet", async ({ page }) => {
+    await openQuiz(page);
+    await openTutor(page);
+    await page.screenshot({ path: "artifacts/tutor-mobile-375-bottom-sheet.png", fullPage: true });
+    await page.getByRole("button", { name: "Perluas Tutor AI" }).click();
+    await expect(page.getByRole("button", { name: "Kembali ke ukuran sebelumnya" })).toBeVisible();
+    await page.screenshot({ path: "artifacts/tutor-mobile-375-fullscreen.png", fullPage: true });
+    await expect(page.locator('[role="dialog"] > div').first()).toHaveCSS("height", "812px");
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("button", { name: "Perluas Tutor AI" })).toBeVisible();
+  });
+
+  test("renders fullscreen at the wider mobile reference size", async ({ page }) => {
+    await page.setViewportSize({ width: 430, height: 932 });
+    await openQuiz(page);
+    await openTutor(page);
+    await page.getByRole("button", { name: "Perluas Tutor AI" }).click();
+    await expect(page.getByRole("button", { name: "Kembali ke ukuran sebelumnya" })).toBeVisible();
+    await page.screenshot({ path: "artifacts/tutor-mobile-430-fullscreen.png", fullPage: true });
   });
 });

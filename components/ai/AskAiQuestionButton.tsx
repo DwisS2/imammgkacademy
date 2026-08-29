@@ -78,7 +78,7 @@ export function AskAiQuestionButton({
         >
           <div className="flex h-full w-full min-h-0 flex-col overflow-hidden max-lg:h-[calc(100dvh-8px)] max-lg:max-h-[100dvh] max-lg:rounded-t-[28px]">
             <div className="mx-auto mt-2 hidden h-1 w-10 rounded-full bg-slate-300 max-lg:block" aria-hidden="true" />
-            <AiChatPanel onClose={() => { setOpen(false); setMinimized(false); }} onMinimize={() => setMinimized(true)} initialMessage={initialMessage}
+            <AiChatPanel onClose={() => { setOpen(false); setMinimized(false); }} initialMessage={initialMessage}
               feature="ask_question"
               context={{ module, attemptType, attemptId, questionId, ...tutorContext }}
             />

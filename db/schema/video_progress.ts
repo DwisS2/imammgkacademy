@@ -1,4 +1,4 @@
-import { pgTable, timestamp, uuid, boolean, unique, integer, text, index } from "drizzle-orm/pg-core";
+import { pgTable, timestamp, uuid, boolean, unique, integer, text, index, jsonb } from "drizzle-orm/pg-core";
 import { users } from "./users";
 import { videos } from "./videos";
 import { videoPlaylists } from "./video_playlists";
@@ -15,6 +15,7 @@ export const videoProgress = pgTable("video_progress", {
   completedAt: timestamp("completed_at"),
   lastPositionSeconds: integer("last_position_seconds").notNull().default(0),
   watchedSeconds: integer("watched_seconds").notNull().default(0),
+  watchedRanges: jsonb("watched_ranges").$type<Array<[number, number]>>().notNull().default([]),
   highestPositionSeconds: integer("highest_position_seconds").notNull().default(0),
   durationSeconds: integer("duration_seconds").notNull().default(0),
   progressPercent: integer("progress_percent").notNull().default(0),

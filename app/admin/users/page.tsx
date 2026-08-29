@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import { trpc } from "@/lib/trpc/client";
 import Alert, { AlertVariant } from "@/components/ui/Alert";
 import ConfirmModal from "@/components/ui/ConfirmModal";
@@ -63,6 +63,8 @@ export default function AdminUsersPage() {
 
   // Queries
   const { data: usersList = [], refetch: refetchUsers, isLoading } = trpc.admin.listUsers.useQuery();
+  const [search, setSearch] = useState("");
+  const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
 
   // Mutations
   const createMutation = trpc.admin.createUser.useMutation({
@@ -99,6 +101,29 @@ export default function AdminUsersPage() {
     },
   });
 
+  const bulkUpdateMutation = trpc.admin.bulkUpdateUsers.useMutation({
+    onSuccess: () => {
+      refetchUsers();
+      setSelectedIds(new Set());
+      setIsBulkEditOpen(false);
+      showToast("success", "Berhasil", `${selectedIds.size} akun murid berhasil diperbarui.`);
+    },
+    onError: (err) => showToast("error", "Gagal", `Gagal memperbarui akun: ${err.message}`),
+  });
+
+  const bulkDeleteMutation = trpc.admin.bulkDeleteUsers.useMutation({
+    onSuccess: () => {
+      refetchUsers();
+      setSelectedIds(new Set());
+      setBulkDeleteOpen(false);
+      showToast("success", "Berhasil", "Akun murid terpilih berhasil dihapus.");
+    },
+    onError: (err) => {
+      setBulkDeleteOpen(false);
+      showToast("error", "Gagal", `Gagal menghapus akun: ${err.message}`);
+    },
+  });
+
   // Toasts notifications
   const [toasts, setToasts] = useState<{ id: string; variant: AlertVariant; title: string; description: string }[]>([]);
   // Modals state
@@ -107,6 +132,18 @@ export default function AdminUsersPage() {
   const [formData, setFormData] = useState<UserFormData>(defaultForm);
   const [deleteConfirmId, setDeleteConfirmId] = useState<string | null>(null);
   const [showPassword, setShowPassword] = useState(false);
+  const [isBulkEditOpen, setIsBulkEditOpen] = useState(false);
+  const [bulkDeleteOpen, setBulkDeleteOpen] = useState(false);
+  const [bulkAllowedMenus, setBulkAllowedMenus] = useState<string[]>([]);
+  const [bulkExpiration, setBulkExpiration] = useState("");
+
+  const filteredUsers = useMemo(() => {
+    const query = search.trim().toLowerCase();
+    if (!query) return usersList;
+    return usersList.filter((user) => `${user.name ?? ""} ${user.email} ${user.phone ?? ""}`.toLowerCase().includes(query));
+  }, [usersList, search]);
+  const selectableUsers = filteredUsers.filter((user) => user.role === "user" && user.id !== currentUserId);
+  const allFilteredSelected = selectableUsers.length > 0 && selectableUsers.every((user) => selectedIds.has(user.id));
 
   const showToast = (variant: AlertVariant, title: string, description: string = "") => {
     const id = Math.random().toString(36).substring(2, 9);
@@ -147,6 +184,39 @@ export default function AdminUsersPage() {
       return;
     }
     setDeleteConfirmId(id);
+  };
+
+  const toggleSelected = (id: string) => {
+    setSelectedIds((current) => {
+      const next = new Set(current);
+      if (next.has(id)) next.delete(id); else next.add(id);
+      return next;
+    });
+  };
+
+  const toggleAllFiltered = () => {
+    setSelectedIds((current) => {
+      const next = new Set(current);
+      if (allFilteredSelected) selectableUsers.forEach((user) => next.delete(user.id));
+      else selectableUsers.forEach((user) => next.add(user.id));
+      return next;
+    });
+  };
+
+  const openBulkEdit = () => {
+    const selectedUsers = usersList.filter((user) => selectedIds.has(user.id));
+    const first = selectedUsers[0];
+    setBulkAllowedMenus(first?.allowedMenus ?? []);
+    setBulkExpiration(first?.accessExpirationDate ? formatDateForInput(first.accessExpirationDate) : "");
+    setIsBulkEditOpen(true);
+  };
+
+  const submitBulkEdit = () => {
+    bulkUpdateMutation.mutate({
+      ids: Array.from(selectedIds),
+      allowedMenus: bulkAllowedMenus,
+      accessExpirationDate: bulkExpiration ? new Date(`${bulkExpiration}T23:59:59`) : null,
+    });
   };
 
   const generateSecurePassword = () => {
@@ -264,6 +334,25 @@ export default function AdminUsersPage() {
 
       {/* Main Table Card */}
       <div className="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-100 overflow-hidden">
+        <div className="mb-5 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+          <div className="relative w-full lg:max-w-md">
+            <label htmlFor="student-search" className="sr-only">Cari nama, email, atau nomor telepon siswa</label>
+            <svg aria-hidden="true" className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="m21 21-4.35-4.35m1.35-5.4a6.75 6.75 0 1 1-13.5 0 6.75 6.75 0 0 1 13.5 0Z" />
+            </svg>
+            <input id="student-search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Cari nama, email, atau telepon..." className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pl-10 pr-4 text-sm font-semibold text-slate-700 outline-none transition focus:border-orange-300 focus:bg-white focus:ring-4 focus:ring-orange-100" />
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-bold text-slate-400">{filteredUsers.length} dari {usersList.length} akun</span>
+            {selectedIds.size > 0 && (
+              <>
+                <span className="rounded-lg bg-orange-50 px-2.5 py-1.5 text-xs font-black text-orange-700">{selectedIds.size} dipilih</span>
+                <button type="button" onClick={openBulkEdit} className="rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-[10px] font-black uppercase tracking-wider text-slate-700 transition hover:bg-slate-50">Edit terpilih</button>
+                <button type="button" onClick={() => setBulkDeleteOpen(true)} className="rounded-xl bg-rose-50 px-3.5 py-2.5 text-[10px] font-black uppercase tracking-wider text-rose-600 transition hover:bg-rose-100">Hapus terpilih</button>
+              </>
+            )}
+          </div>
+        </div>
         
         {isLoading ? (
           <div className="py-20 flex flex-col items-center justify-center gap-3">
@@ -277,6 +366,9 @@ export default function AdminUsersPage() {
             <table className="w-full text-left text-xs font-bold text-slate-700">
               <thead>
                 <tr className="bg-slate-50/50 text-slate-400 text-[10px] font-black uppercase tracking-widest border-b border-slate-100/50">
+                  <th className="py-3 px-4 rounded-l-xl">
+                    <input type="checkbox" aria-label="Pilih semua siswa yang tampil" checked={allFilteredSelected} onChange={toggleAllFiltered} disabled={selectableUsers.length === 0} className="h-4 w-4 accent-orange-500" />
+                  </th>
                   <th className="py-3 px-4 rounded-l-xl">Nama Murid</th>
                   <th className="py-3 px-4">Kontak & Email</th>
                   <th className="py-3 px-4 text-center">Hak Akses (Role)</th>
@@ -286,12 +378,15 @@ export default function AdminUsersPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100/50">
-                {usersList.map((user) => {
+                {filteredUsers.map((user) => {
                   const allowedCount = user.allowedMenus?.length || 0;
                   const isCurrentUser = user.id === currentUserId;
 
                   return (
                     <tr key={user.id} className="hover:bg-slate-50/40 transition-colors group">
+                      <td className="py-4 px-4">
+                        <input type="checkbox" aria-label={`Pilih ${user.name || user.email}`} checked={selectedIds.has(user.id)} onChange={() => toggleSelected(user.id)} disabled={user.role !== "user" || isCurrentUser} className="h-4 w-4 accent-orange-500 disabled:opacity-30" />
+                      </td>
                       <td className="py-4 px-4">
                         <div className="flex items-center gap-3">
                           <div className="h-10 w-10 rounded-2xl bg-orange-50 text-[#F97316] font-black text-sm flex items-center justify-center shrink-0 shadow-sm border border-orange-100/30">
@@ -394,8 +489,15 @@ export default function AdminUsersPage() {
                 })}
                 {usersList.length === 0 && (
                   <tr>
-                    <td colSpan={5} className="py-12 text-center text-slate-400 font-bold">
+                    <td colSpan={7} className="py-12 text-center text-slate-400 font-bold">
                       Belum ada data murid terdaftar.
+                    </td>
+                  </tr>
+                )}
+                {usersList.length > 0 && filteredUsers.length === 0 && (
+                  <tr>
+                    <td colSpan={7} className="py-12 text-center text-slate-400 font-bold">
+                      Tidak ada siswa yang cocok dengan pencarian.
                     </td>
                   </tr>
                 )}
@@ -720,6 +822,54 @@ export default function AdminUsersPage() {
           confirmText="Ya, Hapus Akun"
           cancelText="Batal"
         />
+      )}
+
+      {bulkDeleteOpen && (
+        <ConfirmModal
+          isOpen={bulkDeleteOpen}
+          onClose={() => setBulkDeleteOpen(false)}
+          onConfirm={() => bulkDeleteMutation.mutate({ ids: Array.from(selectedIds) })}
+          title="Hapus Siswa Terpilih"
+          description={`${selectedIds.size} akun siswa akan dihapus permanen beserta riwayat dan progres belajarnya. Tindakan ini tidak dapat dibatalkan.`}
+          confirmText="Ya, Hapus Semua"
+          cancelText="Batal"
+          variant="danger"
+          isLoading={bulkDeleteMutation.isPending}
+        />
+      )}
+
+      {isBulkEditOpen && (
+        <div className="fixed inset-0 z-[120] flex items-center justify-center p-4">
+          <button type="button" aria-label="Tutup edit siswa terpilih" onClick={() => setIsBulkEditOpen(false)} className="absolute inset-0 bg-slate-950/50 backdrop-blur-sm" />
+          <div role="dialog" aria-modal="true" className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl bg-white p-6 shadow-2xl">
+            <h3 className="text-lg font-black text-slate-900">Edit {selectedIds.size} Siswa Sekaligus</h3>
+            <p className="mt-1 text-xs font-semibold text-slate-500">Pengaturan di bawah akan diterapkan ke semua siswa yang dipilih.</p>
+            <div className="mt-6 space-y-5">
+              <div>
+                <h4 className="mb-3 text-[10px] font-black uppercase tracking-widest text-[#F97316]">Hak Akses Menu</h4>
+                <div className="grid gap-2 sm:grid-cols-2">
+                  {availableMenus.filter((menu) => menu.key !== "ai-tutor").map((menu) => (
+                    <label key={menu.key} className="flex cursor-pointer items-start gap-3 rounded-xl border border-slate-100 p-3 hover:bg-orange-50/40">
+                      <input type="checkbox" checked={bulkAllowedMenus.includes(menu.key)} onChange={() => setBulkAllowedMenus((current) => current.includes(menu.key) ? current.filter((key) => key !== menu.key) : [...current, menu.key])} className="mt-0.5 h-4 w-4 accent-orange-500" />
+                      <span className="text-xs font-bold text-slate-700">{menu.label}</span>
+                    </label>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <label htmlFor="bulk-expiration" className="mb-2 block text-[10px] font-black uppercase tracking-widest text-[#F97316]">Masa Aktif</label>
+                <div className="flex flex-wrap items-center gap-3">
+                  <input id="bulk-expiration" type="date" value={bulkExpiration} onChange={(event) => setBulkExpiration(event.target.value)} className="rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-semibold text-slate-700 outline-none focus:border-orange-300 focus:ring-4 focus:ring-orange-100" />
+                  <span className="text-xs font-semibold text-slate-400">Kosongkan untuk akses selamanya</span>
+                </div>
+              </div>
+            </div>
+            <div className="mt-7 flex justify-end gap-3 border-t border-slate-100 pt-5">
+              <button type="button" onClick={() => setIsBulkEditOpen(false)} className="rounded-xl border border-slate-200 px-5 py-3 text-xs font-black uppercase tracking-wider text-slate-500 hover:bg-slate-50">Batal</button>
+              <button type="button" onClick={submitBulkEdit} disabled={bulkUpdateMutation.isPending} className="rounded-xl bg-[#F97316] px-5 py-3 text-xs font-black uppercase tracking-wider text-white hover:bg-[#EA580C] disabled:opacity-50">{bulkUpdateMutation.isPending ? "Menyimpan..." : "Terapkan ke Semua"}</button>
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );

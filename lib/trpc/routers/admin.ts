@@ -1029,6 +1029,35 @@ export const adminRouter = router({
       return { success: true };
     }),
 
+  bulkUpdateUsers: adminProcedure
+    .input(z.object({
+      ids: z.array(z.string().uuid()).min(1),
+      allowedMenus: z.array(z.string()),
+      accessExpirationDate: z.coerce.date().optional().nullable(),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      await ctx.db
+        .update(users)
+        .set({ allowedMenus: input.allowedMenus, accessExpirationDate: input.accessExpirationDate })
+        .where(and(inArray(users.id, input.ids), eq(users.role, "user")));
+
+      return { success: true };
+    }),
+
+  bulkDeleteUsers: adminProcedure
+    .input(z.object({ ids: z.array(z.string().uuid()).min(1) }))
+    .mutation(async ({ ctx, input }) => {
+      if (input.ids.includes(ctx.session.user.id)) {
+        throw new TRPCError({ code: "BAD_REQUEST", message: "Akun Anda sendiri tidak dapat dihapus." });
+      }
+
+      await ctx.db
+        .delete(users)
+        .where(and(inArray(users.id, input.ids), eq(users.role, "user")));
+
+      return { success: true };
+    }),
+
   deleteUser: adminProcedure
     .input(z.object({ id: z.string() }))
     .mutation(async ({ ctx, input }) => {

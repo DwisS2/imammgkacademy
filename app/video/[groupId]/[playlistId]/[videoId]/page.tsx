@@ -9,6 +9,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { formatVideoDuration, formatVideoTimestamp, VIDEO_PROGRESS_CONFIG } from "@/lib/video/monitoring";
 import { hasUnreadStudentReply } from "@/lib/video/student-ui";
+import KaigoYouTubePlayer from "@/components/video/KaigoYouTubePlayer";
 
 type SideTab = "notes" | "comments" | "pdf";
 type ProgressSaveState = "idle" | "saving" | "saved" | "retrying" | "failed";
@@ -27,16 +28,25 @@ type VideoCommentItem = {
 type CommentsCursor = { createdAt: Date | string; id: string } | null;
 
 type YouTubePlayer = {
+  playVideo: () => void;
+  pauseVideo: () => void;
   getCurrentTime: () => number;
   getDuration: () => number;
   getPlayerState?: () => number;
   seekTo: (seconds: number, allowSeekAhead: boolean) => void;
+  setVolume: (volume: number) => void;
+  getVolume: () => number;
+  mute: () => void;
+  unMute: () => void;
+  isMuted: () => boolean;
+  setPlaybackRate: (rate: number) => void;
+  getPlaybackRate: () => number;
   destroy?: () => void;
 };
 
 type YouTubePlayerEvent = {
   data: number;
-  target: YouTubePlayer;
+  target?: YouTubePlayer;
 };
 
 type YouTubeApi = {
@@ -54,6 +64,7 @@ type YouTubeApi = {
   PlayerState: {
     PLAYING: number;
     PAUSED: number;
+    BUFFERING?: number;
     ENDED: number;
   };
 };
@@ -66,6 +77,8 @@ declare global {
   }
 }
 
+// Kept temporarily for compatibility with existing test fixtures; the page uses the modular player below.
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 function VideoTracker({
   videoId,
   youtubeId,
@@ -643,7 +656,7 @@ export default function VideoPlayerPage({ params }: { params: Promise<{ groupId:
             <div className="space-y-4">
 
               {/* Player */}
-              <VideoTracker
+              <KaigoYouTubePlayer
                 videoId={videoId}
                 youtubeId={video.youtubeId}
                 title={video.title}

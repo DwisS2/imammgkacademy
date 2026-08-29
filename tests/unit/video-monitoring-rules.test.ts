@@ -2,11 +2,20 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   calculateCreditedWatchSeconds,
+  mergeWatchedRanges,
   progressPercent,
   resolveVideoActivityStatus,
   resolveVideoProgressStatus,
   shouldCompleteVideo,
+  watchedSecondsFromRanges,
 } from "@/lib/video/monitoring";
+
+test("watched ranges merge overlaps and do not double-count rewinds or loops", () => {
+  const ranges = mergeWatchedRanges([[0, 20], [18, 30], [60, 75], [70, 90]], 100);
+  assert.deepEqual(ranges, [[0, 30], [60, 90]]);
+  assert.equal(watchedSecondsFromRanges(ranges), 60);
+  assert.equal(progressPercent(0, watchedSecondsFromRanges(ranges), 100), 60);
+});
 
 test("video progress percent uses watched or last position and caps at 100", () => {
   assert.equal(progressPercent(30, 80, 100), 80);

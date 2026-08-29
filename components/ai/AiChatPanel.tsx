@@ -1,6 +1,6 @@
 "use client";
 
-import { Children, type ReactNode, useEffect, useRef, useState } from "react";
+import { Children, type CSSProperties, type ReactNode, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -21,6 +21,8 @@ import {
   StopIcon,
   ClockIcon,
   UserIcon,
+  ArrowsPointingInIcon,
+  ArrowsPointingOutIcon,
 } from "@heroicons/react/24/outline";
 import { trpc } from "@/lib/trpc/client";
 import { consumeValidatedAnswerStream } from "@/lib/ai/stream-protocol";
@@ -32,6 +34,12 @@ import {
   type TutorPageContext,
 } from "@/lib/ai/tutor-context";
 import type { PracticePayload, SpeechSegment } from "@/lib/ai/agent/contracts";
+import {
+  changeTutorTextSize,
+  tutorTextSizePx,
+  type TutorPanelMode,
+  type TutorTextSize,
+} from "@/lib/ai/tutor-panel";
 
 type Citation = {
   chunkId: string;
@@ -582,7 +590,9 @@ export function AiChatPanel({
   context,
   attachmentIds,
   onClose,
-  onMinimize,
+  panelMode = "compact",
+  isMobile = false,
+  onToggleSize,
   initialMessage,
 }: {
   feature?: "tutor" | "ask_question";
@@ -599,7 +609,9 @@ export function AiChatPanel({
   } & Partial<Omit<TutorPageContext, "level">> & { level?: string };
   attachmentIds?: string[];
   onClose?: () => void;
-  onMinimize?: () => void;
+  panelMode?: TutorPanelMode;
+  isMobile?: boolean;
+  onToggleSize?: () => void;
   initialMessage?: string;
 }) {
   const capabilities = trpc.ai.getCapabilities.useQuery();
@@ -660,12 +672,34 @@ export function AiChatPanel({
     Array<{ id: string; label: string; description?: string; href?: string }>
   >([]);
   const [attachments, setAttachments] = useState<LocalAttachment[]>([]);
+  const [textSize, setTextSize] = useState<TutorTextSize>("normal");
+  const [contextCollapsed, setContextCollapsed] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
   const conversationEndRef = useRef<HTMLDivElement>(null);
   const enabled = capabilities.data?.features.find(
     (item) => item.feature === feature,
   )?.enabled;
   const visibleContext = contextDismissed ? undefined : context;
+
+  useEffect(() => {
+    const saved = window.localStorage.getItem("kaigolearn:tutor-text-size");
+    if (saved === "small" || saved === "normal" || saved === "large") setTextSize(saved);
+  }, []);
+
+  function adjustTextSize(direction: "increase" | "decrease") {
+    const next = changeTutorTextSize(textSize, direction);
+    setTextSize(next);
+    window.localStorage.setItem("kaigolearn:tutor-text-size", next);
+  }
+
+  useEffect(() => {
+    const textarea = textareaRef.current;
+    if (!textarea) return;
+    textarea.style.height = "auto";
+    textarea.style.height = `${Math.min(textarea.scrollHeight, 96)}px`;
+    textarea.style.overflowY = textarea.scrollHeight > 96 ? "auto" : "hidden";
+  }, [message]);
 
   function submitNegativeFeedback(messageId: string) {
     feedback.mutate(
@@ -1209,10 +1243,13 @@ export function AiChatPanel({
           ? "Minta saya review topik tertentu..."
           : visibleContext
             ? "Tanyakan tentang materi ini..."
-            : "Tanyakan apa saja tentang bahasa Jepang...";
+             : "Tanyakan apa saja tentang bahasa Jepang...";
+  const conversationTextSize = panelMode === "fullscreen"
+    ? ({ small: 16, normal: 17, large: 18 } as const)[textSize]
+    : tutorTextSizePx[textSize];
   return (
-    <section className="flex h-full min-h-0 flex-col overflow-hidden bg-[#fffdf9] text-slate-950">
-      <header className="sticky top-0 z-10 shrink-0 border-b border-orange-100/80 bg-[#fffaf4]/95 px-3 py-3 backdrop-blur sm:px-5 sm:py-3">
+    <section className="flex h-full min-h-0 flex-col overflow-hidden bg-[#fffdf9] text-slate-950" style={{ "--tutor-text-size": `${conversationTextSize}px` } as CSSProperties}>
+      <header className="tutor-chat-header sticky top-0 z-10 shrink-0 border-b border-orange-100/80 bg-[#fffaf4]/95 px-3 py-3 backdrop-blur sm:px-5 sm:py-3">
         <div className="relative flex items-center gap-3">
           <div
             className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-[1rem] bg-orange-50 shadow-[0_10px_24px_-12px_rgba(234,88,12,0.35)] sm:h-12 sm:w-12 sm:rounded-[1.1rem]"
@@ -1236,33 +1273,43 @@ export function AiChatPanel({
                 <span className="h-2.5 w-2.5 rounded-full bg-emerald-500 shadow-[0_0_0_4px_rgba(16,185,129,0.12)]" />{" "}
                 Siap membantu
               </span>
+              {panelMode === "expanded" ? <span className="hidden rounded-full bg-orange-100 px-2 py-1 text-[9px] font-black text-orange-700 sm:inline-flex">Mode diperluas</span> : null}
             </div>
           </div>
-          <div className="ml-auto flex items-center gap-2">
-            <button
-              type="button"
-              onClick={onMinimize}
-              aria-label="Minimalkan Tutor AI"
-              className="rounded-lg px-2 py-1 text-lg font-bold text-slate-400 hover:bg-orange-100 hover:text-slate-700"
-            >
-              −
-            </button>
+          <div className="ml-auto flex items-center gap-1">
+            <button type="button" onClick={() => adjustTextSize("decrease")} disabled={!lines.length || textSize === "small"} title={lines.length ? "Perkecil teks percakapan" : "Aktif setelah ada percakapan"} aria-label="Perkecil teks percakapan" className="tutor-text-size-control rounded-lg px-2 py-1 text-sm font-black text-slate-500 transition hover:bg-orange-100 hover:text-orange-700 disabled:cursor-not-allowed disabled:opacity-30">A−</button>
+            <button type="button" onClick={() => adjustTextSize("increase")} disabled={!lines.length || textSize === "large"} title={lines.length ? "Perbesar teks percakapan" : "Aktif setelah ada percakapan"} aria-label="Perbesar teks percakapan" className="tutor-text-size-control rounded-lg px-2 py-1 text-sm font-black text-slate-500 transition hover:bg-orange-100 hover:text-orange-700 disabled:cursor-not-allowed disabled:opacity-30">A+</button>
+            {onToggleSize ? (
+              <button type="button" onClick={onToggleSize} title={panelMode === "fullscreen" ? "Kembali ke ukuran sebelumnya" : "Perluas Tutor AI"} aria-label={panelMode === "fullscreen" ? "Kembali ke ukuran sebelumnya" : "Perluas Tutor AI"} className="inline-flex rounded-lg p-2 text-slate-400 transition hover:bg-orange-100 hover:text-slate-700">
+                {panelMode === "fullscreen" ? <ArrowsPointingInIcon className="h-4 w-4" aria-hidden="true" /> : <ArrowsPointingOutIcon className="h-4 w-4" aria-hidden="true" />}
+              </button>
+            ) : null}
             <button
               type="button"
               onClick={onClose}
+              title="Tutup Tutor AI"
               aria-label="Tutup Tutor AI"
-              className="rounded-lg px-2 py-1 text-lg font-bold text-slate-400 hover:bg-orange-100 hover:text-slate-700"
+              className="rounded-lg px-2 py-1 text-lg font-bold text-slate-400 transition hover:bg-orange-100 hover:text-slate-700"
             >
               ×
             </button>
           </div>
         </div>
       </header>
-      <div className="sticky top-[68px] z-[9] border-b border-orange-100 bg-[#fffaf4] px-3 py-2.5 sm:top-[68px] sm:px-5 sm:py-3">
+      <div className="tutor-toolbar sticky top-[68px] z-[9] border-b border-orange-100 bg-[#fffaf4] px-3 py-2.5 sm:top-[68px] sm:px-5 sm:py-3" data-context-collapsed={contextCollapsed}>
+        <div className="flex items-center justify-between gap-3">
         <p className="text-[9px] font-black uppercase tracking-[0.16em] text-orange-600">
           Sedang dibahas
         </p>
-        {visibleContext ? (
+        <button type="button" onClick={() => setContextCollapsed((value) => !value)} title={contextCollapsed ? "Tampilkan konteks dan mode" : "Ciutkan konteks dan mode"} aria-label={contextCollapsed ? "Tampilkan konteks dan mode" : "Ciutkan konteks dan mode"} className="rounded-lg p-1 text-orange-600 transition hover:bg-orange-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500"><ChevronDownIcon className={`h-4 w-4 transition-transform ${contextCollapsed ? "-rotate-90" : "rotate-180"}`} aria-hidden="true" /></button>
+        </div>
+        {contextCollapsed ? (
+          <div className="tutor-toolbar-collapsed-summary mt-1 flex min-w-0 items-center justify-between gap-3 rounded-xl border border-orange-100 bg-white/80 px-3 py-2">
+            <span className="min-w-0 truncate text-sm font-black text-slate-900">{visibleContext ? tutorContextLabel(visibleContext) : "Tidak ada konteks"}</span>
+            <span className="shrink-0 text-xs font-bold text-orange-700">{mode === "tutor" ? "Tutor Mode" : mode === "practice" ? "Practice Mode" : mode === "conversation" ? "Conversation Mode" : "Review Mode"}</span>
+          </div>
+        ) : null}
+        <div className="tutor-toolbar-details tutor-toolbar-context">{visibleContext ? (
           <div className="relative mt-1 flex h-14 items-center justify-between gap-2 overflow-hidden rounded-[1.5rem] border border-orange-200 bg-gradient-to-br from-[#fff8ed] to-white px-4 shadow-[0_10px_30px_-24px_rgba(234,88,12,0.55)] sm:h-14 sm:px-4">
             <span
               className="pointer-events-none absolute -right-1 top-1/2 h-12 w-12 -translate-y-1/2 rounded-full bg-orange-100/70"
@@ -1315,9 +1362,8 @@ export function AiChatPanel({
               </button>
             ) : null}
           </div>
-        )}
-      </div>
-      <div className="flex items-center gap-2 border-b border-orange-100 bg-[#fffaf4] px-3 pb-3 pt-1 sm:block sm:px-5 sm:pb-3">
+        )}</div>
+      <div className="tutor-toolbar-details tutor-toolbar-mode flex items-center gap-2 border-b border-orange-100 bg-[#fffaf4] px-3 pb-3 pt-1 sm:block sm:px-5 sm:pb-3">
         <label className="mb-0 block shrink-0 text-xs font-black tracking-tight text-slate-700 sm:mb-2 sm:text-xs sm:uppercase sm:tracking-[0.12em] sm:text-slate-500">
           Mode belajar
         </label>
@@ -1343,9 +1389,10 @@ export function AiChatPanel({
           </span>
         </div>
       </div>
+      </div>
       <div
         aria-live="polite"
-        className="flex-1 space-y-4 overflow-y-auto bg-[radial-gradient(circle_at_top_right,rgba(251,146,60,0.08),transparent_32%)] px-3 py-4 sm:space-y-4 sm:px-5 sm:py-4"
+        className="tutor-conversation flex-1 space-y-4 overflow-y-auto bg-[radial-gradient(circle_at_top_right,rgba(251,146,60,0.08),transparent_32%)] px-3 py-4 sm:space-y-4 sm:px-5 sm:py-4"
       >
         {isPracticeMode && lines.length ? (
           <div className="flex items-center justify-between rounded-xl border border-orange-100 bg-orange-50/70 px-3 py-2 text-xs font-bold text-slate-600">
@@ -1414,8 +1461,8 @@ export function AiChatPanel({
           </div>
         ) : null}
         {!lines.length ? (
-          <div className="mx-auto max-w-xl py-2 text-left sm:max-w-none sm:rounded-[1.35rem] sm:border sm:border-orange-100 sm:bg-white/70 sm:p-3">
-            <div className="sm:flex sm:items-center sm:gap-3">
+          <div className="tutor-empty-state mx-auto max-w-xl py-2 text-left sm:max-w-none sm:rounded-[1.35rem] sm:border sm:border-orange-100 sm:bg-white/70 sm:p-3">
+            <div className="tutor-empty-intro sm:flex sm:items-center sm:gap-3">
               <div className="shrink-0 sm:w-[148px]">
                 <div className="scale-[0.78] sm:scale-[0.56]">
                   <TutorMascot />
@@ -1616,7 +1663,7 @@ export function AiChatPanel({
                 {line.role === "user" ? "K" : "あ"}
               </div>
               <div
-                className={`min-w-0 rounded-[1.35rem] px-4 py-4 text-[15px] leading-7 shadow-sm sm:px-5 ${line.role === "user" ? "rounded-tr-md bg-[#0b1b35] text-white" : "rounded-tl-md bg-white text-slate-700 ring-1 ring-orange-100"}`}
+                  className={`tutor-message-bubble min-w-0 rounded-[1.35rem] px-4 py-4 text-[length:var(--tutor-text-size)] leading-[1.55] shadow-sm sm:px-5 ${line.role === "user" ? "rounded-tr-md bg-[#ffead7] text-slate-900" : "rounded-tl-md bg-white text-slate-700 ring-1 ring-orange-100"}`}
               >
                 <div
                   className={`${line.role === "user" ? "whitespace-pre-wrap" : "whitespace-normal"} text-pretty`}
@@ -2013,7 +2060,8 @@ export function AiChatPanel({
         ) : null}
         <div ref={conversationEndRef} />
       </div>
-      <div className="border-t border-orange-100/80 bg-white px-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-2.5 sm:px-4 sm:pb-3">
+      <div className="tutor-composer border-t border-orange-100/80 bg-white px-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-2.5 sm:px-4 sm:pb-3">
+        <div className="tutor-composer-inner">
         <input
           ref={fileInputRef}
           type="file"
@@ -2079,6 +2127,7 @@ export function AiChatPanel({
             <PaperClipIcon className="h-6 w-6" aria-hidden="true" />
           </button>
           <textarea
+            ref={textareaRef}
             value={message}
             onChange={(event) => setMessage(event.target.value)}
             onKeyDown={(event) => {
@@ -2110,6 +2159,7 @@ export function AiChatPanel({
         <p className="mt-1.5 px-1 text-[10px] text-slate-400 sm:text-[10px]">
           Enter untuk kirim · Shift + Enter untuk baris baru
         </p>
+        </div>
       </div>
     </section>
   );
