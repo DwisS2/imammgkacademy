@@ -8,6 +8,7 @@ export const users = pgTable("users", {
   gender: text("gender"),
   passwordHash: text("password_hash").notNull(),
   role: text("role").default("user").notNull(),
+  activeSessionId: text("active_session_id"),
   allowedMenus: jsonb("allowed_menus").$type<string[]>().default([]).notNull(),
   studentPermissions: jsonb("student_permissions").$type<{ aiTutor: boolean }>().default({ aiTutor: false }).notNull(),
   accessExpirationDate: timestamp("access_expiration_date"),

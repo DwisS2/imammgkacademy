@@ -2,10 +2,30 @@
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { httpBatchLink } from "@trpc/client";
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { trpc } from "@/lib/trpc/client";
 
-import { SessionProvider } from "next-auth/react";
+import { SessionProvider, useSession } from "next-auth/react";
+
+function SessionReplacementWatcher() {
+  const { status } = useSession();
+  const wasAuthenticated = useRef(false);
+
+  useEffect(() => {
+    if (status === "authenticated") {
+      wasAuthenticated.current = true;
+      return;
+    }
+
+    if (status === "unauthenticated" && wasAuthenticated.current && window.location.pathname !== "/login") {
+      window.localStorage.removeItem("isLoggedIn");
+      window.localStorage.removeItem("userEmail");
+      window.location.replace("/login?reason=session-replaced");
+    }
+  }, [status]);
+
+  return null;
+}
 
 function getBaseUrl() {
   if (typeof window !== "undefined") return ""; // browser should use relative url
@@ -36,7 +56,8 @@ export function Providers({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    <SessionProvider>
+    <SessionProvider refetchInterval={60} refetchOnWindowFocus>
+      <SessionReplacementWatcher />
       <trpc.Provider client={trpcClient} queryClient={queryClient}>
         <QueryClientProvider client={queryClient}>
           {children}

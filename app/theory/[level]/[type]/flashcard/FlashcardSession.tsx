@@ -1028,7 +1028,7 @@ export default function FlashcardSession({
                   e.stopPropagation();
                   setHintVisible((v) => !v);
                 }}
-                className="rounded-full bg-orange-50 px-4 py-1.5 text-xs font-black text-[#F97316] transition hover:bg-orange-100 active:scale-95"
+                className="rounded-full bg-orange-50 px-4 py-1.5 text-xs font-black text-[#F97316] shadow-[0_4px_12px_rgba(249,115,22,0.18)] transition hover:bg-orange-100 hover:shadow-[0_6px_16px_rgba(249,115,22,0.24)] active:scale-95"
               >
                 {hintVisible ? "Sembunyikan hint" : "Tampilkan hint"}
               </button>

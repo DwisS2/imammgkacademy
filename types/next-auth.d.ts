@@ -17,6 +17,7 @@ declare module "next-auth" {
     allowedMenus?: string[];
     studentPermissions?: { aiTutor: boolean };
     accessExpirationDate?: string | Date | null;
+    sessionId?: string;
   }
 }
 
@@ -27,5 +28,6 @@ declare module "next-auth/jwt" {
     allowedMenus?: string[];
     studentPermissions?: { aiTutor: boolean };
     accessExpirationDate?: string | Date | null;
+    sessionId?: string;
   }
 }

@@ -1,4 +1,8 @@
 import type { NextAuthConfig } from "next-auth";
+import { db } from "@/db";
+import { users } from "@/db/schema/users";
+import { eq } from "drizzle-orm";
+import { isSessionStillActive } from "@/lib/auth/session-policy";
 
 export const authConfig = {
   pages: {
@@ -14,7 +18,30 @@ export const authConfig = {
         token.allowedMenus = user.allowedMenus;
         token.studentPermissions = user.studentPermissions;
         token.accessExpirationDate = user.accessExpirationDate;
+        token.sessionId = user.sessionId;
       }
+
+      const tokenId = typeof token.id === "string" ? token.id : null;
+      const tokenSessionId = typeof token.sessionId === "string" ? token.sessionId : null;
+
+      if (tokenId && token.role !== "admin") {
+        if (!tokenSessionId) return null;
+
+        const [currentUser] = await db
+          .select({ role: users.role, activeSessionId: users.activeSessionId })
+          .from(users)
+          .where(eq(users.id, tokenId))
+          .limit(1);
+
+        if (!currentUser || !isSessionStillActive({
+          role: currentUser.role,
+          sessionId: tokenSessionId,
+          activeSessionId: currentUser.activeSessionId,
+        })) {
+          return null;
+        }
+      }
+
       return token;
     },
     async session({ session, token }) {

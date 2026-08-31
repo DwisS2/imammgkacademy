@@ -6,6 +6,7 @@ import { users } from "@/db/schema/users";
 import { eq } from "drizzle-orm";
 import bcrypt from "bcryptjs";
 import { z } from "zod";
+import { randomUUID } from "node:crypto";
 
 export const { auth, signIn, signOut, handlers } = NextAuth({
   ...authConfig,
@@ -36,6 +37,14 @@ export const { auth, signIn, signOut, handlers } = NextAuth({
         const passwordMatch = await bcrypt.compare(password, user.passwordHash);
         if (!passwordMatch) return null;
 
+        const sessionId = user.role === "admin" ? undefined : randomUUID();
+        if (sessionId) {
+          await db
+            .update(users)
+            .set({ activeSessionId: sessionId })
+            .where(eq(users.id, user.id));
+        }
+
         return {
           id: user.id,
           name: user.name,
@@ -44,6 +53,7 @@ export const { auth, signIn, signOut, handlers } = NextAuth({
           allowedMenus: user.allowedMenus,
           studentPermissions: user.studentPermissions,
           accessExpirationDate: user.accessExpirationDate,
+          sessionId,
         };
       },
     }),

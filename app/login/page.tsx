@@ -17,6 +17,10 @@ export default function LoginPage() {
 
   // Check if already logged in
   useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("reason") === "session-replaced") {
+      setError("Akun ini baru saja digunakan di perangkat lain. Sesi di perangkat ini sudah keluar.");
+    }
+
     if (status === "authenticated") {
       const isAdmin = (session?.user as any)?.role === "admin";
       router.push(isAdmin ? "/admin" : "/kaigofukushi-tryout");
