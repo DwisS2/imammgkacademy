@@ -51,7 +51,7 @@ export default function FlashcardGroupPage({
 
   return (
     <>
-      <Navbar transparentOnTop={true} />
+      <Navbar />
 
       <div className="min-h-screen bg-[#fffaf5] bg-[url('/bghero.webp')] bg-cover bg-right-bottom bg-no-repeat pt-[84px] pb-16">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">

@@ -50,4 +50,24 @@ test.describe("kaigo student tryout regression", () => {
     await expect(page.getByText(student.email)).toBeVisible();
     await expect(page.getByText("100%")).toBeVisible();
   });
+
+  test("student can open Kaigo pages when the legacy local login flag is missing", async ({ page }) => {
+    const student = await createUser("user", {
+      allowedMenus: ["kaigofukushi-tryout", "kaigofukushi-mogi"],
+    });
+
+    await loginAs(page, student.email);
+    await page.evaluate(() => {
+      localStorage.removeItem("isLoggedIn");
+      localStorage.removeItem("userEmail");
+    });
+
+    await page.goto("/kaigofukushi-tryout");
+    await expect(page).toHaveURL(/\/kaigofukushi-tryout$/);
+    await expect(page.getByRole("heading", { name: /Latihan ujian kaigo/i })).toBeVisible();
+
+    await page.goto("/kaigofukushi-tryout/mogi");
+    await expect(page).toHaveURL(/\/kaigofukushi-tryout\/mogi$/);
+    await expect(page.getByRole("heading", { name: "模擬試験", exact: true })).toBeVisible();
+  });
 });

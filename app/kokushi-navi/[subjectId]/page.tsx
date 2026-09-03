@@ -61,7 +61,7 @@ export default function KokushiSubjectPage({
   if (status === "authenticated" && !hasAccess) {
     return (
       <>
-        <Navbar transparentOnTop={true} />
+        <Navbar />
         <div className="min-h-[70vh] flex flex-col items-center justify-center gap-5 px-4 text-center pt-[84px]">
           <div className="h-20 w-20 rounded-3xl bg-slate-100 flex items-center justify-center">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-9 w-9 text-slate-400">
@@ -83,7 +83,7 @@ export default function KokushiSubjectPage({
   if (!data) {
     return (
       <>
-        <Navbar transparentOnTop={true} />
+        <Navbar />
         <div className="min-h-[60vh] flex items-center justify-center pt-[84px]">
           <p className="text-slate-500 font-semibold text-sm">Bidang tidak ditemukan.</p>
         </div>
@@ -96,7 +96,7 @@ export default function KokushiSubjectPage({
 
   return (
     <>
-      <Navbar transparentOnTop={true} />
+      <Navbar />
 
       <div className="min-h-screen bg-[#fffaf5] bg-[url('/bghero.webp')] bg-cover bg-right-bottom bg-no-repeat pt-[84px] pb-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">

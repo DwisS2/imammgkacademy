@@ -31,8 +31,9 @@ export default function MogiCatalogPage() {
   useEffect(() => {
     if (status === "loading") return;
     if (isGuest) return;
-    const isLoggedIn = localStorage.getItem("isLoggedIn");
-    if (isLoggedIn !== "true" || !session) { router.push("/login"); return; }
+    // NextAuth session is the source of truth; localStorage may be absent
+    // after the legacy session flag is cleared.
+    if (!session) { router.push("/login"); return; }
 
     const role = (session.user as { role?: string })?.role;
     const allowedMenus = (session.user as { allowedMenus?: string[] })?.allowedMenus || [];

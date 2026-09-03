@@ -102,8 +102,10 @@ export default function KaigofukushiTryoutPage() {
     if (status === "loading") return;
     if (isGuest) return;
 
-    const isLoggedIn = localStorage.getItem("isLoggedIn");
-    if (isLoggedIn !== "true" || !session) {
+    // NextAuth session is the source of truth. The local flag is only a
+    // legacy compatibility value and can be cleared when another device
+    // replaces the active session.
+    if (!session) {
       router.push("/login");
       return;
     }

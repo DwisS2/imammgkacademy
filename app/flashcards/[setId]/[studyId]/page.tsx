@@ -151,7 +151,7 @@ export default function FlashcardSetDetailPage({
   if (isLoading) {
     return (
       <>
-        <Navbar transparentOnTop={true} />
+        <Navbar />
         <div className="min-h-screen bg-[#fffaf5] pt-[84px] pb-16">
           <div className="max-w-2xl mx-auto px-4 sm:px-6 space-y-4 mt-8">
             <CardSkeleton /><CardSkeleton /><CardSkeleton />
@@ -164,7 +164,7 @@ export default function FlashcardSetDetailPage({
   if (error || !data) {
     return (
       <>
-        <Navbar transparentOnTop={true} />
+        <Navbar />
         <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-[#fffaf5]">
           <p className="text-sm font-bold text-slate-500">Set tidak ditemukan.</p>
           <Link href={backHref} className="text-xs font-black text-[#F97316] hover:underline">← Kembali</Link>
@@ -187,7 +187,7 @@ export default function FlashcardSetDetailPage({
 
   return (
     <>
-      <Navbar transparentOnTop={true} />
+      <Navbar />
       <div className="min-h-screen bg-[#fffaf5] bg-[url('/bghero.webp')] bg-cover bg-right-bottom bg-no-repeat pt-[84px] pb-16">
         <div className="max-w-2xl mx-auto px-4 sm:px-6">
 
