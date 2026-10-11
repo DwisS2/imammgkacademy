@@ -63,6 +63,7 @@
     "test:e2e": "playwright test",
     "test:e2e:ai-security": "playwright test tests/e2e/ai/security.spec.ts --project=chromium --workers=1",
     "test:e2e:video": "playwright test tests/e2e/video.spec.ts tests/e2e/video/video-lifecycle.spec.ts --project=chromium",
+    "test:e2e:video-controls": "playwright test --config=playwright.video-controls.config.ts",
     "test:e2e:video:repeat": "playwright test tests/e2e/video.spec.ts tests/e2e/video/video-lifecycle.spec.ts --project=chromium --repeat-each=3 --workers=1",
     "test:e2e:video:parallel": "playwright test tests/e2e/video.spec.ts tests/e2e/video/video-lifecycle.spec.ts --project=chromium --workers=4",
     "test:video:batch2": "npx tsc --noEmit && npx eslint \"app/video/page.tsx\" \"app/video/[groupId]/page.tsx\" \"app/video/[groupId]/[playlistId]/page.tsx\" \"app/video/[groupId]/[playlistId]/[videoId]/page.tsx\" \"lib/trpc/routers/video.ts\" \"lib/video/monitoring.ts\" \"lib/video/student-ui.ts\" \"tests/e2e/video.spec.ts\" \"tests/e2e/video/video-lifecycle.spec.ts\" \"tests/unit/video-monitoring-rules.test.ts\" \"tests/unit/video-student-ui.test.ts\" && npm run test:unit:video && npm run build && npm run test:e2e:video && npm run test:e2e:video:repeat",

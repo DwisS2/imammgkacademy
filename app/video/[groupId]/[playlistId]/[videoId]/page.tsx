@@ -41,6 +41,7 @@ type YouTubePlayer = {
   isMuted: () => boolean;
   setPlaybackRate: (rate: number) => void;
   getPlaybackRate: () => number;
+  getAvailablePlaybackRates?: () => number[];
   destroy?: () => void;
 };
 
@@ -58,6 +59,8 @@ type YouTubeApi = {
       events: {
         onReady: (event: YouTubePlayerEvent) => void;
         onStateChange: (event: YouTubePlayerEvent) => void;
+        onPlaybackRateChange?: (event: YouTubePlayerEvent) => void;
+        onError?: (event: YouTubePlayerEvent) => void;
       };
     },
   ) => YouTubePlayer;
@@ -657,6 +660,7 @@ export default function VideoPlayerPage({ params }: { params: Promise<{ groupId:
 
               {/* Player */}
               <KaigoYouTubePlayer
+                key={videoId}
                 videoId={videoId}
                 youtubeId={video.youtubeId}
                 title={video.title}

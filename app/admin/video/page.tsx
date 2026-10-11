@@ -4,6 +4,7 @@ import { useState } from "react";
 import { trpc } from "@/lib/trpc/client";
 import Link from "next/link";
 import { COLOR_OPTIONS, getColor } from "@/lib/colors";
+import { SortableVideoList } from "@/components/video/SortableVideoList";
 
 const inputCls = "w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-semibold text-slate-800 focus:border-[#F97316] focus:outline-none focus:ring-2 focus:ring-orange-100 placeholder:text-slate-300 transition-all";
 
@@ -20,7 +21,7 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 
 type ModalState =
   | { mode: "create" }
-  | { mode: "edit"; id: string; name: string; colorKey: string; iconPath: string; status: "draft" | "published"; orderIndex: number }
+  | { mode: "edit"; id: string }
   | null;
 
 export default function AdminVideoPage() {
@@ -28,6 +29,14 @@ export default function AdminVideoPage() {
   const { data: groups = [], isLoading } = trpc.adminVideo.listGroups.useQuery();
   const [modal, setModal] = useState<ModalState>(null);
   const [deleteId, setDeleteId] = useState<string | null>(null);
+  const reorderMutation = trpc.adminVideo.reorderGroups.useMutation({
+    onSuccess: () => utils.video.listGroups.invalidate(),
+    onSettled: () => utils.adminVideo.listGroups.invalidate(),
+  });
+
+  async function reorderGroups(orderedIds: string[]) {
+    await reorderMutation.mutateAsync({ orderedIds });
+  }
 
   const createMutation = trpc.adminVideo.createGroup.useMutation({
     onSuccess: () => { utils.adminVideo.listGroups.invalidate(); setModal(null); },
@@ -39,16 +48,16 @@ export default function AdminVideoPage() {
     onSuccess: () => { utils.adminVideo.listGroups.invalidate(); setDeleteId(null); },
   });
 
-  const [form, setForm] = useState({ name: "", colorKey: "orange", iconPath: DEFAULT_ICON, status: "draft" as "draft" | "published", orderIndex: 0 });
+  const [form, setForm] = useState({ name: "", colorKey: "orange", iconPath: DEFAULT_ICON, status: "draft" as "draft" | "published" });
 
   function openCreate() {
-    setForm({ name: "", colorKey: "orange", iconPath: DEFAULT_ICON, status: "draft", orderIndex: groups.length });
+    setForm({ name: "", colorKey: "orange", iconPath: DEFAULT_ICON, status: "draft" });
     setModal({ mode: "create" });
   }
 
   function openEdit(g: typeof groups[number]) {
-    setForm({ name: g.name, colorKey: g.colorKey, iconPath: g.iconPath, status: g.status as "draft" | "published", orderIndex: g.orderIndex });
-    setModal({ mode: "edit", id: g.id, name: g.name, colorKey: g.colorKey, iconPath: g.iconPath, status: g.status as "draft" | "published", orderIndex: g.orderIndex });
+    setForm({ name: g.name, colorKey: g.colorKey, iconPath: g.iconPath, status: g.status as "draft" | "published" });
+    setModal({ mode: "edit", id: g.id });
   }
 
   function handleSubmit(e: React.FormEvent) {
@@ -72,6 +81,7 @@ export default function AdminVideoPage() {
         </div>
         <button
           onClick={openCreate}
+          disabled={reorderMutation.isPending}
           className="flex items-center gap-2 bg-[#F97316] hover:bg-orange-600 text-white text-xs font-black uppercase tracking-wider px-4 py-2.5 rounded-xl transition-all shadow-sm cursor-pointer"
         >
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="h-3.5 w-3.5">
@@ -91,18 +101,23 @@ export default function AdminVideoPage() {
           <p className="text-xs text-slate-400 font-semibold mt-1">Buat bidang pertama untuk mulai menambah playlist</p>
         </div>
       ) : (
-        <div className="space-y-3">
-          {groups.map((g) => {
+        <SortableVideoList
+          items={groups}
+          label="Urutan bidang"
+          itemLabel={(g) => g.name}
+          onReorder={reorderGroups}
+          disabled={!!modal || !!deleteId || isSaving || deleteMutation.isPending}
+          renderItem={(g) => {
             const color = getColor(g.colorKey);
             return (
-              <div key={g.id} className="bg-white rounded-2xl border border-slate-100 p-5 flex items-center gap-4 hover:border-orange-100 transition-all">
-                <div className={`h-12 w-12 rounded-xl ${color.bg} flex items-center justify-center shrink-0`}>
+              <div className="flex min-w-0 flex-1 flex-wrap items-center gap-3 sm:flex-nowrap">
+                <div className={`hidden h-12 w-12 rounded-xl ${color.bg} sm:flex items-center justify-center shrink-0`}>
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={`h-6 w-6 ${color.text}`}>
                     <path d={g.iconPath} />
                   </svg>
                 </div>
                 <div className="flex-grow min-w-0">
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <h3 className="text-sm font-black text-slate-900 truncate">{g.name}</h3>
                     <span className={`shrink-0 text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full ${g.status === "published" ? "bg-green-50 text-green-700" : "bg-slate-100 text-slate-500"}`}>
                       {g.status === "published" ? "Publik" : "Draft"}
@@ -110,7 +125,7 @@ export default function AdminVideoPage() {
                   </div>
                   <p className="text-[10px] text-slate-400 font-bold mt-1">{g.playlistCount} playlist</p>
                 </div>
-                <div className="flex items-center gap-2 shrink-0">
+                <div className="ml-auto flex w-full items-center justify-end gap-2 shrink-0 sm:w-auto">
                   <Link
                     href={`/admin/video/${g.id}`}
                     className="text-xs font-black text-[#F97316] hover:underline uppercase tracking-wider"
@@ -119,6 +134,8 @@ export default function AdminVideoPage() {
                   </Link>
                   <button
                     onClick={() => openEdit(g)}
+                    aria-label={`Edit ${g.name}`}
+                    disabled={reorderMutation.isPending}
                     className="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-50 transition-all cursor-pointer"
                   >
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4">
@@ -128,6 +145,8 @@ export default function AdminVideoPage() {
                   </button>
                   <button
                     onClick={() => setDeleteId(g.id)}
+                    aria-label={`Hapus ${g.name}`}
+                    disabled={reorderMutation.isPending}
                     className="p-2 rounded-xl text-slate-400 hover:text-red-500 hover:bg-red-50 transition-all cursor-pointer"
                   >
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4">
@@ -138,8 +157,8 @@ export default function AdminVideoPage() {
                 </div>
               </div>
             );
-          })}
-        </div>
+          }}
+        />
       )}
 
       {/* Create/Edit Modal */}
@@ -175,11 +194,6 @@ export default function AdminVideoPage() {
                     <option value="draft">Draft</option>
                     <option value="published">Publik</option>
                   </select>
-                </Field>
-              </div>
-              <div className="w-24">
-                <Field label="Urutan">
-                  <input type="number" className={inputCls} value={form.orderIndex} onChange={(e) => setForm((f) => ({ ...f, orderIndex: parseInt(e.target.value) || 0 }))} min={0} />
                 </Field>
               </div>
             </div>

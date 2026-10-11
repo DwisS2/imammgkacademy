@@ -3,6 +3,7 @@
 import { useState, use } from "react";
 import { trpc } from "@/lib/trpc/client";
 import Link from "next/link";
+import { SortableVideoList } from "@/components/video/SortableVideoList";
 
 const inputCls = "w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-semibold text-slate-800 focus:border-[#F97316] focus:outline-none focus:ring-2 focus:ring-orange-100 placeholder:text-slate-300 transition-all";
 
@@ -17,7 +18,7 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 
 type ModalState =
   | { mode: "create" }
-  | { mode: "edit"; id: string; title: string; description: string; status: "draft" | "published"; orderIndex: number }
+  | { mode: "edit"; id: string }
   | null;
 
 export default function AdminVideoGroupPage({ params }: { params: Promise<{ groupId: string }> }) {
@@ -26,6 +27,14 @@ export default function AdminVideoGroupPage({ params }: { params: Promise<{ grou
   const { data: playlists = [], isLoading } = trpc.adminVideo.listPlaylists.useQuery({ groupId });
   const [modal, setModal] = useState<ModalState>(null);
   const [deleteId, setDeleteId] = useState<string | null>(null);
+  const reorderMutation = trpc.adminVideo.reorderPlaylists.useMutation({
+    onSuccess: () => utils.video.listPlaylists.invalidate({ groupId }),
+    onSettled: () => utils.adminVideo.listPlaylists.invalidate({ groupId }),
+  });
+
+  async function reorderPlaylists(orderedIds: string[]) {
+    await reorderMutation.mutateAsync({ groupId, orderedIds });
+  }
 
   const createMutation = trpc.adminVideo.createPlaylist.useMutation({
     onSuccess: () => { utils.adminVideo.listPlaylists.invalidate({ groupId }); setModal(null); },
@@ -37,16 +46,16 @@ export default function AdminVideoGroupPage({ params }: { params: Promise<{ grou
     onSuccess: () => { utils.adminVideo.listPlaylists.invalidate({ groupId }); setDeleteId(null); },
   });
 
-  const [form, setForm] = useState({ title: "", description: "", status: "draft" as "draft" | "published", orderIndex: 0 });
+  const [form, setForm] = useState({ title: "", description: "", status: "draft" as "draft" | "published" });
 
   function openCreate() {
-    setForm({ title: "", description: "", status: "draft", orderIndex: playlists.length });
+    setForm({ title: "", description: "", status: "draft" });
     setModal({ mode: "create" });
   }
 
   function openEdit(p: typeof playlists[number]) {
-    setForm({ title: p.title, description: p.description ?? "", status: p.status as "draft" | "published", orderIndex: p.orderIndex });
-    setModal({ mode: "edit", id: p.id, title: p.title, description: p.description ?? "", status: p.status as "draft" | "published", orderIndex: p.orderIndex });
+    setForm({ title: p.title, description: p.description ?? "", status: p.status as "draft" | "published" });
+    setModal({ mode: "edit", id: p.id });
   }
 
   function handleSubmit(e: React.FormEvent) {
@@ -75,6 +84,7 @@ export default function AdminVideoGroupPage({ params }: { params: Promise<{ grou
         </div>
         <button
           onClick={openCreate}
+          disabled={reorderMutation.isPending}
           className="flex items-center gap-2 bg-[#F97316] hover:bg-orange-600 text-white text-xs font-black uppercase tracking-wider px-4 py-2.5 rounded-xl transition-all shadow-sm cursor-pointer"
         >
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="h-3.5 w-3.5">
@@ -94,16 +104,21 @@ export default function AdminVideoGroupPage({ params }: { params: Promise<{ grou
           <p className="text-xs text-slate-400 font-semibold mt-1">Buat playlist pertama untuk mulai menambah video</p>
         </div>
       ) : (
-        <div className="space-y-3">
-          {playlists.map((p) => (
-            <div key={p.id} className="bg-white rounded-2xl border border-slate-100 p-5 flex items-center gap-4 hover:border-orange-100 transition-all">
-              <div className="h-12 w-12 rounded-xl bg-orange-50 flex items-center justify-center shrink-0">
+        <SortableVideoList
+          items={playlists}
+          label="Urutan playlist"
+          itemLabel={(p) => p.title}
+          onReorder={reorderPlaylists}
+          disabled={!!modal || !!deleteId || isSaving || deleteMutation.isPending}
+          renderItem={(p) => (
+            <div className="flex min-w-0 flex-1 flex-wrap items-center gap-3 sm:flex-nowrap">
+              <div className="hidden h-12 w-12 rounded-xl bg-orange-50 sm:flex items-center justify-center shrink-0">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-6 w-6 text-[#F97316]">
                   <polygon points="23 7 16 12 23 17 23 7" /><rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
                 </svg>
               </div>
               <div className="flex-grow min-w-0">
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <h3 className="text-sm font-black text-slate-900 truncate">{p.title}</h3>
                   <span className={`shrink-0 text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full ${p.status === "published" ? "bg-green-50 text-green-700" : "bg-slate-100 text-slate-500"}`}>
                     {p.status === "published" ? "Publik" : "Draft"}
@@ -112,7 +127,7 @@ export default function AdminVideoGroupPage({ params }: { params: Promise<{ grou
                 {p.description && <p className="text-xs text-slate-500 font-semibold truncate mt-0.5">{p.description}</p>}
                 <p className="text-[10px] text-slate-400 font-bold mt-1">{p.videoCount} video</p>
               </div>
-              <div className="flex items-center gap-2 shrink-0">
+              <div className="ml-auto flex w-full items-center justify-end gap-2 shrink-0 sm:w-auto">
                 <Link
                   href={`/admin/video/${groupId}/${p.id}`}
                   className="text-xs font-black text-[#F97316] hover:underline uppercase tracking-wider"
@@ -121,6 +136,8 @@ export default function AdminVideoGroupPage({ params }: { params: Promise<{ grou
                 </Link>
                 <button
                   onClick={() => openEdit(p)}
+                  aria-label={`Edit ${p.title}`}
+                  disabled={reorderMutation.isPending}
                   className="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-50 transition-all cursor-pointer"
                 >
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4">
@@ -130,6 +147,8 @@ export default function AdminVideoGroupPage({ params }: { params: Promise<{ grou
                 </button>
                 <button
                   onClick={() => setDeleteId(p.id)}
+                  aria-label={`Hapus ${p.title}`}
+                  disabled={reorderMutation.isPending}
                   className="p-2 rounded-xl text-slate-400 hover:text-red-500 hover:bg-red-50 transition-all cursor-pointer"
                 >
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4">
@@ -139,8 +158,8 @@ export default function AdminVideoGroupPage({ params }: { params: Promise<{ grou
                 </button>
               </div>
             </div>
-          ))}
-        </div>
+          )}
+        />
       )}
 
       {/* Create/Edit Modal */}
@@ -170,11 +189,6 @@ export default function AdminVideoGroupPage({ params }: { params: Promise<{ grou
                     <option value="draft">Draft</option>
                     <option value="published">Publik</option>
                   </select>
-                </Field>
-              </div>
-              <div className="w-24">
-                <Field label="Urutan">
-                  <input type="number" className={inputCls} value={form.orderIndex} onChange={(e) => setForm((f) => ({ ...f, orderIndex: parseInt(e.target.value) || 0 }))} min={0} />
                 </Field>
               </div>
             </div>

@@ -5,6 +5,7 @@ import { trpc } from "@/lib/trpc/client";
 import Link from "next/link";
 import Image from "next/image";
 import { formatVideoDuration } from "@/lib/video/monitoring";
+import { SortableVideoList } from "@/components/video/SortableVideoList";
 
 const inputCls = "w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-semibold text-slate-800 focus:border-[#F97316] focus:outline-none focus:ring-2 focus:ring-orange-100 placeholder:text-slate-300 transition-all";
 
@@ -22,14 +23,13 @@ interface VideoForm {
   title: string;
   description: string;
   youtubeUrl: string;
-  orderIndex: number;
   attachmentUrl: string;
   attachmentName: string;
   durationSeconds: string;
 }
 
-function emptyForm(orderIndex: number): VideoForm {
-  return { title: "", description: "", youtubeUrl: "", orderIndex, attachmentUrl: "", attachmentName: "", durationSeconds: "" };
+function emptyForm(): VideoForm {
+  return { title: "", description: "", youtubeUrl: "", attachmentUrl: "", attachmentName: "", durationSeconds: "" };
 }
 
 type VideoModalState = { mode: "create" } | { mode: "edit"; id: string } | null;
@@ -49,10 +49,21 @@ export default function AdminVideoPlaylistPage({ params }: { params: Promise<{ g
 
   const [videoModal, setVideoModal] = useState<VideoModalState>(null);
   const [deleteVideoId, setDeleteVideoId] = useState<string | null>(null);
-  const [form, setForm] = useState<VideoForm>(emptyForm(0));
+  const [form, setForm] = useState<VideoForm>(emptyForm());
   const [replyId, setReplyId] = useState<string | null>(null);
   const [replyText, setReplyText] = useState("");
   const [uploadingPdf, setUploadingPdf] = useState(false);
+  const reorderMutation = trpc.adminVideo.reorderVideos.useMutation({
+    onSuccess: () => Promise.all([
+      utils.video.getPlaylist.invalidate({ playlistId }),
+      utils.video.getVideo.invalidate(),
+    ]),
+    onSettled: () => utils.adminVideo.listVideos.invalidate({ playlistId }),
+  });
+
+  async function reorderVideos(orderedIds: string[]) {
+    await reorderMutation.mutateAsync({ playlistId, orderedIds });
+  }
 
   const createMutation = trpc.adminVideo.createVideo.useMutation({
     onSuccess: () => { utils.adminVideo.listVideos.invalidate({ playlistId }); setVideoModal(null); },
@@ -88,7 +99,7 @@ export default function AdminVideoPlaylistPage({ params }: { params: Promise<{ g
   });
 
   function openCreate() {
-    setForm(emptyForm(data?.videos.length ?? 0));
+    setForm(emptyForm());
     setVideoModal({ mode: "create" });
   }
 
@@ -97,7 +108,6 @@ export default function AdminVideoPlaylistPage({ params }: { params: Promise<{ g
       title: v.title,
       description: v.description ?? "",
       youtubeUrl: v.youtubeUrl,
-      orderIndex: v.orderIndex,
       attachmentUrl: v.attachmentUrl ?? "",
       attachmentName: v.attachmentName ?? "",
       durationSeconds: v.durationSeconds ? String(v.durationSeconds) : "",
@@ -141,7 +151,6 @@ export default function AdminVideoPlaylistPage({ params }: { params: Promise<{ g
       title: form.title,
       description: form.description || undefined,
       youtubeUrl: form.youtubeUrl,
-      orderIndex: form.orderIndex,
       attachmentUrl: form.attachmentUrl || undefined,
       attachmentName: form.attachmentName || undefined,
       durationSeconds: form.durationSeconds.trim() ? Number(form.durationSeconds) : null,
@@ -174,6 +183,7 @@ export default function AdminVideoPlaylistPage({ params }: { params: Promise<{ g
         </div>
         <button
           onClick={openCreate}
+          disabled={reorderMutation.isPending}
           className="shrink-0 flex items-center gap-2 bg-[#F97316] hover:bg-orange-600 text-white text-xs font-black uppercase tracking-wider px-4 py-2.5 rounded-xl transition-all shadow-sm cursor-pointer"
         >
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="h-3.5 w-3.5">
@@ -216,21 +226,25 @@ export default function AdminVideoPlaylistPage({ params }: { params: Promise<{ g
             <p className="text-xs text-slate-400 font-semibold mt-1">Tambah video pertama ke playlist ini</p>
           </div>
         ) : (
-          <div className="space-y-3">
-            {videoList.map((v, i) => (
-              <div key={v.id} className="bg-white rounded-2xl border border-slate-100 p-4 flex items-center gap-4 hover:border-orange-100 transition-all">
-                <div className="h-10 w-10 rounded-xl bg-slate-50 flex items-center justify-center shrink-0 text-sm font-black text-slate-400">{i + 1}</div>
+          <SortableVideoList
+            items={videoList}
+            label="Urutan video"
+            itemLabel={(v) => v.title}
+            onReorder={reorderVideos}
+            disabled={!!videoModal || !!deleteVideoId || isSaving || deleteMutation.isPending}
+            renderItem={(v) => (
+              <div className="flex min-w-0 flex-1 flex-wrap items-center gap-3 sm:flex-nowrap">
                 <Image
                   src={`https://img.youtube.com/vi/${v.youtubeId}/mqdefault.jpg`}
                   alt={v.title}
                   width={96}
                   height={56}
-                  className="h-14 w-24 object-cover rounded-lg shrink-0"
+                  className="hidden h-14 w-24 object-cover rounded-lg shrink-0 sm:block"
                 />
                 <div className="flex-grow min-w-0">
                   <p className="text-sm font-black text-slate-900 truncate">{v.title}</p>
                   {v.description && <p className="text-xs text-slate-500 font-semibold truncate">{v.description}</p>}
-                  <div className="flex items-center gap-2 mt-1">
+                  <div className="flex flex-wrap items-center gap-2 mt-1">
                     {v.attachmentUrl && (
                       <span className="text-[9px] font-black uppercase tracking-wider bg-blue-50 text-blue-600 px-2 py-0.5 rounded-full">PDF</span>
                     )}
@@ -245,7 +259,7 @@ export default function AdminVideoPlaylistPage({ params }: { params: Promise<{ g
                     <a href={v.youtubeUrl} target="_blank" rel="noopener noreferrer" className="text-[9px] font-black text-slate-400 hover:text-[#F97316] uppercase tracking-wider">YouTube ↗</a>
                   </div>
                 </div>
-                <div className="flex items-center gap-1 shrink-0">
+                <div className="ml-auto flex w-full items-center justify-end gap-1 shrink-0 sm:w-auto">
                   <button
                     onClick={() => { setSelectedVideoForComments(v.id); setActiveTab("comments"); }}
                     className="relative p-2 rounded-xl text-slate-400 hover:text-blue-500 hover:bg-blue-50 transition-all cursor-pointer"
@@ -260,20 +274,20 @@ export default function AdminVideoPlaylistPage({ params }: { params: Promise<{ g
                       </span>
                     ) : null}
                   </button>
-                  <button onClick={() => openEdit(v)} className="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-50 transition-all cursor-pointer">
+                  <button onClick={() => openEdit(v)} aria-label={`Edit ${v.title}`} disabled={reorderMutation.isPending} className="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-50 transition-all cursor-pointer">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4">
                       <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" /><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
                     </svg>
                   </button>
-                  <button onClick={() => setDeleteVideoId(v.id)} className="p-2 rounded-xl text-slate-400 hover:text-red-500 hover:bg-red-50 transition-all cursor-pointer">
+                  <button onClick={() => setDeleteVideoId(v.id)} aria-label={`Hapus ${v.title}`} disabled={reorderMutation.isPending} className="p-2 rounded-xl text-slate-400 hover:text-red-500 hover:bg-red-50 transition-all cursor-pointer">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4">
                       <polyline points="3 6 5 6 21 6" /><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" /><path d="M10 11v6M14 11v6" /><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
                     </svg>
                   </button>
                 </div>
               </div>
-            ))}
-          </div>
+            )}
+          />
         )
       )}
 
@@ -443,9 +457,6 @@ export default function AdminVideoPlaylistPage({ params }: { params: Promise<{ g
               </div>
             </Field>
 
-            <Field label="Urutan">
-              <input type="number" className={inputCls} value={form.orderIndex} onChange={(e) => setForm((f) => ({ ...f, orderIndex: parseInt(e.target.value) || 0 }))} min={0} />
-            </Field>
 
             <div className="flex gap-2 pt-2">
               <button type="button" onClick={() => setVideoModal(null)} className="flex-1 py-2.5 rounded-xl border border-slate-200 text-xs font-black text-slate-600 hover:bg-slate-50 cursor-pointer">Batal</button>

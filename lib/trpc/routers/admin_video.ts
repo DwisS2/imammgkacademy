@@ -5,8 +5,9 @@ import { videos } from "@/db/schema/videos";
 import { videoProgress } from "@/db/schema/video_progress";
 import { videoComments } from "@/db/schema/video_comments";
 import { users } from "@/db/schema/users";
-import { eq, asc, count, sql, desc, and } from "drizzle-orm";
-import type { SQLWrapper } from "drizzle-orm";
+import { eq, asc, count, sql, desc, and, inArray } from "drizzle-orm";
+import type { SQL, SQLWrapper } from "drizzle-orm";
+import type { db } from "@/db";
 import { z } from "zod";
 import { TRPCError } from "@trpc/server";
 import { sanitizeCsvCell } from "@/lib/kaigofukushi/csv";
@@ -81,6 +82,32 @@ const videoDurationInput = z.number()
   .max(VIDEO_PROGRESS_CONFIG.maxReasonableDurationSeconds)
   .nullable()
   .optional();
+
+const orderedIdsInput = z.array(z.string().uuid()).min(1).refine(
+  (ids) => new Set(ids).size === ids.length,
+  { message: "Daftar urutan tidak boleh berisi item yang sama." },
+);
+
+async function persistVideoOrder(
+  database: typeof db,
+  table: typeof videoGroups | typeof videoPlaylists | typeof videos,
+  orderedIds: string[],
+  scope?: SQL,
+) {
+  return database.transaction(async (tx) => {
+    const currentItems = await tx.select({ id: table.id }).from(table).where(scope).orderBy(asc(table.id)).for("update");
+    const currentIds = new Set(currentItems.map((item) => item.id));
+    if (currentItems.length !== orderedIds.length || orderedIds.some((id) => !currentIds.has(id))) {
+      throw new TRPCError({ code: "CONFLICT", message: "Daftar sudah berubah. Muat ulang halaman sebelum mengatur urutan lagi." });
+    }
+
+    await tx.update(table).set({
+      orderIndex: sql`case ${table.id} ${sql.join(orderedIds.map((id, index) => sql`when ${id}::uuid then ${index}::integer`), sql` `)} end`,
+      updatedAt: new Date(),
+    }).where(and(scope, inArray(table.id, orderedIds)));
+    return { success: true };
+  });
+}
 
 type CommentInboxInput = z.infer<typeof commentInboxInput>;
 
@@ -205,13 +232,17 @@ export const adminVideoRouter = router({
     }));
   }),
 
+  reorderGroups: adminProcedure
+    .input(z.object({ orderedIds: orderedIdsInput }))
+    .mutation(({ ctx, input }) => persistVideoOrder(ctx.db, videoGroups, input.orderedIds)),
+
   createGroup: adminProcedure
     .input(z.object({
       name: z.string().min(1),
       colorKey: z.string().default("orange"),
       iconPath: z.string().min(1),
       status: z.enum(["draft", "published"]).default("draft"),
-      orderIndex: z.number().int().default(0),
+      orderIndex: z.number().int().min(0).optional(),
     }))
     .mutation(async ({ ctx, input }) => {
       const [group] = await ctx.db
@@ -221,7 +252,7 @@ export const adminVideoRouter = router({
           colorKey: input.colorKey,
           iconPath: input.iconPath,
           status: input.status,
-          orderIndex: input.orderIndex,
+          orderIndex: input.orderIndex ?? sql`(select coalesce(max(${videoGroups.orderIndex}), -1) + 1 from ${videoGroups})`,
         })
         .returning();
       return group;
@@ -284,13 +315,17 @@ export const adminVideoRouter = router({
       }));
     }),
 
+  reorderPlaylists: adminProcedure
+    .input(z.object({ groupId: z.string().uuid(), orderedIds: orderedIdsInput }))
+    .mutation(({ ctx, input }) => persistVideoOrder(ctx.db, videoPlaylists, input.orderedIds, eq(videoPlaylists.groupId, input.groupId))),
+
   createPlaylist: adminProcedure
     .input(z.object({
       groupId: z.string().uuid().optional(),
       title: z.string().min(1),
       description: z.string().optional(),
       status: z.enum(["draft", "published"]).default("draft"),
-      orderIndex: z.number().int().default(0),
+      orderIndex: z.number().int().min(0).optional(),
     }))
     .mutation(async ({ ctx, input }) => {
       const [playlist] = await ctx.db
@@ -300,7 +335,7 @@ export const adminVideoRouter = router({
           title: input.title,
           description: input.description ?? null,
           status: input.status,
-          orderIndex: input.orderIndex,
+          orderIndex: input.orderIndex ?? sql`(select coalesce(max(${videoPlaylists.orderIndex}), -1) + 1 from ${videoPlaylists} where ${videoPlaylists.groupId} is not distinct from ${input.groupId ?? null}::uuid)`,
         })
         .returning();
       return playlist;
@@ -386,13 +421,17 @@ export const adminVideoRouter = router({
       };
     }),
 
+  reorderVideos: adminProcedure
+    .input(z.object({ playlistId: z.string().uuid(), orderedIds: orderedIdsInput }))
+    .mutation(({ ctx, input }) => persistVideoOrder(ctx.db, videos, input.orderedIds, eq(videos.playlistId, input.playlistId))),
+
   createVideo: adminProcedure
     .input(z.object({
       playlistId: z.string().uuid(),
       title: z.string().min(1),
       description: z.string().optional(),
       youtubeUrl: z.string().url(),
-      orderIndex: z.number().int().default(0),
+      orderIndex: z.number().int().min(0).optional(),
       attachmentUrl: z.string().optional(),
       attachmentName: z.string().optional(),
       durationSeconds: videoDurationInput,
@@ -408,7 +447,7 @@ export const adminVideoRouter = router({
           description: input.description ?? null,
           youtubeUrl: input.youtubeUrl,
           youtubeId,
-          orderIndex: input.orderIndex,
+          orderIndex: input.orderIndex ?? sql`(select coalesce(max(${videos.orderIndex}), -1) + 1 from ${videos} where ${videos.playlistId} = ${input.playlistId})`,
           attachmentUrl: input.attachmentUrl ?? null,
           attachmentName: input.attachmentName ?? null,
           durationSeconds: input.durationSeconds ?? null,

@@ -1,4 +1,7 @@
 @import "tailwindcss";
+/* Browser reports contain escaped copies of class names, not application UI. */
+@source not "../test-results";
+@source not "../playwright-report";
 
 @layer components {
   .tutor-panel-shell {
